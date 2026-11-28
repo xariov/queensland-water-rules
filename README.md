@@ -18,7 +18,8 @@ areas, no PWC content) or combined RMDL and PWC (those 50 plus a
 20-question PWC add-on). The PWC only form (40 questions) shows as
 unavailable until the bank holds 40 PWC questions, then enables itself.
 Every form gives no feedback until the end, then a full review of
-anything missed.
+anything missed: each miss shows the correct answer, the explanation and
+links to the rules it tests.
 
 **This is an unofficial study aid, not legal advice, and not affiliated
 with the Queensland Government, Maritime Safety Queensland, or any

@@ -43,7 +43,7 @@ workbook wherever they differ (docs/rule-corrections.md).
   forms: RMDL (50 questions drawn across areas, no PWC content),
   combined (the RMDL 50 plus a 20-question PWC add-on), and PWC only
   (40, available once the bank holds 40 PWC questions). No feedback
-  until the end, review of misses.
+  until the end, review of misses with rule citations.
 - Practice mode with mastery tracking, tag browsing, mistakes replay,
   awards; per-question share links and flag-an-issue links.
 - A read-only practical day page describing the on-water assessment
