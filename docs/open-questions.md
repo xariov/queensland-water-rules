@@ -1,36 +1,53 @@
 # Open questions
 
-For the planning/grilling session after the autonomous build.
+Raised during the autonomous build; all seven were resolved in the
+planning session of July 2026. Each entry below records its resolution.
+The domain language agreed in that session lives in /CONTEXT.md.
 
-1. **PWC add-on test mode.** The real assessment adds ~20 PWC questions
-   for a PWCL. Should the mock test grow a "boat + PWC" variant (50+20)
-   and a PWC-only 40-question variant, mirroring the real structures?
-   The bank tags PWC questions, so this is mostly UI.
+1. **PWC add-on test mode.** Resolved (planning session, July 2026):
+   everyday rolling practice stays the heart of the app and keeps PWC
+   questions mixed in; the mock test grows a form picker offering the
+   three real structures - RMDL (50, pwc-tagged questions excluded),
+   PWC only (40), and combined (50+20). Constraint: the bank has only
+   27 pwc-tagged questions, so the PWC-only form needs the PWC pool
+   grown past 40 through the generation pipeline before it can ship.
 
-2. **Practical assessment content.** The MSQ practical checklists (RMDL
-   and PWC) are documented in the research. Worth a read-only "what the
-   on-water day looks like" page, or out of scope for a quiz app?
+2. **Practical assessment content.** Resolved (planning session, July
+   2026): build a read-only in-app practical day page from the MSQ
+   checklists (RMDL and PWC), offline-capable for course day. The PRD
+   scope and non-goals were amended to match; no practical questions or
+   scoring, ever.
 
-3. **Water limits geography.** The water limits maps PDF is graphical;
-   the knowledge base only carries the definitions and a list of mapped
-   port areas. Are location-specific questions (e.g. Moreton Bay
-   boundaries) worth hand-authoring against the real maps?
+3. **Water limits geography.** Resolved (planning session, July 2026):
+   yes, as part of a new Local waters area covering the owner's home
+   waters (Moreton Bay/Brisbane, Gold Coast, Sunshine Coast). Water
+   limit boundary questions are the highest-value local content because
+   the boundary determines required safety equipment. Hand-authored
+   against the real maps, roughly 8-12 questions per region, tagged by
+   region. See also question 7.
 
-4. **Question depth vs the 100 percent bar.** The real CAT retrains on
-   any miss. Should mastery in this app require more than one correct
-   answer (e.g. twice in a row) given the target is perfection?
+4. **Question depth vs the 100 percent bar.** Resolved (planning
+   session, July 2026): mastered means the last two answers to a
+   question were both correct, and any wrong answer resets it - see
+   CONTEXT.md. Needs a small per-question streak field in stored
+   progress (backward compatible with the versioned format).
 
-5. **Fact drift.** Licence fees index every July; rules change. What is
-   the maintenance story - a periodic re-verification pass against
-   legislation.qld.gov.au? The rule-corrections doc records what was
-   verified and when (July 2026).
+5. **Fact drift.** Resolved (planning session, July 2026): two moves,
+   no standing schedule. (1) Indexed amounts (fees, fines, penalty
+   units) are never the tested fact - rule added to the authoring
+   guide; the one offender (the $333 lifejacket fine in
+   generated/safety.json) needs rephrasing to test who can be fined,
+   not the amount. (2) One full re-verification pass against
+   legislation.qld.gov.au pinned to just before the owner's course
+   date. rule-corrections.md keeps recording verified-as-at dates.
 
-6. **Sharing with learners.** Is this for Sam only, or worth sharing
-   (e.g. with the boating community)? Public Pages site + flag links
-   already support outside users; a feedback loop needs the GitHub issue
-   tracker to stay open.
+6. **Sharing with learners.** Resolved: me first, public as a side
+   effect - see docs/decisions.md D8. The site and flag links stay
+   public, but there is no commitment to outside users.
 
-7. **Local marine zones.** Gold Coast and other local rules (PWC
-   curfews, Lake Wivenhoe zone) are only lightly covered. A "local
-   rules" topic could matter for real-world safety even though the CAT
-   tests statewide rules.
+7. **Local marine zones.** Resolved (planning session, July 2026):
+   covered by the same Local waters area as question 3 - Gold Coast PWC
+   curfews and Broadwater zones, Moreton Bay and Sunshine Coast local
+   rules. The area is excluded from every mock test form because the
+   CAT tests statewide rules only; practice mode deals it like any
+   other area.

@@ -43,11 +43,14 @@ workbook wherever they differ (docs/rule-corrections.md).
   across areas, no feedback until the end, review of misses.
 - Practice mode with mastery tracking, tag browsing, mistakes replay,
   awards; per-question share links and flag-an-issue links.
+- A read-only practical day page describing the on-water assessment
+  checklists (RMDL and PWC), available offline for course day.
 - Installable PWA, offline capable, phone-first.
 
 ## Non-goals
 
-- The practical (on-water) assessment: out of scope beyond a doc note.
+- Practical (on-water) assessment questions or scoring: the practical
+  is covered only by the read-only practical day page.
 - Interstate licensing, commercial licensing, international rules beyond
   what the QLD test needs.
 - Accounts, sync, servers: progress is on-device only.

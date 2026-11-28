@@ -1,0 +1,92 @@
+# Queensland Water Rules
+
+Practice app for the knowledge side of the Queensland recreational marine
+licences. The language below is the canonical vocabulary for questions,
+code, and docs.
+
+## Language
+
+### Licensing domain
+
+**RMDL**:
+The Queensland recreational marine driver licence - the boat licence.
+_Avoid_: boat licence (in code and docs; fine in question prose)
+
+**PWCL**:
+The Queensland personal watercraft licence, held in addition to an RMDL.
+_Avoid_: jet ski licence
+
+**CAT**:
+The Common Assessment Tool - the real closed-book knowledge test run by
+BoatSafe providers, effectively requiring 100 percent.
+
+**BoatSafe**:
+The accredited Queensland training and assessment scheme; the only path
+to a licence.
+
+### App domain
+
+**Bank**:
+The full set of committed questions.
+
+**Topic**:
+The smallest content unit a question belongs to (27 exist).
+
+**Area**:
+A named grouping of topics mirroring the CAT subject areas (11 exist).
+
+**Practice**:
+The everyday mode: questions dealt from a shuffled pass of the whole
+bank, wrong answers requeued sooner.
+_Avoid_: quiz, drill
+
+**Pass**:
+One complete deal of every question in practice; a new pass starts when
+the queue empties.
+
+**Mock test**:
+The fidelity mode mirroring one real CAT form: fixed draw, no feedback
+until the end, then a review of every miss.
+
+**Form**:
+One of the three real CAT structures a mock test can take: RMDL (50
+questions, no PWC content), PWC only (40), or combined (50 + 20 PWC
+add-on).
+_Avoid_: variant, mode (for these)
+
+**Mastered**:
+A question whose last two answers were both correct; any wrong answer
+resets it.
+_Avoid_: learned, known
+
+**Citation**:
+The rule reference every question carries - a TOMSR section, COLREGS
+rule, or MSQ guidance page.
+
+**Local waters**:
+The Area holding region-specific content (water limit boundaries, local
+zone rules) for the owner's home waters; real-world safety content the
+CAT does not test.
+
+## Relationships
+
+- A **Topic** belongs to exactly one **Area**
+- Every question in the **Bank** belongs to one **Topic** and carries at
+  least one **Citation**
+- A **Mock test** draws from the **Bank** according to its **Form**
+- The combined **Form** is the RMDL form plus the PWC add-on section
+- No **Form** ever draws from **Local waters** - the CAT tests
+  statewide rules only
+
+## Example dialogue
+
+> **Dev:** "Should the RMDL **Form** ever deal a PWC question?"
+> **Domain expert:** "No - on the real day PWC questions only exist in
+> the add-on section, so the RMDL form excludes them. **Practice** keeps
+> them mixed in, because practice covers the whole **Bank**."
+
+## Flagged ambiguities
+
+- "mastered" was used for "answered correctly at least once, ever" -
+  resolved: **Mastered** now means the last two answers were correct,
+  matching the CAT's retrain-on-any-miss bar.

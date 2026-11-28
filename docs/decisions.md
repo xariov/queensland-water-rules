@@ -57,3 +57,11 @@ A vessel seen bow-on shows its red (port) light on the viewer's RIGHT.
 This is counterintuitive, was initially drawn wrong, and is now
 documented in the authoring guide with per-aspect templates so every
 generated lights question keeps the geometry honest.
+
+## D8: Me first, public as a side effect
+
+Resolved from open question 6 (planning session, July 2026). The primary
+user is Sam preparing for his own licence. The public Pages site and
+flag-an-issue links stay because they cost nothing, but outside users get
+no commitment: no maintenance obligation, no triage SLA. Maintenance is
+driven by the owner's own needs, not a service promise.

@@ -11,6 +11,15 @@ exactly.
 2. `docs/knowledge-base.md` - the digested BoatSafe corpus, organized by topic.
 3. Exemplars in `src/quiz/bank/exemplars.ts` - the style to match.
 
+## Indexed amounts are never the tested fact
+
+Licence fees, fines and penalty units index every 1 July, so any dollar
+amount in the bank silently goes stale within a year. Never make an
+indexed amount the tested fact, a distractor discriminator, or part of
+an explanation. Test the durable structure instead: who can be fined,
+what the obligation is, who it binds. "You can be fined on the spot" is
+fine; "fines start at $333" is not.
+
 ## Batch file shape
 
 ```json
