@@ -12,7 +12,7 @@ import { topics } from './topics.ts';
 import { TAG_VOCABULARY } from './tags.ts';
 import { filterQuestions, isFilterEmpty, type QuestionFilter } from './filter.ts';
 import { validateBank } from './validateQuestion.ts';
-import type { Question } from './model.ts';
+import type { Citation, Question } from './model.ts';
 import {
   applyAnswer, currentQuestionId, newPass, type QueueState, shuffled,
 } from './selection.ts';
@@ -23,7 +23,7 @@ import {
 import { earnedAwards, newAwards, type Award } from './awards.ts';
 import { repositoryUrl } from './config.ts';
 import {
-  composeForm, formSize, MOCK_TEST_FORMS, type MockTestForm, unavailableReason,
+  composeForm, formSize, MOCK_TEST_FORMS, type MockTestForm, reviewEntry, unavailableReason,
 } from './mockTest.ts';
 
 const questions = allQuestions;
@@ -194,6 +194,21 @@ const elements = {
   next: document.querySelector<HTMLButtonElement>('#next')!,
   testResults: document.querySelector<HTMLDivElement>('#test-results')!,
 };
+
+/** Fill a list with one link per citation, each opening in a new tab. */
+function renderCitationLinks(list: HTMLUListElement, citations: readonly Citation[]): void {
+  list.innerHTML = '';
+  for (const citation of citations) {
+    const item = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = citation.url;
+    link.target = '_blank';
+    link.rel = 'noreferrer';
+    link.textContent = citation.reference;
+    item.append(link);
+    list.append(item);
+  }
+}
 
 function flagUrl(question: Question): string | null {
   if (repositoryUrl === null) return null;
@@ -538,18 +553,24 @@ function renderTestResults(finished: TestState): void {
     const list = document.createElement('ul');
     list.className = 'test-misses';
     for (const id of wrong) {
-      const question = questionsById.get(id)!;
+      const entry = reviewEntry(questionsById.get(id)!);
       const item = document.createElement('li');
       const text = document.createElement('p');
       text.className = 'test-miss-question';
-      text.textContent = question.question;
+      text.textContent = entry.question;
       const answer = document.createElement('p');
       answer.className = 'test-miss-answer';
-      answer.textContent = `Correct answer: ${question.options[question.correctIndex]}`;
+      answer.textContent = `Correct answer: ${entry.correctAnswer}`;
       const why = document.createElement('p');
       why.className = 'test-miss-explanation';
-      why.textContent = question.explanation;
-      item.append(text, answer, why);
+      why.textContent = entry.explanation;
+      const rulesLabel = document.createElement('p');
+      rulesLabel.className = 'citations-label';
+      rulesLabel.textContent = 'Rules tested:';
+      const rules = document.createElement('ul');
+      rules.className = 'citations';
+      renderCitationLinks(rules, entry.citations);
+      item.append(text, answer, why, rulesLabel, rules);
       list.append(item);
     }
     elements.testResults.append(list);
@@ -729,17 +750,7 @@ function answerChosen(question: Question, chosenIndex: number, chosenButton: HTM
   elements.verdict.textContent = correct ? 'Correct' : 'Not quite';
   elements.verdict.dataset.result = correct ? 'correct' : 'wrong';
   elements.explanation.textContent = question.explanation;
-  elements.citations.innerHTML = '';
-  for (const citation of question.citations) {
-    const item = document.createElement('li');
-    const link = document.createElement('a');
-    link.href = citation.url;
-    link.target = '_blank';
-    link.rel = 'noreferrer';
-    link.textContent = citation.reference;
-    item.append(link);
-    elements.citations.append(item);
-  }
+  renderCitationLinks(elements.citations, question.citations);
   const flag = flagUrl(question);
   elements.flag.hidden = flag === null;
   if (flag !== null) elements.flag.href = flag;

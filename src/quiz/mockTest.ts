@@ -3,10 +3,11 @@
  * (see Form in CONTEXT.md and open question 1). The RMDL form never deals
  * a pwc-tagged question, the combined form is the RMDL form plus a PWC
  * add-on section, and a form whose pool is too small for one of its
- * sections is unavailable until the bank grows.
+ * sections is unavailable until the bank grows. Also shapes the
+ * end-of-test review of each miss.
  */
 
-import type { Question, Topic } from './model.ts';
+import type { Citation, Question, Topic } from './model.ts';
 import { shuffled, type RandomSource } from './selection.ts';
 import type { Tag } from './tags.ts';
 
@@ -106,3 +107,19 @@ export function composeForm(
   return form.sections.flatMap((section) =>
     stratifiedDraw(sectionPool(section, questions), topics, section.size, random));
 }
+
+/** What the end-of-test review shows for one missed question. */
+export interface ReviewEntry {
+  question: string;
+  correctAnswer: string;
+  explanation: string;
+  /** The rules the question tests, in the order the question lists them. */
+  citations: Citation[];
+}
+
+export const reviewEntry = (question: Question): ReviewEntry => ({
+  question: question.question,
+  correctAnswer: question.options[question.correctIndex],
+  explanation: question.explanation,
+  citations: question.citations,
+});

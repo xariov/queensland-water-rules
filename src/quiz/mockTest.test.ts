@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { allQuestions } from './bank/index.ts';
 import type { Question } from './model.ts';
 import {
-  composeForm, formSize, isPwcQuestion, MOCK_TEST_FORMS, type MockTestForm, unavailableReason,
+  composeForm, formSize, isPwcQuestion, MOCK_TEST_FORMS, type MockTestForm, reviewEntry, unavailableReason,
 } from './mockTest.ts';
 import { topics } from './topics.ts';
 
@@ -91,5 +91,29 @@ describe('mock test forms', () => {
   it('keeps the combined form unavailable while the pwc pool is under 20', () => {
     expect(unavailableReason(form('combined'), bankWithPwcPool(19)))
       .toBe('Needs 20 PWC questions; the bank has 19');
+  });
+});
+
+describe('mock test review', () => {
+  it('gives every question in the bank its question, correct answer, explanation and citations', () => {
+    for (const question of allQuestions) {
+      const entry = reviewEntry(question);
+      expect(entry.question).toBe(question.question);
+      expect(entry.correctAnswer).toBe(question.options[question.correctIndex]);
+      expect(entry.correctAnswer).toEqual(expect.any(String));
+      expect(entry.explanation).toBe(question.explanation);
+      expect(entry.citations.map(({ reference, url }) => ({ reference, url })))
+        .toEqual(question.citations.map(({ reference, url }) => ({ reference, url })));
+      expect(entry.citations.length).toBeGreaterThan(0);
+    }
+  });
+
+  it('keeps citations in the order the question lists them', () => {
+    const multiCited = allQuestions.filter((question) => question.citations.length > 1);
+    expect(multiCited.length).toBeGreaterThan(0);
+    for (const question of multiCited) {
+      expect(reviewEntry(question).citations.map((citation) => citation.reference))
+        .toEqual(question.citations.map((citation) => citation.reference));
+    }
   });
 });
