@@ -8,12 +8,12 @@ The domain language agreed in that session lives in /CONTEXT.md.
    everyday rolling practice stays the heart of the app and keeps PWC
    questions mixed in; the mock test grows a form picker offering the
    three real structures - RMDL (50, pwc-tagged questions excluded),
-   PWC only (40), and combined (50+20). Constraint: the bank has only
-   27 pwc-tagged questions, so the PWC-only form needs the PWC pool
-   grown past 40 through the generation pipeline before it can ship.
-   The picker now offers RMDL and combined; PWC only shows as
-   unavailable with the reason and enables itself, with no code
-   change, once the bank holds 40 pwc-tagged questions.
+   PWC only (40), and combined (50+20). Constraint: the bank had only
+   27 pwc-tagged questions, so the PWC-only form needed the PWC pool
+   grown past 40 through the generation pipeline before it could ship.
+   The pwc-extra batch (November 2026) grew the pool to 46, and the
+   picker now offers all three forms; PWC only enabled itself with no
+   change to the mock test logic.
 
 2. **Practical assessment content.** Resolved (planning session, July
    2026): build a read-only in-app practical day page from the MSQ

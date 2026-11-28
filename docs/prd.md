@@ -42,7 +42,7 @@ workbook wherever they differ (docs/rule-corrections.md).
 - Mock test mode shaped like the real assessment, in the real CAT
   forms: RMDL (50 questions drawn across areas, no PWC content),
   combined (the RMDL 50 plus a 20-question PWC add-on), and PWC only
-  (40, available once the bank holds 40 PWC questions). No feedback
+  (40 drawn from a larger PWC pool, so each sitting differs). No feedback
   until the end, review of misses with rule citations.
 - Practice mode with mastery tracking, tag browsing, mistakes replay,
   awards; per-question share links and flag-an-issue links.

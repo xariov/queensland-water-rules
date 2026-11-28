@@ -39,13 +39,23 @@ describe('mock test forms', () => {
     ]);
   });
 
-  it('makes RMDL and combined available with the current bank', () => {
+  it('makes every form available with the current bank', () => {
     expect(unavailableReason(form('rmdl'), allQuestions)).toBeNull();
     expect(unavailableReason(form('combined'), allQuestions)).toBeNull();
+    expect(unavailableReason(form('pwc'), allQuestions)).toBeNull();
   });
 
-  it('makes PWC only available exactly when the bank holds 40 pwc-tagged questions', () => {
-    expect(unavailableReason(form('pwc'), allQuestions) === null).toBe(bankPwcCount >= 40);
+  it('deals a PWC only form of 40 distinct pwc-tagged questions from the real bank, varying between draws', () => {
+    // A pool larger than the form means each sitting deals a different set, not the whole pool.
+    expect(bankPwcCount).toBeGreaterThan(40);
+    const draws = SEEDS.map((seed) => {
+      const ids = composeForm(form('pwc'), allQuestions, topics, seededRandom(seed));
+      expect(ids).toHaveLength(40);
+      expect(new Set(ids).size).toBe(40);
+      expect(ids.every(isPwcId)).toBe(true);
+      return new Set(ids);
+    });
+    expect(draws.some((draw) => [...draw].some((id) => !draws[0].has(id)))).toBe(true);
   });
 
   it('deals an RMDL form of 50 distinct questions with no pwc-tagged question', () => {
