@@ -39,6 +39,16 @@ describe('question bank', () => {
     }
   });
 
+  it('never tests an indexed amount (see the authoring guide)', () => {
+    const indexedAmount = /\$\s*\d|penalty units?\b/i;
+    for (const question of allQuestions) {
+      const texts = [question.question, ...question.options, question.explanation, JSON.stringify(question.scene)];
+      for (const text of texts) {
+        expect(indexedAmount.test(text), `${question.id}: '${text.slice(0, 60)}'`).toBe(false);
+      }
+    }
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);
