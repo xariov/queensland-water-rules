@@ -14,9 +14,8 @@ SVG renderer, and a practice queue with mastery tracking (a question is
 mastered once its last two answers were correct; a wrong answer resets
 it). Includes a mock test mode shaped like the real BoatSafe
 assessment, with a form picker: RMDL (50 questions across all subject
-areas, no PWC content) or combined RMDL and PWC (those 50 plus a
-20-question PWC add-on). The PWC only form (40 questions) shows as
-unavailable until the bank holds 40 PWC questions, then enables itself.
+areas, no PWC content), PWC only (40 questions from the PWC pool), or
+combined RMDL and PWC (those 50 plus a 20-question PWC add-on).
 Every form gives no feedback until the end, then a full review of
 anything missed: each miss shows the correct answer, the explanation and
 links to the rules it tests.

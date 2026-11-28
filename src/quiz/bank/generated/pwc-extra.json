@@ -1,0 +1,636 @@
+[
+ {
+  "id": "pwc-extra-no-neutral",
+  "topicId": "pwc",
+  "question": "You are sitting on your PWC beside a pontoon and press the start button. What happens as soon as the engine starts?",
+  "options": [
+   "The PWC starts moving forward, because it has no neutral.",
+   "Nothing, until you select forward gear with the reverse lever.",
+   "It sits still until you squeeze the throttle.",
+   "It drifts backwards until you apply throttle."
+  ],
+  "explanation": "A PWC has no neutral gear: the jet pump pushes water as soon as the engine runs, so the craft moves forward even at idle. Point it at clear water and check around you before you press start.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: personal watercraft",
+    "url": "https://www.msq.qld.gov.au/safety/personal-watercraft"
+   }
+  ],
+  "scene": {
+   "title": "Starting a PWC beside a pontoon",
+   "layout": {
+    "kind": "card",
+    "icon": "pwc",
+    "label": "Starting the engine"
+   },
+   "vessels": [],
+   "id": "pwc-extra-no-neutral"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "pwc-extra-jet-stream-swimmer",
+  "topicId": "pwc",
+  "question": "A friend is in the water just behind your PWC as you get ready to move off. Why is that dangerous?",
+  "options": [
+   "The jet stream can blast water up to 3 metres behind the craft and injure them.",
+   "The exposed propeller under the stern can strike them.",
+   "Exhaust fumes collect in the water behind the stern.",
+   "The kill switch lanyard can wrap around them."
+  ],
+  "explanation": "A PWC has no exposed propeller, but the jet stream it fires out of the stern nozzle can throw water up to 3 metres behind the craft with enough force to injure a swimmer. Make sure nobody is behind you before applying power.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: personal watercraft",
+    "url": "https://www.msq.qld.gov.au/safety/personal-watercraft"
+   }
+  ],
+  "scene": {
+   "title": "Swimmer just behind a PWC",
+   "animate": false,
+   "layout": {
+    "kind": "openWater",
+    "width": 110,
+    "height": 90
+   },
+   "vessels": [
+    {
+     "id": "A",
+     "vesselKind": "pwc",
+     "x": 0,
+     "y": -8,
+     "heading": 0,
+     "holding": true
+    }
+   ],
+   "swimmers": [
+    {
+     "x": 0,
+     "y": 2
+    }
+   ],
+   "id": "pwc-extra-jet-stream-swimmer"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "pwc-extra-intake-grate",
+  "topicId": "pwc",
+  "question": "Why must a swimmer keep long hair, hands and loose clothing away from the underside of a PWC while its engine is running?",
+  "options": [
+   "The intake grate draws water into the jet pump and can suck them in.",
+   "The hull gets hot enough to burn skin and fabric.",
+   "Loose clothing can foul the propeller under the hull.",
+   "The bilge outlet sprays fuel from under the hull."
+  ],
+  "explanation": "Water is drawn up through the intake grate on the underside of the hull and pressurised by the impeller, and that suction can trap hair, fingers or clothing. Keep everyone clear of the intake whenever the engine is running.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: personal watercraft",
+    "url": "https://www.msq.qld.gov.au/safety/personal-watercraft"
+   }
+  ],
+  "scene": {
+   "title": "Swimmer beside a running PWC",
+   "layout": {
+    "kind": "card",
+    "icon": "pwc",
+    "label": "Engine running, swimmer alongside"
+   },
+   "vessels": [],
+   "id": "pwc-extra-intake-grate"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "pwc-extra-reverse-bucket",
+  "topicId": "pwc",
+  "question": "Your PWC has a reverse lever. When should you use it?",
+  "options": [
+   "Only at slow idle, never as a brake.",
+   "To stop quickly from planing speed in an emergency.",
+   "Whenever you need to slow down near a jetty.",
+   "Only once the engine has been switched off."
+  ],
+  "explanation": "The reverse lever swings a bucket over the jet nozzle to redirect the thrust, and it must only be used at slow idle: thrown on at speed as a brake, it can damage the craft. Come back to idle first and plan your stops well ahead, because boats have no brakes.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: personal watercraft",
+    "url": "https://www.msq.qld.gov.au/safety/personal-watercraft"
+   }
+  ],
+  "scene": {
+   "title": "Using reverse on a PWC",
+   "layout": {
+    "kind": "card",
+    "icon": "pwc",
+    "label": "The reverse lever"
+   },
+   "vessels": [],
+   "id": "pwc-extra-reverse-bucket"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "pwc-extra-cavitation",
+  "topicId": "pwc",
+  "question": "Riding along, your PWC's engine revs climb but the craft slows and loses thrust. What is the likely cause?",
+  "options": [
+   "Cavitation from weed or debris blocking the intake or impeller.",
+   "The fuel tank is nearly empty.",
+   "The kill switch lanyard has worked loose.",
+   "The battery is going flat."
+  ],
+  "explanation": "Rising revs with falling thrust is cavitation: the impeller is spinning but cannot grip solid water because something is blocking the intake. A blocked impeller is the most common cause of PWC breakdown, so stop and clear it before carrying on.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: personal watercraft",
+    "url": "https://www.msq.qld.gov.au/safety/personal-watercraft"
+   }
+  ],
+  "scene": {
+   "title": "Revs rising while thrust falls",
+   "layout": {
+    "kind": "card",
+    "icon": "pwc",
+    "label": "Loss of thrust on a PWC"
+   },
+   "vessels": [],
+   "id": "pwc-extra-cavitation"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "pwc-extra-clear-intake",
+  "topicId": "pwc",
+  "question": "You need to pull weed out of your PWC's intake grate. What must you do first?",
+  "options": [
+   "Stop the engine and remove the kill switch lanyard.",
+   "Leave the engine idling in neutral.",
+   "Tilt the motor up out of the water.",
+   "Turn the handlebars hard over so the nozzle points clear."
+  ],
+  "explanation": "Reaching into the intake with the engine running risks serious hand injuries, so stop the engine and take the lanyard off the ignition so it cannot restart while your hands are there. A PWC has no neutral, and its jet drive does not tilt up like an outboard.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: personal watercraft",
+    "url": "https://www.msq.qld.gov.au/safety/personal-watercraft"
+   }
+  ],
+  "scene": {
+   "title": "Clearing a PWC intake",
+   "layout": {
+    "kind": "card",
+    "icon": "pwc",
+    "label": "Weed caught in the intake"
+   },
+   "vessels": [],
+   "id": "pwc-extra-clear-intake"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "pwc-extra-self-circling",
+  "topicId": "pwc",
+  "question": "You fall off a PWC that has a self-circling feature instead of a kill switch lanyard. What should you do?",
+  "options": [
+   "Stay where you are and wait for it to circle back to you.",
+   "Swim after it as fast as you can.",
+   "Swim to where you expect it to stop.",
+   "Swim straight for shore and leave it."
+  ],
+  "explanation": "A self-circling PWC keeps idling in a circle after the rider falls off and comes back around toward the fall-off point. Chasing it wears you out and takes you away from where it will return, so stay put and wait.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: personal watercraft",
+    "url": "https://www.msq.qld.gov.au/safety/personal-watercraft"
+   }
+  ],
+  "scene": {
+   "title": "After falling off a self-circling PWC",
+   "layout": {
+    "kind": "card",
+    "icon": "pwc",
+    "label": "Fallen off a self-circling PWC"
+   },
+   "vessels": [],
+   "id": "pwc-extra-self-circling"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "pwc-extra-righting-direction",
+  "topicId": "pwc",
+  "question": "Your PWC has capsized. Which way should you roll it back upright?",
+  "options": [
+   "In the direction shown on the hull decal or in the owner's manual.",
+   "Whichever way is easiest at the time.",
+   "Whichever way the waves are pushing it.",
+   "Toward you, pulling on the handlebars."
+  ],
+  "explanation": "Most PWC must be rolled upright in one specific direction, marked on a decal or in the manual, and rolling it the wrong way can damage the engine. Stop the engine first by removing the lanyard, and keep your hands out of the intake grate while you roll it.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: personal watercraft",
+    "url": "https://www.msq.qld.gov.au/safety/personal-watercraft"
+   }
+  ],
+  "scene": {
+   "title": "Righting a capsized PWC",
+   "layout": {
+    "kind": "card",
+    "icon": "pwc",
+    "label": "Capsized PWC"
+   },
+   "vessels": [],
+   "id": "pwc-extra-righting-direction"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "pwc-extra-reboard-stern",
+  "topicId": "pwc",
+  "question": "You have rolled your PWC back upright after a capsize. How should you climb back aboard?",
+  "options": [
+   "Over the back deck at the stern.",
+   "From the side, pulling yourself up by the handlebars.",
+   "Over the bow at the front.",
+   "From whichever side is lower in the water."
+  ],
+  "explanation": "Reboard over the back deck, not the side: climbing on from the side can roll the craft straight back over on top of you. Once aboard, head in and check for water damage before riding on.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: personal watercraft",
+    "url": "https://www.msq.qld.gov.au/safety/personal-watercraft"
+   }
+  ],
+  "scene": {
+   "title": "Climbing back aboard a PWC",
+   "layout": {
+    "kind": "card",
+    "icon": "pwc",
+    "label": "Reboarding after a capsize"
+   },
+   "vessels": [],
+   "id": "pwc-extra-reboard-stern"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "pwc-extra-passenger-hold",
+  "topicId": "pwc",
+  "question": "You are taking a passenger on your PWC. What should they hold on to?",
+  "options": [
+   "The lifejacket straps of the person in front.",
+   "The grab handle at the back of the seat.",
+   "The edges of the seat.",
+   "Nothing, so their hands are free to brace for a fall."
+  ],
+  "explanation": "Passengers hold the lifejacket straps of the person in front, never the rear seat handle, which can wrench arms and backs in a capsize or spin-out. Brief passengers before you set off and check the manufacturer's age and size limits.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: personal watercraft",
+    "url": "https://www.msq.qld.gov.au/safety/personal-watercraft"
+   }
+  ],
+  "scene": {
+   "title": "Carrying a passenger on a PWC",
+   "layout": {
+    "kind": "card",
+    "icon": "pwc",
+    "label": "Carrying a passenger"
+   },
+   "vessels": [],
+   "id": "pwc-extra-passenger-hold"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "pwc-extra-narrow-waterway",
+  "topicId": "pwc",
+  "question": "You are riding a PWC up a creek about 90 metres wide, so you can never be 60 metres from both banks. How may you travel faster than 6 knots?",
+  "options": [
+   "By keeping as close as practicable to a straight line near the centre or along the marked channel.",
+   "You cannot: a PWC must stay at 6 knots for the whole creek.",
+   "Freely, because the 60 metre shore rule does not apply in creeks.",
+   "Only within 30 metres of the bank on your starboard side."
+  ],
+  "explanation": "In a waterway narrower than 120 metres a PWC may pass through closer than 60 metres to the shore by travelling as near as practicable to a straight line close to the centre, or along the marked channel. The other 60 metre rules, such as people in the water, moored boats and jetties, still apply.",
+  "citations": [
+   {
+    "reference": "Transport Operations (Marine Safety) Regulation 2016, section 82 (operating personal watercraft)",
+    "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2016-0154"
+   },
+   {
+    "reference": "Maritime Safety Queensland: personal watercraft",
+    "url": "https://www.msq.qld.gov.au/safety/personal-watercraft"
+   }
+  ],
+  "scene": {
+   "title": "PWC in a creek about 90 metres wide",
+   "layout": {
+    "kind": "openWater",
+    "width": 170,
+    "height": 110,
+    "shores": [
+     {
+      "side": "north",
+      "depth": 16,
+      "kind": "beach"
+     },
+     {
+      "side": "south",
+      "depth": 16,
+      "kind": "beach"
+     }
+    ]
+   },
+   "vessels": [
+    {
+     "id": "A",
+     "vesselKind": "pwc",
+     "x": -45,
+     "y": 0,
+     "heading": 90,
+     "movement": {
+      "kind": "straight",
+      "distance": 70
+     }
+    }
+   ],
+   "id": "pwc-extra-narrow-waterway"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "pwc-extra-towing-shore-exception",
+  "topicId": "pwc",
+  "question": "Which PWC is excepted from the 6 knot limit within 60 metres of the shore?",
+  "options": [
+   "One engaged in towing a waterskier.",
+   "One with only the driver aboard.",
+   "One heading straight out from a beach launch.",
+   "Any PWC during daylight hours."
+  ],
+  "explanation": "The 60 metre shore rule does not apply to a PWC engaged in waterskiing or towing, which instead follows the towing rules and keeps as far from the shore as it can. The only other exception is passing through a waterway narrower than 120 metres; launching from a beach is not one.",
+  "citations": [
+   {
+    "reference": "Transport Operations (Marine Safety) Regulation 2016, section 82 (operating personal watercraft)",
+    "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2016-0154"
+   },
+   {
+    "reference": "Maritime Safety Queensland: personal watercraft",
+    "url": "https://www.msq.qld.gov.au/safety/personal-watercraft"
+   }
+  ],
+  "scene": {
+   "title": "PWC near the shore",
+   "layout": {
+    "kind": "card",
+    "icon": "pwc",
+    "label": "Within 60 metres of the shore"
+   },
+   "vessels": [],
+   "id": "pwc-extra-towing-shore-exception"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "pwc-extra-launch-and-beach",
+  "topicId": "pwc",
+  "question": "You launch your PWC from a beach and later come back to land on it. Where must you keep to 6 knots or less?",
+  "options": [
+   "Until you are 60 metres out when leaving, and from 60 metres out when coming back in.",
+   "Only until you are past the breaking waves.",
+   "Until you are 30 metres out when leaving, and from 30 metres out when coming back in.",
+   "Only when swimmers are near the beach."
+  ],
+  "explanation": "A PWC keeps to 6 knots or less within 60 metres of the shore, so stay slow until you are 60 metres out after launching and slow down again before you are 60 metres from the beach on the way in. Go slower still near rocks and ramps; 30 metres is the rule for other boats near people and structures.",
+  "citations": [
+   {
+    "reference": "Transport Operations (Marine Safety) Regulation 2016, section 82 (operating personal watercraft)",
+    "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2016-0154"
+   },
+   {
+    "reference": "Maritime Safety Queensland: personal watercraft",
+    "url": "https://www.msq.qld.gov.au/safety/personal-watercraft"
+   }
+  ],
+  "scene": {
+   "title": "Launching a PWC from a beach",
+   "layout": {
+    "kind": "openWater",
+    "width": 150,
+    "height": 140,
+    "shores": [
+     {
+      "side": "south",
+      "depth": 28,
+      "kind": "beach"
+     }
+    ]
+   },
+   "vessels": [
+    {
+     "id": "A",
+     "vesselKind": "pwc",
+     "x": -10,
+     "y": 30,
+     "heading": 0,
+     "movement": {
+      "kind": "straight",
+      "distance": 50
+     }
+    }
+   ],
+   "id": "pwc-extra-launch-and-beach"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "pwc-extra-wave-jumping-swimmers",
+  "topicId": "pwc",
+  "question": "You are wave jumping on your PWC off an open coast with no houses nearby. How far must you stay from people in the water and the boundary of any bathing reserve?",
+  "options": [
+   "At least 60 metres.",
+   "At least 30 metres.",
+   "At least 100 metres.",
+   "At least 200 metres."
+  ],
+  "explanation": "Wave jumpers keep at least 60 metres from bathing reserves and people in the water. Swimmers and board riders can be hidden behind wave crests, so check the landing zone before each jump; the 200 metre figure is the separate rule for residential shorelines.",
+  "citations": [
+   {
+    "reference": "Transport Operations (Marine Safety) Regulation 2016, section 86 (freestyling restrictions)",
+    "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2016-0154"
+   },
+   {
+    "reference": "Maritime Safety Queensland: personal watercraft",
+    "url": "https://www.msq.qld.gov.au/safety/personal-watercraft"
+   }
+  ],
+  "scene": {
+   "title": "Wave jumping off an open coast",
+   "layout": {
+    "kind": "card",
+    "icon": "pwc",
+    "label": "Wave jumping off an open coast"
+   },
+   "vessels": [],
+   "id": "pwc-extra-wave-jumping-swimmers"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "pwc-extra-learner-passenger",
+  "topicId": "pwc",
+  "question": "An unlicensed learner is driving your PWC with you aboard supervising. Can they take a friend along as well?",
+  "options": [
+   "No. The only passenger a learner may carry is the supervising licence holder.",
+   "Yes, if the friend also holds a PWC licence.",
+   "Yes, if the PWC is rated to seat three.",
+   "Yes, if everyone aboard wears a lifejacket."
+  ],
+  "explanation": "A learner PWC driver may not carry any passenger other than the supervising PWC licence holder, who must be able to take immediate control. Even a second licensed rider is one passenger too many.",
+  "citations": [
+   {
+    "reference": "Transport Operations (Marine Safety) Regulation 2016, section 82 (operating personal watercraft)",
+    "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2016-0154"
+   },
+   {
+    "reference": "Maritime Safety Queensland: personal watercraft",
+    "url": "https://www.msq.qld.gov.au/safety/personal-watercraft"
+   }
+  ],
+  "scene": {
+   "title": "Learner driving a PWC",
+   "layout": {
+    "kind": "card",
+    "icon": "licence",
+    "label": "Learner driving a PWC"
+   },
+   "vessels": [],
+   "id": "pwc-extra-learner-passenger"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "pwc-extra-offshore-communications",
+  "topicId": "pwc",
+  "question": "You are planning a PWC ride well offshore. Most PWC cannot be fitted with a fixed marine radio. How should you prepare to call for help?",
+  "options": [
+   "Carry a hand-held VHF radio or a phone in a waterproof case, and ride with another PWC.",
+   "Nothing extra, because PWC riders are not expected to carry communications.",
+   "Rely on the kill switch, which alerts rescuers when you fall off.",
+   "Keep a phone switched off in the storage compartment to save the battery."
+  ],
+  "explanation": "Since most PWC cannot mount a full marine radio, carry a hand-held VHF or a phone in a waterproof case, ideally on your person. Riding in pairs means help is close if one craft breaks down, especially offshore or when wave jumping.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: personal watercraft",
+    "url": "https://www.msq.qld.gov.au/safety/personal-watercraft"
+   }
+  ],
+  "scene": {
+   "title": "Heading offshore on a PWC",
+   "layout": {
+    "kind": "card",
+    "icon": "pwc",
+    "label": "Heading offshore on a PWC"
+   },
+   "vessels": [],
+   "id": "pwc-extra-offshore-communications"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "pwc-extra-freestyle-direction",
+  "topicId": "pwc",
+  "question": "Several PWC riders are freestyling in the same area, away from houses. What should they agree on?",
+  "options": [
+   "A common direction of travel, such as anticlockwise.",
+   "A shared top speed of 10 knots.",
+   "Riding side by side so each can see the others.",
+   "Staying within 30 metres of each other."
+  ],
+  "explanation": "Freestyling is unpredictable by nature, so riders sharing an area agree on one direction, for example anticlockwise, to cut the risk of collisions. Every rider still keeps a proper lookout, and a PWC above 10 knots keeps at least 30 metres from other moving vessels.",
+  "citations": [
+   {
+    "reference": "Transport Operations (Marine Safety) Regulation 2016, section 86 (freestyling restrictions)",
+    "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2016-0154"
+   },
+   {
+    "reference": "Maritime Safety Queensland: personal watercraft",
+    "url": "https://www.msq.qld.gov.au/safety/personal-watercraft"
+   }
+  ],
+  "scene": {
+   "title": "Several PWC freestyling together",
+   "layout": {
+    "kind": "card",
+    "icon": "pwc",
+    "label": "Several PWC in one area"
+   },
+   "vessels": [],
+   "id": "pwc-extra-freestyle-direction"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "pwc-extra-turning-at-speed",
+  "topicId": "pwc",
+  "question": "How should you turn a PWC while travelling at speed?",
+  "options": [
+   "Ease off slightly, lean into the turn, then throttle through it.",
+   "Release the throttle completely, then turn the handlebars.",
+   "Keep full throttle and turn the handlebars as hard as you can.",
+   "Lean to the outside of the turn to keep the craft level."
+  ],
+  "explanation": "A PWC turns much like a motorcycle: a slight speed reduction, a lean, then throttle through the turn. With too little throttle it will not turn at all, and with too much it can spin out and throw you off.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: personal watercraft",
+    "url": "https://www.msq.qld.gov.au/safety/personal-watercraft"
+   }
+  ],
+  "scene": {
+   "title": "Turning a PWC at speed",
+   "layout": {
+    "kind": "card",
+    "icon": "pwc",
+    "label": "Turning at speed"
+   },
+   "vessels": [],
+   "id": "pwc-extra-turning-at-speed"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "pwc-extra-noise-exhaust",
+  "topicId": "pwc",
+  "question": "Which way of riding a PWC is most likely to cause noise complaints?",
+  "options": [
+   "Jumps and sharp manoeuvres that lift the exhaust out of the water.",
+   "Holding a steady planing speed well offshore.",
+   "Idling slowly away from a boat ramp.",
+   "Riding in a straight line through the middle of a wide bay."
+  ],
+  "explanation": "PWC attract more noise and nuisance complaints than any other craft, and the loudest moments are when the exhaust comes clear of the water. Keep that kind of riding well away from houses, parks, busy beaches, ramps and roosting waterbirds.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: personal watercraft",
+    "url": "https://www.msq.qld.gov.au/safety/personal-watercraft"
+   }
+  ],
+  "scene": {
+   "title": "PWC noise",
+   "layout": {
+    "kind": "card",
+    "icon": "pwc",
+    "label": "Noise from a PWC"
+   },
+   "vessels": [],
+   "id": "pwc-extra-noise-exhaust"
+  },
+  "correctIndex": 0
+ }
+]
