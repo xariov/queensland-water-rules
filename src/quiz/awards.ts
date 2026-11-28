@@ -1,6 +1,7 @@
 /**
- * Gamification: awards for demonstrated knowledge. Mastery means answering
- * a question correctly at least once. Tag and area awards come in tiers
+ * Gamification: awards for demonstrated knowledge. A question is mastered
+ * when its last two answers were both correct, and any wrong answer resets
+ * it (see isMastered in progress.ts). Tag and area awards come in tiers
  * (bronze 50%, silver 80%, gold 100% of the pool mastered); milestones
  * cover whole-bank coverage and answer streaks. Awards are derived from
  * progress on the fly - nothing extra is stored, so they can never drift.

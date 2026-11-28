@@ -29,8 +29,11 @@ The domain language agreed in that session lives in /CONTEXT.md.
 4. **Question depth vs the 100 percent bar.** Resolved (planning
    session, July 2026): mastered means the last two answers to a
    question were both correct, and any wrong answer resets it - see
-   CONTEXT.md. Needs a small per-question streak field in stored
-   progress (backward compatible with the versioned format).
+   CONTEXT.md. Stored progress now keeps a per-question streak of
+   consecutive correct answers, an optional field in the versioned
+   format so earlier saves still load; questions saved before it have
+   no streak and count as not yet mastered until answered correctly
+   twice in a row.
 
 5. **Fact drift.** Resolved (planning session, July 2026): two moves,
    no standing schedule. (1) Indexed amounts (fees, fines, penalty

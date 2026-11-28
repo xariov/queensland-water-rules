@@ -10,10 +10,11 @@ Regulation 2016, the COLREGS, or Maritime Safety Queensland guidance.
 Sibling project of
 [queensland-road-rules](https://github.com/xariov/queensland-road-rules)
 and built on the same architecture: no framework, no backend, a pure
-SVG renderer, and a practice queue with mastery tracking. Includes a
-mock test mode shaped like the real BoatSafe assessment: 50 questions
-across all subject areas, no feedback until the end, then a full review
-of anything missed.
+SVG renderer, and a practice queue with mastery tracking (a question is
+mastered once its last two answers were correct; a wrong answer resets
+it). Includes a mock test mode shaped like the real BoatSafe
+assessment: 50 questions across all subject areas, no feedback until
+the end, then a full review of anything missed.
 
 **This is an unofficial study aid, not legal advice, and not affiliated
 with the Queensland Government, Maritime Safety Queensland, or any

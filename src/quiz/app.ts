@@ -17,7 +17,7 @@ import {
   applyAnswer, currentQuestionId, newPass, type QueueState, shuffled,
 } from './selection.ts';
 import {
-  emptyProgress, isMistake, loadProgress, loadSession, masteredCount,
+  emptyProgress, isMastered, isMistake, loadProgress, loadSession, masteredCount,
   recordAnswer, saveProgress, saveSession,
 } from './progress.ts';
 import { earnedAwards, newAwards, type Award } from './awards.ts';
@@ -36,9 +36,6 @@ if (bankErrors.length > 0) console.error('Question bank validation failed', bank
 const baseQuestions = questions;
 const baseIds = allIds;
 
-/** A question is mastered once it has been answered correctly at least once. */
-const isMastered = (id: string): boolean => (progress.questions[id]?.correct ?? 0) > 0;
-
 /** The questions a filter selects, before mastered ones are removed. */
 const selectionFor = (filter: QuestionFilter | null): Question[] =>
   isFilterEmpty(filter) ? baseQuestions : filterQuestions(baseQuestions, filter!, topics, progress);
@@ -50,7 +47,7 @@ const selectionFor = (filter: QuestionFilter | null): Question[] =>
  */
 const poolFor = (filter: QuestionFilter | null): string[] => {
   const selection = selectionFor(filter);
-  const unmastered = selection.filter((question) => !isMastered(question.id));
+  const unmastered = selection.filter((question) => !isMastered(progress, question.id));
   return (unmastered.length > 0 ? unmastered : selection).map((question) => question.id);
 };
 

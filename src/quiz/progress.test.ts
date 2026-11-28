@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
-  emptyProgress, loadProgress, loadSession, masteredCount, PROGRESS_KEY,
-  recordAnswer, saveProgress, saveSession, SESSION_KEY, type StringStorage,
+  emptyProgress, isMastered, loadProgress, loadSession, masteredCount, PROGRESS_KEY,
+  type ProgressV1, recordAnswer, saveProgress, saveSession, SESSION_KEY, type StringStorage,
 } from './progress.ts';
 
 function memoryStorage(initial: Record<string, string> = {}): StringStorage {
@@ -27,7 +27,7 @@ describe('progress store', () => {
     const reloaded = loadProgress(storage);
     expect(reloaded.questions['q1']).toEqual({
       seen: 2, correct: 1, wrong: 1,
-      lastResult: 'wrong', lastSeenAt: '2026-06-10T10:00:00.000Z',
+      lastResult: 'wrong', lastSeenAt: '2026-06-10T10:00:00.000Z', streak: 0,
     });
   });
 
@@ -35,12 +35,77 @@ describe('progress store', () => {
     const storage = memoryStorage({ [PROGRESS_KEY]: 'not json {' });
     expect(loadProgress(storage)).toEqual(emptyProgress());
   });
+});
 
-  it('counts mastery as answered correctly at least once', () => {
-    let progress = emptyProgress();
-    progress = recordAnswer(progress, 'q1', true, fixedNow);
-    progress = recordAnswer(progress, 'q2', false, fixedNow);
-    expect(masteredCount(progress, ['q1', 'q2', 'q3'])).toBe(1);
+describe('mastery', () => {
+  const answer = (progress: ProgressV1, id: string, ...results: boolean[]): ProgressV1 =>
+    results.reduce((current, correct) => recordAnswer(current, id, correct, fixedNow), progress);
+
+  it('masters a question after two correct answers in a row', () => {
+    let progress = answer(emptyProgress(), 'q1', true);
+    expect(isMastered(progress, 'q1')).toBe(false);
+    progress = answer(progress, 'q1', true);
+    expect(isMastered(progress, 'q1')).toBe(true);
+    expect(masteredCount(progress, ['q1', 'q2'])).toBe(1);
+  });
+
+  it('does not master a question answered correct then wrong', () => {
+    const progress = answer(emptyProgress(), 'q1', true, false);
+    expect(isMastered(progress, 'q1')).toBe(false);
+    expect(masteredCount(progress, ['q1'])).toBe(0);
+  });
+
+  it('masters a question answered wrong then correct twice', () => {
+    let progress = answer(emptyProgress(), 'q1', false, true);
+    expect(isMastered(progress, 'q1')).toBe(false);
+    progress = answer(progress, 'q1', true);
+    expect(isMastered(progress, 'q1')).toBe(true);
+  });
+
+  it('resets a mastered question on a wrong answer', () => {
+    let progress = answer(emptyProgress(), 'q1', true, true);
+    expect(isMastered(progress, 'q1')).toBe(true);
+    progress = answer(progress, 'q1', false);
+    expect(isMastered(progress, 'q1')).toBe(false);
+    progress = answer(progress, 'q1', true);
+    expect(isMastered(progress, 'q1')).toBe(false);
+    progress = answer(progress, 'q1', true);
+    expect(isMastered(progress, 'q1')).toBe(true);
+  });
+
+  it('does not count questions never answered', () => {
+    expect(masteredCount(emptyProgress(), ['q1', 'q2'])).toBe(0);
+  });
+
+  it('loads progress saved before per-question streaks without loss, not yet mastered', () => {
+    const saved = {
+      version: 1,
+      questions: {
+        q1: { seen: 3, correct: 3, wrong: 0, lastResult: 'correct', lastSeenAt: '2026-06-01T09:00:00.000Z' },
+        q2: { seen: 2, correct: 1, wrong: 1, lastResult: 'wrong', lastSeenAt: '2026-06-02T09:00:00.000Z' },
+      },
+      streak: 4,
+      bestStreak: 7,
+    };
+    const storage = memoryStorage({ [PROGRESS_KEY]: JSON.stringify(saved) });
+    let progress = loadProgress(storage);
+    expect(progress).toEqual(saved);
+    expect(masteredCount(progress, ['q1', 'q2'])).toBe(0);
+
+    progress = answer(progress, 'q1', true);
+    expect(isMastered(progress, 'q1')).toBe(false);
+    progress = answer(progress, 'q1', true);
+    expect(isMastered(progress, 'q1')).toBe(true);
+    expect(progress.questions['q1']).toMatchObject({ seen: 5, correct: 5, wrong: 0, streak: 2 });
+    expect(progress.questions['q2']).toEqual(saved.questions.q2);
+    expect(progress.streak).toBe(6);
+    expect(progress.bestStreak).toBe(7);
+  });
+
+  it('keeps the per-question streak across a save and reload', () => {
+    const storage = memoryStorage();
+    saveProgress(storage, answer(emptyProgress(), 'q1', true, true));
+    expect(isMastered(loadProgress(storage), 'q1')).toBe(true);
   });
 });
 
