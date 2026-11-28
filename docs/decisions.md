@@ -32,9 +32,13 @@ workbook. Questions deliberately use the old rules as distractors.
 
 Research showed the real assessment is ~50 multiple choice, closed book,
 pass mark effectively 100 percent with same-day retraining on misses.
-The mock test draws 50 questions stratified by subject area, gives no
-feedback until the end, then reviews every miss with citations, and
-states plainly that the real test requires every answer correct.
+The mock test starts with a form picker (open question 1): RMDL draws
+50 questions stratified by subject area with pwc-tagged questions
+excluded; combined adds a 20-question PWC add-on section, also
+stratified, after those 50; PWC only (40) stays unavailable until the
+bank holds 40 pwc-tagged questions. Every form gives no feedback until
+the end, then reviews every miss with citations, and states plainly
+that the real test requires every answer correct.
 
 ## D5: Generation pipeline with a hard validation gate
 

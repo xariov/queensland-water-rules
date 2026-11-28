@@ -13,8 +13,12 @@ and built on the same architecture: no framework, no backend, a pure
 SVG renderer, and a practice queue with mastery tracking (a question is
 mastered once its last two answers were correct; a wrong answer resets
 it). Includes a mock test mode shaped like the real BoatSafe
-assessment: 50 questions across all subject areas, no feedback until
-the end, then a full review of anything missed.
+assessment, with a form picker: RMDL (50 questions across all subject
+areas, no PWC content) or combined RMDL and PWC (those 50 plus a
+20-question PWC add-on). The PWC only form (40 questions) shows as
+unavailable until the bank holds 40 PWC questions, then enables itself.
+Every form gives no feedback until the end, then a full review of
+anything missed.
 
 **This is an unofficial study aid, not legal advice, and not affiliated
 with the Queensland Government, Maritime Safety Queensland, or any

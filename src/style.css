@@ -310,6 +310,68 @@ header.page p {
   margin-left: 0.2rem;
 }
 
+/* ---- Mock test form picker ---- */
+
+.mock-picker {
+  max-width: 70rem;
+  margin: 0 auto 1.25rem;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 1rem 1.2rem;
+}
+
+.mock-picker h2 {
+  font-size: 1rem;
+  margin: 0.4rem 0 0.6rem;
+}
+
+.form-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.55rem;
+}
+
+.form-option {
+  font: inherit;
+  text-align: left;
+  padding: 0.7rem 0.9rem;
+  border: 1.5px solid #ccc;
+  border-radius: 10px;
+  background: #fafaf7;
+  cursor: pointer;
+  line-height: 1.35;
+}
+
+.form-option:hover:not(:disabled) {
+  border-color: #2c5f8a;
+  background: #f1f6ff;
+}
+
+.form-option:disabled {
+  cursor: not-allowed;
+  color: #888;
+  background: #f2f2ee;
+}
+
+.form-name {
+  display: block;
+  font-weight: 600;
+}
+
+.form-detail,
+.form-reason {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.form-option:disabled .form-detail,
+.form-option:disabled .form-reason {
+  color: #888;
+}
+
 .browse-actions {
   display: flex;
   justify-content: space-between;

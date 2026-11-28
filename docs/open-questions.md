@@ -11,6 +11,9 @@ The domain language agreed in that session lives in /CONTEXT.md.
    PWC only (40), and combined (50+20). Constraint: the bank has only
    27 pwc-tagged questions, so the PWC-only form needs the PWC pool
    grown past 40 through the generation pipeline before it can ship.
+   The picker now offers RMDL and combined; PWC only shows as
+   unavailable with the reason and enables itself, with no code
+   change, once the bank holds 40 pwc-tagged questions.
 
 2. **Practical assessment content.** Resolved (planning session, July
    2026): build a read-only in-app practical day page from the MSQ

@@ -22,8 +22,9 @@ import {
 } from './progress.ts';
 import { earnedAwards, newAwards, type Award } from './awards.ts';
 import { repositoryUrl } from './config.ts';
-
-const MOCK_TEST_SIZE = 50;
+import {
+  composeForm, formSize, MOCK_TEST_FORMS, type MockTestForm, unavailableReason,
+} from './mockTest.ts';
 
 const questions = allQuestions;
 const questionsById = new Map(questions.map((question) => [question.id, question]));
@@ -86,6 +87,7 @@ let pendingNextState: QueueState | null = null;
 
 /** Active mock test, or null while practising. */
 interface TestState {
+  form: MockTestForm;
   ids: string[];
   index: number;
   wrongIds: string[];
@@ -125,6 +127,10 @@ app.innerHTML = `
     </div>
   </section>
   <section class="awards" id="awards" hidden></section>
+  <section class="mock-picker" id="mock-picker" hidden>
+    <h2>Mock test form</h2>
+    <div class="form-options" id="form-options"></div>
+  </section>
   <div class="toasts" id="toasts"></div>
   <main class="quiz">
     <figure class="scene" id="scene-frame">
@@ -163,6 +169,8 @@ const elements = {
   awardsToggle: document.querySelector<HTMLButtonElement>('#awards-toggle')!,
   awardsPanel: document.querySelector<HTMLElement>('#awards')!,
   mockTest: document.querySelector<HTMLButtonElement>('#mock-test')!,
+  mockPicker: document.querySelector<HTMLElement>('#mock-picker')!,
+  formOptions: document.querySelector<HTMLDivElement>('#form-options')!,
   practiceMistakes: document.querySelector<HTMLButtonElement>('#practice-mistakes')!,
   toasts: document.querySelector<HTMLDivElement>('#toasts')!,
   search: document.querySelector<HTMLInputElement>('#search')!,
@@ -379,6 +387,7 @@ elements.awardsToggle.addEventListener('click', () => {
   elements.awardsPanel.hidden = !elements.awardsPanel.hidden;
   if (!elements.awardsPanel.hidden) {
     elements.browse.hidden = true;
+    elements.mockPicker.hidden = true;
     renderAwardsPanel();
   }
 });
@@ -448,6 +457,7 @@ elements.browseToggle.addEventListener('click', () => {
   elements.browse.hidden = !elements.browse.hidden;
   if (!elements.browse.hidden) {
     elements.awardsPanel.hidden = true;
+    elements.mockPicker.hidden = true;
     refreshTagChips();
     renderBrowseResults();
     elements.search.focus();
@@ -460,40 +470,35 @@ elements.clearPool.addEventListener('click', clearSelection);
 // ---- Mock test -------------------------------------------------------------
 
 /**
- * A stratified draw across subject areas, proportional to each area's share
- * of the bank, mirroring how the real assessment spreads its questions.
+ * The form picker, built once: a form whose pool is too small shows as
+ * unavailable with the reason until the bank holds enough questions for it.
  */
-function pickMockTest(count: number): string[] {
-  const areas = [...new Set(topics.map((topic) => topic.area))];
-  const idsByArea = areas.map((area) => shuffled(
-    questions
-      .filter((question) => topicsById.get(question.topicId)?.area === area)
-      .map((question) => question.id),
-    Math.random,
-  ));
-  const total = questions.length;
-  const target = Math.min(count, total);
-  const picked: string[] = [];
-  const leftovers: string[][] = [];
-  for (const ids of idsByArea) {
-    const share = Math.floor((target * ids.length) / total);
-    picked.push(...ids.slice(0, share));
-    leftovers.push(ids.slice(share));
+for (const form of MOCK_TEST_FORMS) {
+  const reason = unavailableReason(form, questions);
+  const button = document.createElement('button');
+  button.className = 'form-option';
+  button.type = 'button';
+  button.disabled = reason !== null;
+  button.innerHTML = '<span class="form-name"></span><span class="form-detail"></span>';
+  button.querySelector('.form-name')!.textContent = form.name;
+  button.querySelector('.form-detail')!.textContent = reason === null
+    ? `${formSize(form)} questions`
+    : `${formSize(form)} questions - not yet available`;
+  if (reason !== null) {
+    const note = document.createElement('span');
+    note.className = 'form-reason';
+    note.textContent = reason;
+    button.append(note);
   }
-  let index = 0;
-  while (picked.length < target && leftovers.some((pool) => pool.length > 0)) {
-    const pool = leftovers[index % leftovers.length];
-    const id = pool.shift();
-    if (id !== undefined) picked.push(id);
-    index += 1;
-  }
-  return shuffled(picked, Math.random);
+  button.addEventListener('click', () => startTest(form));
+  elements.formOptions.append(button);
 }
 
-function startTest(): void {
-  testState = { ids: pickMockTest(MOCK_TEST_SIZE), index: 0, wrongIds: [] };
+function startTest(form: MockTestForm): void {
+  testState = { form, ids: composeForm(form, questions, topics, Math.random), index: 0, wrongIds: [] };
   elements.browse.hidden = true;
   elements.awardsPanel.hidden = true;
+  elements.mockPicker.hidden = true;
   elements.mockTest.textContent = 'Exit test';
   elements.testResults.hidden = true;
   renderQuestion();
@@ -515,7 +520,7 @@ function renderTestResults(finished: TestState): void {
   currentQuestion = null;
   elements.scene.innerHTML = '';
   elements.play.hidden = true;
-  elements.topic.textContent = 'Mock test result';
+  elements.topic.textContent = `Mock test result - ${finished.form.name}`;
   elements.tags.innerHTML = '';
   elements.question.textContent = wrong.length === 0
     ? `${scored} of ${total} correct. You would have passed this one.`
@@ -583,7 +588,11 @@ elements.mockTest.addEventListener('click', () => {
     renderQuestion();
     return;
   }
-  startTest();
+  elements.mockPicker.hidden = !elements.mockPicker.hidden;
+  if (!elements.mockPicker.hidden) {
+    elements.browse.hidden = true;
+    elements.awardsPanel.hidden = true;
+  }
 });
 
 // ---- Question flow ---------------------------------------------------------
@@ -634,7 +643,7 @@ function renderQuestion(): void {
   renderSceneFrame();
   const topic = topicsById.get(question.topicId);
   elements.topic.textContent = testState !== null
-    ? 'Mock test'
+    ? `Mock test - ${testState.form.name}`
     : topic ? `${topic.area} - ${topic.title}` : '';
   elements.share.hidden = testState !== null;
   elements.tags.innerHTML = '';
