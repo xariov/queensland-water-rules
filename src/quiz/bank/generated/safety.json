@@ -667,14 +667,14 @@
  {
   "id": "safety-wear-fines",
   "topicId": "lifejacket-wearing",
-  "question": "Since 1 July 2025, what can happen if you are caught breaking the lifejacket wear laws?",
+  "question": "Since 1 July 2025, an adult passenger is caught not wearing a lifejacket at a time the wear laws require one. What can happen?",
   "options": [
-   "You can be fined on the spot, with penalties starting at $333.",
+   "The passenger can be fined on the spot.",
+   "Only the skipper can be fined, never a passenger.",
    "Nothing. The wear laws are advisory only.",
-   "A written warning is the only outcome for a first offence.",
-   "Your marine licence is automatically cancelled."
+   "Only a written warning, for a first offence."
   ],
-  "explanation": "The wear laws commenced on 1 December 2024 with an education period first; penalty enforcement began on 1 July 2025 with fines starting at $333. The rules bind the person required to wear the jacket, so an adult passenger can be fined personally.",
+  "explanation": "The wear laws commenced on 1 December 2024 with an education period first; penalty enforcement began on 1 July 2025, so a breach can now draw an on-the-spot fine. The rules bind the person required to wear the jacket, so an adult passenger can be fined personally.",
   "citations": [
    {
     "reference": "Transport Operations (Marine Safety) Regulation 2016, section 24 (wearing lifejackets)",

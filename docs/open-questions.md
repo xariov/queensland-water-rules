@@ -35,11 +35,11 @@ The domain language agreed in that session lives in /CONTEXT.md.
 5. **Fact drift.** Resolved (planning session, July 2026): two moves,
    no standing schedule. (1) Indexed amounts (fees, fines, penalty
    units) are never the tested fact - rule added to the authoring
-   guide; the one offender (the $333 lifejacket fine in
-   generated/safety.json) needs rephrasing to test who can be fined,
-   not the amount. (2) One full re-verification pass against
-   legislation.qld.gov.au pinned to just before the owner's course
-   date. rule-corrections.md keeps recording verified-as-at dates.
+   guide and enforced by a bank test; the one offender (the lifejacket
+   fine question in generated/safety.json) was rephrased to test who
+   can be fined, not the amount. (2) One full re-verification pass
+   against legislation.qld.gov.au pinned to just before the owner's
+   course date. rule-corrections.md keeps recording verified-as-at dates.
 
 6. **Sharing with learners.** Resolved: me first, public as a side
    effect - see docs/decisions.md D8. The site and flag links stay
