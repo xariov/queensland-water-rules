@@ -18,6 +18,12 @@ export interface QuestionProgress {
   wrong: number;
   lastResult: 'correct' | 'wrong';
   lastSeenAt: string;
+  /**
+   * Consecutive correct answers to this question, reset by a wrong one.
+   * Absent in progress saved before mastery needed two in a row; a
+   * missing value counts as 0 so those questions are re-earned.
+   */
+  streak?: number;
 }
 
 export interface ProgressV1 {
@@ -82,6 +88,7 @@ export function recordAnswer(
         wrong: previous.wrong + (correct ? 0 : 1),
         lastResult: correct ? 'correct' : 'wrong',
         lastSeenAt: now().toISOString(),
+        streak: correct ? (previous.streak ?? 0) + 1 : 0,
       },
     },
     streak,
@@ -96,9 +103,19 @@ export function isMistake(progress: ProgressV1, questionId: string): boolean {
   return record.lastResult === 'wrong' || record.wrong > record.correct;
 }
 
-/** Questions answered correctly at least once: the simple mastery measure. */
+/** Consecutive correct answers a question needs to count as mastered. */
+const MASTERY_STREAK = 2;
+
+/**
+ * Mastered: the last two answers to the question were both correct (see
+ * CONTEXT.md). Any wrong answer resets it.
+ */
+export function isMastered(progress: ProgressV1, questionId: string): boolean {
+  return (progress.questions[questionId]?.streak ?? 0) >= MASTERY_STREAK;
+}
+
 export function masteredCount(progress: ProgressV1, questionIds: readonly string[]): number {
-  return questionIds.filter((id) => (progress.questions[id]?.correct ?? 0) > 0).length;
+  return questionIds.filter((id) => isMastered(progress, id)).length;
 }
 
 /** Restore a persisted session, discarding it if the bank has changed. */
