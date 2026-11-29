@@ -2,9 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { allQuestions } from './bank/index.ts';
 import type { Question } from './model.ts';
 import {
-  composeForm, formSize, isPwcQuestion, MOCK_TEST_FORMS, type MockTestForm, reviewEntry, unavailableReason,
+  composeForm, formSize, isLocalWatersQuestion, isPwcQuestion, MOCK_TEST_FORMS, type MockTestForm, reviewEntry,
+  unavailableReason,
 } from './mockTest.ts';
-import { topics } from './topics.ts';
+import { LOCAL_WATERS_AREA, topics } from './topics.ts';
 
 /** Deterministic random source (mulberry32) so every draw is repeatable. */
 function seededRandom(seed: number): () => number {
@@ -20,12 +21,14 @@ function seededRandom(seed: number): () => number {
 const form = (id: MockTestForm['id']): MockTestForm => MOCK_TEST_FORMS.find((candidate) => candidate.id === id)!;
 const questionsById = new Map(allQuestions.map((question) => [question.id, question]));
 const isPwcId = (id: string): boolean => isPwcQuestion(questionsById.get(id)!);
-const bankPwcCount = allQuestions.filter(isPwcQuestion).length;
+const bankPwcCount = allQuestions.filter((question) => isPwcQuestion(question) && !isLocalWatersQuestion(question)).length;
 const SEEDS = [1, 2, 3, 42, 2026];
+const localTopicIds = topics.filter((topic) => topic.area === LOCAL_WATERS_AREA).map((topic) => topic.id);
+const localQuestions = allQuestions.filter((question) => localTopicIds.includes(question.topicId));
 
-/** A bank of the real non-PWC questions plus `pwcCount` synthetic pwc-tagged ones. */
+/** A bank of the real non-PWC questions plus `pwcCount` synthetic pwc-tagged statewide ones. */
 function bankWithPwcPool(pwcCount: number): Question[] {
-  const template = allQuestions.find(isPwcQuestion)!;
+  const template = allQuestions.find((question) => isPwcQuestion(question) && !isLocalWatersQuestion(question))!;
   const pwc = Array.from({ length: pwcCount }, (_, index) => ({
     ...template, id: `synthetic-pwc-${index}`, tags: ['pwc'],
   }));
@@ -101,6 +104,47 @@ describe('mock test forms', () => {
   it('keeps the combined form unavailable while the pwc pool is under 20', () => {
     expect(unavailableReason(form('combined'), bankWithPwcPool(19)))
       .toBe('Needs 20 PWC questions; the bank has 19');
+  });
+});
+
+describe('mock test forms and Local waters', () => {
+  /** Synthetic Local waters questions on the first region topic, pwc-tagged or not. */
+  function localQuestionsFor(count: number, pwc: boolean): Question[] {
+    const template = localQuestions[0];
+    return Array.from({ length: count }, (_, index) => ({
+      ...template, id: `synthetic-local-${pwc ? 'pwc' : 'other'}-${index}`, tags: pwc ? ['pwc'] : [],
+    }));
+  }
+
+  it('has Local waters questions in the bank, some of them pwc-tagged', () => {
+    expect(localQuestions.length).toBeGreaterThan(0);
+    expect(localQuestions.every(isLocalWatersQuestion)).toBe(true);
+    expect(localQuestions.some(isPwcQuestion)).toBe(true);
+    expect(localQuestions.some((question) => !isPwcQuestion(question))).toBe(true);
+  });
+
+  it('never deals a Local waters question in any form, over many seeds', () => {
+    const localIds = new Set(localQuestions.map((question) => question.id));
+    for (const candidate of MOCK_TEST_FORMS) {
+      for (let seed = 1; seed <= 200; seed += 1) {
+        const ids = composeForm(candidate, allQuestions, topics, seededRandom(seed));
+        expect(ids.filter((id) => localIds.has(id)), `${candidate.id} seed ${seed}`).toEqual([]);
+      }
+    }
+  });
+
+  it('does not count pwc-tagged Local waters questions toward the PWC pool', () => {
+    const bank = [...bankWithPwcPool(39), ...localQuestionsFor(10, true)];
+    expect(unavailableReason(form('pwc'), bank)).toBe('Needs 40 PWC questions; the bank has 39');
+    expect(() => composeForm(form('pwc'), bank, topics, seededRandom(1))).toThrow(/unavailable/);
+    const addOnBank = [...bankWithPwcPool(19), ...localQuestionsFor(10, true)];
+    expect(unavailableReason(form('combined'), addOnBank)).toBe('Needs 20 PWC questions; the bank has 19');
+  });
+
+  it('does not count other Local waters questions toward the RMDL pool', () => {
+    const statewide = allQuestions.filter((question) => !isPwcQuestion(question) && !isLocalWatersQuestion(question));
+    const bank = [...statewide.slice(0, 49), ...localQuestionsFor(10, false)];
+    expect(unavailableReason(form('rmdl'), bank)).toBe('Needs 50 non-PWC questions; the bank has 49');
   });
 });
 

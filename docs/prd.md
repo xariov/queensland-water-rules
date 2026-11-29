@@ -38,9 +38,15 @@ workbook wherever they differ (docs/rule-corrections.md).
   safe operation, safety equipment, water limits, give way, buoyage,
   lights and sounds, anchoring, weather and tides, planning and
   emergencies, PWC and towing.
+- A Local waters area of region-specific questions (water limit
+  boundaries, local zone rules) for Moreton Bay and Brisbane, the Gold
+  Coast and the Sunshine Coast, one topic and tag per region. Practice
+  deals it like any other area; no mock test form draws from it,
+  because the CAT tests statewide rules only.
 - Animated give-way scenes (the give-way vessel visibly passes astern).
 - Mock test mode shaped like the real assessment, in the real CAT
-  forms: RMDL (50 questions drawn across areas, no PWC content),
+  forms: RMDL (50 questions drawn across areas, no PWC or Local waters
+  content),
   combined (the RMDL 50 plus a 20-question PWC add-on), and PWC only
   (40 drawn from a larger PWC pool, so each sitting differs). No feedback
   until the end, review of misses with rule citations.

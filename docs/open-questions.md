@@ -32,7 +32,17 @@ The domain language agreed in that session lives in /CONTEXT.md.
    limit boundary questions are the highest-value local content because
    the boundary determines required safety equipment. Hand-authored
    against the real maps, roughly 8-12 questions per region, tagged by
-   region. See also question 7.
+   region. See also question 7. The first slice landed in November
+   2026: the Local waters area in src/quiz/topics.ts with one topic and
+   one tag per region, and a first set of questions in
+   src/quiz/bank/localWaters.ts (the Moreton Bay 0.5 nm smooth strip and
+   2 nm EPIRB belt, the Lake Wivenhoe marine zone) written only from
+   facts already in the knowledge base and rule-corrections.md. The
+   fuller 8-12 per region, authored against the real MSQ maps, is still
+   to come. The existing Moreton Bay questions in generated/ops.json
+   and the Broadwater buoyage question in generated/marks.json stay in
+   their statewide topics, because they come from the statewide
+   workbook and may be on the CAT.
 
 4. **Question depth vs the 100 percent bar.** Resolved (planning
    session, July 2026): mastered means the last two answers to a
@@ -61,4 +71,10 @@ The domain language agreed in that session lives in /CONTEXT.md.
    curfews and Broadwater zones, Moreton Bay and Sunshine Coast local
    rules. The area is excluded from every mock test form because the
    CAT tests statewide rules only; practice mode deals it like any
-   other area.
+   other area. The first slice landed in November 2026 (see question
+   3): the mock test leaves Local waters questions out of every form
+   section and every pool count, pwc-tagged ones included, and the
+   first questions cover the Tallebudgera Creek PWC ban, the Noosa
+   River Marine Zone and the Gold and Sunshine Coast waterways
+   management plans. Gold Coast PWC curfews and Broadwater zones wait
+   until they are sourced into the knowledge base.

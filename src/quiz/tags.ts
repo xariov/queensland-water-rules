@@ -34,6 +34,9 @@ export const TAG_VOCABULARY = [
   'channels',
   'ships',
   'general knowledge',
+  'moreton bay and brisbane',
+  'gold coast',
+  'sunshine coast',
 ] as const;
 
 export type Tag = (typeof TAG_VOCABULARY)[number];
@@ -67,6 +70,9 @@ const TOPIC_TAGS: Record<string, Tag[]> = {
   distress: ['emergencies', 'marine radio'],
   pwc: ['pwc'],
   towing: ['towing and skiing'],
+  'local-moreton-bay-brisbane': ['moreton bay and brisbane'],
+  'local-gold-coast': ['gold coast'],
+  'local-sunshine-coast': ['sunshine coast'],
 };
 
 /** Extra tags derived from the question and scene wording. */

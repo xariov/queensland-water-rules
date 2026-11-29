@@ -12,10 +12,16 @@ Sibling project of
 and built on the same architecture: no framework, no backend, a pure
 SVG renderer, and a practice queue with mastery tracking (a question is
 mastered once its last two answers were correct; a wrong answer resets
-it). Includes a mock test mode shaped like the real BoatSafe
+it). A Local waters area adds region-specific rules for Moreton Bay
+and Brisbane, the Gold Coast and the Sunshine Coast (Moreton Bay water
+limit boundaries, the Lake Wivenhoe and Noosa River marine zones, the
+Tallebudgera Creek PWC ban), tagged by region; practice deals it like
+any other area. Includes a mock test mode shaped like the real BoatSafe
 assessment, with a form picker: RMDL (50 questions across all subject
 areas, no PWC content), PWC only (40 questions from the PWC pool), or
-combined RMDL and PWC (those 50 plus a 20-question PWC add-on).
+combined RMDL and PWC (those 50 plus a 20-question PWC add-on). No
+form ever includes a Local waters question, because the real test
+covers statewide rules only.
 Every form gives no feedback until the end, then a full review of
 anything missed: each miss shows the correct answer, the explanation and
 links to the rules it tests. A read-only practical day page lists what
@@ -47,8 +53,8 @@ npm run build    # type check + static bundle in dist/
 
 ## Content pipeline
 
-Questions live in `src/quiz/bank/`: hand-authored exemplars plus
-generated batches. New batches are validated and trial-rendered by
+Questions live in `src/quiz/bank/`: hand-authored exemplars and Local
+waters questions (`localWaters.ts`) plus generated batches. New batches are validated and trial-rendered by
 `node scripts/integrate-generated.ts <batch.json>`; anything failing
 structural validation or scene rendering is dropped. See
 `docs/authoring-guide.md` for the authoring contract and

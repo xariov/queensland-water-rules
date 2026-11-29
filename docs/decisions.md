@@ -36,7 +36,9 @@ The mock test starts with a form picker (open question 1): RMDL draws
 50 questions stratified by subject area with pwc-tagged questions
 excluded; combined adds a 20-question PWC add-on section, also
 stratified, after those 50; PWC only draws 40 from the pwc-tagged
-pool, which the bank keeps above 40 so each sitting differs. A form
+pool, which the bank keeps above 40 so each sitting differs. No form
+draws from the Local waters area, pwc-tagged or not, and its questions
+never count toward a section's pool. A form
 whose pool falls short of a section shows as unavailable with the
 reason rather than dealing a short test. Every form gives no feedback
 until the end, then reviews every miss with citations, and states

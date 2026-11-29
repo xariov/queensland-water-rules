@@ -3,18 +3,28 @@
  * (see Form in CONTEXT.md and open question 1). The RMDL form never deals
  * a pwc-tagged question, the combined form is the RMDL form plus a PWC
  * add-on section, and a form whose pool is too small for one of its
- * sections is unavailable until the bank grows. Also shapes the
- * end-of-test review of each miss.
+ * sections is unavailable until the bank grows. No form ever deals a
+ * Local waters question, pwc-tagged or not, and none counts toward a
+ * section's pool. Also shapes the end-of-test review of each miss.
  */
 
 import type { Citation, Question, Topic } from './model.ts';
 import { shuffled, type RandomSource } from './selection.ts';
 import type { Tag } from './tags.ts';
+import { LOCAL_WATERS_AREA, topics as allTopics } from './topics.ts';
 
 const PWC_TAG: Tag = 'pwc';
 
 export const isPwcQuestion = (question: Question): boolean =>
   question.tags?.includes(PWC_TAG) ?? false;
+
+const localWatersTopicIds = new Set(
+  allTopics.filter((topic) => topic.area === LOCAL_WATERS_AREA).map((topic) => topic.id),
+);
+
+/** Local waters content is real-world safety the CAT does not test. */
+export const isLocalWatersQuestion = (question: Question): boolean =>
+  localWatersTopicIds.has(question.topicId);
 
 /** One section of a form, drawing from either pwc-tagged or other questions. */
 export interface FormSection {
@@ -42,7 +52,8 @@ export const formSize = (form: MockTestForm): number =>
   form.sections.reduce((total, section) => total + section.size, 0);
 
 const sectionPool = (section: FormSection, questions: readonly Question[]): Question[] =>
-  questions.filter((question) => isPwcQuestion(question) === section.pwc);
+  questions.filter((question) =>
+    !isLocalWatersQuestion(question) && isPwcQuestion(question) === section.pwc);
 
 /** Why the bank cannot fill this form yet, or null when it can be sat. */
 export function unavailableReason(form: MockTestForm, questions: readonly Question[]): string | null {
