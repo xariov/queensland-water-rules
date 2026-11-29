@@ -18,7 +18,12 @@ areas, no PWC content), PWC only (40 questions from the PWC pool), or
 combined RMDL and PWC (those 50 plus a 20-question PWC add-on).
 Every form gives no feedback until the end, then a full review of
 anything missed: each miss shows the correct answer, the explanation and
-links to the rules it tests.
+links to the rules it tests. A read-only practical day page lists what
+the RMDL and PWCL on-water assessments cover (pre-departure checks,
+launching, berthing and mooring, the bowline, the three point turn, the
+PWC distance and speed judgements, the figure eight and righting), each
+point with its source reference. It ships in the main bundle, so it
+works offline on course day; it has no questions or scoring.
 
 **This is an unofficial study aid, not legal advice, and not affiliated
 with the Queensland Government, Maritime Safety Queensland, or any

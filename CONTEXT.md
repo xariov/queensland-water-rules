@@ -54,6 +54,12 @@ questions, no PWC content), PWC only (40), or combined (50 + 20 PWC
 add-on).
 _Avoid_: variant, mode (for these)
 
+**Practical day page**:
+The read-only page listing what the RMDL and PWCL on-water practical
+assessments cover, each point citing its source. It never asks
+questions, scores or stores anything.
+_Avoid_: practical test, practical quiz
+
 **Mastered**:
 A question whose last two answers were both correct; any wrong answer
 resets it.

@@ -2,7 +2,8 @@
  * The quiz: a continuous practice stream over the question bank, plus a
  * mock test mode shaped like the real BoatSafe knowledge assessment
  * (multiple choice, no feedback until the end, aiming for every answer
- * correct).
+ * correct), and a read-only practical day page for the on-water
+ * assessments.
  */
 
 import '../style.css';
@@ -22,6 +23,7 @@ import {
 } from './progress.ts';
 import { earnedAwards, newAwards, type Award } from './awards.ts';
 import { repositoryUrl } from './config.ts';
+import { PRACTICAL_DAY } from './practicalDay.ts';
 import {
   composeForm, formSize, MOCK_TEST_FORMS, type MockTestForm, reviewEntry, unavailableReason,
 } from './mockTest.ts';
@@ -108,6 +110,7 @@ app.innerHTML = `
       <p class="stats" id="stats"></p>
       <button class="header-link" id="browse-toggle" type="button">Browse</button>
       <button class="header-link" id="awards-toggle" type="button">Awards</button>
+      <button class="header-link" id="practical-toggle" type="button">Practical day</button>
       <button class="header-link" id="mock-test" type="button">Mock test</button>
       <button class="header-link" id="clear-pool" type="button" title="Practice all questions" hidden>All</button>
       <button class="header-link" id="reset" type="button">Reset progress</button>
@@ -127,6 +130,7 @@ app.innerHTML = `
     </div>
   </section>
   <section class="awards" id="awards" hidden></section>
+  <section class="practical" id="practical" hidden></section>
   <section class="mock-picker" id="mock-picker" hidden>
     <h2>Mock test form</h2>
     <div class="form-options" id="form-options"></div>
@@ -168,6 +172,8 @@ const elements = {
   browse: document.querySelector<HTMLElement>('#browse')!,
   awardsToggle: document.querySelector<HTMLButtonElement>('#awards-toggle')!,
   awardsPanel: document.querySelector<HTMLElement>('#awards')!,
+  practicalToggle: document.querySelector<HTMLButtonElement>('#practical-toggle')!,
+  practicalPanel: document.querySelector<HTMLElement>('#practical')!,
   mockTest: document.querySelector<HTMLButtonElement>('#mock-test')!,
   mockPicker: document.querySelector<HTMLElement>('#mock-picker')!,
   formOptions: document.querySelector<HTMLDivElement>('#form-options')!,
@@ -402,6 +408,7 @@ elements.awardsToggle.addEventListener('click', () => {
   elements.awardsPanel.hidden = !elements.awardsPanel.hidden;
   if (!elements.awardsPanel.hidden) {
     elements.browse.hidden = true;
+    elements.practicalPanel.hidden = true;
     elements.mockPicker.hidden = true;
     renderAwardsPanel();
   }
@@ -472,6 +479,7 @@ elements.browseToggle.addEventListener('click', () => {
   elements.browse.hidden = !elements.browse.hidden;
   if (!elements.browse.hidden) {
     elements.awardsPanel.hidden = true;
+    elements.practicalPanel.hidden = true;
     elements.mockPicker.hidden = true;
     refreshTagChips();
     renderBrowseResults();
@@ -481,6 +489,48 @@ elements.browseToggle.addEventListener('click', () => {
 elements.search.addEventListener('input', renderBrowseResults);
 elements.practiceSelection.addEventListener('click', () => startSelection());
 elements.clearPool.addEventListener('click', clearSelection);
+
+// ---- Practical day ---------------------------------------------------------
+
+/** The read-only practical day page, built once from static content. */
+function renderPracticalPanel(): void {
+  for (const section of PRACTICAL_DAY) {
+    const block = document.createElement('div');
+    block.className = 'practical-section';
+    const heading = document.createElement('h2');
+    heading.textContent = section.title;
+    block.append(heading);
+    for (const group of section.groups) {
+      const groupHeading = document.createElement('h3');
+      groupHeading.textContent = group.title;
+      const list = document.createElement('ul');
+      list.className = 'practical-items';
+      for (const item of group.items) {
+        const entry = document.createElement('li');
+        const text = document.createElement('span');
+        text.className = 'practical-text';
+        text.textContent = item.text;
+        const source = document.createElement('span');
+        source.className = 'practical-source';
+        source.textContent = item.source;
+        entry.append(text, source);
+        list.append(entry);
+      }
+      block.append(groupHeading, list);
+    }
+    elements.practicalPanel.append(block);
+  }
+}
+renderPracticalPanel();
+
+elements.practicalToggle.addEventListener('click', () => {
+  elements.practicalPanel.hidden = !elements.practicalPanel.hidden;
+  if (!elements.practicalPanel.hidden) {
+    elements.browse.hidden = true;
+    elements.awardsPanel.hidden = true;
+    elements.mockPicker.hidden = true;
+  }
+});
 
 // ---- Mock test -------------------------------------------------------------
 
@@ -513,6 +563,7 @@ function startTest(form: MockTestForm): void {
   testState = { form, ids: composeForm(form, questions, topics, Math.random), index: 0, wrongIds: [] };
   elements.browse.hidden = true;
   elements.awardsPanel.hidden = true;
+  elements.practicalPanel.hidden = true;
   elements.mockPicker.hidden = true;
   elements.mockTest.textContent = 'Exit test';
   elements.testResults.hidden = true;
@@ -613,6 +664,7 @@ elements.mockTest.addEventListener('click', () => {
   if (!elements.mockPicker.hidden) {
     elements.browse.hidden = true;
     elements.awardsPanel.hidden = true;
+    elements.practicalPanel.hidden = true;
   }
 });
 
