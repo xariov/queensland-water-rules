@@ -19,7 +19,12 @@ The domain language agreed in that session lives in /CONTEXT.md.
    2026): build a read-only in-app practical day page from the MSQ
    checklists (RMDL and PWC), offline-capable for course day. The PRD
    scope and non-goals were amended to match; no practical questions or
-   scoring, ever.
+   scoring, ever. The first version (November 2026) is the Practical day
+   header button: an RMDL section and a PWCL section of short points
+   paraphrased from the knowledge base (sections 11, 12, 16 and 18) and
+   the assessment facts in rule-corrections.md, each showing its source
+   reference. Its content lives in src/quiz/practicalDay.ts and ships in
+   the main bundle, so the page works offline wherever the app does.
 
 3. **Water limits geography.** Resolved (planning session, July 2026):
    yes, as part of a new Local waters area covering the owner's home
