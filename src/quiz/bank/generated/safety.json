@@ -1336,7 +1336,7 @@
    "Two anchors, regardless of boat size.",
    "Nothing beyond the partially smooth waters kit."
   ],
-  "explanation": "The EPIRB requirement kicks in beyond smooth waters once you are more than 2 nautical miles from land, and a reef 10 nautical miles out is well past that line. A liferaft is recommended for bigger boats going to sea, but it is not the required item here.",
+  "explanation": "The EPIRB requirement kicks in beyond smooth and partially smooth waters once you are more than 2 nautical miles from land, and a reef 10 nautical miles out is well past that line. A liferaft is recommended for bigger boats going to sea, but it is not the required item here.",
   "citations": [
    {
     "reference": "Transport Operations (Marine Safety) Regulation 2016, section 9 (EPIRBs)",
