@@ -83,6 +83,7 @@ and a prohibited area near the dam wall.
 PWC 6-knot rule within 60 m of those plus the shore and bathing reserves;
 PWC 10-knot rule within 30 m of another moving ship; PWC freestyling ban
 within 200 m of residential shoreline; EPIRB 406 MHz required beyond
-smooth waters or more than 2 nm from land; registration threshold 3 kW;
-licence threshold over 4.5 kW; V sheet plus 2 red hand flares plus 2
-orange smoke signals beyond smooth waters; flares 3-year life.
+smooth and partially smooth waters and more than 2 nm from land;
+registration threshold 3 kW; licence threshold over 4.5 kW; V sheet plus
+2 red hand flares plus 2 orange smoke signals beyond smooth waters;
+flares 3-year life.

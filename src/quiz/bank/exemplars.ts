@@ -225,19 +225,19 @@ export const exemplarQuestions: Question[] = [
     scene: cardScene('lt-level-pwc', 'PWC lifejacket level', 'pwc', 'Lifejackets for PWC riding'),
   },
   {
-    id: 'se-epirb-when',
+    id: 'se-epirb-carriage',
     topicId: 'signalling-equipment',
     question: 'When must a recreational boat carry a registered 406 MHz EPIRB?',
     options: [
+      'When operating beyond smooth and partially smooth waters and more than 2 nautical miles from land.',
       'When operating beyond smooth waters, or more than 2 nautical miles from land.',
       'Only when crossing a designated coastal bar.',
       'On every trip, in all waters.',
-      'Only when operating at night.',
     ],
     correctIndex: 0,
-    explanation: 'An EPIRB is required beyond smooth waters, beyond partially smooth waters, and any time you are more than 2 nautical miles from land. It must be a 406 MHz beacon registered with AMSA, and the registration renews every two years.',
+    explanation: 'An EPIRB is required only when both conditions hold: you are beyond smooth and partially smooth waters, and you are more than 2 nautical miles from land. Partially smooth waters such as Moreton Bay never need one, however far from land you are, and nor do open waters within 2 nautical miles of land. It must be a 406 MHz beacon registered with AMSA, and the registration renews every two years.',
     citations: [tomsrCitation('9', 'EPIRBs'), tomsrCitation('10', 'EPIRB registration')],
-    scene: cardScene('se-epirb-when', 'When an EPIRB is required', 'epirb'),
+    scene: cardScene('se-epirb-carriage', 'When an EPIRB is required', 'epirb'),
   },
   {
     id: 'nl-power-lights',

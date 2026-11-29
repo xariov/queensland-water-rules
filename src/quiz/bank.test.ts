@@ -49,6 +49,36 @@ describe('question bank', () => {
     }
   });
 
+  it('teaches the EPIRB carriage rule as two conditions that must both hold', () => {
+    // TOMSR Part 2: an EPIRB is required only beyond smooth and partially
+    // smooth waters AND more than 2 nautical miles from land. A sentence
+    // that sets that requirement names partially smooth waters (in the
+    // sentence or earlier in the same text, for "That is where ..."), and
+    // never offers the 2 nm distance as an alternative condition.
+    // Distractors are not checked: they may hold the misconception.
+    const epirb = /\bepirb/i;
+    const carriageCondition = /\bsmooth\b|\b2 (?:nautical miles?|nm) (?:from|of) land\b/i;
+    const partiallySmooth = /partially smooth/i;
+    const distanceAlone = /\b(?:or|any ?time|anywhere|whenever)(?: you are| when| if| operating)? (?:more than|beyond|over) 2 (?:nautical miles?|nm)\b/i;
+    const problems: string[] = [];
+    for (const question of allQuestions) {
+      const texts = [
+        { text: question.options[question.correctIndex], aboutEpirb: epirb.test(question.question) },
+        { text: question.explanation, aboutEpirb: false },
+      ];
+      for (const { text, aboutEpirb } of texts) {
+        const sentences = text.split(/(?<=[.!?])\s+/);
+        sentences.forEach((sentence, index) => {
+          if (!(aboutEpirb || epirb.test(sentence)) || !carriageCondition.test(sentence)) return;
+          const soFar = sentences.slice(0, index + 1).join(' ');
+          if (!partiallySmooth.test(soFar)) problems.push(`${question.id} drops partially smooth waters: '${sentence}'`);
+          if (distanceAlone.test(sentence)) problems.push(`${question.id} makes 2 nm a condition on its own: '${sentence}'`);
+        });
+      }
+    }
+    expect(problems).toEqual([]);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);
