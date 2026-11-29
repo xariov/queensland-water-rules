@@ -20,43 +20,9 @@ export function headingToVector(headingDegrees: number): Vec {
   return vec(Math.sin(radians), -Math.cos(radians));
 }
 
-/** Unit vector pointing left relative to a direction of travel. */
-export const leftOf = (headingDegrees: number): Vec => headingToVector(headingDegrees - 90);
-
-/** Unit vector pointing right relative to a direction of travel. */
-export const rightOf = (headingDegrees: number): Vec => headingToVector(headingDegrees + 90);
-
 /** Point on a circle at a compass angle, measured from the circle center. */
 export function pointOnCircle(center: Vec, radius: number, compassDegrees: number): Vec {
   return add(center, multiply(headingToVector(compassDegrees), radius));
-}
-
-/**
- * Tangent direction (compass degrees) of clockwise travel around a circle,
- * at the point given by a compass angle. Clockwise viewed on screen means
- * the compass angle of the position increases.
- */
-export function clockwiseTangent(compassDegrees: number): number {
-  return compassDegrees + 90;
-}
-
-/**
- * Intersection of two infinite lines given as point + direction.
- * Returns null when the lines are (near) parallel.
- */
-export function lineIntersection(p: Vec, pDir: Vec, q: Vec, qDir: Vec): Vec | null {
-  const cross = pDir.x * qDir.y - pDir.y * qDir.x;
-  if (Math.abs(cross) < 1e-9) return null;
-  const t = ((q.x - p.x) * qDir.y - (q.y - p.y) * qDir.x) / cross;
-  return add(p, multiply(pDir, t));
-}
-
-/** Normalize an angle difference to (-180, 180]. */
-export function angleDifference(fromDegrees: number, toDegrees: number): number {
-  let difference = (toDegrees - fromDegrees) % 360;
-  if (difference <= -180) difference += 360;
-  if (difference > 180) difference -= 360;
-  return difference;
 }
 
 export const formatNumber = (n: number): string =>

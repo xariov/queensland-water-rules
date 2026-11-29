@@ -120,11 +120,11 @@ describe('session persistence', () => {
     const storage = memoryStorage();
     saveSession(storage, {
       queue: ['q1'], pass: 1,
-      filter: { tags: ['roundabouts'], search: 'small' },
+      filter: { tags: ['give way'], search: 'small' },
     });
     expect(loadSession(storage, ['q1'])).toEqual({
       queue: ['q1'], pass: 1,
-      filter: { tags: ['roundabouts'], search: 'small' },
+      filter: { tags: ['give way'], search: 'small' },
     });
   });
 
