@@ -73,3 +73,17 @@ user is Sam preparing for his own licence. The public Pages site and
 flag-an-issue links stay because they cost nothing, but outside users get
 no commitment: no maintenance obligation, no triage SLA. Maintenance is
 driven by the owner's own needs, not a service promise.
+
+## D9: Precache the app shell from the build graph
+
+The service worker registers on page load, after the page, entry
+script and stylesheet are already fetched, so caching only what it sees
+fetched left a first visit unable to load offline. The build now walks
+the main entry's chunk graph (static and dynamic imports plus their
+CSS) and writes that list, the page and the public files into sw.js,
+which precaches them on install. The demo gallery is not precached.
+The cache name is a hash of the list, so every deploy gets a fresh
+cache. On activate the worker deletes only caches named with this app's
+`qwr-` prefix: GitHub Pages serves queensland-road-rules from the same
+xariov.github.io origin, and cache storage is shared per origin, so
+deleting every other cache would wipe that app's offline copy.

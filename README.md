@@ -51,6 +51,12 @@ npm run build    # type check + static bundle in dist/
 
 `demo.html` renders the scene gallery for eyeballing the renderer.
 
+Offline support: at build time a small Vite plugin
+(`src/offline/precache.ts`) writes the app shell's file list into
+`dist/sw.js`, whose service worker caches all of it on the first visit
+so the app then loads with no connection, under a cache name that
+changes with each deploy so older caches are deleted.
+
 ## Content pipeline
 
 Questions live in `src/quiz/bank/`: hand-authored exemplars and Local

@@ -13,7 +13,8 @@ function startQuiz(): void {
   void import('./app.ts');
 }
 
-// Installable and offline-capable (the service worker is a no-op in dev).
+// Installable and offline-capable. Only production builds emit sw.js
+// (see src/offline/precache.ts), so dev registers no worker.
 if ('serviceWorker' in navigator && !import.meta.env.DEV) {
   window.addEventListener('load', () => {
     void navigator.serviceWorker.register('sw.js');
