@@ -39,6 +39,6 @@ describe('practical day content', () => {
       section.title,
       ...section.groups.flatMap((group) => [group.title, ...group.items.flatMap((item) => [item.text, item.source])]),
     ]);
-    for (const text of texts) expect(text, text).not.toMatch(/[–—]/);
+    for (const text of texts) expect(text, text).not.toMatch(/[\u2013\u2014]/);
   });
 });
