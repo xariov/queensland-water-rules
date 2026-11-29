@@ -1,0 +1,527 @@
+[
+ {
+  "id": "environment-garbage-ashore",
+  "topicId": "environment",
+  "question": "An old fishing line and an empty plastic bait bag are cluttering your deck while you are out on the bay. What should you do with them?",
+  "options": [
+   "Stow them on board and dispose of them ashore.",
+   "Drop them overboard once you are well offshore.",
+   "Cut the line into short pieces so it cannot tangle wildlife, then throw it over.",
+   "Throw them over only if they are weighted to sink."
+  ],
+  "explanation": "Garbage is never discharged overboard: stow it and dispose of it ashore. Plastics such as ropes, lines, nets and bags must never go over the side, however far offshore you are or however they are cut up or weighted.",
+  "citations": [
+   {
+    "reference": "Transport Operations (Marine Pollution) Act 1995",
+    "url": "https://www.legislation.qld.gov.au/"
+   },
+   {
+    "reference": "BoatSafe workbook section 4.14: pollution",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Rubbish on deck",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Rubbish on deck"
+   },
+   "vessels": [],
+   "id": "environment-garbage-ashore"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "environment-fish-parts",
+  "topicId": "environment",
+  "question": "You are cleaning your catch on the way home. Which of these may go over the side?",
+  "options": [
+   "Fresh fish frames and guts from your catch.",
+   "A worn-out length of rope.",
+   "An old nylon fishing line, as long as it is cut into short pieces.",
+   "An empty plastic bait bag, as long as it is weighted to sink."
+  ],
+  "explanation": "Fresh fish and fish parts, and small food scraps used deliberately to feed fish, are not counted as garbage. Everything else stays aboard for disposal ashore, and plastics such as rope, line and bags must never go overboard.",
+  "citations": [
+   {
+    "reference": "Transport Operations (Marine Pollution) Act 1995",
+    "url": "https://www.legislation.qld.gov.au/"
+   },
+   {
+    "reference": "BoatSafe workbook section 4.14: pollution",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Cleaning the catch",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Cleaning the catch"
+   },
+   "vessels": [],
+   "id": "environment-fish-parts"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "environment-spilt-fuel",
+  "topicId": "environment",
+  "question": "While refuelling at the marina you spill a little petrol on the deck. How should you deal with it?",
+  "options": [
+   "Clean it up on board. Never hose spilt fuel into the water.",
+   "Hose it overboard straight away so the fumes clear the boat.",
+   "Wash it over the side with detergent so it breaks up.",
+   "Leave it to run off; a small amount of fuel in the water does no harm."
+  ],
+  "explanation": "Oil and chemicals must not be discharged into the water, and spilt fuel is no exception: never hose it over the side. The same goes for the bilge, so watch what your bilge pump discharges and use absorbent pads for oily bilge water.",
+  "citations": [
+   {
+    "reference": "Transport Operations (Marine Pollution) Act 1995",
+    "url": "https://www.legislation.qld.gov.au/"
+   },
+   {
+    "reference": "BoatSafe workbook section 4.14: pollution",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Petrol spilt on deck",
+   "layout": {
+    "kind": "card",
+    "icon": "fuel",
+    "label": "Petrol spilt on deck"
+   },
+   "vessels": [],
+   "id": "environment-spilt-fuel"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "environment-tank-expansion",
+  "topicId": "environment",
+  "question": "When filling your boat's fuel tank, about how much space should you leave for the fuel to expand?",
+  "options": [
+   "About 2 percent of the tank.",
+   "None; fill it to the brim so no air is trapped.",
+   "About 10 percent of the tank.",
+   "About a third of the tank."
+  ],
+  "explanation": "Leave about 2 percent space so the fuel has room to expand rather than overflow, which is part of keeping oil and fuel out of the water. A third is the fuel planning figure: the share of your fuel kept in reserve.",
+  "citations": [
+   {
+    "reference": "Transport Operations (Marine Pollution) Act 1995",
+    "url": "https://www.legislation.qld.gov.au/"
+   },
+   {
+    "reference": "BoatSafe workbook section 4.14: pollution",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Filling the fuel tank",
+   "layout": {
+    "kind": "card",
+    "icon": "fuel",
+    "label": "Filling the fuel tank"
+   },
+   "vessels": [],
+   "id": "environment-tank-expansion"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "environment-sewage-no-discharge",
+  "topicId": "environment",
+  "question": "Where must you never discharge sewage from your boat, even sewage that has been treated?",
+  "options": [
+   "In boat harbours, canals, marinas and designated marine national park zones.",
+   "Only within 100 metres of a swimming beach.",
+   "Only in open waters more than 3 nautical miles offshore.",
+   "Nowhere; once sewage is treated it may go over the side anywhere."
+  ],
+  "explanation": "No sewage of any kind, treated or untreated, may be discharged in boat harbours, canals, marinas or designated marine national park zones. Treatment is not a free pass to discharge anywhere.",
+  "citations": [
+   {
+    "reference": "Transport Operations (Marine Pollution) Act 1995",
+    "url": "https://www.legislation.qld.gov.au/"
+   },
+   {
+    "reference": "BoatSafe workbook section 4.14: pollution",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Sewage discharge",
+   "layout": {
+    "kind": "card",
+    "icon": "chart",
+    "label": "Sewage discharge"
+   },
+   "vessels": [],
+   "id": "environment-sewage-no-discharge"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "environment-untreated-smooth",
+  "topicId": "environment",
+  "question": "You are cruising in smooth waters, well away from any marina or canal. May you discharge untreated sewage from your boat's toilet?",
+  "options": [
+   "No. Untreated sewage must not be discharged in smooth waters at all.",
+   "Yes, if it has passed through a macerator first.",
+   "Yes, if you are more than 100 metres from other boats.",
+   "Yes, if nobody is swimming nearby."
+  ],
+  "explanation": "There is nil discharge of untreated sewage in smooth waters, whatever the vessel. A macerator does not change that: it breaks up sewage from a fixed toilet before discharge only where discharge is already permitted.",
+  "citations": [
+   {
+    "reference": "Transport Operations (Marine Pollution) Act 1995",
+    "url": "https://www.legislation.qld.gov.au/"
+   },
+   {
+    "reference": "BoatSafe workbook section 4.14: pollution",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Untreated sewage in smooth waters",
+   "layout": {
+    "kind": "card",
+    "icon": "chart",
+    "label": "Cruising in smooth waters"
+   },
+   "vessels": [],
+   "id": "environment-untreated-smooth"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "environment-macerator",
+  "topicId": "environment",
+  "question": "Where sewage discharge is permitted, what must sewage from a fixed toilet pass through first?",
+  "options": [
+   "A macerator.",
+   "Nothing; it may go straight over the side.",
+   "The bilge, so the bilge pump can discharge it.",
+   "A seawater flush that dilutes it."
+  ],
+  "explanation": "Wherever discharge is allowed, sewage from a fixed toilet must first go through a macerator, which breaks it up. A macerator never makes discharge legal where it is banned, such as in marinas or canals, or untreated sewage in smooth waters.",
+  "citations": [
+   {
+    "reference": "Transport Operations (Marine Pollution) Act 1995",
+    "url": "https://www.legislation.qld.gov.au/"
+   },
+   {
+    "reference": "BoatSafe workbook section 4.14: pollution",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Fixed toilet on board",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Fixed toilet on board"
+   },
+   "vessels": [],
+   "id": "environment-macerator"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "environment-report-pollution",
+  "topicId": "environment",
+  "question": "Fuel is leaking from your boat and spreading across the water. Who must the pollution incident be reported to?",
+  "options": [
+   "The local Regional Harbour Master's office.",
+   "The local council.",
+   "The nearest volunteer marine rescue group.",
+   "Nobody, as long as you clean up what you can."
+  ],
+  "explanation": "All marine pollution incidents must be reported to the local Regional Harbour Master's office. Say when and where it happened, what the substance is, how far it has spread, and give your boat's details.",
+  "citations": [
+   {
+    "reference": "Transport Operations (Marine Pollution) Act 1995",
+    "url": "https://www.legislation.qld.gov.au/"
+   },
+   {
+    "reference": "BoatSafe workbook section 4.14: pollution",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Fuel spreading on the water",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Fuel spreading on the water"
+   },
+   "vessels": [],
+   "id": "environment-report-pollution"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "environment-whale-100m",
+  "topicId": "environment",
+  "question": "A whale surfaces ahead of your boat. What is the closest you may approach it?",
+  "options": [
+   "100 metres.",
+   "30 metres.",
+   "50 metres.",
+   "300 metres."
+  ],
+  "explanation": "Never approach a whale or dolphin closer than 100 m. The 300 m figure marks the caution zone around it, where you keep a constant 5 knots or less and avoid sudden course changes.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 4.14 and 4.15: noise, wildlife and wrecks",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Whale ahead",
+   "layout": {
+    "kind": "card",
+    "icon": "chart",
+    "label": "Whale ahead"
+   },
+   "vessels": [],
+   "id": "environment-whale-100m"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "environment-dolphins-300m",
+  "topicId": "environment",
+  "question": "You are within 300 metres of a pod of dolphins. How should you drive?",
+  "options": [
+   "Hold a constant speed of no more than 5 knots and avoid sudden course changes.",
+   "Speed up to get clear of them as quickly as possible.",
+   "Keep to 6 knots, as you would near a jetty.",
+   "Head straight towards them slowly so they can see you coming."
+  ],
+  "explanation": "Within 300 m of whales or dolphins hold a constant 5 knots or less, avoid sudden course changes, and never approach head on. The 6 knot figure belongs to the rules near jetties, moored boats and people in the water, not wildlife.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 4.14 and 4.15: noise, wildlife and wrecks",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Dolphins within 300 m",
+   "layout": {
+    "kind": "card",
+    "icon": "chart",
+    "label": "Dolphins within 300 m"
+   },
+   "vessels": [],
+   "id": "environment-dolphins-300m"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "environment-mother-calf",
+  "topicId": "environment",
+  "question": "A whale and her calf are about 200 metres off your bow, swimming a short distance apart. What should you do?",
+  "options": [
+   "Stay out of the gap between them so you do not separate them.",
+   "Pass slowly between them, since you are more than 100 metres away.",
+   "Stop in their path and let them swim past you.",
+   "Approach head on so they can see you coming."
+  ],
+  "explanation": "Within 300 m you must not separate a group or a mother and calf, sit in an animal's path, or approach head on. Passing between a mother and calf can split them even at low speed.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 4.14 and 4.15: noise, wildlife and wrecks",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Whale and calf ahead",
+   "layout": {
+    "kind": "card",
+    "icon": "chart",
+    "label": "Whale and calf 200 m away"
+   },
+   "vessels": [],
+   "id": "environment-mother-calf"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "environment-turtle-dugong",
+  "topicId": "environment",
+  "question": "Your route crosses a turtle and dugong protection area. How should you drive through it?",
+  "options": [
+   "Go slow, at displacement speed, and keep a lookout.",
+   "Get up on the plane and cross quickly to spend less time in the area.",
+   "Keep your normal cruising pace; the animals hear the engine and move away.",
+   "Keep to the shallow seagrass edges, where the animals are less likely to be."
+  ],
+  "explanation": "In turtle and dugong protection areas the rule is go slow, at displacement speed, with a lookout for animals. Crossing quickly on the plane is the opposite of what the rule asks, and shallow seagrass beds must not be driven across at all.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 4.14 and 4.15: noise, wildlife and wrecks",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Turtle and dugong protection area",
+   "layout": {
+    "kind": "card",
+    "icon": "chart",
+    "label": "Turtle and dugong protection area"
+   },
+   "vessels": [],
+   "id": "environment-turtle-dugong"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "environment-seagrass",
+  "topicId": "environment",
+  "question": "The quickest way back to the ramp crosses a shallow seagrass bed. What should you do?",
+  "options": [
+   "Go around it. Do not drive across shallow seagrass beds.",
+   "Cross it on the plane so the hull rides high over the grass.",
+   "Cross it slowly with the engine trimmed up.",
+   "Cross it, as long as no turtles or dugongs are in sight."
+  ],
+  "explanation": "Shallow seagrass beds are not to be driven across, at any speed or trim, so take the longer route around in deeper water. The rule sits alongside going slow in turtle and dugong protection areas.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 4.14 and 4.15: noise, wildlife and wrecks",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Shallow seagrass bed ahead",
+   "layout": {
+    "kind": "card",
+    "icon": "chart",
+    "label": "Shallow seagrass bed ahead"
+   },
+   "vessels": [],
+   "id": "environment-seagrass"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "environment-noise-limit",
+  "topicId": "environment",
+  "question": "What is the maximum engine noise allowed for a recreational boat?",
+  "options": [
+   "85 dB(A) measured at 30 metres.",
+   "75 dB(A) measured at 30 metres.",
+   "95 dB(A) measured at 30 metres.",
+   "85 dB(A) measured at 100 metres."
+  ],
+  "explanation": "Recreational vessels, personal watercraft included, are capped at 85 dB(A) measured 30 m away. Remember both numbers: the level and the distance it is measured from.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 4.14 and 4.15: noise, wildlife and wrecks",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Engine noise limit",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Engine noise limit"
+   },
+   "vessels": [],
+   "id": "environment-noise-limit"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "environment-noise-complaints",
+  "topicId": "environment",
+  "question": "A neighbour runs a very loud boat engine at the jetty most evenings. Who handles noise complaints about recreational vessels?",
+  "options": [
+   "The state environment department.",
+   "Maritime Safety Queensland.",
+   "The Regional Harbour Master's office.",
+   "The marina manager."
+  ],
+  "explanation": "Noise from recreational vessels is an environmental matter, so complaints go to the environment department, not Maritime Safety Queensland. The noise cap itself is 85 dB(A) at 30 m.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 4.14 and 4.15: noise, wildlife and wrecks",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Noise complaint",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Noise complaint"
+   },
+   "vessels": [],
+   "id": "environment-noise-complaints"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "environment-wreck-75-years",
+  "topicId": "environment",
+  "question": "How long ago must a vessel have sunk for its wreck to be a protected historic wreck?",
+  "options": [
+   "More than 75 years ago.",
+   "More than 25 years ago.",
+   "More than 50 years ago.",
+   "More than 100 years ago."
+  ],
+  "explanation": "Any vessel that sank more than 75 years ago is a protected historic wreck. Damaging, disturbing, anchoring on or removing objects from it are offences, as is entering a declared protected zone around it.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 4.14 and 4.15: noise, wildlife and wrecks",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Historic wrecks",
+   "layout": {
+    "kind": "card",
+    "icon": "chart",
+    "label": "Historic wrecks"
+   },
+   "vessels": [],
+   "id": "environment-wreck-75-years"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "environment-wreck-souvenir",
+  "topicId": "environment",
+  "question": "Snorkelling over a wreck that sank about 90 years ago, you find a loose brass fitting. What should you do?",
+  "options": [
+   "Leave it there. The wreck is protected, so removing anything from it is an offence.",
+   "Take it, since it is already loose and taking it does not damage the wreck.",
+   "Take it and hand it in to the Regional Harbour Master.",
+   "Take it, unless the wreck sits inside a declared protected zone."
+  ],
+  "explanation": "A wreck that sank more than 75 years ago is a protected historic wreck, so removing objects from it, or damaging or disturbing it, is an offence wherever it lies. Entering a declared protected zone around a wreck is a separate offence on top of that.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 4.14 and 4.15: noise, wildlife and wrecks",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Loose fitting on an old wreck",
+   "layout": {
+    "kind": "card",
+    "icon": "chart",
+    "label": "Loose fitting on an old wreck"
+   },
+   "vessels": [],
+   "id": "environment-wreck-souvenir"
+  },
+  "correctIndex": 0
+ }
+]
