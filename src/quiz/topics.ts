@@ -185,6 +185,13 @@ const seamanshipTopics: Topic[] = [
     summary: 'Loading and trim, capacity, wash, ropes and knots, and low-speed maneuvering.',
     sourceRefs: ['MSQ guidance', 'BoatSafe workbook'],
   },
+  {
+    id: 'navigation',
+    title: 'Navigation basics',
+    area: 'Seamanship',
+    summary: 'Speed, distance and time in knots and nautical miles, the compass and magnetic variation, GPS limits and night navigation.',
+    sourceRefs: ['BoatSafe workbook s4.6'],
+  },
 ];
 
 const weatherTopics: Topic[] = [

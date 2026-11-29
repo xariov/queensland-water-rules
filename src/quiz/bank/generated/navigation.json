@@ -1,0 +1,436 @@
+[
+ {
+  "id": "navigation-knot-definition",
+  "topicId": "navigation",
+  "question": "Boat speeds are given in knots. What is one knot?",
+  "options": [
+   "One nautical mile per hour.",
+   "One kilometre per hour.",
+   "One nautical mile per minute.",
+   "One land mile per hour."
+  ],
+  "explanation": "A knot is one nautical mile per hour, so a boat making 1 knot covers 1 nautical mile in an hour. A common slip is treating knots as kilometres per hour: a nautical mile is about 1852 m, so 10 knots is about 18.5 km/h.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 1.2 to 1.6 and 4.6: navigating",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "What a knot measures",
+   "layout": {
+    "kind": "card",
+    "icon": "chart",
+    "label": "Knots"
+   },
+   "vessels": [],
+   "id": "navigation-knot-definition"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "navigation-nautical-mile",
+  "topicId": "navigation",
+  "question": "Distances on a marine chart are measured in nautical miles. How long is one nautical mile?",
+  "options": [
+   "One minute of latitude, about 1852 metres.",
+   "One degree of latitude, about 1852 metres.",
+   "One minute of longitude, about 1000 metres.",
+   "One kilometre, wherever you are on the chart."
+  ],
+  "explanation": "A nautical mile is one minute of latitude, about 1852 m, which makes it longer than a kilometre. Because a knot is one nautical mile per hour, chart distances in nautical miles work directly with your boat's speed in knots.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 1.2 to 1.6 and 4.6: navigating",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Measuring distance on a chart",
+   "layout": {
+    "kind": "card",
+    "icon": "chart",
+    "label": "Nautical miles"
+   },
+   "vessels": [],
+   "id": "navigation-nautical-mile"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "navigation-distance-run",
+  "topicId": "navigation",
+  "question": "You hold a steady 12 knots for 30 minutes. How far have you travelled?",
+  "options": [
+   "6 nautical miles.",
+   "6 kilometres.",
+   "12 nautical miles.",
+   "24 nautical miles."
+  ],
+  "explanation": "One knot is one nautical mile per hour, so 12 knots for half an hour covers 6 nautical miles. Treating knots as kilometres per hour gives 6 km, but 6 nautical miles is about 11 km, and forgetting that you ran for only half an hour gives 12 nautical miles.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 1.2 to 1.6 and 4.6: navigating",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Estimating distance run",
+   "layout": {
+    "kind": "card",
+    "icon": "chart",
+    "label": "12 knots for 30 minutes"
+   },
+   "vessels": [],
+   "id": "navigation-distance-run"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "navigation-time-to-run",
+  "topicId": "navigation",
+  "question": "Your destination is 15 nautical miles away and you can hold a steady 10 knots. How long will the run take?",
+  "options": [
+   "1 hour 30 minutes.",
+   "1 hour 50 minutes.",
+   "40 minutes."
+  ],
+  "explanation": "At 10 knots you cover 10 nautical miles each hour, so 15 nautical miles takes one and a half hours, which is 1 hour 30 minutes. Reading 1.5 hours as 1 hour 50 minutes, or dividing 10 by 15 instead of 15 by 10, are the usual slips.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 1.2 to 1.6 and 4.6: navigating",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Planning the run",
+   "layout": {
+    "kind": "card",
+    "icon": "chart",
+    "label": "15 nautical miles at 10 knots"
+   },
+   "vessels": [],
+   "id": "navigation-time-to-run"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "navigation-compass-rose-variation",
+  "topicId": "navigation",
+  "question": "Your boat's magnetic compass points to magnetic north, not true north. Where do you find how far apart the two are for the waters you are in?",
+  "options": [
+   "On the compass rose printed on the chart.",
+   "On the boat's Australian Builders Plate.",
+   "In the marine weather forecast for the area.",
+   "In the tide tables for the nearest port."
+  ],
+  "explanation": "The difference between magnetic north and true north is the magnetic variation, and the chart's compass rose shows it for that area. Variation changes over time and must be applied, so never treat a compass heading as if it pointed to true north.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 1.2 to 1.6 and 4.6: navigating",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Magnetic and true north",
+   "layout": {
+    "kind": "card",
+    "icon": "chart",
+    "label": "Magnetic compass"
+   },
+   "vessels": [],
+   "id": "navigation-compass-rose-variation"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "navigation-queensland-variation",
+  "topicId": "navigation",
+  "question": "Roughly how much magnetic variation applies along the Queensland coast?",
+  "options": [
+   "About 5 degrees east in Torres Strait, rising to about 12 degrees east at Point Danger.",
+   "About 12 degrees east in Torres Strait, falling to about 5 degrees east at Point Danger.",
+   "About 5 degrees west in Torres Strait, rising to about 12 degrees west at Point Danger.",
+   "None: magnetic north and true north line up along the whole Queensland coast."
+  ],
+  "explanation": "Queensland's variation is easterly throughout, from about 5 degrees east in Torres Strait in the far north to about 12 degrees east at Point Danger in the far south. It is never zero here, so it must always be applied, and it changes over time.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 1.2 to 1.6 and 4.6: navigating",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Magnetic variation in Queensland",
+   "layout": {
+    "kind": "card",
+    "icon": "chart",
+    "label": "Queensland coast"
+   },
+   "vessels": [],
+   "id": "navigation-queensland-variation"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "navigation-chart-compass-backup",
+  "topicId": "navigation",
+  "question": "Your boat has a GPS chart plotter. Why should you still carry a chart and compass?",
+  "options": [
+   "GPS can fail or mislead, and in heavy rain you can lose sight of land.",
+   "GPS signals cannot get through heavy rain.",
+   "The law requires a paper chart on every recreational boat.",
+   "A chart plotter cannot show your position at night."
+  ],
+  "explanation": "Rain can cut visibility to under 500 m, and without a compass it is easy to become completely lost. A GPS depends on its battery and can mislead you, so carry a chart and compass as well and check one against the other.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 1.2 to 1.6 and 4.6: navigating",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "GPS chart plotter aboard",
+   "layout": {
+    "kind": "card",
+    "icon": "chart",
+    "label": "GPS chart plotter aboard"
+   },
+   "vessels": [],
+   "id": "navigation-chart-compass-backup"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "navigation-gps-datum",
+  "topicId": "navigation",
+  "question": "Boats have run aground by trusting GPS alone. Which of these can make a GPS position wrong on the chart?",
+  "options": [
+   "The GPS datum may not match the datum of the chart.",
+   "The screen has been dimmed to protect night vision.",
+   "The tide has turned since the GPS was switched on.",
+   "The boat is more than 2 nautical miles from land."
+  ],
+  "explanation": "A mismatch between the GPS datum and the chart's datum can put your plotted position in the wrong place, which is why boats have grounded trusting GPS alone. Battery dependence, zooming in beyond the chart's accuracy and the time a GPS takes to initialise are the other limits to know.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 1.2 to 1.6 and 4.6: navigating",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "GPS limitations",
+   "layout": {
+    "kind": "card",
+    "icon": "chart",
+    "label": "GPS position"
+   },
+   "vessels": [],
+   "id": "navigation-gps-datum"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "navigation-gps-good-practice",
+  "topicId": "navigation",
+  "question": "You are navigating with a GPS chart plotter. Which of these is good practice?",
+  "options": [
+   "Cross-check its position against the chart and compass, and keep a proper lookout.",
+   "Zoom right in, because the closer view is always the most accurate.",
+   "Follow the plotted track to a waypoint, because the plotter steers you around hazards.",
+   "Turn the screen to full brightness at night so it is easy to read."
+  ],
+  "explanation": "Verify GPS positions against the chart and compass, check the track to each waypoint for hazards yourself, and keep a proper lookout. Zooming in beyond the chart's accuracy gives false confidence, and the screen should be dimmed at night to preserve night vision. Keep electronic charts updated.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 1.2 to 1.6 and 4.6: navigating",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Using a chart plotter",
+   "layout": {
+    "kind": "card",
+    "icon": "chart",
+    "label": "Using a chart plotter"
+   },
+   "vessels": [],
+   "id": "navigation-gps-good-practice"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "navigation-night-distance-judgement",
+  "topicId": "navigation",
+  "question": "After dark, how far can you trust your judgement of the distance to an unlit object in the water?",
+  "options": [
+   "Less than by day, because depth perception and distance judgement degrade at night.",
+   "Just as much as by day, once your eyes have adjusted.",
+   "More than by day, because there is no glare off the water.",
+   "Fully, as long as your navigation lights are on."
+  ],
+  "explanation": "At night depth perception and distance judgement degrade, unlit buoys are hard to spot, and city lights ashore can confuse you. Slow down to allow for it.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 1.2 to 1.6 and 4.6: navigating",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Judging distance after dark",
+   "layout": {
+    "kind": "card",
+    "icon": "torch",
+    "label": "Judging distance after dark"
+   },
+   "vessels": [],
+   "id": "navigation-night-distance-judgement"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "navigation-night-spotlight",
+  "topicId": "navigation",
+  "question": "Coming home after dark, you carry a spotlight to pick out hazards in the water. How should you use it?",
+  "options": [
+   "Sparingly, and never into another skipper's eyes.",
+   "On full beam the whole way, so you never miss a hazard.",
+   "Shone at oncoming boats, so their skippers know you are there.",
+   "Instead of your navigation lights, to save the battery."
+  ],
+  "explanation": "Use a spotlight sparingly, and never shine it into another skipper's eyes, which dazzles them just when they most need to see. It never replaces your navigation lights.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 1.2 to 1.6 and 4.6: navigating",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Spotlight after dark",
+   "layout": {
+    "kind": "card",
+    "icon": "torch",
+    "label": "Spotlight after dark"
+   },
+   "vessels": [],
+   "id": "navigation-night-spotlight"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "navigation-night-passengers",
+  "topicId": "navigation",
+  "question": "You are running home after dark with three passengers aboard. What should they be doing while the boat is moving?",
+  "options": [
+   "Sitting down, each wearing a lifejacket.",
+   "Standing at the bow to keep a lookout ahead.",
+   "Sitting on the side decks for a better view.",
+   "Moving about freely, as long as the navigation lights are on."
+  ],
+  "explanation": "Night navigation good practice is to slow down, keep passengers seated and have everyone in a lifejacket. On an open boat under 4.8 m, the law already requires everyone aged 1 or older to wear one at night.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 1.2 to 1.6 and 4.6: navigating",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Passengers aboard after dark",
+   "layout": {
+    "kind": "card",
+    "icon": "torch",
+    "label": "Three passengers after dark"
+   },
+   "vessels": [],
+   "id": "navigation-night-passengers"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "navigation-bowline-fixed-point",
+  "topicId": "boat-handling",
+  "question": "You are securing your boat to a fixed point, such as a pile on a jetty. Which knot should you use?",
+  "options": [
+   "A bowline.",
+   "A reef knot.",
+   "A sheet bend.",
+   "A single half hitch."
+  ],
+  "explanation": "The bowline is the knot for securing a boat to fixed points, and it is the knot you must tie in the RMDL practical assessment, so practise it before course day.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 1.2 to 1.6: lines and knots",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Tying up to a jetty pile",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Tying up to a jetty pile"
+   },
+   "vessels": [],
+   "id": "navigation-bowline-fixed-point"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "navigation-nylon-anchor-line",
+  "topicId": "boat-handling",
+  "question": "You are buying new rope for your anchor line. Which type is best?",
+  "options": [
+   "Nylon, because it is strong, stretchy and resists abrasion.",
+   "Polypropylene, because it floats and is easy to see.",
+   "Silver rope, because it is stronger than nylon.",
+   "Any type, as long as it is long enough for the depth."
+  ],
+  "explanation": "Nylon is the best rope for anchoring: it is strong, stretchy and abrasion resistant. Silver rope is cheaper but weaker, and polypropylene floats, so it must not be used for anchor lines.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 1.2 to 1.6: lines and knots",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Choosing an anchor line",
+   "layout": {
+    "kind": "card",
+    "icon": "anchor",
+    "label": "Choosing an anchor line"
+   },
+   "vessels": [],
+   "id": "navigation-nylon-anchor-line"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "navigation-polypropylene-anchor-line",
+  "topicId": "boat-handling",
+  "question": "A friend offers you a coil of polypropylene rope to use as your anchor line. Should you use it?",
+  "options": [
+   "No. Polypropylene floats, so it must not be used for an anchor line.",
+   "Yes. Rope that floats is easier to see and to retrieve.",
+   "Yes, as long as you let out at least 5 times the water depth.",
+   "Only in smooth waters, where the anchor is under less strain."
+  ],
+  "explanation": "Polypropylene floats, and floating rope must not be used for anchor lines: it hinders the anchor setting and can be cut by propellers. Use nylon, which is strong, stretchy and abrasion resistant.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 1.2 to 1.6: lines and knots",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "An offered anchor line",
+   "layout": {
+    "kind": "card",
+    "icon": "anchor",
+    "label": "Coil of rope for the anchor"
+   },
+   "vessels": [],
+   "id": "navigation-polypropylene-anchor-line"
+  },
+  "correctIndex": 0
+ }
+]
