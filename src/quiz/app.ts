@@ -37,12 +37,9 @@ const topicsById = new Map(topics.map((topic) => [topic.id, topic]));
 const bankErrors = validateBank(questions, topics);
 if (bankErrors.length > 0) console.error('Question bank validation failed', bankErrors);
 
-const baseQuestions = questions;
-const baseIds = allIds;
-
 /** The questions a filter selects, before mastered ones are removed. */
 const selectionFor = (filter: QuestionFilter | null): Question[] =>
-  isFilterEmpty(filter) ? baseQuestions : filterQuestions(baseQuestions, filter!, topics, progress);
+  isFilterEmpty(filter) ? questions : filterQuestions(questions, filter!, topics, progress);
 
 /**
  * The practice pool: the selection minus mastered questions, which never
@@ -69,7 +66,7 @@ for (const question of questions) {
 }
 
 let progress = loadProgress(localStorage);
-const storedSession = loadSession(localStorage, baseIds);
+const storedSession = loadSession(localStorage, allIds);
 let currentFilter: QuestionFilter | null = storedSession?.filter ?? null;
 if (isFilterEmpty(currentFilter)) currentFilter = null;
 let poolIds = poolFor(currentFilter);
@@ -306,7 +303,7 @@ refreshTagChips();
 elements.search.value = draft.search;
 
 function refreshMistakesButton(): void {
-  const count = baseIds.filter((id) => isMistake(progress, id)).length;
+  const count = allIds.filter((id) => isMistake(progress, id)).length;
   elements.practiceMistakes.textContent = `Practice my mistakes (${count})`;
   elements.practiceMistakes.disabled = count === 0;
 }
@@ -414,7 +411,7 @@ elements.awardsToggle.addEventListener('click', () => {
 
 function renderBrowseResults(): void {
   draft.search = elements.search.value;
-  const matches = filterQuestions(baseQuestions, draft, topics);
+  const matches = filterQuestions(questions, draft, topics);
   elements.browseCount.textContent = `${matches.length} matching question${matches.length === 1 ? '' : 's'}`;
   elements.practiceSelection.disabled = matches.length === 0;
   elements.results.innerHTML = '';

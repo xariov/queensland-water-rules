@@ -1,5 +1,5 @@
 /**
- * Question selection, per the PRD session model: questions are dealt from a
+ * Question selection for practice mode: questions are dealt from a
  * shuffle of the whole bank without repeats until the pool is exhausted;
  * wrongly answered questions are requeued sooner (within the same pass).
  * When a pass is exhausted, a fresh shuffled pass begins.

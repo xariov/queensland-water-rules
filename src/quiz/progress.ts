@@ -1,7 +1,7 @@
 /**
  * Per-device progress, kept in browser local storage (no accounts, no
- * backend). The format is versioned so it can become the synced profile
- * format if accounts arrive later, per the PRD.
+ * backend). The format is versioned so a later change to it can still
+ * recognise and load older saves.
  */
 
 import type { QuestionFilter } from './filter.ts';
