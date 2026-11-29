@@ -64,6 +64,7 @@ const TOPIC_TAGS: Record<string, Tag[]> = {
   'shapes-sounds': ['sound signals'],
   anchoring: ['anchoring'],
   'boat-handling': ['general knowledge'],
+  navigation: ['general knowledge'],
   weather: ['weather'],
   'tides-bars': ['tides', 'bar crossings'],
   planning: ['fuel', 'general knowledge'],

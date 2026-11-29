@@ -30,7 +30,7 @@ to a licence.
 The full set of committed questions.
 
 **Topic**:
-The smallest content unit a question belongs to (31 exist).
+The smallest content unit a question belongs to (32 exist).
 
 **Area**:
 A named grouping of topics (12 exist): 11 mirror the CAT subject areas,

@@ -36,7 +36,7 @@ workbook wherever they differ (docs/rule-corrections.md).
 
 - Question bank covering all CAT theory domains: licensing, registration,
   safe operation, safety equipment, water limits, give way, buoyage,
-  lights and sounds, anchoring, weather and tides, planning and
+  lights and sounds, anchoring, navigation, weather and tides, planning and
   emergencies, PWC and towing.
 - A Local waters area of region-specific questions (water limit
   boundaries, local zone rules) for Moreton Bay and Brisbane, the Gold

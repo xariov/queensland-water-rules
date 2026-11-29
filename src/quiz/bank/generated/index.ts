@@ -8,6 +8,7 @@ import environment from './environment.json' with { type: 'json' };
 import gw from './gw.json' with { type: 'json' };
 import lights from './lights.json' with { type: 'json' };
 import marks from './marks.json' with { type: 'json' };
+import navigation from './navigation.json' with { type: 'json' };
 import ops from './ops.json' with { type: 'json' };
 import prep from './prep.json' with { type: 'json' };
 import pwcExtra from './pwc-extra.json' with { type: 'json' };
@@ -20,6 +21,7 @@ export const generatedQuestions: Question[] = [
   ...(gw as Question[]),
   ...(lights as Question[]),
   ...(marks as Question[]),
+  ...(navigation as Question[]),
   ...(ops as Question[]),
   ...(prep as Question[]),
   ...(pwcExtra as Question[]),

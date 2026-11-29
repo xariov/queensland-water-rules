@@ -33,6 +33,19 @@ describe('question bank', () => {
     expect(environment.filter(isLocalWatersQuestion).map((question) => question.id)).toEqual([]);
   });
 
+  it('covers navigation basics and the bowline', () => {
+    // Knowledge base section 17 "Navigation basics" and "Lines and knots":
+    // navigation is one of the five RMDL course units, and the bowline is
+    // the knot the RMDL practical assessment requires.
+    expect(topics.find((topic) => topic.id === 'navigation')?.area).toBe('Seamanship');
+    const navigation = allQuestions.filter((question) => question.topicId === 'navigation');
+    expect(navigation.length).toBeGreaterThanOrEqual(5);
+    const bowline = allQuestions.filter(
+      (question) => question.topicId === 'boat-handling' && /\bbowline\b/i.test(question.options[question.correctIndex]),
+    );
+    expect(bowline.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('tags every question from the vocabulary', () => {
     const vocabulary = new Set<string>(TAG_VOCABULARY);
     for (const question of allQuestions) {
