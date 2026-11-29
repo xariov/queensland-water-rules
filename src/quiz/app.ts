@@ -23,6 +23,7 @@ import {
 } from './progress.ts';
 import { earnedAwards, newAwards, type Award } from './awards.ts';
 import { repositoryUrl } from './config.ts';
+import { sharedQuestionId, shareUrl } from './shareLink.ts';
 import { PRACTICAL_DAY } from './practicalDay.ts';
 import {
   composeForm, formSize, MOCK_TEST_FORMS, type MockTestForm, reviewEntry, unavailableReason,
@@ -75,13 +76,21 @@ let poolIds = poolFor(currentFilter);
 let queueState: QueueState = storedSession ?? newPass(poolIds, Math.random, 1, passPriority());
 
 // A shared link (#q=<id>) opens straight to that question, ahead of the rest,
-// even if it is filtered out or already mastered.
-const sharedId = parseSharedQuestionId();
-if (sharedId !== null && questionsById.has(sharedId)) {
-  currentFilter = null;
-  poolIds = poolFor(null);
-  const rest = shuffled(poolIds.filter((id) => id !== sharedId), Math.random);
-  queueState = { queue: [sharedId, ...rest], pass: 1 };
+// even if it is filtered out or already mastered. It replaces the stored
+// session with a fresh whole-bank one, saved straight away. The hash is then
+// removed from the address bar (keeping the path and query string), so the
+// link applies once and a reload continues the session it started. An
+// unknown id is ignored, but its hash is removed too.
+const sharedId = sharedQuestionId(window.location.hash);
+if (sharedId !== null) {
+  history.replaceState(history.state, '', `${window.location.pathname}${window.location.search}`);
+  if (questionsById.has(sharedId)) {
+    currentFilter = null;
+    poolIds = poolFor(null);
+    const rest = shuffled(poolIds.filter((id) => id !== sharedId), Math.random);
+    queueState = { queue: [sharedId, ...rest], pass: 1 };
+    persistSession(queueState);
+  }
 }
 
 /** Set when the current question has been answered; cleared on advance. */
@@ -229,17 +238,6 @@ function flagUrl(question: Question): string | null {
     '',
   ].join('\n');
   return `${repositoryUrl}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
-}
-
-/** The shared question id encoded in the URL hash (#q=<id>), if any. */
-function parseSharedQuestionId(): string | null {
-  const match = /^#q=(.+)$/.exec(window.location.hash);
-  return match ? decodeURIComponent(match[1]) : null;
-}
-
-/** A shareable link that opens the app at a specific question. */
-function shareUrl(questionId: string): string {
-  return `${window.location.origin}${window.location.pathname}#q=${encodeURIComponent(questionId)}`;
 }
 
 /** A brief, self-dismissing toast (reused for award and share confirmations). */
@@ -828,7 +826,7 @@ elements.reset.addEventListener('click', () => {
 
 elements.share.addEventListener('click', () => {
   if (currentQuestion === null) return;
-  const url = shareUrl(currentQuestion.id);
+  const url = shareUrl(window.location.origin, window.location.pathname, currentQuestion.id);
   if (typeof navigator.share === 'function') {
     void navigator.share({ title: 'Queensland Water Rules', url }).catch(() => { /* cancelled */ });
     return;

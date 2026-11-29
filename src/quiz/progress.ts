@@ -133,10 +133,12 @@ export function loadSession(storage: StringStorage, validIds: readonly string[])
     }
     const valid = new Set(validIds);
     if (state.queue.length === 0 || !state.queue.every((id) => valid.has(id))) return null;
-    const filter = state.filter && Array.isArray(state.filter.tags)
-      && typeof state.filter.search === 'string'
-      ? { tags: state.filter.tags.filter((tag) => typeof tag === 'string'), search: state.filter.search }
-      : null;
+    let filter: QuestionFilter | null = null;
+    if (state.filter && Array.isArray(state.filter.tags) && typeof state.filter.search === 'string') {
+      filter = { tags: state.filter.tags.filter((tag) => typeof tag === 'string'), search: state.filter.search };
+      // "Practice my mistakes" must survive a reload; anything but true is dropped.
+      if (state.filter.mistakesOnly === true) filter.mistakesOnly = true;
+    }
     return { queue: state.queue, pass: state.pass, filter };
   } catch {
     return null;

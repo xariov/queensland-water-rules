@@ -128,6 +128,33 @@ describe('session persistence', () => {
     });
   });
 
+  it('round-trips a mistakes-only selection', () => {
+    const storage = memoryStorage();
+    saveSession(storage, {
+      queue: ['q2', 'q1'], pass: 2,
+      filter: { tags: [], search: '', mistakesOnly: true },
+    });
+    expect(loadSession(storage, ['q1', 'q2'])).toEqual({
+      queue: ['q2', 'q1'], pass: 2,
+      filter: { tags: [], search: '', mistakesOnly: true },
+    });
+  });
+
+  it('drops a stored mistakesOnly that is not exactly true', () => {
+    for (const mistakesOnly of ['true', 1, null, false, {}]) {
+      const storage = memoryStorage({
+        [SESSION_KEY]: JSON.stringify({
+          queue: ['q1'], pass: 1,
+          filter: { tags: ['lights'], search: '', mistakesOnly },
+        }),
+      });
+      expect(loadSession(storage, ['q1'])).toEqual({
+        queue: ['q1'], pass: 1,
+        filter: { tags: ['lights'], search: '' },
+      });
+    }
+  });
+
   it('discards a stored session referencing questions no longer in the bank', () => {
     const storage = memoryStorage({
       [SESSION_KEY]: JSON.stringify({ queue: ['q1', 'removed'], pass: 1 }),
