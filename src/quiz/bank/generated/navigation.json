@@ -135,7 +135,7 @@
    "title": "Magnetic and true north",
    "layout": {
     "kind": "card",
-    "icon": "chart",
+    "icon": "checklist",
     "label": "Magnetic compass"
    },
    "vessels": [],
@@ -414,7 +414,7 @@
    "Yes, as long as you let out at least 5 times the water depth.",
    "Only in smooth waters, where the anchor is under less strain."
   ],
-  "explanation": "Polypropylene floats, and floating rope must not be used for anchor lines: it hinders the anchor setting and can be cut by propellers. Use nylon, which is strong, stretchy and abrasion resistant.",
+  "explanation": "Polypropylene floats, and rope that floats must not be used for anchor lines. Choose nylon instead: it is strong, stretchy and abrasion resistant, the best rope for anchoring.",
   "citations": [
    {
     "reference": "BoatSafe workbook sections 1.2 to 1.6: lines and knots",
