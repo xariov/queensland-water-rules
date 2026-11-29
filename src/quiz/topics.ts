@@ -55,6 +55,13 @@ const safeOperationTopics: Topic[] = [
     summary: 'What counts as a marine incident, duties after a collision, and reporting deadlines.',
     sourceRefs: ['TOMS Act s89', 'TOMSR s58'],
   },
+  {
+    id: 'environment',
+    title: 'Pollution, wildlife and wrecks',
+    area: 'Safe operation',
+    summary: 'No garbage, oil or sewage overboard, reporting pollution, whale and turtle rules, engine noise and historic wrecks.',
+    sourceRefs: ['Transport Operations (Marine Pollution) Act 1995', 'BoatSafe workbook s4.14', 'BoatSafe workbook s4.15'],
+  },
 ];
 
 const equipmentTopics: Topic[] = [

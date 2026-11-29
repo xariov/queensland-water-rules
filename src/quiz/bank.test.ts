@@ -4,6 +4,7 @@ import { topics } from './topics.ts';
 import { validateBank } from './validateQuestion.ts';
 import { renderScene } from '../render/renderScene.ts';
 import { TAG_VOCABULARY } from './tags.ts';
+import { isLocalWatersQuestion } from './mockTest.ts';
 
 describe('question bank', () => {
   it('is structurally valid', () => {
@@ -21,6 +22,15 @@ describe('question bank', () => {
       const count = allQuestions.filter((question) => question.topicId === topic.id).length;
       expect(count, `topic ${topic.id}`).toBeGreaterThanOrEqual(2);
     }
+  });
+
+  it('covers pollution, wildlife and wrecks with statewide questions mock test forms can deal', () => {
+    // Knowledge base section 3 "Pollution" and "Noise, wildlife and wrecks"
+    // is statewide CAT content, so it must never sit in Local waters.
+    expect(topics.find((topic) => topic.id === 'environment')?.area).toBe('Safe operation');
+    const environment = allQuestions.filter((question) => question.topicId === 'environment');
+    expect(environment.length).toBeGreaterThanOrEqual(8);
+    expect(environment.filter(isLocalWatersQuestion).map((question) => question.id)).toEqual([]);
   });
 
   it('tags every question from the vocabulary', () => {

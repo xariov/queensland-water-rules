@@ -48,6 +48,7 @@ const TOPIC_TAGS: Record<string, Tag[]> = {
   'speed-distance': ['speed limits', 'distance rules'],
   alcohol: ['alcohol'],
   incidents: ['general knowledge'],
+  environment: ['general knowledge'],
   'lifejacket-types': ['lifejackets', 'safety equipment'],
   'lifejacket-wearing': ['lifejackets'],
   'signalling-equipment': ['safety equipment'],
