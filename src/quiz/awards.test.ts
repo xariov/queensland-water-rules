@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { earnedAwards } from './awards.ts';
 import { allQuestions } from './bank/index.ts';
 import { emptyProgress, type ProgressV1, recordAnswer } from './progress.ts';
-import { topics } from './topics.ts';
+import { LOCAL_WATERS_AREA, topics } from './topics.ts';
 
 const answerAll = (progress: ProgressV1, ids: readonly string[], correct: boolean): ProgressV1 =>
   ids.reduce((current, id) => recordAnswer(current, id, correct), progress);
@@ -31,5 +31,12 @@ describe('earnedAwards', () => {
     expect(awardIds(progress)).toContain(gold);
     progress = answerAll(progress, [ids[0]], false);
     expect(awardIds(progress)).not.toContain(gold);
+  });
+
+  it('awards Local waters coverage like any other area', () => {
+    const localTopicIds = new Set(topics.filter((topic) => topic.area === LOCAL_WATERS_AREA).map((topic) => topic.id));
+    const ids = allQuestions.filter((question) => localTopicIds.has(question.topicId)).map((question) => question.id);
+    const progress = answerAll(answerAll(emptyProgress(), ids, true), ids, true);
+    expect(awardIds(progress)).toContain(`area:${LOCAL_WATERS_AREA}:gold`);
   });
 });

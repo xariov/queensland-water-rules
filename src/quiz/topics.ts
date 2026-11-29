@@ -1,12 +1,20 @@
 /**
  * The topic taxonomy: what the Queensland recreational marine licence
- * knowledge test covers, grouped into subject areas. Source references
- * point at the Transport Operations (Marine Safety) Regulation 2016
- * (TOMSR), the International Regulations for Preventing Collisions at
- * Sea (COLREGS), and MSQ guidance.
+ * knowledge test covers, grouped into subject areas, plus the Local waters
+ * area of region-specific content the test does not cover. Source
+ * references point at the Transport Operations (Marine Safety) Regulation
+ * 2016 (TOMSR), the International Regulations for Preventing Collisions
+ * at Sea (COLREGS), and MSQ guidance.
  */
 
 import type { Topic } from './model.ts';
+
+/**
+ * The area holding region-specific content for the owner's home waters
+ * (see Local waters in CONTEXT.md). No mock test form draws from it,
+ * because the CAT tests statewide rules only.
+ */
+export const LOCAL_WATERS_AREA = 'Local waters';
 
 const licensingTopics: Topic[] = [
   {
@@ -230,6 +238,30 @@ const pwcTopics: Topic[] = [
   },
 ];
 
+const localWatersTopics: Topic[] = [
+  {
+    id: 'local-moreton-bay-brisbane',
+    title: 'Moreton Bay and Brisbane',
+    area: LOCAL_WATERS_AREA,
+    summary: 'Moreton Bay water limit boundaries, the EPIRB line beyond the bay, and the Lake Wivenhoe marine zone.',
+    sourceRefs: ['TOMSR Sch 7', 'TOMSR s9', 'MSQ water limits maps', 'Lake Wivenhoe marine zone'],
+  },
+  {
+    id: 'local-gold-coast',
+    title: 'Gold Coast',
+    area: LOCAL_WATERS_AREA,
+    summary: 'The Tallebudgera Creek PWC ban and the waterways management plans that show where freestyling is banned.',
+    sourceRefs: ['MSQ personal watercraft guidance', 'Gold Coast waterways management plans'],
+  },
+  {
+    id: 'local-sunshine-coast',
+    title: 'Sunshine Coast',
+    area: LOCAL_WATERS_AREA,
+    summary: 'The Noosa River Marine Zone restrictions and the waterways management plans that show where freestyling is banned.',
+    sourceRefs: ['Noosa River Marine Zone', 'Sunshine Coast waterways management plans'],
+  },
+];
+
 export const topics: Topic[] = [
   ...licensingTopics,
   ...safeOperationTopics,
@@ -242,4 +274,5 @@ export const topics: Topic[] = [
   ...weatherTopics,
   ...planningTopics,
   ...pwcTopics,
+  ...localWatersTopics,
 ];

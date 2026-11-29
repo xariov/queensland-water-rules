@@ -30,10 +30,11 @@ to a licence.
 The full set of committed questions.
 
 **Topic**:
-The smallest content unit a question belongs to (27 exist).
+The smallest content unit a question belongs to (30 exist).
 
 **Area**:
-A named grouping of topics mirroring the CAT subject areas (11 exist).
+A named grouping of topics (12 exist): 11 mirror the CAT subject areas,
+plus **Local waters**.
 
 **Practice**:
 The everyday mode: questions dealt from a shuffled pass of the whole
@@ -72,7 +73,8 @@ rule, or MSQ guidance page.
 **Local waters**:
 The Area holding region-specific content (water limit boundaries, local
 zone rules) for the owner's home waters; real-world safety content the
-CAT does not test.
+CAT does not test. It has one Topic and one tag per region: Moreton Bay
+and Brisbane, the Gold Coast, and the Sunshine Coast.
 
 ## Relationships
 

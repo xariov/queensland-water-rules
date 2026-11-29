@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { filterQuestions, isFilterEmpty } from './filter.ts';
 import { allQuestions } from './bank/index.ts';
-import { topics } from './topics.ts';
+import { LOCAL_WATERS_AREA, topics } from './topics.ts';
 
 describe('filterQuestions', () => {
   it('finds questions by free-text search across their content', () => {
@@ -38,6 +38,22 @@ describe('filterQuestions', () => {
   it('returns everything for an empty filter', () => {
     const matches = filterQuestions(allQuestions, { tags: [], search: '  ' }, topics);
     expect(matches.length).toBe(allQuestions.length);
+  });
+
+  it('browses Local waters by region tag and by area name, like any other area', () => {
+    const localTopics = topics.filter((topic) => topic.area === LOCAL_WATERS_AREA);
+    const regionTags = { 'local-moreton-bay-brisbane': 'moreton bay and brisbane', 'local-gold-coast': 'gold coast', 'local-sunshine-coast': 'sunshine coast' };
+    expect(localTopics.map((topic) => topic.id)).toEqual(Object.keys(regionTags));
+    for (const [topicId, tag] of Object.entries(regionTags)) {
+      const inTopic = allQuestions.filter((question) => question.topicId === topicId).map((question) => question.id);
+      const byTag = filterQuestions(allQuestions, { tags: [tag], search: '' }, topics).map((question) => question.id);
+      expect(byTag, tag).toEqual(inTopic);
+    }
+    const localIds = allQuestions
+      .filter((question) => localTopics.some((topic) => topic.id === question.topicId))
+      .map((question) => question.id);
+    const byArea = filterQuestions(allQuestions, { tags: [], search: 'local waters' }, topics).map((question) => question.id);
+    expect(byArea).toEqual(expect.arrayContaining(localIds));
   });
 });
 
