@@ -51,6 +51,12 @@ npm run build    # type check + static bundle in dist/
 
 `demo.html` renders the scene gallery for eyeballing the renderer.
 
+App icons: `public/icon.svg` is the source artwork. The PNG icons phones
+need to install the app (`icon-192.png` and `icon-512.png` in the
+manifest, and the full bleed `apple-touch-icon.png` for iOS) are
+rendered from it and committed; after changing the SVG, re-render them
+with `node scripts/render-icons.ts`.
+
 Offline support: at build time a small Vite plugin
 (`src/offline/precache.ts`) writes the app shell's file list into
 `dist/sw.js`, whose service worker caches all of it on the first visit
