@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { allQuestions } from './bank/index.ts';
+import type { Question } from './model.ts';
 import { topics } from './topics.ts';
 import { validateBank } from './validateQuestion.ts';
 import { renderScene } from '../render/renderScene.ts';
@@ -44,6 +45,36 @@ describe('question bank', () => {
       (question) => question.topicId === 'boat-handling' && /\bbowline\b/i.test(question.options[question.correctIndex]),
     );
     expect(bowline.length).toBeGreaterThanOrEqual(1);
+  });
+
+  it('covers leads, channel lights, code flags and the Brisbane River rowing light', () => {
+    // Knowledge base section 7 "Leads, sector lights and signs" and section 8
+    // "International code of signals" and "Non-powered and anchored boats":
+    // statewide workbook content the CAT may test, so none of it may sit in
+    // Local waters.
+    const asks = (question: Question, pattern: RegExp): boolean =>
+      pattern.test(question.question) || pattern.test(question.options[question.correctIndex]);
+    const leads = allQuestions.filter(
+      (question) => question.topicId === 'cardinal-marks' && asks(question, /\bleads\b/i),
+    );
+    expect(leads.length).toBeGreaterThanOrEqual(2);
+    const bridges = allQuestions.filter(
+      (question) => /\bbridges?\b/i.test(question.question) && /\bblue lights?\b/i.test(question.options[question.correctIndex]),
+    );
+    expect(bridges.length).toBeGreaterThanOrEqual(1);
+    const flags = { O: /\bflag O\b|\bOscar\b/, V: /\bflag V\b|\bVictor\b/, NC: /\bflags NC\b|\bNovember Charlie\b/ };
+    const flagged: Question[] = [];
+    for (const [flag, pattern] of Object.entries(flags)) {
+      const matches = allQuestions.filter((question) => asks(question, pattern));
+      expect(matches.length, `code flag ${flag}`).toBeGreaterThanOrEqual(1);
+      flagged.push(...matches);
+    }
+    const rowing = allQuestions.filter(
+      (question) => question.topicId === 'nav-lights' && /\browing\b/i.test(question.question) && /\bBrisbane River\b/.test(question.question),
+    );
+    expect(rowing.length).toBeGreaterThanOrEqual(1);
+    const matched = [...leads, ...bridges, ...flagged, ...rowing];
+    expect(matched.filter(isLocalWatersQuestion).map((question) => question.id)).toEqual([]);
   });
 
   it('tags every question from the vocabulary', () => {

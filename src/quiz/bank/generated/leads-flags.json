@@ -1,0 +1,320 @@
+[
+ {
+  "id": "leads-flags-leads-centre",
+  "topicId": "cardinal-marks",
+  "question": "At a port entrance you see a pair of leads, two beacons standing one behind the other. What does it mean when you line them up?",
+  "options": [
+   "You are in the centre of the navigable channel.",
+   "You are on the edge of the navigable channel.",
+   "You are heading straight for an isolated danger and must turn away.",
+   "You have reached the safe water at the seaward end of the fairway."
+  ],
+  "explanation": "Leads are pairs of beacons that put you in the centre of a navigable channel when they are lined up, so they are often used to guide boats into ports and across difficult stretches. A common mistake is thinking they mark the channel edge, as lateral marks do.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 4.2: leads and lights",
+    "url": "https://www.msq.qld.gov.au/safety"
+   },
+   {
+    "reference": "Maritime Safety Queensland: beacons, buoys and marks",
+    "url": "https://www.msq.qld.gov.au/waterways/beacons-buoys-and-marks"
+   }
+  ],
+  "scene": {
+   "title": "Lining up a pair of leads",
+   "layout": {
+    "kind": "card",
+    "icon": "chart",
+    "label": "Leads at a port entrance"
+   },
+   "vessels": [],
+   "id": "leads-flags-leads-centre"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "leads-flags-leads-shapes",
+  "topicId": "cardinal-marks",
+  "question": "Traditional leads carry a daymark shape on each of their two beacons. Which shapes are they?",
+  "options": [
+   "The front beacon is a triangle apex up and the rear beacon is an inverted triangle.",
+   "The front beacon is an inverted triangle and the rear beacon is a triangle apex up.",
+   "Both beacons carry two black cones pointing up.",
+   "Both beacons carry two black spheres, one above the other."
+  ],
+  "explanation": "Traditionally the front beacon of a pair of leads is a triangle with its apex up and the rear beacon is an inverted triangle. Two black cones pointing up are a north cardinal topmark, and two black spheres mark an isolated danger.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 4.2: leads and lights",
+    "url": "https://www.msq.qld.gov.au/safety"
+   },
+   {
+    "reference": "Maritime Safety Queensland: beacons, buoys and marks",
+    "url": "https://www.msq.qld.gov.au/waterways/beacons-buoys-and-marks"
+   }
+  ],
+  "scene": {
+   "title": "Daymarks on traditional leads",
+   "layout": {
+    "kind": "card",
+    "icon": "chart",
+    "label": "Traditional leads"
+   },
+   "vessels": [],
+   "id": "leads-flags-leads-shapes"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "leads-flags-modern-lead-lights",
+  "topicId": "cardinal-marks",
+  "question": "Many modern leads show fixed white lights by day instead of daymark shapes. Which colour lights are increasingly used on leads at night where background lighting is heavy?",
+  "options": [
+   "Blue lights.",
+   "Yellow lights.",
+   "Red lights.",
+   "Green lights."
+  ],
+  "explanation": "Blue lights are used more and more on leads at night where background lighting is heavy, and fixed blue lights also mark the centre of the channel under bridges. Red and green are the colours of lateral mark lights, and yellow belongs to special marks.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 4.2: leads and lights",
+    "url": "https://www.msq.qld.gov.au/safety"
+   },
+   {
+    "reference": "Maritime Safety Queensland: beacons, buoys and marks",
+    "url": "https://www.msq.qld.gov.au/waterways/beacons-buoys-and-marks"
+   }
+  ],
+  "scene": {
+   "title": "Lights on modern leads",
+   "layout": {
+    "kind": "card",
+    "icon": "chart",
+    "label": "Modern leads"
+   },
+   "vessels": [],
+   "id": "leads-flags-modern-lead-lights"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "leads-flags-open-to-starboard",
+  "topicId": "cardinal-marks",
+  "question": "At night you are following a pair of leads up a large channel. How should you steer?",
+  "options": [
+   "Open the leads slightly to starboard, so you keep to the starboard side of the channel.",
+   "Keep the leads exactly in line, because the line is the safest water.",
+   "Open the leads slightly to port, leaving the starboard side for vessels overtaking you.",
+   "Open the leads to whichever side has less traffic at the time."
+  ],
+  "explanation": "Leads mark the centre of the channel, but the rules require you to keep to the starboard side of a channel. So in larger channels, especially at night, open the leads slightly to starboard rather than steering right down the centre line.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 4.2: leads and lights",
+    "url": "https://www.msq.qld.gov.au/safety"
+   },
+   {
+    "reference": "COLREGS, rule 9 (narrow channels)",
+    "url": "https://www.amsa.gov.au/safety-navigation/navigating-coastal-waters/international-regulations-preventing-collisions-sea"
+   }
+  ],
+  "scene": {
+   "title": "Following leads up a large channel",
+   "layout": {
+    "kind": "card",
+    "icon": "chart",
+    "label": "Leads in a large channel at night"
+   },
+   "vessels": [],
+   "id": "leads-flags-open-to-starboard"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "leads-flags-bridge-blue-lights",
+  "topicId": "cardinal-marks",
+  "question": "You are approaching a bridge at night. What marks the centre of the navigable channel under the bridge?",
+  "options": [
+   "Fixed blue lights.",
+   "A fixed red light.",
+   "A flashing yellow light.",
+   "A white light flashing in groups of two."
+  ],
+  "explanation": "Fixed blue lights mark the centre of the navigable channel under bridges, just as blue lights are used on leads where background lighting is heavy. A flashing yellow light belongs to a special mark, and a white light in groups of two flashes marks an isolated danger.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 4.2: leads and lights",
+    "url": "https://www.msq.qld.gov.au/safety"
+   },
+   {
+    "reference": "Maritime Safety Queensland: beacons, buoys and marks",
+    "url": "https://www.msq.qld.gov.au/waterways/beacons-buoys-and-marks"
+   }
+  ],
+  "scene": {
+   "title": "Passing under a bridge at night",
+   "layout": {
+    "kind": "card",
+    "icon": "chart",
+    "label": "Bridge ahead at night"
+   },
+   "vessels": [],
+   "id": "leads-flags-bridge-blue-lights"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "leads-flags-sector-light",
+  "topicId": "cardinal-marks",
+  "question": "Your chart shows a sector light near a harbour entrance. What does a sector light do?",
+  "options": [
+   "It shows different coloured arcs that warn of hazards and mark the clear channel.",
+   "It shows one white light all round the horizon to mark a safe anchorage.",
+   "It flashes yellow to mark a spoil ground or cable area.",
+   "It shows a blue light under a bridge to mark the channel centre."
+  ],
+  "explanation": "A sector light shows a different colour through each arc, so the colour you see tells you whether you are in the clear channel or heading toward a hazard. Directional lights work like leads, showing through a narrow arc of less than about 6 degrees.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 4.2: leads and lights",
+    "url": "https://www.msq.qld.gov.au/safety"
+   },
+   {
+    "reference": "Maritime Safety Queensland: beacons, buoys and marks",
+    "url": "https://www.msq.qld.gov.au/waterways/beacons-buoys-and-marks"
+   }
+  ],
+  "scene": {
+   "title": "A sector light on the chart",
+   "layout": {
+    "kind": "card",
+    "icon": "chart",
+    "label": "Sector light"
+   },
+   "vessels": [],
+   "id": "leads-flags-sector-light"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "leads-flags-code-flag-o",
+  "topicId": "shapes-sounds",
+  "question": "A boat nearby is flying code flag O (Oscar). What is it telling you?",
+  "options": [
+   "Man overboard: someone has fallen from the boat.",
+   "It has a diver down, so keep well clear at slow speed.",
+   "It requires assistance.",
+   "It requires medical assistance."
+  ],
+  "explanation": "Code flag O (Oscar) means man overboard, so keep a sharp lookout for a person in the water and be ready to help. Do not confuse it with flag A (Alpha), which means a diver is down, or flag V (Victor), which asks for assistance.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 4.1: international code of signals",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "A boat flying code flag O",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Code flag O"
+   },
+   "vessels": [],
+   "id": "leads-flags-code-flag-o"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "leads-flags-code-flag-v",
+  "topicId": "shapes-sounds",
+  "question": "Your engine has failed and you need a tow, but nobody aboard is in immediate danger. Which code flag tells other boats that you require assistance?",
+  "options": [
+   "Code flag V (Victor).",
+   "Code flags NC (November Charlie) together.",
+   "Code flag O (Oscar).",
+   "Code flag A (Alpha)."
+  ],
+  "explanation": "Code flag V (Victor) means I require assistance. Code flags NC together are the international distress signal, and using any distress signal when you are not in genuine distress is illegal.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 4.1: international code of signals",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Signalling for assistance",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Engine failure, no immediate danger"
+   },
+   "vessels": [],
+   "id": "leads-flags-code-flag-v"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "leads-flags-code-flags-nc",
+  "topicId": "distress",
+  "question": "A boat ahead is flying code flags NC (November Charlie) together. What does this mean?",
+  "options": [
+   "The boat is in distress and needs immediate help.",
+   "The boat requires medical advice, but is not in danger.",
+   "The boat has a diver down, so keep well clear at slow speed.",
+   "The boat is restricted in its ability to manoeuvre, so keep clear."
+  ],
+  "explanation": "Code flags NC flown together are the international distress signal. They are one of the recognised distress signals, along with a mayday call, red flares, orange smoke, a V sheet and an EPIRB, so treat them as a genuine call for help.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 4.1 and 6.1: code flags and distress signals",
+    "url": "https://www.msq.qld.gov.au/safety"
+   },
+   {
+    "reference": "COLREGS, rule Annex IV (distress signals)",
+    "url": "https://www.amsa.gov.au/safety-navigation/navigating-coastal-waters/international-regulations-preventing-collisions-sea"
+   }
+  ],
+  "scene": {
+   "title": "A boat flying code flags NC",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Code flags NC"
+   },
+   "vessels": [],
+   "id": "leads-flags-code-flags-nc"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "leads-flags-brisbane-river-rowing",
+  "topicId": "nav-lights",
+  "question": "A rowing crew is training on the Brisbane River before sunrise. What light must their boat carry?",
+  "options": [
+   "An all-round white flashing light.",
+   "A torch or lantern showing a white light, ready to display.",
+   "Red and green sidelights and a white stern light.",
+   "No light, because rowing boats are exempt from the light rules."
+  ],
+  "explanation": "Rowing craft training or racing on the Brisbane River between sunset and sunrise must carry an all-round white flashing light. The torch or lantern kept ready to display is the general rule for other rowed boats, so it is the trap here.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 4.5: navigation lights",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Rowing on the Brisbane River before dawn",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Rowing training on the Brisbane River"
+   },
+   "vessels": [],
+   "id": "leads-flags-brisbane-river-rowing"
+  },
+  "correctIndex": 0
+ }
+]
