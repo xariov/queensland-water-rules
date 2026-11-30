@@ -6,6 +6,7 @@
 import type { Question } from '../../model.ts';
 import environment from './environment.json' with { type: 'json' };
 import gw from './gw.json' with { type: 'json' };
+import leadsFlags from './leads-flags.json' with { type: 'json' };
 import lights from './lights.json' with { type: 'json' };
 import marks from './marks.json' with { type: 'json' };
 import navigation from './navigation.json' with { type: 'json' };
@@ -19,6 +20,7 @@ import sea from './sea.json' with { type: 'json' };
 export const generatedQuestions: Question[] = [
   ...(environment as Question[]),
   ...(gw as Question[]),
+  ...(leadsFlags as Question[]),
   ...(lights as Question[]),
   ...(marks as Question[]),
   ...(navigation as Question[]),

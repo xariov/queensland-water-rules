@@ -148,7 +148,7 @@ const marksTopics: Topic[] = [
     id: 'cardinal-marks',
     title: 'Cardinal and other marks',
     area: 'Marks and buoys',
-    summary: 'Cardinal, isolated danger, safe water and special marks: shapes, colors, topmarks and lights.',
+    summary: 'Cardinal, isolated danger, safe water and special marks: shapes, colors, topmarks and lights. Leads and channel lights, including blue lights under bridges.',
     sourceRefs: ['IALA A'],
   },
 ];
@@ -165,7 +165,7 @@ const lightsTopics: Topic[] = [
     id: 'shapes-sounds',
     title: 'Day shapes and sound signals',
     area: 'Lights, shapes and sounds',
-    summary: 'Anchor balls and other day shapes, maneuvering blasts and fog signals.',
+    summary: 'Anchor balls and other day shapes, code flags, maneuvering blasts and fog signals.',
     sourceRefs: ['COLREGS rules 27-28', 'COLREGS rules 32-35'],
   },
 ];
