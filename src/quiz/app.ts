@@ -310,6 +310,7 @@ function refreshMistakesButton(): void {
 refreshMistakesButton();
 
 elements.practiceMistakes.addEventListener('click', () => {
+  endTest();
   draft.tags.length = 0;
   draft.search = '';
   elements.search.value = '';
@@ -555,6 +556,9 @@ for (const form of MOCK_TEST_FORMS) {
 }
 
 function startTest(form: MockTestForm): void {
+  // A practice question answered but not yet moved past counts as done, so
+  // practice resumes at the next question once the test is over.
+  if (pendingNextState !== null) queueState = pendingNextState;
   testState = { form, ids: composeForm(form, questions, topics, Math.random), index: 0, wrongIds: [] };
   elements.browse.hidden = true;
   elements.awardsPanel.hidden = true;
@@ -629,6 +633,7 @@ function renderTestResults(finished: TestState): void {
       endTest();
       currentFilter = null;
       queueState = { queue: shuffled(wrong, Math.random), pass: 1 };
+      persistSession(queueState);
       renderQuestion();
       window.scrollTo({ top: 0 });
     });
