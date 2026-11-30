@@ -62,7 +62,10 @@ changes with each deploy so older caches are deleted.
 Questions live in `src/quiz/bank/`: hand-authored exemplars and Local
 waters questions (`localWaters.ts`) plus generated batches. New batches are validated and trial-rendered by
 `node scripts/integrate-generated.ts <batch.json>`; anything failing
-structural validation or scene rendering is dropped. See
+structural validation or scene rendering, or reusing a question id
+already in the bank, is dropped. Each batch becomes a new slice file in
+`src/quiz/bank/generated/`; the script refuses to overwrite an existing
+slice unless passed `--replace`. See
 `docs/authoring-guide.md` for the authoring contract and
 `docs/knowledge-base.md` for the digested source facts.
 
