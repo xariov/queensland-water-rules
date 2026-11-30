@@ -107,9 +107,15 @@ describe('cache name', () => {
 });
 
 describe('public files', () => {
-  it('lists the manifest and icon from public/, and no service worker copy', () => {
+  it('lists the manifest and icons from public/, and no service worker copy', () => {
     const publicDir = fileURLToPath(new URL('../../public', import.meta.url));
-    expect(listPublicFiles(publicDir).sort()).toEqual(['icon.svg', 'manifest.webmanifest']);
+    expect(listPublicFiles(publicDir).sort()).toEqual([
+      'apple-touch-icon.png',
+      'icon-192.png',
+      'icon-512.png',
+      'icon.svg',
+      'manifest.webmanifest',
+    ]);
   });
 });
 
