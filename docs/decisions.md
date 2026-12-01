@@ -87,3 +87,22 @@ cache. On activate the worker deletes only caches named with this app's
 `qwr-` prefix: GitHub Pages serves queensland-road-rules from the same
 xariov.github.io origin, and cache storage is shared per origin, so
 deleting every other cache would wipe that app's offline copy.
+
+## D10: Study in small steps before practice
+
+Issue 36 asked for a study component ahead of the questions that is not
+just reading long documents. The study path gives every topic one lesson
+of three to eight key points, shown one at a time, and ends each lesson
+with practice of only that topic's questions, so each small chunk is
+read and then recalled straight away; the existing mastery and spaced
+repetition take over from there. Key points follow the practical day
+page's rules: paraphrased from the knowledge base and rule corrections
+(current law wins), each showing its source, checked by a test. The path
+order is foundations first rather than the topic list's order: water
+limits come before the equipment and lifejacket levels they decide, the
+rules of the road before marks and lights, and Local waters last.
+Lessons are never locked; the path offers the next unstudied one. Which
+lessons are studied is kept under its own storage key, so the progress
+format is untouched, and Reset progress clears both. A first visit with
+nothing answered or studied opens the path above the first question; a
+shared question link skips it.

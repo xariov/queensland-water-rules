@@ -3,7 +3,8 @@
  * free-text search, or both. Tags and search ADD to each other (union): a
  * question is included if it carries any selected tag or matches the search,
  * so stacking criteria broadens the selection rather than narrowing it to
- * nothing. "Practice my mistakes" is a separate restriction.
+ * nothing. "Practice my mistakes" and a study lesson's topic are separate
+ * restrictions.
  */
 
 import type { Question, Topic } from './model.ts';
@@ -14,11 +15,14 @@ export interface QuestionFilter {
   search: string;
   /** Restrict to questions the user is still getting wrong. */
   mistakesOnly?: boolean;
+  /** Restrict to one topic's questions: the practice that follows a study lesson. */
+  topicId?: string;
 }
 
 export function isFilterEmpty(filter: QuestionFilter | null): boolean {
   return filter === null
-    || (filter.tags.length === 0 && filter.search.trim() === '' && filter.mistakesOnly !== true);
+    || (filter.tags.length === 0 && filter.search.trim() === '' && filter.mistakesOnly !== true
+      && filter.topicId === undefined);
 }
 
 /** Everything searchable about a question, lowercased. */
@@ -49,6 +53,7 @@ export function filterQuestions(
     if (filter.mistakesOnly === true && (!progress || !isMistake(progress, question.id))) {
       return false;
     }
+    if (filter.topicId !== undefined && question.topicId !== filter.topicId) return false;
     if (!hasTags && !hasSearch) return true;
     const tags = new Set(question.tags ?? []);
     const tagMatch = hasTags && filter.tags.some((tag) => tags.has(tag));

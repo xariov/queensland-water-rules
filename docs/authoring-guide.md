@@ -218,3 +218,13 @@ of those topics, author a new slice instead.
 Question ids must be unique across the whole bank. The script drops any
 question whose id is already in the bank (other than in the slice being
 replaced) or appears earlier in the batch, and counts it as dropped.
+
+## Study lessons
+
+The study path (`src/quiz/studyPath.ts`) has one lesson per topic, so a
+new topic needs a lesson in the same change; a test fails otherwise.
+Place it in the path where its foundations are already taught. Key
+points follow the same sources of truth as questions: one short fact
+each (200 characters at most), in our own words, with the source
+reference the knowledge base or rule corrections give for it, and no
+indexed amounts.

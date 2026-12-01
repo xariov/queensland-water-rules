@@ -40,6 +40,18 @@ describe('filterQuestions', () => {
     expect(matches.length).toBe(allQuestions.length);
   });
 
+  it('restricts to one topic for the practice after a study lesson', () => {
+    const inTopic = allQuestions.filter((question) => question.topicId === 'anchoring').map((question) => question.id);
+    expect(inTopic.length).toBeGreaterThan(0);
+    const matches = filterQuestions(allQuestions, { tags: [], search: '', topicId: 'anchoring' }, topics);
+    expect(matches.map((question) => question.id)).toEqual(inTopic);
+  });
+
+  it('applies tags and search only within a restricted topic', () => {
+    const matches = filterQuestions(allQuestions, { tags: ['give way'], search: '', topicId: 'anchoring' }, topics);
+    for (const question of matches) expect(question.topicId).toBe('anchoring');
+  });
+
   it('browses Local waters by region tag and by area name, like any other area', () => {
     const localTopics = topics.filter((topic) => topic.area === LOCAL_WATERS_AREA);
     const regionTags = { 'local-moreton-bay-brisbane': 'moreton bay and brisbane', 'local-gold-coast': 'gold coast', 'local-sunshine-coast': 'sunshine coast' };
@@ -64,5 +76,6 @@ describe('isFilterEmpty', () => {
     expect(isFilterEmpty({ tags: [], search: '  ' })).toBe(true);
     expect(isFilterEmpty({ tags: ['speed limits'], search: '' })).toBe(false);
     expect(isFilterEmpty({ tags: [], search: 'anchor' })).toBe(false);
+    expect(isFilterEmpty({ tags: [], search: '', topicId: 'anchoring' })).toBe(false);
   });
 });
