@@ -43,6 +43,7 @@ export interface StringStorage {
 
 export const PROGRESS_KEY = 'queensland-water-rules.progress.v1';
 export const SESSION_KEY = 'queensland-water-rules.session.v1';
+export const STUDY_KEY = 'queensland-water-rules.study.v1';
 
 export const emptyProgress = (): ProgressV1 => ({ version: 1, questions: {} });
 
@@ -138,6 +139,8 @@ export function loadSession(storage: StringStorage, validIds: readonly string[])
       filter = { tags: state.filter.tags.filter((tag) => typeof tag === 'string'), search: state.filter.search };
       // "Practice my mistakes" must survive a reload; anything but true is dropped.
       if (state.filter.mistakesOnly === true) filter.mistakesOnly = true;
+      // So must practice of a study lesson's topic.
+      if (typeof state.filter.topicId === 'string') filter.topicId = state.filter.topicId;
     }
     return { queue: state.queue, pass: state.pass, filter };
   } catch {
@@ -147,4 +150,32 @@ export function loadSession(storage: StringStorage, validIds: readonly string[])
 
 export function saveSession(storage: StringStorage, state: StoredSession): void {
   storage.setItem(SESSION_KEY, JSON.stringify(state));
+}
+
+/**
+ * The topics whose study lesson has been read to its last key point (see
+ * Studied in CONTEXT.md), in the order they were studied. Kept apart from
+ * question progress, which it never affects; a reset clears both.
+ */
+export function loadStudied(storage: StringStorage): string[] {
+  try {
+    const raw = storage.getItem(STUDY_KEY);
+    if (raw === null) return [];
+    const parsed: unknown = JSON.parse(raw);
+    if (typeof parsed !== 'object' || parsed === null) return [];
+    const { version, studied } = parsed as { version?: unknown; studied?: unknown };
+    if (version !== 1 || !Array.isArray(studied)) return [];
+    return studied.filter((topicId): topicId is string => typeof topicId === 'string');
+  } catch {
+    return [];
+  }
+}
+
+export function saveStudied(storage: StringStorage, studied: readonly string[]): void {
+  storage.setItem(STUDY_KEY, JSON.stringify({ version: 1, studied }));
+}
+
+/** Add a topic to the studied list; studying a lesson again changes nothing. */
+export function markStudied(studied: readonly string[], topicId: string): string[] {
+  return studied.includes(topicId) ? [...studied] : [...studied, topicId];
 }

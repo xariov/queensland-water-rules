@@ -7,6 +7,18 @@ night lights identification and safety equipment cards. Every question
 cites the rule it tests - the Transport Operations (Marine Safety)
 Regulation 2016, the COLREGS, or Maritime Safety Queensland guidance.
 
+A study path comes before the questions, so the content is learnt in
+small steps instead of read as one long document: one short lesson per
+topic, in a foundations-first order (licences and water limits before
+the equipment those limits decide, the rules of the road before marks
+and lights, Local waters last). A lesson shows three to eight key points
+one at a time, each with its source reference, then offers practice of
+just that topic's questions, which picks up where it left off after a
+reload. Reading a lesson to its last point marks it studied, and the
+path always offers the next unstudied lesson; nothing is locked. A first
+visit opens the study path above the first question; a shared question
+link goes straight to its question instead.
+
 Sibling project of
 [queensland-road-rules](https://github.com/xariov/queensland-road-rules)
 and built on the same architecture: no framework, no backend, a pure
@@ -68,6 +80,11 @@ already in the bank, is dropped. Each batch becomes a new slice file in
 slice unless passed `--replace`. See
 `docs/authoring-guide.md` for the authoring contract and
 `docs/knowledge-base.md` for the digested source facts.
+
+Study lessons live in `src/quiz/studyPath.ts`: key points paraphrased
+from `docs/knowledge-base.md` and `docs/rule-corrections.md` (current
+law wins), each citing its source. Tests require exactly one lesson per
+topic and only sources those two files record.
 
 Sources: the official BoatSafe workbook, RMDL/PWCL competency standards
 and MSQ factsheets (not distributed in this repo), the in-force

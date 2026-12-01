@@ -1,9 +1,9 @@
 /**
- * The quiz: a continuous practice stream over the question bank, plus a
- * mock test mode shaped like the real BoatSafe knowledge assessment
- * (multiple choice, no feedback until the end, aiming for every answer
- * correct), and a read-only practical day page for the on-water
- * assessments.
+ * The quiz: a study path of short lessons to work through before practice,
+ * a continuous practice stream over the question bank, a mock test mode
+ * shaped like the real BoatSafe knowledge assessment (multiple choice, no
+ * feedback until the end, aiming for every answer correct), and a
+ * read-only practical day page for the on-water assessments.
  */
 
 import '../style.css';
@@ -18,13 +18,14 @@ import {
   applyAnswer, currentQuestionId, newPass, type QueueState, shuffled,
 } from './selection.ts';
 import {
-  emptyProgress, isMastered, isMistake, loadProgress, loadSession, masteredCount,
-  recordAnswer, saveProgress, saveSession,
+  emptyProgress, isMastered, isMistake, loadProgress, loadSession, loadStudied, markStudied,
+  masteredCount, recordAnswer, saveProgress, saveSession, saveStudied,
 } from './progress.ts';
 import { earnedAwards, newAwards, type Award } from './awards.ts';
 import { repositoryUrl } from './config.ts';
 import { sharedQuestionId, shareUrl } from './shareLink.ts';
 import { PRACTICAL_DAY } from './practicalDay.ts';
+import { nextLesson, STUDY_PATH } from './studyPath.ts';
 import {
   composeForm, formSize, MOCK_TEST_FORMS, type MockTestForm, reviewEntry, unavailableReason,
 } from './mockTest.ts';
@@ -65,7 +66,13 @@ for (const question of questions) {
   }
 }
 
+const questionIdsByTopic = new Map<string, string[]>();
+for (const question of questions) {
+  questionIdsByTopic.set(question.topicId, [...(questionIdsByTopic.get(question.topicId) ?? []), question.id]);
+}
+
 let progress = loadProgress(localStorage);
+let studied = loadStudied(localStorage);
 const storedSession = loadSession(localStorage, allIds);
 let currentFilter: QuestionFilter | null = storedSession?.filter ?? null;
 if (isFilterEmpty(currentFilter)) currentFilter = null;
@@ -114,6 +121,7 @@ app.innerHTML = `
     <h1>Queensland Water Rules</h1>
     <div class="header-side">
       <p class="stats" id="stats"></p>
+      <button class="header-link" id="study-toggle" type="button">Study</button>
       <button class="header-link" id="browse-toggle" type="button">Browse</button>
       <button class="header-link" id="awards-toggle" type="button">Awards</button>
       <button class="header-link" id="practical-toggle" type="button">Practical day</button>
@@ -122,6 +130,7 @@ app.innerHTML = `
       <button class="header-link" id="reset" type="button">Reset progress</button>
     </div>
   </header>
+  <section class="study" id="study" hidden></section>
   <section class="browse" id="browse" hidden>
     <input
       class="search" id="search" type="search"
@@ -172,6 +181,8 @@ app.innerHTML = `
 
 const elements = {
   stats: document.querySelector<HTMLParagraphElement>('#stats')!,
+  studyToggle: document.querySelector<HTMLButtonElement>('#study-toggle')!,
+  studyPanel: document.querySelector<HTMLElement>('#study')!,
   browseToggle: document.querySelector<HTMLButtonElement>('#browse-toggle')!,
   clearPool: document.querySelector<HTMLButtonElement>('#clear-pool')!,
   reset: document.querySelector<HTMLButtonElement>('#reset')!,
@@ -309,19 +320,29 @@ function refreshMistakesButton(): void {
 }
 refreshMistakesButton();
 
-elements.practiceMistakes.addEventListener('click', () => {
+/**
+ * Practise a fresh pass of what a restriction selects (my mistakes, or one
+ * study lesson's topic), clearing any tags or search drafted in Browse.
+ */
+function startRestrictedPractice(filter: QuestionFilter): void {
+  endTest();
   draft.tags.length = 0;
   draft.search = '';
   elements.search.value = '';
   for (const chip of elements.tagPicker.querySelectorAll('.selected')) chip.classList.remove('selected');
-  currentFilter = { tags: [], search: '', mistakesOnly: true };
+  currentFilter = filter;
   poolIds = poolFor(currentFilter);
   if (poolIds.length === 0) return;
   queueState = newPass(poolIds, Math.random, 1, passPriority());
   persistSession(queueState);
   elements.browse.hidden = true;
+  elements.studyPanel.hidden = true;
   renderQuestion();
   window.scrollTo({ top: 0 });
+}
+
+elements.practiceMistakes.addEventListener('click', () => {
+  startRestrictedPractice({ tags: [], search: '', mistakesOnly: true });
 });
 
 // Keyboard: 1-4 answer in display order, Enter advances, P replays.
@@ -335,6 +356,154 @@ document.addEventListener('keydown', (event) => {
     elements.next.click();
   } else if (event.key.toLowerCase() === 'p' && !elements.play.hidden) {
     elements.play.click();
+  }
+});
+
+// ---- Study path ------------------------------------------------------------
+
+/** The lesson open in the study panel and the key point showing, or null for the path. */
+let openLesson: { index: number; point: number } | null = null;
+
+function renderStudyPanel(): void {
+  elements.studyPanel.innerHTML = '';
+  if (openLesson === null) renderStudyPath();
+  else renderLesson(openLesson.index, openLesson.point);
+}
+
+/** Show a lesson's key point; reaching the last one marks the lesson studied. */
+function showLessonPoint(index: number, point: number): void {
+  const lesson = STUDY_PATH[index];
+  openLesson = { index, point };
+  if (point === lesson.points.length - 1 && !studied.includes(lesson.topicId)) {
+    studied = markStudied(studied, lesson.topicId);
+    saveStudied(localStorage, studied);
+  }
+  renderStudyPanel();
+}
+
+function studyLink(label: string, onClick: () => void): HTMLButtonElement {
+  const button = document.createElement('button');
+  button.className = 'study-link';
+  button.type = 'button';
+  button.textContent = label;
+  button.addEventListener('click', onClick);
+  return button;
+}
+
+/** The path: every lesson in study order, with the next one to study up front. */
+function renderStudyPath(): void {
+  const heading = document.createElement('h2');
+  heading.textContent = 'Study path';
+  const studiedCount = STUDY_PATH.filter((lesson) => studied.includes(lesson.topicId)).length;
+  const summary = document.createElement('p');
+  summary.className = 'study-status';
+  summary.textContent = `Studied ${studiedCount} of ${STUDY_PATH.length} lessons`;
+  elements.studyPanel.append(heading, summary);
+
+  const next = nextLesson(STUDY_PATH, studied);
+  if (next !== null) {
+    const nextIndex = STUDY_PATH.indexOf(next);
+    const button = document.createElement('button');
+    button.className = 'next study-continue';
+    button.type = 'button';
+    button.textContent = `Next lesson: ${topicsById.get(next.topicId)!.title}`;
+    button.addEventListener('click', () => showLessonPoint(nextIndex, 0));
+    elements.studyPanel.append(button);
+  }
+
+  const list = document.createElement('ol');
+  list.className = 'lesson-list';
+  STUDY_PATH.forEach((lesson, index) => {
+    const ids = questionIdsByTopic.get(lesson.topicId) ?? [];
+    const isStudied = studied.includes(lesson.topicId);
+    const item = document.createElement('li');
+    const button = document.createElement('button');
+    button.className = 'lesson-option';
+    button.type = 'button';
+    button.classList.toggle('studied', isStudied);
+    button.innerHTML = '<span class="lesson-name"></span><span class="lesson-detail"></span>';
+    button.querySelector('.lesson-name')!.textContent = `${index + 1}. ${topicsById.get(lesson.topicId)!.title}`;
+    button.querySelector('.lesson-detail')!.textContent = [
+      isStudied ? 'Studied' : `${lesson.points.length} key points`,
+      `${masteredCount(progress, ids)} of ${ids.length} questions mastered`,
+    ].join(' - ');
+    button.addEventListener('click', () => showLessonPoint(index, 0));
+    item.append(button);
+    list.append(item);
+  });
+  elements.studyPanel.append(list);
+}
+
+/** One lesson, one key point at a time, ending with practice of its topic. */
+function renderLesson(index: number, point: number): void {
+  const lesson = STUDY_PATH[index];
+  const topic = topicsById.get(lesson.topicId)!;
+  const keyPoint = lesson.points[point];
+  const isLast = point === lesson.points.length - 1;
+
+  const top = document.createElement('div');
+  top.className = 'study-top';
+  const position = document.createElement('p');
+  position.className = 'study-status';
+  position.textContent = `Lesson ${index + 1} of ${STUDY_PATH.length} - key point ${point + 1} of ${lesson.points.length}`;
+  top.append(studyLink('All lessons', () => {
+    openLesson = null;
+    renderStudyPanel();
+  }), position);
+
+  const heading = document.createElement('h2');
+  heading.textContent = topic.title;
+
+  const card = document.createElement('div');
+  card.className = 'key-point';
+  const text = document.createElement('p');
+  text.className = 'key-point-text';
+  text.textContent = keyPoint.text;
+  const source = document.createElement('p');
+  source.className = 'key-point-source';
+  source.textContent = keyPoint.source;
+  card.append(text, source);
+
+  const actions = document.createElement('div');
+  actions.className = 'study-actions';
+  const back = studyLink('Back', () => showLessonPoint(index, point - 1));
+  back.disabled = point === 0;
+  actions.append(back);
+  if (!isLast) {
+    const next = document.createElement('button');
+    next.className = 'next';
+    next.type = 'button';
+    next.textContent = 'Next key point';
+    next.addEventListener('click', () => showLessonPoint(index, point + 1));
+    actions.append(next);
+  } else {
+    if (index + 1 < STUDY_PATH.length) {
+      actions.append(studyLink('Next lesson', () => showLessonPoint(index + 1, 0)));
+    }
+    const count = questionIdsByTopic.get(lesson.topicId)?.length ?? 0;
+    const practise = document.createElement('button');
+    practise.className = 'next';
+    practise.type = 'button';
+    practise.textContent = `Practice these ${count} question${count === 1 ? '' : 's'}`;
+    practise.addEventListener('click', () => {
+      // Study reopens on the path, with the next lesson up front.
+      openLesson = null;
+      startRestrictedPractice({ tags: [], search: '', topicId: lesson.topicId });
+    });
+    actions.append(practise);
+  }
+
+  elements.studyPanel.append(top, heading, card, actions);
+}
+
+elements.studyToggle.addEventListener('click', () => {
+  elements.studyPanel.hidden = !elements.studyPanel.hidden;
+  if (!elements.studyPanel.hidden) {
+    elements.browse.hidden = true;
+    elements.awardsPanel.hidden = true;
+    elements.practicalPanel.hidden = true;
+    elements.mockPicker.hidden = true;
+    renderStudyPanel();
   }
 });
 
@@ -402,6 +571,7 @@ function showAwardToasts(awards: Award[]): void {
 elements.awardsToggle.addEventListener('click', () => {
   elements.awardsPanel.hidden = !elements.awardsPanel.hidden;
   if (!elements.awardsPanel.hidden) {
+    elements.studyPanel.hidden = true;
     elements.browse.hidden = true;
     elements.practicalPanel.hidden = true;
     elements.mockPicker.hidden = true;
@@ -473,6 +643,7 @@ function clearSelection(): void {
 elements.browseToggle.addEventListener('click', () => {
   elements.browse.hidden = !elements.browse.hidden;
   if (!elements.browse.hidden) {
+    elements.studyPanel.hidden = true;
     elements.awardsPanel.hidden = true;
     elements.practicalPanel.hidden = true;
     elements.mockPicker.hidden = true;
@@ -521,6 +692,7 @@ renderPracticalPanel();
 elements.practicalToggle.addEventListener('click', () => {
   elements.practicalPanel.hidden = !elements.practicalPanel.hidden;
   if (!elements.practicalPanel.hidden) {
+    elements.studyPanel.hidden = true;
     elements.browse.hidden = true;
     elements.awardsPanel.hidden = true;
     elements.mockPicker.hidden = true;
@@ -556,6 +728,7 @@ for (const form of MOCK_TEST_FORMS) {
 
 function startTest(form: MockTestForm): void {
   testState = { form, ids: composeForm(form, questions, topics, Math.random), index: 0, wrongIds: [] };
+  elements.studyPanel.hidden = true;
   elements.browse.hidden = true;
   elements.awardsPanel.hidden = true;
   elements.practicalPanel.hidden = true;
@@ -657,6 +830,7 @@ elements.mockTest.addEventListener('click', () => {
   }
   elements.mockPicker.hidden = !elements.mockPicker.hidden;
   if (!elements.mockPicker.hidden) {
+    elements.studyPanel.hidden = true;
     elements.browse.hidden = true;
     elements.awardsPanel.hidden = true;
     elements.practicalPanel.hidden = true;
@@ -811,6 +985,10 @@ elements.reset.addEventListener('click', () => {
   endTest();
   progress = emptyProgress();
   saveProgress(localStorage, progress);
+  studied = [];
+  saveStudied(localStorage, studied);
+  openLesson = null;
+  if (!elements.studyPanel.hidden) renderStudyPanel();
   currentFilter = null;
   poolIds = poolFor(null);
   queueState = newPass(poolIds, Math.random, 1, passPriority());
@@ -843,5 +1021,13 @@ elements.next.addEventListener('click', () => {
   renderQuestion();
   window.scrollTo({ top: 0 });
 });
+
+// A first visit, with nothing answered or studied, opens the study path
+// above the first question so lessons come before practice. A shared
+// question link skips it and goes straight to that question.
+if (Object.keys(progress.questions).length === 0 && studied.length === 0 && sharedId === null) {
+  elements.studyPanel.hidden = false;
+  renderStudyPanel();
+}
 
 renderQuestion();

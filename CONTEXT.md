@@ -45,6 +45,27 @@ _Avoid_: quiz, drill
 One complete deal of every question in practice; a new pass starts when
 the queue empties.
 
+**Study path**:
+The ordered run of **Lessons**, one per **Topic**, meant to come before
+practice; a first visit opens it. Its order puts foundations first, not
+the order of the topic list.
+_Avoid_: course, tutorial (the BoatSafe course is the real thing)
+
+**Lesson**:
+One **Topic**'s handful of **Key points**, shown one at a time, ending
+with practice of just that topic's questions.
+
+**Key point**:
+One short fact in a **Lesson**, paraphrased from the knowledge base or
+rule corrections, showing its source reference.
+_Avoid_: card, slide
+
+**Studied**:
+A **Lesson** read through to its last **Key point**. It says nothing
+about answering questions; only **Mastered** does. Reset progress clears
+both.
+_Avoid_: completed, done
+
 **Mock test**:
 The fidelity mode mirroring one real CAT form: fixed draw, no feedback
 until the end, then a review of every miss.
@@ -79,6 +100,9 @@ and Brisbane, the Gold Coast, and the Sunshine Coast.
 ## Relationships
 
 - A **Topic** belongs to exactly one **Area**
+- Every **Topic** has exactly one **Lesson** on the **Study path**, and
+  every **Key point** cites a source
+- The practice a **Lesson** ends with deals only that lesson's **Topic**
 - Every question in the **Bank** belongs to one **Topic** and carries at
   least one **Citation**
 - A **Mock test** draws from the **Bank** according to its **Form**

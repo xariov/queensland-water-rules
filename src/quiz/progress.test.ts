@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
-  emptyProgress, isMastered, loadProgress, loadSession, masteredCount, PROGRESS_KEY,
-  type ProgressV1, recordAnswer, saveProgress, saveSession, SESSION_KEY, type StringStorage,
+  emptyProgress, isMastered, loadProgress, loadSession, loadStudied, markStudied, masteredCount,
+  PROGRESS_KEY, type ProgressV1, recordAnswer, saveProgress, saveSession, saveStudied, SESSION_KEY,
+  type StringStorage, STUDY_KEY,
 } from './progress.ts';
 
 function memoryStorage(initial: Record<string, string> = {}): StringStorage {
@@ -155,6 +156,33 @@ describe('session persistence', () => {
     }
   });
 
+  it('round-trips practice of a study lesson\'s topic', () => {
+    const storage = memoryStorage();
+    saveSession(storage, {
+      queue: ['q1', 'q2'], pass: 1,
+      filter: { tags: [], search: '', topicId: 'anchoring' },
+    });
+    expect(loadSession(storage, ['q1', 'q2'])).toEqual({
+      queue: ['q1', 'q2'], pass: 1,
+      filter: { tags: [], search: '', topicId: 'anchoring' },
+    });
+  });
+
+  it('drops a stored topicId that is not a string', () => {
+    for (const topicId of [1, null, true, ['anchoring'], {}]) {
+      const storage = memoryStorage({
+        [SESSION_KEY]: JSON.stringify({
+          queue: ['q1'], pass: 1,
+          filter: { tags: [], search: '', topicId },
+        }),
+      });
+      expect(loadSession(storage, ['q1'])).toEqual({
+        queue: ['q1'], pass: 1,
+        filter: { tags: [], search: '' },
+      });
+    }
+  });
+
   it('discards a stored session referencing questions no longer in the bank', () => {
     const storage = memoryStorage({
       [SESSION_KEY]: JSON.stringify({ queue: ['q1', 'removed'], pass: 1 }),
@@ -168,5 +196,48 @@ describe('session persistence', () => {
       memoryStorage({ [SESSION_KEY]: JSON.stringify({ queue: [], pass: 1 }) }),
       ['q1'],
     )).toBeNull();
+  });
+});
+
+describe('studied lessons', () => {
+  it('starts with nothing studied and round-trips through storage', () => {
+    const storage = memoryStorage();
+    expect(loadStudied(storage)).toEqual([]);
+    saveStudied(storage, ['licences', 'registration']);
+    expect(loadStudied(storage)).toEqual(['licences', 'registration']);
+  });
+
+  it('marks a lesson studied once, however often it is read', () => {
+    const once = markStudied([], 'licences');
+    expect(once).toEqual(['licences']);
+    expect(markStudied(once, 'licences')).toEqual(['licences']);
+    expect(markStudied(once, 'registration')).toEqual(['licences', 'registration']);
+  });
+
+  it('leaves the list it was given unchanged', () => {
+    const studied = ['licences'];
+    markStudied(studied, 'registration');
+    expect(studied).toEqual(['licences']);
+  });
+
+  it('keeps studied lessons apart from question progress', () => {
+    const storage = memoryStorage();
+    saveStudied(storage, ['licences']);
+    expect(loadProgress(storage)).toEqual(emptyProgress());
+    saveProgress(storage, recordAnswer(emptyProgress(), 'q1', true, fixedNow));
+    expect(loadStudied(storage)).toEqual(['licences']);
+  });
+
+  it('recovers from corrupt or unrecognised stored data', () => {
+    for (const raw of ['][', 'null', '[]', '{"version":2,"studied":["licences"]}', '{"version":1,"studied":"licences"}']) {
+      expect(loadStudied(memoryStorage({ [STUDY_KEY]: raw })), raw).toEqual([]);
+    }
+  });
+
+  it('drops stored entries that are not topic ids', () => {
+    const storage = memoryStorage({
+      [STUDY_KEY]: JSON.stringify({ version: 1, studied: ['licences', 3, null, 'anchoring'] }),
+    });
+    expect(loadStudied(storage)).toEqual(['licences', 'anchoring']);
   });
 });
