@@ -1,12 +1,14 @@
 // @vitest-environment happy-dom
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { allQuestions } from './bank/index.ts';
 import { isLocalWatersQuestion } from './mockTest.ts';
 import {
-  emptyProgress, loadSession, recordAnswer, saveProgress, saveSession,
+  emptyProgress, loadProgress, loadSession, recordAnswer, saveProgress, saveSession, saveStudied, STUDY_KEY,
 } from './progress.ts';
 import type { Question } from './model.ts';
 import { loadMockTestSession, MOCK_TEST_KEY } from './mockTestSession.ts';
+import { STUDY_PATH } from './studyPath.ts';
+import { topics } from './topics.ts';
 
 const allIds = allQuestions.map((question) => question.id);
 
@@ -322,5 +324,189 @@ describe('practice of my mistakes', () => {
     const saved = loadSession(localStorage, allIds)!;
     expect(saved.queue.length).toBeGreaterThan(0);
     expect(saved.filter).toBeNull();
+  });
+});
+
+describe('the study path', () => {
+  const firstLesson = STUDY_PATH[0];
+  const lastIndex = STUDY_PATH.length - 1;
+
+  function topicTitle(topicId: string): string {
+    const topic = topics.find((candidate) => candidate.id === topicId);
+    if (topic === undefined) throw new Error(`No topic ${topicId}`);
+    return topic.title;
+  }
+
+  const questionCount = (topicId: string): number =>
+    allQuestions.filter((question) => question.topicId === topicId).length;
+
+  /** The topics stored under STUDY_KEY, or null when nothing is stored. */
+  function storedStudied(): string[] | null {
+    const raw = localStorage.getItem(STUDY_KEY);
+    return raw === null ? null : (JSON.parse(raw) as { studied: string[] }).studied;
+  }
+
+  /** The button in the study panel with exactly this label. */
+  function studyButton(label: string): HTMLButtonElement {
+    const found = [...element('#study').querySelectorAll<HTMLButtonElement>('button')]
+      .find((button) => button.textContent === label);
+    if (found === undefined) throw new Error(`No "${label}" button in the study panel`);
+    return found;
+  }
+
+  const studyStatus = (): string => element('#study .study-status').textContent ?? '';
+  const nextLessonLabel = (): string => element('#study .study-continue').textContent ?? '';
+  const keyPointText = (): string => element('#study .key-point-text').textContent ?? '';
+
+  /** Open the lesson at this place on the path from the list of lessons. */
+  function openFromList(index: number): void {
+    element<HTMLButtonElement>(`#study .lesson-list li:nth-child(${index + 1}) .lesson-option`).click();
+  }
+
+  /** Step from the open lesson's first key point to its last. */
+  function readToLastPoint(index: number): void {
+    const { points } = STUDY_PATH[index];
+    for (let point = 1; point < points.length; point += 1) {
+      studyButton('Next key point').click();
+      expect(keyPointText()).toBe(points[point].text);
+    }
+  }
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('opens on a first visit with the first lesson up next', async () => {
+    await bootApp();
+
+    expect(element('#study').hidden).toBe(false);
+    expect(element('#study h2').textContent).toBe('Study path');
+    expect(studyStatus()).toBe(`Studied 0 of ${STUDY_PATH.length} lessons`);
+    expect(nextLessonLabel()).toBe(`Next lesson: ${topicTitle(firstLesson.topicId)}`);
+  });
+
+  it('does not open on boot once a question has been answered', async () => {
+    await bootApp();
+    answer(true);
+
+    await bootApp();
+    expect(element('#study').hidden).toBe(true);
+  });
+
+  it('does not open on boot once a lesson is studied', async () => {
+    saveStudied(localStorage, [STUDY_PATH[lastIndex].topicId]);
+    await bootApp();
+    expect(element('#study').hidden).toBe(true);
+  });
+
+  it('does not open on boot for a shared question link', async () => {
+    const shared = localWatersIds[0];
+    window.location.hash = `#q=${shared}`;
+    await bootApp();
+    expect(element('#study').hidden).toBe(true);
+    expect(shownQuestion().id).toBe(shared);
+  });
+
+  it('does not open on boot when a mock test is stored', async () => {
+    await bootApp();
+    startMockTest();
+    expect(localStorage.getItem(MOCK_TEST_KEY)).not.toBeNull();
+
+    await bootApp();
+    expect(element('#study').hidden).toBe(true);
+    expect(element('#mock-test').textContent).toBe('Exit test');
+  });
+
+  it('marks a lesson studied at its last key point, with no practice needed', async () => {
+    await bootApp();
+    element('.study-continue').click();
+
+    const { points } = firstLesson;
+    expect(element('#study h2').textContent).toBe(topicTitle(firstLesson.topicId));
+    expect(studyStatus()).toBe(`Lesson 1 of ${STUDY_PATH.length} - key point 1 of ${points.length}`);
+    expect(keyPointText()).toBe(points[0].text);
+    expect(studyButton('Back').disabled).toBe(true);
+    expect(storedStudied()).toBeNull();
+
+    readToLastPoint(0);
+    expect(studyStatus()).toBe(`Lesson 1 of ${STUDY_PATH.length} - key point ${points.length} of ${points.length}`);
+    expect(studyButton('Back').disabled).toBe(false);
+    expect(() => studyButton('Next key point')).toThrow();
+    expect(storedStudied()).toEqual([firstLesson.topicId]);
+
+    await bootApp();
+    element('#study-toggle').click();
+    expect(studyStatus()).toBe(`Studied 1 of ${STUDY_PATH.length} lessons`);
+    expect(nextLessonLabel()).toBe(`Next lesson: ${topicTitle(STUDY_PATH[1].topicId)}`);
+  });
+
+  it('opens a lesson far down the list directly, with nothing locked', async () => {
+    await bootApp();
+    const lesson = STUDY_PATH[lastIndex];
+    openFromList(lastIndex);
+
+    expect(element('#study h2').textContent).toBe(topicTitle(lesson.topicId));
+    expect(studyStatus())
+      .toBe(`Lesson ${STUDY_PATH.length} of ${STUDY_PATH.length} - key point 1 of ${lesson.points.length}`);
+    expect(keyPointText()).toBe(lesson.points[0].text);
+
+    readToLastPoint(lastIndex);
+    expect(storedStudied()).toEqual([lesson.topicId]);
+    studyButton('All lessons').click();
+    expect(studyStatus()).toBe(`Studied 1 of ${STUDY_PATH.length} lessons`);
+    expect(nextLessonLabel()).toBe(`Next lesson: ${topicTitle(firstLesson.topicId)}`);
+  });
+
+  it('practises only the lesson topic from the end of a lesson, and keeps it after a reload', async () => {
+    const index = STUDY_PATH.findIndex((lesson) => questionCount(lesson.topicId) >= 3);
+    expect(index).toBeGreaterThanOrEqual(0);
+    const { topicId } = STUDY_PATH[index];
+    const count = questionCount(topicId);
+    const selectedStats = new RegExp(`^Mastered \\d+ of ${count} selected$`);
+
+    /** Answer this many questions in a row, each from the lesson topic. */
+    function answerFromTopic(times: number): void {
+      for (let answered = 0; answered < times; answered += 1) {
+        expect(shownQuestion().topicId).toBe(topicId);
+        answer(answered % 2 === 0);
+        expect(element('#stats').textContent).toMatch(selectedStats);
+        element('#next').click();
+      }
+    }
+
+    await bootApp();
+    openFromList(index);
+    readToLastPoint(index);
+    studyButton(`Practice these ${count} questions`).click();
+
+    expect(element('#study').hidden).toBe(true);
+    expect(element('#stats').textContent).toMatch(selectedStats);
+    answerFromTopic(5);
+
+    await bootApp();
+    expect(element('#study').hidden).toBe(true);
+    expect(element('#stats').textContent).toMatch(selectedStats);
+    answerFromTopic(3);
+  });
+
+  it('clears studied lessons and question progress on reset', async () => {
+    vi.stubGlobal('confirm', () => true);
+    await bootApp();
+    element('.study-continue').click();
+    readToLastPoint(0);
+    studyButton(`Practice these ${questionCount(firstLesson.topicId)} questions`).click();
+    answer(false);
+    expect(Object.keys(loadProgress(localStorage).questions)).toHaveLength(1);
+
+    element('#study-toggle').click();
+    expect(studyStatus()).toBe(`Studied 1 of ${STUDY_PATH.length} lessons`);
+
+    element('#reset').click();
+    expect(studyStatus()).toBe(`Studied 0 of ${STUDY_PATH.length} lessons`);
+    expect(nextLessonLabel()).toBe(`Next lesson: ${topicTitle(firstLesson.topicId)}`);
+    expect(storedStudied()).toEqual([]);
+    expect(loadProgress(localStorage).questions).toEqual({});
+    expect(element('#stats').textContent).toBe(`Mastered 0 of ${allIds.length}`);
+    expect(element('#practice-mistakes').textContent).toBe('Practice my mistakes (0)');
   });
 });
