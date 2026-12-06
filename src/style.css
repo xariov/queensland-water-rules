@@ -119,7 +119,8 @@ header.page p {
   padding: 0.35rem 0.9rem;
 }
 
-.quiz-header .header-link {
+.quiz-header .header-link,
+.study-link {
   font: inherit;
   font-size: 0.75rem;
   color: #8a6d3b;
@@ -356,9 +357,91 @@ header.page p {
   color: #777;
 }
 
+/* ---- Study path ---- */
+
+.study h2 {
+  font-size: 1rem;
+  margin: 0.4rem 0 0.3rem;
+}
+
+.study-status {
+  margin: 0 0 0.7rem;
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.study-continue {
+  margin: 0 0 0.9rem;
+}
+
+.lesson-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: 0.55rem;
+}
+
+.lesson-option {
+  width: 100%;
+  height: 100%;
+}
+
+.lesson-option.studied {
+  border-color: #9fbce4;
+  background: #f1f6ff;
+}
+
+.study-top {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.study-link {
+  font-size: 0.85rem;
+}
+
+.study-link:disabled {
+  color: #aaa;
+  cursor: default;
+  text-decoration: none;
+}
+
+.key-point {
+  margin: 0.5rem 0 1rem;
+  padding: 1rem 1.1rem;
+  border-left: 4px solid #1f4e79;
+  border-radius: 8px;
+  background: #f7f9fb;
+  max-width: 44rem;
+}
+
+.key-point-text {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+
+.key-point-source {
+  margin: 0;
+  font-size: 0.75rem;
+  color: #777;
+}
+
+.study-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 44rem;
+}
+
 /* ---- Mock test form picker ---- */
 
-.mock-picker {
+.mock-picker,
+.study {
   max-width: 70rem;
   margin: 0 auto 1.25rem;
   background: #fff;
@@ -378,7 +461,8 @@ header.page p {
   gap: 0.55rem;
 }
 
-.form-option {
+.form-option,
+.lesson-option {
   font: inherit;
   text-align: left;
   padding: 0.7rem 0.9rem;
@@ -389,7 +473,8 @@ header.page p {
   line-height: 1.35;
 }
 
-.form-option:hover:not(:disabled) {
+.form-option:hover:not(:disabled),
+.lesson-option:hover {
   border-color: #2c5f8a;
   background: #f1f6ff;
 }
@@ -400,13 +485,15 @@ header.page p {
   background: #f2f2ee;
 }
 
-.form-name {
+.form-name,
+.lesson-name {
   display: block;
   font-weight: 600;
 }
 
 .form-detail,
-.form-reason {
+.form-reason,
+.lesson-detail {
   display: block;
   margin-top: 0.15rem;
   font-size: 0.8rem;

@@ -26,10 +26,10 @@ scene.
 
 ```json
 {
-  "slice": "gw",
+  "slice": "overtaking",
   "questions": [
     {
-      "id": "gw-overtaking-any-vessel",
+      "id": "overtaking-any-vessel",
       "topicId": "give-way-power",
       "question": "You are overtaking a slower vessel. Who must keep clear?",
       "options": [
@@ -52,7 +52,7 @@ Rules:
 - The CORRECT answer is always FIRST in `options` (the app shuffles display order). Do not set `correctIndex`.
 - 3 or 4 options. Every option ends with `.`, `?` or `!`. Options must not start with a bare vessel label like "Vessel A - ...".
 - Distractors must be plausible: common misconceptions, the number from a neighbouring rule (30 m vs 60 m, 6 kn vs 10 kn), the old pre-2024 rule.
-- `id`: `<slice>-<kebab-slug>`, unique across the whole bank. Check the exemplar ids in `src/quiz/bank/exemplars.ts` to avoid collisions.
+- `id`: `<slice>-<kebab-slug>`, unique across the whole bank (exemplars, Local waters and every generated slice). The script drops any question whose id is already taken; see "Integrating your batch".
 - `question`: one clear scenario or fact question, second person where natural.
 - `explanation`: 1 to 3 sentences that teach the why, not just restate the answer. Mention traps where useful.
 - Citation shorthands: `{"tomsr": ["81", "title"]}`, `{"colregs": ["15", "title"]}`, `{"msq": "lifejackets|speedLimits|pwc|safetyEquipment|buoyage|waterLimits"}`, or a full `{"reference": "...", "url": "https://..."}`.
@@ -182,13 +182,49 @@ on YOUR RIGHT and its starboard (green) light on YOUR LEFT.
 - Trawling: green over white above the sidelights; fishing (not
   trawling): red over white.
 
-## Verifying your batch
+## Integrating your batch
 
-Run, from the project root:
+1. Author the batch under a NEW slice name, one that no file in
+   `src/quiz/bank/generated/` already uses. A slice name is 2 to 16
+   lowercase letters, digits and hyphens, starting with a letter. The
+   script refuses a batch whose slice file already exists: it exits
+   non-zero and writes nothing.
+2. Check it, from the project root:
 
-```
-node scripts/integrate-generated.ts --check /path/to/your-batch.json
-```
+   ```
+   node scripts/integrate-generated.ts --check /path/to/your-batch.json
+   ```
 
-Iterate until it reports 0 dropped. Do NOT run the script without
---check; the final integration runs once, centrally.
+   Fix the batch and rerun until it reports 0 dropped and 0 refused.
+   --check writes nothing, so it is safe to run while other sessions do
+   the same.
+3. Integrate it by running once without --check:
+
+   ```
+   node scripts/integrate-generated.ts /path/to/your-batch.json
+   ```
+
+   This writes `src/quiz/bank/generated/<slice>.json` and regenerates
+   `src/quiz/bank/generated/index.ts`.
+4. Run `npm test`, then commit the new slice file and the regenerated
+   index. Do not commit the raw batch.
+
+`--replace` overwrites an existing slice file with the batch's accepted
+questions, and every question in that file the batch does not carry is
+lost. Use it only for a slice whose raw batch you hold. The raw batches
+behind the committed slices are not in the repository, so to add to one
+of those topics, author a new slice instead.
+
+Question ids must be unique across the whole bank. The script drops any
+question whose id is already in the bank (other than in the slice being
+replaced) or appears earlier in the batch, and counts it as dropped.
+
+## Study lessons
+
+The study path (`src/quiz/studyPath.ts`) has one lesson per topic, so a
+new topic needs a lesson in the same change; a test fails otherwise.
+Place it in the path where its foundations are already taught. Key
+points follow the same sources of truth as questions: one short fact
+each (200 characters at most), in our own words, with the source
+reference the knowledge base or rule corrections give for it, and no
+indexed amounts.

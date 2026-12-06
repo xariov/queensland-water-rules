@@ -43,6 +43,10 @@ workbook wherever they differ (docs/rule-corrections.md).
   Coast and the Sunshine Coast, one topic and tag per region. Practice
   deals it like any other area; no mock test form draws from it,
   because the CAT tests statewide rules only.
+- A study path ahead of practice, so the content is learnt in small
+  steps rather than read as one long document: one short lesson per
+  topic in a foundations-first order, each a few key points shown one
+  at a time with their source, then practice of that topic's questions.
 - Animated give-way scenes (the give-way vessel visibly passes astern).
 - Mock test mode shaped like the real assessment, in the real CAT
   forms: RMDL (50 questions drawn across areas, no PWC or Local waters
@@ -72,6 +76,6 @@ workbook wherever they differ (docs/rule-corrections.md).
 - `npm run build` produces a working static bundle.
 - Deployed on GitHub Pages from xariov/queensland-water-rules with the
   same workflow as queensland-road-rules.
-- A person can: open the site on a phone, practice with animated
-  scenarios, run a 50-question mock test, and review their misses with
-  rule citations.
+- A person can: open the site on a phone, work through the study path
+  a lesson at a time, practice with animated scenarios, run a
+  50-question mock test, and review their misses with rule citations.

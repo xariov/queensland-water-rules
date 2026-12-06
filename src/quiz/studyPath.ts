@@ -1,0 +1,865 @@
+/**
+ * The study path: one short lesson per topic, worked through before
+ * practice. A lesson is a handful of key points shown one at a time, then
+ * practice of just that topic's questions, so the content is learnt in
+ * small steps instead of read as one long document. The order puts
+ * foundations first: licences and water limits before the equipment those
+ * limits decide, rules of the road before marks and lights, and Local
+ * waters last.
+ *
+ * Every key point paraphrases a fact recorded in docs/knowledge-base.md or
+ * docs/rule-corrections.md (decision D6: no source prose), follows the rule
+ * corrections wherever the two differ, and carries the source reference
+ * those files give for it. Add nothing from memory.
+ */
+
+export interface KeyPoint {
+  text: string;
+  /** The source reference as the knowledge base or rule corrections give it. */
+  source: string;
+}
+
+export interface Lesson {
+  topicId: string;
+  points: readonly KeyPoint[];
+}
+
+const ASSESSMENT_FACTS = 'Assessment facts (as run in 2026)';
+const LICENSING = 'Workbook Introduction';
+const PWC_LICENSING = 'Workbook Introduction and s7.1';
+const REGISTRATION = 'Workbook s1.9';
+const PWC_REGISTRATION = 'Workbook s7.2';
+const CAPACITY = 'Workbook s1.10';
+const WATER_LIMITS = 'Workbook s2.7';
+const WATER_LIMITS_MAPS = 'Water Limits Maps';
+const EQUIPMENT_TABLE = 'Workbook s2.6';
+const EQUIPMENT_FACTSHEET = 'Safety Equipment Factsheet';
+const SAFETY_EQUIPMENT = 'Workbook s2.8';
+const NO_FLOTATION_EXEMPTION = 'Level flotation exemption removed (1 June 2024)';
+const LIFEJACKET_STANDARDS = 'Lifejacket standards (from 1 September 2025)';
+const LIFEJACKET_LEVELS = 'TOMSR s22';
+const LIFEJACKET_WEAR = 'TOMSR s24';
+const FIRE_SHEET = 'QFES Fire Sheet';
+const PRE_DEPARTURE = 'Workbook s2.1 to s2.5';
+const LOCAL_RULES = 'Workbook s4.7';
+const FERRIES = 'Workbook s4.5';
+const ALCOHOL = 'Workbook s4.11';
+const RULES_OF_THE_ROAD = 'Workbook s4.3';
+const SHIPPING_CHANNELS = 'Workbook s4.9';
+const BUOYAGE = 'Workbook s4.2';
+const LIGHTS = 'Workbook s4.5';
+const SOUND_SIGNALS = 'Workbook s4.4';
+const CODE_FLAGS = 'Workbook s4.1';
+const MANOEUVRING = 'Workbook s3.1';
+const BERTHING = 'Workbook s3.3 and s3.4';
+const ANCHORING = 'Workbook s3.5';
+const NAVIGATING = 'Workbook s4.6';
+const WEATHER = 'Workbook s2.9';
+const TIDES = 'Workbook s2.10';
+const BAR_CROSSINGS = 'Workbook s4.8';
+const STAYING_WITH_THE_BOAT = 'Workbook s5.0 and s5.2';
+const EMERGENCIES = 'Workbook s5.3 to s5.8';
+const FIRST_AID = 'DRSABCD Factsheet';
+const DISTRESS_SIGNALS = 'Workbook s6.1';
+const RADIO = 'Workbook s6.2 and s6.3';
+const INCIDENTS = 'Workbook s4.13';
+const POLLUTION = 'Workbook s4.14';
+const WILDLIFE_AND_WRECKS = 'Workbook s4.14 and s4.15';
+const PWC_WORKBOOK = 'Workbook s7.0';
+const TOWING = 'Workbook s4.10';
+const PWC_TOWING = 'Workbook s7.5';
+const LAKE_WIVENHOE = 'Lake Wivenhoe marine zone';
+
+export const STUDY_PATH: readonly Lesson[] = [
+  {
+    topicId: 'licences',
+    points: [
+      { text: 'You need an RMDL to drive a recreational boat with an engine over 4.5 kW.', source: LICENSING },
+      {
+        text: 'Registration starts lower, at 3 kW: a boat with a 4 kW motor must be registered but can be driven without a licence.',
+        source: LICENSING,
+      },
+      { text: 'The minimum age is 16 for both the RMDL and the PWCL.', source: ASSESSMENT_FACTS },
+      {
+        text: 'Passing the course earns a statement of competency, not the licence. Present it at Transport and Main Roads within 6 months or be reassessed.',
+        source: LICENSING,
+      },
+      {
+        text: 'A PWCL needs an RMDL (or a recognised equivalent) first, or a pass in the RMDL units. There is no minimum time you must have held it.',
+        source: PWC_LICENSING,
+      },
+      { text: 'Whoever drives a boat towing a waterskier must hold a marine licence.', source: TOWING },
+      { text: 'Queensland marine licences never expire.', source: ASSESSMENT_FACTS },
+    ],
+  },
+  {
+    topicId: 'registration',
+    points: [
+      { text: 'Any recreational boat with a motor of 3 kW or more must be registered.', source: REGISTRATION },
+      { text: 'When you buy a registered boat, lodge the transfer within 14 days.', source: REGISTRATION },
+      {
+        text: 'Registration symbols contrast with the hull: at least 150 mm high on both sides of a boat that can plane, and at least 75 mm on other boats.',
+        source: REGISTRATION,
+      },
+      {
+        text: 'On a PWC the symbols go on both sides, at least 100 mm high and readable from 30 m.',
+        source: PWC_REGISTRATION,
+      },
+      {
+        text: 'A tender used within 2 nm of its registered boat needs no registration of its own, but is marked "tender" with the parent boat\'s symbols.',
+        source: REGISTRATION,
+      },
+    ],
+  },
+  {
+    topicId: 'water-limits',
+    points: [
+      {
+        text: 'Queensland waters are smooth, partially smooth or open, and the category decides the safety equipment you must carry.',
+        source: EQUIPMENT_TABLE,
+      },
+      {
+        text: 'Smooth waters: rivers, creeks, streams and lakes, waters inside breakwaters, and waters within 0.5 nm of land inside partially smooth limits.',
+        source: WATER_LIMITS,
+      },
+      {
+        text: 'Partially smooth waters are areas set by Maritime Safety Queensland, such as enclosed bays like Moreton Bay and Hervey Bay.',
+        source: WATER_LIMITS_MAPS,
+      },
+      { text: 'Open waters are everything beyond the smooth and partially smooth limits.', source: WATER_LIMITS },
+      {
+        text: 'Beyond partially smooth limits, the red EPIRB line runs 2 nm out from any land above high water, even islands too small to show on the maps.',
+        source: WATER_LIMITS_MAPS,
+      },
+    ],
+  },
+  {
+    topicId: 'equipment-scales',
+    points: [
+      {
+        text: 'What you must carry depends on the boat and the water. Equip for the whole trip, including waters you only pass through.',
+        source: EQUIPMENT_TABLE,
+      },
+      {
+        text: 'Every boat, in all waters, carries a lifejacket for each person aged 1 and over.',
+        source: NO_FLOTATION_EXEMPTION,
+      },
+      {
+        text: 'Between sunset and sunrise every boat carries a signalling light such as a torch. It does not replace navigation lights.',
+        source: SAFETY_EQUIPMENT,
+      },
+      {
+        text: 'From partially smooth waters out, registered boats and PWC add a V sheet, two red hand flares and two orange smoke signals.',
+        source: SAFETY_EQUIPMENT,
+      },
+      {
+        text: 'Beyond partially smooth waters and more than 2 nm from land, add a registered 406 MHz EPIRB.',
+        source: SAFETY_EQUIPMENT,
+      },
+      {
+        text: 'Recommended: oars or paddles under 6 m, a bailer under 5 m, and a bilge pump from 5 m.',
+        source: EQUIPMENT_FACTSHEET,
+      },
+    ],
+  },
+  {
+    topicId: 'lifejacket-types',
+    points: [
+      {
+        text: 'Since 1 September 2025 only AS 4758 lifejackets count: levels 50S, 50, 100, 150 and 275. Old PFD Type 1, 2 and 3 jackets no longer do.',
+        source: LIFEJACKET_STANDARDS,
+      },
+      {
+        text: 'Levels 100, 150 and 275 have a collar that holds the head up. Level 50 has none and will not keep an unconscious person face up.',
+        source: SAFETY_EQUIPMENT,
+      },
+      {
+        text: 'Level 50S (special purpose) has level 50 buoyancy in less visible colours, so the wearer is harder to spot in a search.',
+        source: SAFETY_EQUIPMENT,
+      },
+      {
+        text: 'On a boat, 50S only counts in smooth waters. Partially smooth waters need level 50 or higher, and beyond them only level 100 or higher.',
+        source: LIFEJACKET_LEVELS,
+      },
+      {
+        text: 'On a PWC wear level 50, or 50S in smooth waters only. A collared level 100 must not be used on a PWC.',
+        source: LIFEJACKET_LEVELS,
+      },
+      {
+        text: 'Inflatable jackets need their gas cylinder serviced on schedule, and only count while in date.',
+        source: SAFETY_EQUIPMENT,
+      },
+    ],
+  },
+  {
+    topicId: 'lifejacket-wearing',
+    points: [
+      {
+        text: 'The wear rules apply while underway: not anchored, moored or tied to the shore. Drifting and GPS spot-lock still count as underway.',
+        source: LIFEJACKET_WEAR,
+      },
+      {
+        text: 'An open boat is one with no permanent rigid cabin, deckhouse or enclosed space.',
+        source: LIFEJACKET_WEAR,
+      },
+      { text: 'Open boat under 4.8 m at night: everyone aged 1 or older wears one.', source: LIFEJACKET_WEAR },
+      {
+        text: 'Open boat under 4.8 m by day with only one person aged 12 or older aboard: that person wears one.',
+        source: LIFEJACKET_WEAR,
+      },
+      {
+        text: 'Children aged 1 to under 12 wear one on an open boat of any length, and in the open areas of any other boat.',
+        source: LIFEJACKET_WEAR,
+      },
+      {
+        text: 'Crossing a designated coastal bar: everyone aged 1 or older on an open boat, and everyone in the open areas of any other boat.',
+        source: LIFEJACKET_WEAR,
+      },
+      { text: 'PWC riders and passengers wear a lifejacket at all times.', source: SAFETY_EQUIPMENT },
+    ],
+  },
+  {
+    topicId: 'signalling-equipment',
+    points: [
+      {
+        text: 'An EPIRB must be a 406 MHz digital beacon registered with AMSA, and the registration is renewed every 2 years.',
+        source: SAFETY_EQUIPMENT,
+      },
+      {
+        text: 'Use the EPIRB as a last resort, after radio, flares, V sheet and phone. Hold the antenna upright with a clear view of the sky.',
+        source: SAFETY_EQUIPMENT,
+      },
+      {
+        text: 'Set it off by accident? Switch it off and call the Rescue Coordination Centre, because every activation gets a response.',
+        source: SAFETY_EQUIPMENT,
+      },
+      {
+        text: 'A red hand flare works day or night and can be seen up to about 6 nm. Orange smoke is daytime only, up to about 2 nm.',
+        source: SAFETY_EQUIPMENT,
+      },
+      { text: 'Only in-date flares count toward the required kit.', source: SAFETY_EQUIPMENT },
+      {
+        text: 'The V sheet is a fluorescent orange-red sheet with a black V, shown to aircraft and boats to signal distress.',
+        source: SAFETY_EQUIPMENT,
+      },
+    ],
+  },
+  {
+    topicId: 'fire-safety',
+    points: [
+      {
+        text: 'Registered boats carry fire fighting equipment in all waters. A dry powder extinguisher, mounted somewhere dry and easy to reach, is the general purpose choice.',
+        source: SAFETY_EQUIPMENT,
+      },
+      {
+        text: 'Fire classes: A solids, B flammable liquids such as petrol, C gases such as LPG, D metals, E electrical, F cooking oils.',
+        source: FIRE_SHEET,
+      },
+      {
+        text: 'PASS: Pull the pin, Aim at the base of the fire, Squeeze the handle, Sweep side to side.',
+        source: FIRE_SHEET,
+      },
+      { text: 'A 1 kg dry powder extinguisher empties in only about 10 to 12 seconds.', source: FIRE_SHEET },
+      {
+        text: 'LPG is heavier than air and pools in the bilge. Check gas joints with soapy water, never a flame.',
+        source: PRE_DEPARTURE,
+      },
+      {
+        text: 'Refuelling: moor, shut down engines and electrics, take portable tanks ashore, and sniff the bilge for fuel before starting.',
+        source: PRE_DEPARTURE,
+      },
+    ],
+  },
+  {
+    topicId: 'speed-distance',
+    points: [
+      {
+        text: 'Signs or not, the limit is 6 knots within 30 m of people in the water, and of boats that are anchored, moored, tied up or aground.',
+        source: LOCAL_RULES,
+      },
+      {
+        text: 'It is also 6 knots within 30 m of a jetty, wharf, pontoon or boat ramp, and in harbours and marinas.',
+        source: LOCAL_RULES,
+      },
+      { text: 'Keep at least 30 m from a diver shown by a code flag A.', source: LOCAL_RULES },
+      { text: '30 m is about ten lengths of a 3 m boat, or five of a 6 m boat.', source: LOCAL_RULES },
+      { text: 'You answer for your wash, even when you are under the posted limit.', source: LOCAL_RULES },
+      {
+        text: 'Within 100 m of a cable ferry, slow to 6 knots, sound one long blast and pass astern of it.',
+        source: FERRIES,
+      },
+    ],
+  },
+  {
+    topicId: 'alcohol',
+    points: [
+      { text: 'The blood alcohol limit afloat is the same as on the road: under 0.05.', source: ALCOHOL },
+      {
+        text: 'The master answers for the boat even when someone else drives, so the master stays under 0.05 and makes sure the driver is too.',
+        source: ALCOHOL,
+      },
+      { text: 'Police can breath test you on the water, at boat ramps and in marinas.', source: ALCOHOL },
+      {
+        text: 'Drugs include prescription medicines: seasickness and hayfever tablets can cause drowsiness, worse with alcohol.',
+        source: ALCOHOL,
+      },
+      { text: 'Sun, wind, waves and motion make alcohol hit harder on the water.', source: ALCOHOL },
+    ],
+  },
+  {
+    topicId: 'give-way-power',
+    points: [
+      {
+        text: 'If an approaching boat\'s compass bearing stays steady, you are on a collision course: act early and clearly.',
+        source: RULES_OF_THE_ROAD,
+      },
+      { text: 'Head on: both boats turn to starboard, never to port, and make the turn obvious.', source: RULES_OF_THE_ROAD },
+      {
+        text: 'Crossing: a boat on your starboard (right) side stands on. Give way by slowing or turning to pass astern of it.',
+        source: RULES_OF_THE_ROAD,
+      },
+      {
+        text: 'The stand-on boat holds its course and speed, but must still act if the give-way boat does not.',
+        source: RULES_OF_THE_ROAD,
+      },
+      {
+        text: 'Overtaking: pass on either side, keep well clear and never cut in front. Any overtaking boat gives way, sail included.',
+        source: RULES_OF_THE_ROAD,
+      },
+      {
+        text: 'Never assume the other skipper knows the rules: do whatever it takes to avoid a collision.',
+        source: RULES_OF_THE_ROAD,
+      },
+    ],
+  },
+  {
+    topicId: 'give-way-sail',
+    points: [
+      {
+        text: 'Power gives way to sail, unless the sailing boat is overtaking or the power vessel is a large ship that cannot easily manoeuvre.',
+        source: RULES_OF_THE_ROAD,
+      },
+      {
+        text: 'Power also gives way to boats fishing commercially, ships constrained by their draught, vessels restricted by their work, and vessels not under command.',
+        source: RULES_OF_THE_ROAD,
+      },
+      {
+        text: 'The simple rule for a small power boat: keep clear of any vessel showing extra lights.',
+        source: RULES_OF_THE_ROAD,
+      },
+      {
+        text: 'Two sailing boats with the wind on different sides: the one with the wind on its port side gives way.',
+        source: RULES_OF_THE_ROAD,
+      },
+      {
+        text: 'Wind on the same side: the windward boat keeps clear of the leeward one.',
+        source: RULES_OF_THE_ROAD,
+      },
+      { text: 'A sailing boat using its motor, even with sails up, is a power boat.', source: LIGHTS },
+    ],
+  },
+  {
+    topicId: 'channels-traffic',
+    points: [
+      {
+        text: 'In a narrow channel keep to the starboard side and pass oncoming boats port to port.',
+        source: RULES_OF_THE_ROAD,
+      },
+      { text: 'Big ships cannot leave the channel, so keep clear of them, and never anchor in a channel.', source: RULES_OF_THE_ROAD },
+      {
+        text: 'If you must travel along a shipping channel, keep to its outer edge and listen on VHF channels 12 and 16.',
+        source: SHIPPING_CHANNELS,
+      },
+      { text: 'Cross a shipping channel at right angles, behind a large ship.', source: SHIPPING_CHANNELS },
+      {
+        text: 'A large ship can need up to 2 nm to stop, and its bow can hide a blind spot several hundred metres long.',
+        source: SHIPPING_CHANNELS,
+      },
+      { text: 'In poor visibility slow down or stop, and be ready to act at once.', source: RULES_OF_THE_ROAD },
+    ],
+  },
+  {
+    topicId: 'lateral-marks',
+    points: [
+      { text: 'Lateral marks show the sides of a channel: red port marks and green starboard marks.', source: BUOYAGE },
+      {
+        text: 'Heading upstream, away from the sea, keep red marks on your left and green on your right. Heading out to sea, swap them.',
+        source: BUOYAGE,
+      },
+      { text: 'At night port marks show a red light and starboard marks a green light.', source: BUOYAGE },
+      { text: 'Where a red and a green mark sit close together as a pair, pass between them.', source: BUOYAGE },
+      {
+        text: 'Where the direction is unclear, the chart shows a direction of buoyage arrow. In the Gold Coast Broadwater the Seaway counts as the sea entrance.',
+        source: BUOYAGE,
+      },
+    ],
+  },
+  {
+    topicId: 'cardinal-marks',
+    points: [
+      {
+        text: 'Cardinal marks are yellow and black and show where the safe water is: pass north of a north mark, east of an east mark, and so on.',
+        source: BUOYAGE,
+      },
+      {
+        text: 'Read the two black cones: the black sits where they point. North both up, south both down, east pointing apart, west pointing together.',
+        source: BUOYAGE,
+      },
+      {
+        text: 'Their white lights follow a clock face: east flashes 3, south 6 then a long flash, west 9, and north flashes continuously.',
+        source: BUOYAGE,
+      },
+      {
+        text: 'Isolated danger mark: two black spheres on top and a white light flashing in twos. There is water all around, but do not pass close.',
+        source: BUOYAGE,
+      },
+      {
+        text: 'Safe water mark: navigable water all around, with a white light giving one long flash every 10 seconds.',
+        source: BUOYAGE,
+      },
+      { text: 'Special marks are yellow with a yellow light. Check the chart for which side to pass.', source: BUOYAGE },
+      {
+        text: 'Leads are pairs of beacons that put you in the middle of the channel when they line up. Fixed blue lights mark the channel centre under bridges.',
+        source: BUOYAGE,
+      },
+    ],
+  },
+  {
+    topicId: 'nav-lights',
+    points: [
+      {
+        text: 'Show navigation lights from sunset to sunrise, underway or at anchor, and in poor visibility by day.',
+        source: LIGHTS,
+      },
+      { text: 'A drifting boat is still underway and shows its underway lights.', source: LIGHTS },
+      {
+        text: 'A power boat under 12 m shows sidelights with a masthead light and a stern light, or sidelights with an all-round white light.',
+        source: LIGHTS,
+      },
+      { text: 'At anchor, a boat under 50 m shows one all-round white light where it is best seen.', source: LIGHTS },
+      {
+        text: 'Extra lights above the basic set mean a vessel with special status, such as fishing, towing or not under command: keep clear.',
+        source: LIGHTS,
+      },
+      {
+        text: 'A rowing boat keeps a white torch or lantern ready. Rowing crews training or racing on the Brisbane River at night carry an all-round white flashing light.',
+        source: LIGHTS,
+      },
+    ],
+  },
+  {
+    topicId: 'shapes-sounds',
+    points: [
+      {
+        text: 'One short blast: turning to starboard. Two short: turning to port. Three short: engines going astern.',
+        source: SOUND_SIGNALS,
+      },
+      { text: 'Five or more short blasts: I am unsure of your intentions.', source: SOUND_SIGNALS },
+      {
+        text: 'In poor visibility sound at least every 2 minutes: one long blast for a power boat making way, two long when stopped.',
+        source: SOUND_SIGNALS,
+      },
+      { text: 'One long and two short blasts in poor visibility: a sailing, fishing or working vessel.', source: SOUND_SIGNALS },
+      {
+        text: 'Code flags: A means diver down, O man overboard, V I need help, W I need medical help.',
+        source: CODE_FLAGS,
+      },
+      {
+        text: 'A tow over 200 m long shows a diamond shape. Never pass between a tug and its tow.',
+        source: LIGHTS,
+      },
+    ],
+  },
+  {
+    topicId: 'boat-handling',
+    points: [
+      {
+        text: 'The builders plate capacity assumes smooth waters and good conditions. In open waters or rough weather, carry about a third fewer people.',
+        source: CAPACITY,
+      },
+      {
+        text: 'Overloading cuts freeboard, the height from the water to the gunwale, and swamps boats. Stow heavy gear low and central.',
+        source: CAPACITY,
+      },
+      {
+        text: 'Keep passengers seated and off the bow and side decks while moving: most injuries come from people falling overboard from a moving boat.',
+        source: PRE_DEPARTURE,
+      },
+      {
+        text: 'Going ahead, a boat pivots well forward, so the stern swings wide when you turn.',
+        source: MANOEUVRING,
+      },
+      {
+        text: 'A right-handed propeller walks the stern to port in reverse, so start a three point turn to starboard and come alongside port side to.',
+        source: MANOEUVRING,
+      },
+      {
+        text: 'Tie the boat to a fixed point with a bowline, the knot the RMDL practical requires.',
+        source: BERTHING,
+      },
+    ],
+  },
+  {
+    topicId: 'anchoring',
+    points: [
+      {
+        text: 'A Danforth suits most small boats in sand and mud. A reef anchor, whose prongs straighten to pull free, suits coral and rock.',
+        source: ANCHORING,
+      },
+      {
+        text: 'Put 2 to 3 m of chain between anchor and rope, and use nylon rope, never floating polypropylene.',
+        source: ANCHORING,
+      },
+      {
+        text: 'Scope is line paid out compared with depth: 5 to 1 normally, up to 8 to 1 in bad weather. In 10 m of water that is about 50 m of line.',
+        source: ANCHORING,
+      },
+      {
+        text: 'Motor slowly into the wind or tide, lower the anchor (never throw it) as the boat drifts back, then reverse gently to dig it in.',
+        source: ANCHORING,
+      },
+      {
+        text: 'Anchor from the bow, never the stern: a stern anchor pulls the low stern down and waves can flood the boat.',
+        source: ANCHORING,
+      },
+      {
+        text: 'Fouled anchor: never drive over it to wrench it free, as the boat can overturn. Cut it away instead.',
+        source: ANCHORING,
+      },
+      {
+        text: 'Do not anchor in channels, near beacons, near cable crossing signs or on historic wrecks.',
+        source: ANCHORING,
+      },
+    ],
+  },
+  {
+    topicId: 'navigation',
+    points: [
+      {
+        text: 'One knot is one nautical mile an hour, and a nautical mile is about 1852 m, so speed and time give you distance run.',
+        source: NAVIGATING,
+      },
+      {
+        text: 'A magnetic compass points to magnetic north. Apply the variation from the chart\'s compass rose: in Queensland about 5 to 12 degrees east.',
+        source: NAVIGATING,
+      },
+      {
+        text: 'GPS can fail or disagree with the chart. Carry a chart and compass too, and check GPS positions against them.',
+        source: NAVIGATING,
+      },
+      { text: 'Rain can cut visibility below 500 m, and without a compass it is easy to get lost.', source: NAVIGATING },
+      {
+        text: 'At night slow down, use a spotlight sparingly and never into another skipper\'s eyes, and dim screens to keep your night vision.',
+        source: NAVIGATING,
+      },
+    ],
+  },
+  {
+    topicId: 'weather',
+    points: [
+      {
+        text: 'Bureau of Meteorology coastal waters forecasts cover waters within 60 nm of the coast, and warnings go out for strong winds and above.',
+        source: WEATHER,
+      },
+      {
+        text: 'Gusts can be up to 40 percent stronger than the forecast average, and some waves twice the average height.',
+        source: WEATHER,
+      },
+      {
+        text: 'Closely spaced isobars mean strong wind. Weather systems usually move east across Australia.',
+        source: WEATHER,
+      },
+      {
+        text: 'In the southern hemisphere wind flows anticlockwise out of a high and clockwise into a low.',
+        source: WEATHER,
+      },
+      {
+        text: 'Morning land breezes usually mean calmer seas. Afternoon sea breezes build and can feed late storms.',
+        source: WEATHER,
+      },
+      {
+        text: 'Seas roughly double over 12 hours of steady wind. If you see whitecaps offshore, stay in sheltered water.',
+        source: WEATHER,
+      },
+    ],
+  },
+  {
+    topicId: 'tides-bars',
+    points: [
+      {
+        text: 'Most of the Queensland coast gets two high and two low tides a day, each almost an hour later than the day before.',
+        source: TIDES,
+      },
+      {
+        text: 'Spring tides (the biggest range) come at full and new moon, neap tides (the smallest) at the first and third quarter.',
+        source: TIDES,
+      },
+      {
+        text: 'Chart depths are measured from chart datum, usually the lowest astronomical tide. Actual depth is the charted depth plus the tide height.',
+        source: TIDES,
+      },
+      {
+        text: 'A bar is safest about an hour before high tide, on the flood. Peak ebb is the worst time to cross.',
+        source: BAR_CROSSINGS,
+      },
+      {
+        text: 'Radio a volunteer marine rescue group before crossing, and report in again once clear.',
+        source: BAR_CROSSINGS,
+      },
+      {
+        text: 'Coming in, a planing boat rides the back of a wave at its speed. Never surf down the face.',
+        source: BAR_CROSSINGS,
+      },
+    ],
+  },
+  {
+    topicId: 'planning',
+    points: [
+      {
+        text: 'Make a trip plan every time: where you are going, when you will be back, who is aboard, and the boat\'s details.',
+        source: PRE_DEPARTURE,
+      },
+      {
+        text: 'Leave it with someone reliable, who calls 000 and asks for police if you are overdue.',
+        source: PRE_DEPARTURE,
+      },
+      {
+        text: 'Log on with your local volunteer marine rescue group, especially beyond smooth waters, and log off when you get back.',
+        source: PRE_DEPARTURE,
+      },
+      {
+        text: 'Carry fuel for the trip plus at least a third in reserve, worked out for the worst conditions you expect.',
+        source: PRE_DEPARTURE,
+      },
+      { text: 'Never refill portable fuel tanks in the boat: take them ashore.', source: PRE_DEPARTURE },
+      {
+        text: 'The main causes of breakdown are fuel problems, mechanical failure and flat batteries.',
+        source: PRE_DEPARTURE,
+      },
+    ],
+  },
+  {
+    topicId: 'emergencies',
+    points: [
+      {
+        text: 'Stay with a capsized or swamped boat: it is far easier to spot than a swimmer, and the shore is further than it looks.',
+        source: STAYING_WITH_THE_BOAT,
+      },
+      {
+        text: 'Person overboard: keep watching them, turn the bow toward the side they fell (swinging the propeller away), stop, and throw flotation.',
+        source: EMERGENCIES,
+      },
+      { text: 'Never jump in after them: that doubles the number of people at risk.', source: EMERGENCIES },
+      { text: 'Climb back aboard over the stern, where the boat is lowest and most stable.', source: EMERGENCIES },
+      {
+        text: 'Cold water drains body heat up to 25 times faster than air. Huddle together or hold the HELP position, and avoid swimming.',
+        source: EMERGENCIES,
+      },
+      {
+        text: 'Fire afloat: turn so the wind carries the flames away from the boat, shut off fuel and gas, and aim at the base of the fire.',
+        source: EMERGENCIES,
+      },
+      {
+        text: 'DRSABCD: Danger, Response, Send for help, Airway, Breathing, CPR, Defibrillation. CPR is 30 compressions then 2 breaths.',
+        source: FIRST_AID,
+      },
+    ],
+  },
+  {
+    topicId: 'distress',
+    points: [
+      {
+        text: 'Mayday is for grave and imminent danger, such as sinking or fire, and has absolute priority.',
+        source: RADIO,
+      },
+      {
+        text: 'Pan pan is the urgency call when distress is not justified, such as drifting disabled toward a lee shore.',
+        source: RADIO,
+      },
+      {
+        text: 'VHF channel 16 is the emergency and calling channel. VHF operators need a marine radio operator\'s certificate.',
+        source: RADIO,
+      },
+      { text: 'Most volunteer rescue groups listen on 27 MHz channel 88.', source: RADIO },
+      {
+        text: 'A mobile phone is a backup only: nearby boats cannot hear your call and rescuers cannot direction-find it.',
+        source: RADIO,
+      },
+      {
+        text: 'Distress signals include a mayday call, red flares, orange smoke, an EPIRB, a V sheet, SOS, and slowly raising and lowering outstretched arms.',
+        source: DISTRESS_SIGNALS,
+      },
+      { text: 'Using a distress signal when you are not in distress is illegal.', source: DISTRESS_SIGNALS },
+    ],
+  },
+  {
+    topicId: 'incidents',
+    points: [
+      { text: 'Report a marine incident to a shipping inspector within 48 hours.', source: INCIDENTS },
+      {
+        text: 'Marine incidents include collisions, strandings, losing someone from a boat, serious injury or death, and losing or abandoning a boat.',
+        source: INCIDENTS,
+      },
+      { text: 'An incident that injures someone is always reported, even if the boat is undamaged.', source: INCIDENTS },
+      { text: 'The owner reports losing or abandoning a boat. The master reports everything else.', source: INCIDENTS },
+      {
+        text: 'After a collision, stay at the scene, help anyone injured where you safely can, and give the owner\'s details to the other operator.',
+        source: INCIDENTS,
+      },
+      {
+        text: 'Every boater must help people in distress unless it is unsafe, unreasonable or not needed.',
+        source: INCIDENTS,
+      },
+    ],
+  },
+  {
+    topicId: 'environment',
+    points: [
+      { text: 'Nothing goes overboard: take rubbish ashore, and never let plastics into the water.', source: POLLUTION },
+      {
+        text: 'Never pump oily bilge water overboard; soak it up with absorbent pads. Leave about 2 percent space in fuel tanks.',
+        source: POLLUTION,
+      },
+      { text: 'No sewage, treated or not, in boat harbours, canals and marinas.', source: POLLUTION },
+      { text: 'Report any pollution to the local Regional Harbour Master.', source: POLLUTION },
+      {
+        text: 'Whales and dolphins: stay at least 100 m away, and within 300 m hold a steady speed of 5 knots or less.',
+        source: WILDLIFE_AND_WRECKS,
+      },
+      {
+        text: 'Go slow and keep a lookout in turtle and dugong areas, and keep off shallow seagrass.',
+        source: WILDLIFE_AND_WRECKS,
+      },
+      {
+        text: 'A ship that sank more than 75 years ago is a protected historic wreck: do not anchor on it, disturb it or take anything.',
+        source: WILDLIFE_AND_WRECKS,
+      },
+      { text: 'Engine noise is capped at 85 dB(A) measured at 30 m, PWC included.', source: WILDLIFE_AND_WRECKS },
+    ],
+  },
+  {
+    topicId: 'pwc',
+    points: [
+      {
+        text: 'A PWC keeps to 6 knots within 60 m of people in the water, anchored or moored boats, ramps, jetties, pontoons, the shore and bathing reserves: double the 30 m for boats.',
+        source: PWC_WORKBOOK,
+      },
+      { text: 'Above 10 knots, a PWC stays at least 30 m from other moving vessels.', source: PWC_WORKBOOK },
+      {
+        text: 'Steering needs power: off the throttle a PWC carries straight on. To avoid something, keep the power on and turn.',
+        source: PWC_WORKBOOK,
+      },
+      {
+        text: 'There is no neutral and no brake: a PWC moves off as soon as it starts, and from full speed runs up to 80 m after you let go.',
+        source: PWC_WORKBOOK,
+      },
+      {
+        text: 'Freestyling and wave jumping in coastal waters must be more than 200 m from shore where houses stand near the shoreline.',
+        source: PWC_WORKBOOK,
+      },
+      {
+        text: 'A self-circling PWC comes back toward you after a fall, so wait for it rather than swimming after it.',
+        source: PWC_WORKBOOK,
+      },
+      {
+        text: 'Passengers hold the lifejacket straps of the person in front, never the rear handle.',
+        source: PWC_WORKBOOK,
+      },
+      {
+        text: 'A PWC needs at least about 600 mm of water under it, or it sucks up sand and damages the impeller.',
+        source: PWC_WORKBOOK,
+      },
+    ],
+  },
+  {
+    topicId: 'towing',
+    points: [
+      {
+        text: 'A capable observer aged 13 or older watches the skier at all times, so the licensed driver can keep a lookout ahead.',
+        source: TOWING,
+      },
+      {
+        text: 'While towing, keep at least 30 m from people in the water, anchored or moored boats, ramps, jetties and pontoons.',
+        source: TOWING,
+      },
+      { text: 'In rivers and creeks, ski traffic runs anticlockwise unless signs say otherwise.', source: TOWING },
+      {
+        text: 'A towed person wears at least a level 50 lifejacket. A level 50S or a buoyancy wetsuit is enough only in smooth waters.',
+        source: TOWING,
+      },
+      {
+        text: 'A fallen skier who is unhurt clasps their hands above their head. Pick skiers up with the engine stopped and bring them aboard over the stern.',
+        source: TOWING,
+      },
+      {
+        text: 'A PWC may tow only if it seats at least two, so the observer can ride along.',
+        source: PWC_TOWING,
+      },
+    ],
+  },
+  {
+    topicId: 'local-moreton-bay-brisbane',
+    points: [
+      {
+        text: 'Moreton Bay is partially smooth water: the Brisbane north map runs from Caloundra and Bribie Island to Moreton Island and North Stradbroke.',
+        source: WATER_LIMITS_MAPS,
+      },
+      {
+        text: 'Within 0.5 nm of land inside the bay, island shores included, the water counts as smooth.',
+        source: WATER_LIMITS,
+      },
+      {
+        text: 'Past the bay\'s limits, the EPIRB belt is 2 nm from any land above high water, however small.',
+        source: WATER_LIMITS_MAPS,
+      },
+      {
+        text: 'The Lake Wivenhoe marine zone allows no PWC and no towing, sets a 6 knot limit, and allows no boating between sunset and sunrise.',
+        source: LAKE_WIVENHOE,
+      },
+      {
+        text: 'On Lake Wivenhoe engines must be electric, 4-stroke or direct-injection 2-stroke, and the area near the dam wall is off limits.',
+        source: LAKE_WIVENHOE,
+      },
+    ],
+  },
+  {
+    topicId: 'local-gold-coast',
+    points: [
+      { text: 'PWC have been banned on Tallebudgera Creek since 1997.', source: PWC_WORKBOOK },
+      {
+        text: 'The Gold Coast waterways management plans show where freestyling is banned, on top of the statewide 200 m rule.',
+        source: PWC_WORKBOOK,
+      },
+      {
+        text: 'In the Broadwater the Seaway counts as the sea entrance, which sets the direction for reading lateral marks.',
+        source: BUOYAGE,
+      },
+      {
+        text: 'The Broadwater, Jumpinpin, the Gold Coast Seaway and the Nerang River are on the Brisbane south water limits map.',
+        source: WATER_LIMITS_MAPS,
+      },
+    ],
+  },
+  {
+    topicId: 'local-sunshine-coast',
+    points: [
+      {
+        text: 'The Noosa River Marine Zone restricts PWC, waterskiing, freestyling, hovercraft and airboats.',
+        source: PWC_WORKBOOK,
+      },
+      {
+        text: 'The Sunshine Coast waterways management plans show where freestyling is banned, on top of the statewide 200 m rule.',
+        source: PWC_WORKBOOK,
+      },
+      {
+        text: 'Marine zones can shut PWC or particular activities out of an area, so check the local rules before riding unfamiliar water.',
+        source: PWC_WORKBOOK,
+      },
+    ],
+  },
+];
+
+/** The first lesson on the path not yet studied, or null once every lesson is. */
+export function nextLesson(path: readonly Lesson[], studied: readonly string[]): Lesson | null {
+  return path.find((lesson) => !studied.includes(lesson.topicId)) ?? null;
+}

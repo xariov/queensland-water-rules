@@ -7,6 +7,18 @@ night lights identification and safety equipment cards. Every question
 cites the rule it tests - the Transport Operations (Marine Safety)
 Regulation 2016, the COLREGS, or Maritime Safety Queensland guidance.
 
+A study path comes before the questions, so the content is learnt in
+small steps instead of read as one long document: one short lesson per
+topic, in a foundations-first order (licences and water limits before
+the equipment those limits decide, the rules of the road before marks
+and lights, Local waters last). A lesson shows three to eight key points
+one at a time, each with its source reference, then offers practice of
+just that topic's questions, which picks up where it left off after a
+reload. Reading a lesson to its last point marks it studied, and the
+path always offers the next unstudied lesson; nothing is locked. A first
+visit opens the study path above the first question; a shared question
+link goes straight to its question instead.
+
 Sibling project of
 [queensland-road-rules](https://github.com/xariov/queensland-road-rules)
 and built on the same architecture: no framework, no backend, a pure
@@ -55,6 +67,12 @@ Tests run under Node by default. App-level tests that drive the page
 
 `demo.html` renders the scene gallery for eyeballing the renderer.
 
+App icons: `public/icon.svg` is the source artwork. The PNG icons phones
+need to install the app (`icon-192.png` and `icon-512.png` in the
+manifest, and the full bleed `apple-touch-icon.png` for iOS) are
+rendered from it and committed; after changing the SVG, re-render them
+with `node scripts/render-icons.ts`.
+
 Offline support: at build time a small Vite plugin
 (`src/offline/precache.ts`) writes the app shell's file list into
 `dist/sw.js`, whose service worker caches all of it on the first visit
@@ -66,9 +84,17 @@ changes with each deploy so older caches are deleted.
 Questions live in `src/quiz/bank/`: hand-authored exemplars and Local
 waters questions (`localWaters.ts`) plus generated batches. New batches are validated and trial-rendered by
 `node scripts/integrate-generated.ts <batch.json>`; anything failing
-structural validation or scene rendering is dropped. See
+structural validation or scene rendering, or reusing a question id
+already in the bank, is dropped. Each batch becomes a new slice file in
+`src/quiz/bank/generated/`; the script refuses to overwrite an existing
+slice unless passed `--replace`. See
 `docs/authoring-guide.md` for the authoring contract and
 `docs/knowledge-base.md` for the digested source facts.
+
+Study lessons live in `src/quiz/studyPath.ts`: key points paraphrased
+from `docs/knowledge-base.md` and `docs/rule-corrections.md` (current
+law wins), each citing its source. Tests require exactly one lesson per
+topic and only sources those two files record.
 
 Sources: the official BoatSafe workbook, RMDL/PWCL competency standards
 and MSQ factsheets (not distributed in this repo), the in-force
