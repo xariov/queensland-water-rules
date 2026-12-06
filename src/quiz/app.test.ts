@@ -219,3 +219,108 @@ describe('a mock test across reloads', () => {
     expect(localStorage.getItem(MOCK_TEST_KEY)).toBeNull();
   });
 });
+
+describe('practice of my mistakes', () => {
+  /** Save progress with each of these questions answered wrong once. */
+  function seedMistakes(ids: readonly string[]): void {
+    let progress = emptyProgress();
+    for (const id of ids) progress = recordAnswer(progress, id, false);
+    saveProgress(localStorage, progress);
+  }
+
+  function startMistakesPractice(): void {
+    element('#browse-toggle').click();
+    element('#practice-mistakes').click();
+  }
+
+  /** A fresh question is ready to answer: feedback hidden, options enabled. */
+  function expectFreshQuestion(): void {
+    expect(element('#feedback').hidden).toBe(true);
+    const options = [...document.querySelectorAll<HTMLButtonElement>('.option')];
+    expect(options.length).toBeGreaterThan(0);
+    expect(options.every((option) => !option.disabled)).toBe(true);
+  }
+
+  const toastTexts = (): string[] =>
+    [...element('#toasts').children].map((toast) => toast.textContent ?? '');
+
+  it('carries on over the whole bank once the last mistake is answered right', async () => {
+    const mistake = localWatersIds[0];
+    seedMistakes([mistake]);
+    await bootApp();
+
+    startMistakesPractice();
+    expect(shownQuestion().id).toBe(mistake);
+    expect(element('#stats').textContent).toBe('Mastered 0 of 1 selected');
+
+    answer(true);
+    expect(toastTexts()).toContain('No mistakes left');
+    element('#next').click();
+
+    expect(allIds).toContain(shownQuestion().id);
+    expectFreshQuestion();
+    expect(element('#stats').textContent).toMatch(new RegExp(`^Mastered \\d+ of ${allIds.length}$`));
+    expect(element('#clear-pool').hidden).toBe(true);
+    const mistakesButton = element<HTMLButtonElement>('#practice-mistakes');
+    expect(mistakesButton.textContent).toBe('Practice my mistakes (0)');
+    expect(mistakesButton.disabled).toBe(true);
+  });
+
+  it('keeps whole-bank practice after a reload once the last mistake is fixed', async () => {
+    seedMistakes([localWatersIds[0]]);
+    await bootApp();
+    startMistakesPractice();
+    answer(true);
+    element('#next').click();
+    const shown = shownQuestion().id;
+
+    const saved = loadSession(localStorage, allIds);
+    expect(saved).not.toBeNull();
+    expect(saved!.queue.length).toBeGreaterThan(0);
+    expect(saved!.filter).toBeNull();
+
+    await bootApp();
+    expect(shownQuestion().id).toBe(shown);
+    expectFreshQuestion();
+    expect(element('#stats').textContent).toMatch(new RegExp(`^Mastered \\d+ of ${allIds.length}$`));
+    expect(element('#clear-pool').hidden).toBe(true);
+  });
+
+  it('keeps practising the remaining mistake when one of two is fixed', async () => {
+    const mistakes = localWatersIds.slice(0, 2);
+    seedMistakes(mistakes);
+    await bootApp();
+
+    startMistakesPractice();
+    const first = shownQuestion().id;
+    expect(mistakes).toContain(first);
+    answer(true);
+    expect(toastTexts()).not.toContain('No mistakes left');
+    element('#next').click();
+
+    expect(shownQuestion().id).toBe(mistakes.find((id) => id !== first));
+    expectFreshQuestion();
+    expect(element('#stats').textContent).toBe('Mastered 0 of 1 selected');
+    expect(element('#clear-pool').hidden).toBe(false);
+    expect(element('#practice-mistakes').textContent).toBe('Practice my mistakes (1)');
+    expect(loadSession(localStorage, allIds)!.filter).toEqual({ tags: [], search: '', mistakesOnly: true });
+  });
+
+  it('drops a stored lesson topic that selects nothing and carries on over the whole bank', async () => {
+    const queued = localWatersIds[0];
+    saveSession(localStorage, { queue: [queued], pass: 1, filter: { tags: [], search: '', topicId: 'no-such-topic' } });
+    await bootApp();
+    expect(shownQuestion().id).toBe(queued);
+
+    answer(true);
+    expect(toastTexts()).not.toContain('No mistakes left');
+    element('#next').click();
+
+    expect(allIds).toContain(shownQuestion().id);
+    expectFreshQuestion();
+    expect(element('#clear-pool').hidden).toBe(true);
+    const saved = loadSession(localStorage, allIds)!;
+    expect(saved.queue.length).toBeGreaterThan(0);
+    expect(saved.filter).toBeNull();
+  });
+});
