@@ -24,7 +24,8 @@ Sibling project of
 and built on the same architecture: no framework, no backend, a pure
 SVG renderer, and a practice queue with mastery tracking (a question is
 mastered once its last two answers were correct; a wrong answer resets
-it). A Local waters area adds region-specific rules for Moreton Bay
+it). Browse can narrow practice to your mistakes; once the last one is
+answered right, practice carries on over the whole bank. A Local waters area adds region-specific rules for Moreton Bay
 and Brisbane, the Gold Coast and the Sunshine Coast (Moreton Bay water
 limit boundaries, the Lake Wivenhoe and Noosa River marine zones, the
 Tallebudgera Creek PWC ban), tagged by region; practice deals it like

@@ -885,6 +885,14 @@ function renderSceneFrame(): void {
 function renderQuestion(): void {
   // Practice showing means the stored mock test is over, so a reload opens practice.
   if (testState === null) clearMockTestSession(localStorage);
+  // Never leave the previous question on screen: an empty practice queue
+  // gets a fresh pass over the whole bank.
+  if (testState === null && currentQuestionId(queueState) === null) {
+    currentFilter = null;
+    poolIds = poolFor(null);
+    queueState = newPass(poolIds, Math.random, 1, passPriority());
+    persistSession(queueState);
+  }
   const questionId = testState !== null
     ? testState.ids[testState.index]
     : currentQuestionId(queueState);
@@ -969,7 +977,17 @@ function answerChosen(question: Question, chosenIndex: number, chosenButton: HTM
   refreshMistakesButton();
   // Recompute the pool so a question just mastered is gone from future passes.
   poolIds = poolFor(currentFilter);
-  pendingNextState = applyAnswer(queueState, poolIds, Math.random, correct, passPriority());
+  if (poolIds.length === 0) {
+    // The restriction now selects nothing (the last mistake answered right,
+    // or a stored lesson topic that no longer exists), so drop it and carry
+    // on over the whole bank, as the All button does.
+    if (currentFilter?.mistakesOnly === true) showToast('No mistakes left');
+    currentFilter = null;
+    poolIds = poolFor(null);
+    pendingNextState = newPass(poolIds, Math.random, 1, passPriority());
+  } else {
+    pendingNextState = applyAnswer(queueState, poolIds, Math.random, correct, passPriority());
+  }
   persistSession(pendingNextState);
 
   const buttons = [...elements.options.querySelectorAll<HTMLButtonElement>('.option')];
