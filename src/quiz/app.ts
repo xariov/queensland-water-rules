@@ -29,6 +29,9 @@ import { nextLesson, STUDY_PATH } from './studyPath.ts';
 import {
   composeForm, formSize, MOCK_TEST_FORMS, type MockTestForm, reviewEntry, unavailableReason,
 } from './mockTest.ts';
+import {
+  clearMockTestSession, loadMockTestSession, type MockTestSession, saveMockTestSession,
+} from './mockTestSession.ts';
 
 const questions = allQuestions;
 const questionsById = new Map(questions.map((question) => [question.id, question]));
@@ -81,10 +84,11 @@ let queueState: QueueState = storedSession ?? newPass(poolIds, Math.random, 1, p
 
 // A shared link (#q=<id>) opens straight to that question, ahead of the rest,
 // even if it is filtered out or already mastered. It replaces the stored
-// session with a fresh whole-bank one, saved straight away. The hash is then
-// removed from the address bar (keeping the path and query string), so the
-// link applies once and a reload continues the session it started. An
-// unknown id is ignored, but its hash is removed too.
+// session with a fresh whole-bank one, saved straight away, and drops any
+// stored mock test. The hash is then removed from the address bar (keeping
+// the path and query string), so the link applies once and a reload
+// continues the session it started. An unknown id is ignored, but its hash
+// is removed too.
 const sharedId = sharedQuestionId(window.location.hash);
 if (sharedId !== null) {
   history.replaceState(history.state, '', `${window.location.pathname}${window.location.search}`);
@@ -94,20 +98,20 @@ if (sharedId !== null) {
     const rest = shuffled(poolIds.filter((id) => id !== sharedId), Math.random);
     queueState = { queue: [sharedId, ...rest], pass: 1 };
     persistSession(queueState);
+    clearMockTestSession(localStorage);
   }
 }
 
 /** Set when the current question has been answered; cleared on advance. */
 let pendingNextState: QueueState | null = null;
 
-/** Active mock test, or null while practising. */
-interface TestState {
-  form: MockTestForm;
-  ids: string[];
-  index: number;
-  wrongIds: string[];
-}
-let testState: TestState | null = null;
+// A mock test stored before a reload resumes at its next question, or, if
+// every question was answered, shows its result and review again.
+const storedTest = loadMockTestSession(localStorage, allIds);
+
+/** Active mock test, or null while practising (and on the result screen). */
+let testState: MockTestSession | null =
+  storedTest !== null && storedTest.index < storedTest.ids.length ? storedTest : null;
 
 /** The selection being assembled in the browse panel, before practising. */
 const draft: QuestionFilter = {
@@ -731,6 +735,7 @@ function startTest(form: MockTestForm): void {
   // practice resumes at the next question once the test is over.
   if (pendingNextState !== null) queueState = pendingNextState;
   testState = { form, ids: composeForm(form, questions, topics, Math.random), index: 0, wrongIds: [] };
+  saveMockTestSession(localStorage, testState);
   elements.studyPanel.hidden = true;
   elements.browse.hidden = true;
   elements.awardsPanel.hidden = true;
@@ -750,7 +755,7 @@ function endTest(): void {
   elements.share.hidden = false;
 }
 
-function renderTestResults(finished: TestState): void {
+function renderTestResults(finished: MockTestSession): void {
   const total = finished.ids.length;
   const wrong = finished.wrongIds;
   const scored = total - wrong.length;
@@ -758,6 +763,7 @@ function renderTestResults(finished: TestState): void {
   elements.scene.innerHTML = '';
   elements.play.hidden = true;
   elements.topic.textContent = `Mock test result - ${finished.form.name}`;
+  elements.share.hidden = true;
   elements.tags.innerHTML = '';
   elements.question.textContent = wrong.length === 0
     ? `${scored} of ${total} correct. You would have passed this one.`
@@ -877,6 +883,8 @@ function renderSceneFrame(): void {
 }
 
 function renderQuestion(): void {
+  // Practice showing means the stored mock test is over, so a reload opens practice.
+  if (testState === null) clearMockTestSession(localStorage);
   const questionId = testState !== null
     ? testState.ids[testState.index]
     : currentQuestionId(queueState);
@@ -940,6 +948,7 @@ function answerChosen(question: Question, chosenIndex: number, chosenButton: HTM
     refreshMistakesButton();
     if (!correct) testState.wrongIds.push(question.id);
     testState.index += 1;
+    saveMockTestSession(localStorage, testState);
     if (testState.index >= testState.ids.length) {
       const finished = testState;
       testState = null;
@@ -1028,10 +1037,16 @@ elements.next.addEventListener('click', () => {
 
 // A first visit, with nothing answered or studied, opens the study path
 // above the first question so lessons come before practice. A shared
-// question link skips it and goes straight to that question.
-if (Object.keys(progress.questions).length === 0 && studied.length === 0 && sharedId === null) {
+// question link skips it and goes straight to that question, and so does
+// a stored mock test.
+if (
+  Object.keys(progress.questions).length === 0 && studied.length === 0
+  && sharedId === null && storedTest === null
+) {
   elements.studyPanel.hidden = false;
   renderStudyPanel();
 }
 
-renderQuestion();
+if (testState !== null) elements.mockTest.textContent = 'Exit test';
+if (storedTest !== null && testState === null) renderTestResults(storedTest);
+else renderQuestion();
