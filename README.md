@@ -57,9 +57,13 @@ lifejacket wear laws that commenced 1 December 2024).
 ```
 npm install
 npm run dev      # the app
-npm test         # vitest: renderer, engine and bank validation
+npm test         # vitest: renderer, engine, bank validation and app flows
 npm run build    # type check + static bundle in dist/
 ```
+
+Tests run under Node by default. App-level tests that drive the page
+(`src/quiz/app.test.ts`) opt into a happy-dom browser environment with a
+`// @vitest-environment happy-dom` comment at the top of the file.
 
 `demo.html` renders the scene gallery for eyeballing the renderer.
 
