@@ -78,6 +78,15 @@ describe('question bank', () => {
     expect(matched.filter(isLocalWatersQuestion).map((question) => question.id)).toEqual([]);
   });
 
+  it('covers Moreton Bay and Brisbane with Local waters questions no mock test form can deal', () => {
+    // Knowledge base section 21 "Local waters: Moreton Bay and Brisbane":
+    // region-specific rules the CAT does not test, so every one must sit in
+    // Local waters, which no mock test form draws from.
+    const moretonBay = allQuestions.filter((question) => question.topicId === 'local-moreton-bay-brisbane');
+    expect(moretonBay.length).toBeGreaterThanOrEqual(8);
+    expect(moretonBay.filter((question) => !isLocalWatersQuestion(question)).map((question) => question.id)).toEqual([]);
+  });
+
   it('covers the Gold Coast with Local waters questions no mock test form can deal', () => {
     // Knowledge base section 19 "Local waters: Gold Coast": region-specific
     // rules the CAT does not test, so every one must sit in Local waters,

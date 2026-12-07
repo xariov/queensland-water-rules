@@ -27,10 +27,12 @@ mastered once its last two answers were correct; a wrong answer resets
 it). Browse can narrow practice to your mistakes; once the last one is
 answered right, practice carries on over the whole bank. A Local waters area adds region-specific rules for Moreton Bay
 and Brisbane, the Gold Coast and the Sunshine Coast (Moreton Bay water
-limit boundaries, the Lake Wivenhoe and Noosa River marine zones, the
-Tallebudgera Creek PWC ban, the Gold Coast and Sunshine Coast
-freestyling and waterskiing bans, the Marine Stadium ban, Gold Coast
-6 knot waters, Sunshine Coast speed limits and coastal bars), tagged by
+limit boundaries and the EPIRB line at its northern entrance, the
+Moreton Bay and Sunshine Coast coastal bars, Brisbane River and
+Sunshine Coast speed limits, Moreton Bay Marine Park go slow areas,
+the Lake Wivenhoe and Noosa River marine zones, the Tallebudgera Creek
+PWC ban, the Gold Coast and Sunshine Coast freestyling and waterskiing
+bans, the Marine Stadium ban and Gold Coast 6 knot waters), tagged by
 region; practice deals it like
 any other area. Includes a mock test mode shaped like the real BoatSafe
 assessment, with a form picker: RMDL (50 questions across all subject

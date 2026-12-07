@@ -257,8 +257,11 @@ const localWatersTopics: Topic[] = [
     id: 'local-moreton-bay-brisbane',
     title: 'Moreton Bay and Brisbane',
     area: LOCAL_WATERS_AREA,
-    summary: 'Moreton Bay water limit boundaries, the EPIRB line beyond the bay, and the Lake Wivenhoe marine zone.',
-    sourceRefs: ['TOMSR Sch 7', 'TOMSR s9', 'MSQ water limits maps', 'Lake Wivenhoe marine zone'],
+    summary: 'Moreton Bay water limit boundaries, the EPIRB line beyond the bay, its designated coastal bars, Brisbane River speed limits, marine park go slow areas and the Lake Wivenhoe marine zone.',
+    sourceRefs: [
+      'TOMSR Sch 7', 'TOMSR Sch 8', 'TOMSR s9', 'MSQ Brisbane north and south water limits maps', 'TOMSR Sch 1',
+      'MSQ schedule of speed limits', 'Moreton Bay Zoning Plan', 'Lake Wivenhoe marine zone',
+    ],
   },
   {
     id: 'local-gold-coast',

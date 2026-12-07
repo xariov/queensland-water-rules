@@ -4,18 +4,44 @@
  * Sunshine Coast). Practice deals them like any other area; no mock test
  * form ever does, because the CAT tests statewide rules only (see Local
  * waters in CONTEXT.md). Every fact comes from docs/knowledge-base.md
- * (sections 5, 16, 19 and 20) or docs/rule-corrections.md, and the authoring
+ * (sections 4, 5, 16, 19, 20 and 21) or docs/rule-corrections.md, and the authoring
  * pattern follows exemplars.ts: correct answer first, card scenes with no
  * giveaways.
  */
 
 import type { Citation, Question } from '../model.ts';
-import { msqCitation, msqLifejackets, msqPwc, msqWaterLimits, TOMSR_URL, tomsrCitation } from '../citations.ts';
+import {
+  msqCitation, msqLifejackets, msqPwc, msqSafetyEquipment, msqWaterLimits, TOMSR_URL, tomsrCitation,
+} from '../citations.ts';
 import { cardScene } from './scenes.ts';
 
 const partiallySmoothSchedule: Citation = {
   reference: 'Transport Operations (Marine Safety) Regulation 2016, schedule 7 (partially smooth waters)',
   url: TOMSR_URL,
+};
+
+const smoothWatersSchedule: Citation = {
+  reference: 'Transport Operations (Marine Safety) Regulation 2016, schedule 8 (smooth waters)',
+  url: TOMSR_URL,
+};
+
+const msqBrisbaneNorthMap = msqCitation(
+  'Brisbane (North) smooth and partially smooth waters and EPIRB limits map',
+  'https://www.msq.qld.gov.au/-/media/MSQInternet/MSQFiles/Home/Safety/Smooth-and-partially-smooth-water-limits/Swl-brisbane/Pdf_s8sw_2_2_brisnt.pdf',
+);
+
+const msqBrisbaneSouthMap = msqCitation(
+  'Brisbane (South) smooth and partially smooth waters and EPIRB limits map',
+  'https://www.msq.qld.gov.au/-/media/MSQInternet/MSQFiles/Home/Safety/Smooth-and-partially-smooth-water-limits/Swl-brisbane/Pdf_s8sw1brissth.pdf',
+);
+
+const epirbCarriage = tomsrCitation('9', 'EPIRBs');
+
+const lifejacketCarriage = tomsrCitation('22', 'lifejackets to be carried');
+
+const moretonBayZoningPlan: Citation = {
+  reference: 'Marine Parks (Moreton Bay) Zoning Plan 2019 (go slow areas)',
+  url: 'https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2019-0175',
 };
 
 const lakeWivenhoeZone: Citation = {
@@ -117,7 +143,7 @@ export const localWatersQuestions: Question[] = [
     ],
     correctIndex: 0,
     explanation: 'Beyond smooth and partially smooth waters, an EPIRB must be carried once you are more than 2 nautical miles from land. The 2 nautical mile belt applies around any land above the highest water mark, including islands too small to show on the maps. On the map, the red EPIRB line runs 2 nautical miles seaward of land beyond the partially smooth limits.',
-    citations: [tomsrCitation('9', 'EPIRBs'), msqWaterLimits],
+    citations: [epirbCarriage, msqWaterLimits],
     scene: cardScene('local-moreton-bay-epirb-rock', 'A small rock beyond the Moreton Bay limits', 'epirb', 'Beyond the Moreton Bay limits'),
   },
   {
@@ -149,6 +175,119 @@ export const localWatersQuestions: Question[] = [
     explanation: 'The Lake Wivenhoe marine zone sets a 6 knot speed limit, allows no operation between sunset and sunrise and no towing, and has a prohibited area near the dam wall. Engines must be electric, 4-stroke or direct-injection 2-stroke, so a 4-stroke outboard may be used.',
     citations: [lakeWivenhoeZone],
     scene: cardScene('local-wivenhoe-allowed', 'Boating on Lake Wivenhoe', 'checklist', 'Lake Wivenhoe marine zone'),
+  },
+  {
+    id: 'local-moreton-bay-cleveland-amity-line',
+    topicId: 'local-moreton-bay-brisbane',
+    question: 'Your registered runabout carries only the safety gear smooth waters require. You leave Russell Island in southern Moreton Bay and head north past Peel Island, crossing the line from Cleveland Point to Amity Point more than 0.5 nautical miles from land. What changes at that line?',
+    options: [
+      'You pass from smooth into partially smooth waters, which need more gear, such as flares and a V sheet.',
+      'Nothing: southern and central Moreton Bay are both partially smooth waters.',
+      'Nothing: the islands make all of Moreton Bay smooth waters.',
+      'You pass beyond partially smooth waters, so you need an EPIRB.',
+    ],
+    correctIndex: 0,
+    explanation: 'Schedule 8 of the 2016 Regulation makes all of southern Moreton Bay, south of a line from Cleveland Point to Amity Point, smooth waters, while north of that line the bay is partially smooth beyond 0.5 nautical miles from land. There a registered boat must carry a V sheet, two red hand flares and two orange smoke signals, and level 50S lifejackets no longer count; partially smooth waters never need an EPIRB. Equip for the whole trip before you leave.',
+    citations: [smoothWatersSchedule, partiallySmoothSchedule, msqBrisbaneSouthMap, msqSafetyEquipment],
+    // Set by hand: derived tags would read 'registered' as a registration question.
+    tags: ['moreton bay and brisbane', 'safety equipment', 'flares'],
+    scene: cardScene('local-moreton-bay-cleveland-amity-line', 'Heading north from southern Moreton Bay', 'chart', 'North past Peel Island'),
+  },
+  {
+    id: 'local-moreton-bay-pumicestone-smooth',
+    topicId: 'local-moreton-bay-brisbane',
+    question: 'Your registered runabout carries only the safety gear smooth waters require. Where can you take it without carrying more?',
+    options: [
+      'Anywhere in Pumicestone Passage, between Bribie Island and the mainland.',
+      'Across the open middle of Moreton Bay to Tangalooma on Moreton Island.',
+      'Out through South Passage, between Moreton and North Stradbroke islands.',
+      'Anywhere in Moreton Bay, because the islands shelter it from the ocean.',
+    ],
+    correctIndex: 0,
+    explanation: 'Schedule 8 of the 2016 Regulation makes Pumicestone Passage smooth waters outright, from the line between South Point on Bribie Island and the mainland north to the island\'s northern tip, just as it does southern Moreton Bay below the line from Cleveland Point to Amity Point. The open middle of the bay is partially smooth beyond 0.5 nautical miles from land, and South Passage is beyond partially smooth waters, so both need more gear.',
+    citations: [smoothWatersSchedule, partiallySmoothSchedule, msqBrisbaneNorthMap],
+    // Set by hand: derived tags would read 'registered' as a registration question.
+    tags: ['moreton bay and brisbane', 'safety equipment'],
+    scene: cardScene('local-moreton-bay-pumicestone-smooth', 'Where smooth waters gear is enough', 'chart', 'Smooth waters gear only'),
+  },
+  {
+    id: 'local-moreton-bay-northern-entrance-epirb',
+    topicId: 'local-moreton-bay-brisbane',
+    question: 'You leave Moreton Bay northwards through the middle of its wide entrance between Skirmish Point on Bribie Island and Comboyuro Point on Moreton Island, heading offshore to fish. Where does the need for an EPIRB begin?',
+    options: [
+      'At the line between the two points itself.',
+      'Only once you are 2 nautical miles beyond the line between the two points.',
+      'Once you are more than 0.5 nautical miles from Bribie Island, inside the bay.',
+      'Only once you are 2 nautical miles from the mainland.',
+    ],
+    correctIndex: 0,
+    explanation: 'Beyond partially smooth waters an EPIRB is needed more than 2 nautical miles from land. The bay\'s partially smooth limit runs straight across the entrance from Skirmish Point to Comboyuro Point, and MSQ\'s Brisbane north map draws the 2 nautical mile EPIRB line along that limit across the middle of the entrance, so you pass straight from partially smooth waters, which never need an EPIRB, into waters that do. Have it aboard before you set out, since you equip for the whole trip.',
+    citations: [partiallySmoothSchedule, epirbCarriage, msqBrisbaneNorthMap],
+    // Set by hand: derived tags would read 'Skirmish Point' as a skiing question.
+    tags: ['moreton bay and brisbane', 'epirb', 'safety equipment'],
+    scene: cardScene('local-moreton-bay-northern-entrance-epirb', 'Leaving Moreton Bay to the north', 'epirb', 'Northern entrance, Moreton Bay'),
+  },
+  {
+    id: 'local-moreton-bay-south-passage-lifejackets',
+    topicId: 'local-moreton-bay-brisbane',
+    question: 'Your registered runabout carries level 50 lifejackets, which meet the rules in Moreton Bay\'s partially smooth waters. You plan to fish in South Passage, between Moreton Island and North Stradbroke Island. Are they enough there?',
+    options: [
+      'No: South Passage is beyond partially smooth waters, where a boat needs level 100 or higher.',
+      'Yes: South Passage is part of the bay\'s partially smooth waters.',
+      'Yes: within 2 nautical miles of land, the partially smooth rules still apply.',
+      'Yes: level 50 lifejackets meet the rules in all waters.',
+    ],
+    correctIndex: 0,
+    explanation: 'The bay\'s partially smooth limit crosses the bay end of South Passage, from Short Point on Moreton Island to Amity Point, so the passage itself is beyond partially smooth waters, where a boat needs level 100, 150 or 275 lifejackets. The 2 nautical mile belt decides only the EPIRB: MSQ\'s Brisbane north map draws that line outside the passage, so an EPIRB is needed only beyond it, more than 2 nautical miles out to sea.',
+    citations: [partiallySmoothSchedule, lifejacketCarriage, msqBrisbaneNorthMap],
+    // Set by hand: derived tags would read 'registered' as a registration question.
+    tags: ['moreton bay and brisbane', 'lifejackets', 'safety equipment'],
+    scene: cardScene('local-moreton-bay-south-passage-lifejackets', 'Fishing in South Passage', 'lifejacket', 'South Passage'),
+  },
+  {
+    id: 'local-moreton-bay-jumpinpin-bar',
+    topicId: 'local-moreton-bay-brisbane',
+    question: 'You take your 7 metre cabin cruiser out of southern Moreton Bay across the Jumpinpin Bar, between North and South Stradbroke islands, with adult friends sitting in the open cockpit. Must they wear lifejackets for the crossing?',
+    options: [
+      'Yes: Jumpinpin is a designated coastal bar, so everyone aged 1 or more in an open area must.',
+      'No: the bar-crossing rule covers only open boats under 4.8 metres.',
+      'No: on a boat with a cabin, only children under 12 in an open area must.',
+      'No: Jumpinpin is part of the smooth waters of southern Moreton Bay.',
+    ],
+    correctIndex: 0,
+    explanation: 'Schedule 1 of the 2016 Regulation names the Jumpinpin Bar and the South Passage Bar as designated coastal bars. Crossing one, everyone aged 1 year or more on an open boat of any length must wear a lifejacket, and on other boats, such as a cabin cruiser, everyone aged 1 year or more in an open area must. The old rule covering only open boats under 4.8 metres no longer applies, and the water seaward of the line across the Jumpinpin entrance is beyond partially smooth waters.',
+    citations: [coastalBarsSchedule, lifejacketWear, msqLifejackets],
+    scene: cardScene('local-moreton-bay-jumpinpin-bar', 'A bar crossing at Jumpinpin', 'bar', 'Jumpinpin Bar'),
+  },
+  {
+    id: 'local-brisbane-river-city-speed',
+    topicId: 'local-moreton-bay-brisbane',
+    question: 'You drive your 9 metre cruiser up the Brisbane River through the city, between the Story Bridge and the William Jolly Bridge. What speed limit applies to you there?',
+    options: [
+      '15 knots, the limit for vessels 8 metres and over in that reach.',
+      '6 knots, as in the creeks running into the river.',
+      '8 knots, the limit for every vessel upstream of Luggage Point.',
+      '40 knots, the smooth waters limit.',
+    ],
+    correctIndex: 0,
+    explanation: 'The MSQ schedule of speed limits sets 15 knots for vessels 8 metres and over between the Story Bridge and the William Jolly Bridge. The 8 knot limit upstream of Luggage Point binds only ships drawing 3.0 metres or more, and the 6 knot limit covers the creeks running into the river, the Bremer River excepted. The statewide rules still apply too, such as 6 knots within 30 metres of people in the water and of jetties and pontoons.',
+    citations: [msqSpeedLimitSchedule, speedNearPeopleAndStructures],
+    scene: cardScene('local-brisbane-river-city-speed', 'A cruiser in the city reach', 'chart', 'Brisbane River, city reach'),
+  },
+  {
+    id: 'local-moreton-bay-go-slow-pwc',
+    topicId: 'local-moreton-bay-brisbane',
+    question: 'You ride your PWC into the Moreton Bay Marine Park go slow area for turtles and dugongs at Peel Island. How may you use it there?',
+    options: [
+      'Only to travel by the most direct reasonable route between two places, off the plane.',
+      'At up to 10 knots, the go slow limit for every vessel.',
+      'Towing a rider on a tube, as long as you stay off the plane.',
+      'On the plane, as long as you keep 60 metres from other craft.',
+    ],
+    correctIndex: 0,
+    explanation: 'The Marine Parks (Moreton Bay) Zoning Plan 2019 bans planing and motorised water sports in every go slow area, and a motorised water sport includes towing a person and using a PWC other than to travel by the most direct reasonable route between two places. In go slow areas for turtles and dugongs you also may not drive in a way or at a speed that could be expected to strike one. The 10 knot cap is extra, for vessels over 8 metres in four southern bay areas such as Krummel Passage.',
+    citations: [moretonBayZoningPlan],
+    scene: cardScene('local-moreton-bay-go-slow-pwc', 'A PWC at Peel Island', 'pwc', 'Peel Island go slow area'),
   },
   {
     id: 'local-tallebudgera-pwc',

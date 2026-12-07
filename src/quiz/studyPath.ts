@@ -78,6 +78,10 @@ const NOOSA_RIVER_ZONE = 'TOMSR Schedule 5';
 const SUNSHINE_COAST_FREESTYLING = 'Waterways Management Regulation s19';
 const RESTRICTED_WATER_SKI_AREAS = 'MSQ restricted water ski areas';
 const COASTAL_BARS = 'TOMSR Schedule 1';
+const PARTIALLY_SMOOTH_SCHEDULE = 'TOMSR Schedule 7';
+const SMOOTH_WATERS_SCHEDULE = 'TOMSR Schedule 8';
+const BRISBANE_NORTH_MAP = 'MSQ Brisbane north water limits map';
+const MORETON_BAY_ZONING_PLAN = 'Moreton Bay Zoning Plan';
 
 export const STUDY_PATH: readonly Lesson[] = [
   {
@@ -810,23 +814,35 @@ export const STUDY_PATH: readonly Lesson[] = [
     topicId: 'local-moreton-bay-brisbane',
     points: [
       {
-        text: 'Moreton Bay is partially smooth water: the Brisbane north map runs from Caloundra and Bribie Island to Moreton Island and North Stradbroke.',
-        source: WATER_LIMITS_MAPS,
+        text: 'Moreton Bay south of a line from Cleveland Point to Amity Point is smooth water, as is Pumicestone Passage; north of that line the open bay is partially smooth.',
+        source: SMOOTH_WATERS_SCHEDULE,
       },
       {
-        text: 'Within 0.5 nm of land inside the bay, island shores included, the water counts as smooth.',
-        source: WATER_LIMITS,
+        text: 'In the partially smooth bay, water within 0.5 nm of land counts as smooth, off island shores such as Moreton and Bribie as well as the mainland.',
+        source: BRISBANE_NORTH_MAP,
       },
       {
-        text: 'Past the bay\'s limits, the EPIRB belt is 2 nm from any land above high water, however small.',
-        source: WATER_LIMITS_MAPS,
+        text: 'South Passage, between Moreton and North Stradbroke islands, is beyond partially smooth waters, so a boat there needs level 100 or higher lifejackets.',
+        source: PARTIALLY_SMOOTH_SCHEDULE,
       },
       {
-        text: 'The Lake Wivenhoe marine zone allows no PWC and no towing, sets a 6 knot limit, and allows no boating between sunset and sunrise.',
-        source: LAKE_WIVENHOE,
+        text: 'Across the middle of the northern entrance the 2 nm EPIRB line runs along the bay\'s limit, so a boat leaving the bay there needs an EPIRB at once.',
+        source: BRISBANE_NORTH_MAP,
       },
       {
-        text: 'On Lake Wivenhoe engines must be electric, 4-stroke or direct-injection 2-stroke, and the area near the dam wall is off limits.',
+        text: 'The South Passage and Jumpinpin bars are designated coastal bars: crossing one, everyone aged 1 or more on an open boat must wear a lifejacket.',
+        source: COASTAL_BARS,
+      },
+      {
+        text: 'Between the Story Bridge and the William Jolly Bridge, the Brisbane River limit is 15 knots for vessels 8 m and over.',
+        source: SPEED_LIMIT_SCHEDULE,
+      },
+      {
+        text: 'In Moreton Bay Marine Park go slow areas no vessel may plane or tow anyone, and a PWC may only travel by the most direct route between two places.',
+        source: MORETON_BAY_ZONING_PLAN,
+      },
+      {
+        text: 'The Lake Wivenhoe marine zone: no PWC, no towing, no boating from sunset to sunrise, 6 knots, only electric, 4-stroke or direct-injection 2-stroke engines, and no entry near the dam wall.',
         source: LAKE_WIVENHOE,
       },
     ],
