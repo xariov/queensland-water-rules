@@ -274,8 +274,11 @@ const localWatersTopics: Topic[] = [
     id: 'local-sunshine-coast',
     title: 'Sunshine Coast',
     area: LOCAL_WATERS_AREA,
-    summary: 'The Noosa River Marine Zone restrictions and the waterways management plans that show where freestyling is banned.',
-    sourceRefs: ['Noosa River Marine Zone', 'Sunshine Coast waterways management plans'],
+    summary: 'The Noosa River marine zone, the Sunshine Coast freestyling and waterskiing bans, Sunshine Coast speed limits and its designated coastal bars.',
+    sourceRefs: [
+      'TOMSR Sch 5', 'TOMSR Sch 1', 'Waterways Management Regulation s19', 'MSQ restricted water ski areas',
+      'MSQ schedule of speed limits', 'MSQ personal watercraft guidance',
+    ],
   },
 ];
 

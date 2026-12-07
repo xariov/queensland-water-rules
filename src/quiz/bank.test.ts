@@ -6,6 +6,7 @@ import { validateBank } from './validateQuestion.ts';
 import { renderScene } from '../render/renderScene.ts';
 import { TAG_VOCABULARY } from './tags.ts';
 import { isLocalWatersQuestion } from './mockTest.ts';
+import { STUDY_PATH } from './studyPath.ts';
 
 describe('question bank', () => {
   it('is structurally valid', () => {
@@ -84,6 +85,31 @@ describe('question bank', () => {
     const goldCoast = allQuestions.filter((question) => question.topicId === 'local-gold-coast');
     expect(goldCoast.length).toBeGreaterThanOrEqual(6);
     expect(goldCoast.filter((question) => !isLocalWatersQuestion(question)).map((question) => question.id)).toEqual([]);
+  });
+
+  it('covers the Sunshine Coast with Local waters questions no mock test form can deal', () => {
+    // Knowledge base section 20 "Local waters: Sunshine Coast": region-specific
+    // rules the CAT does not test, so every one must sit in Local waters,
+    // which no mock test form draws from.
+    const sunshineCoast = allQuestions.filter((question) => question.topicId === 'local-sunshine-coast');
+    expect(sunshineCoast.length).toBeGreaterThanOrEqual(6);
+    expect(sunshineCoast.filter((question) => !isLocalWatersQuestion(question)).map((question) => question.id)).toEqual([]);
+  });
+
+  it('never teaches a repealed waterways management plan as current', () => {
+    // Knowledge base sections 19 and 20: the Transport Infrastructure
+    // (Waterways Management) Regulation 2012 repealed the Gold Coast and
+    // Sunshine Coast waterways management plans. Explanations and
+    // distractors may still name the old plans; nothing taught as true may.
+    const repealedPlan = /waterways management plan/i;
+    const taught = [
+      ...allQuestions.map((question) => ({ from: question.id, text: question.options[question.correctIndex] })),
+      ...STUDY_PATH.flatMap((lesson) =>
+        lesson.points.flatMap((point) => [point.text, point.source].map((text) => ({ from: lesson.topicId, text }))),
+      ),
+      ...topics.flatMap((topic) => [topic.summary, ...topic.sourceRefs].map((text) => ({ from: topic.id, text }))),
+    ];
+    expect(taught.filter(({ text }) => repealedPlan.test(text))).toEqual([]);
   });
 
   it('tags every question from the vocabulary', () => {

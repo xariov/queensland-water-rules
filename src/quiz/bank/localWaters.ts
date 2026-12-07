@@ -4,13 +4,13 @@
  * Sunshine Coast). Practice deals them like any other area; no mock test
  * form ever does, because the CAT tests statewide rules only (see Local
  * waters in CONTEXT.md). Every fact comes from docs/knowledge-base.md
- * (sections 5, 16 and 19) or docs/rule-corrections.md, and the authoring
+ * (sections 5, 16, 19 and 20) or docs/rule-corrections.md, and the authoring
  * pattern follows exemplars.ts: correct answer first, card scenes with no
  * giveaways.
  */
 
 import type { Citation, Question } from '../model.ts';
-import { msqCitation, msqPwc, msqWaterLimits, TOMSR_URL, tomsrCitation } from '../citations.ts';
+import { msqCitation, msqLifejackets, msqPwc, msqWaterLimits, TOMSR_URL, tomsrCitation } from '../citations.ts';
 import { cardScene } from './scenes.ts';
 
 const partiallySmoothSchedule: Citation = {
@@ -24,7 +24,7 @@ const lakeWivenhoeZone: Citation = {
 };
 
 const noosaRiverZone: Citation = {
-  reference: 'Transport Operations (Marine Safety) Regulation 2016 (Noosa River Marine Zone)',
+  reference: 'Transport Operations (Marine Safety) Regulation 2016, schedule 5 (Noosa River marine zone)',
   url: TOMSR_URL,
 };
 
@@ -52,6 +52,11 @@ const goldCoastFreestyling: Citation = {
   url: WATERWAYS_MANAGEMENT_URL,
 };
 
+const sunshineCoastFreestyling: Citation = {
+  reference: 'Transport Infrastructure (Waterways Management) Regulation 2012, section 19 (freestyling, surfing and wave jumping in Sunshine Coast waters)',
+  url: WATERWAYS_MANAGEMENT_URL,
+};
+
 const marineStadiumNotice: Citation = {
   reference: 'Gold Coast Waterways Authority: Marine Stadium waterways notice (31 March 2026 to 31 March 2027)',
   url: 'https://gcwa.qld.gov.au/wp-content/uploads/2026/03/Waterways-Notice-Marine-Stadium-31-Mar-2026-31-Mar-2027-WEBSITE.pdf',
@@ -61,6 +66,18 @@ const msqSpeedLimitSchedule = msqCitation(
   'schedule of speed limits',
   'https://www.msq.qld.gov.au/-/media/TMROnline/msqinternet/MSQFiles/Home/Waterways/Speed-limits/schedule-speed-limits-queensland.pdf',
 );
+
+const msqRestrictedWaterSkiAreas = msqCitation(
+  'restricted water ski areas',
+  'https://www.msq.qld.gov.au/-/media/TMROnline/msqinternet/MSQFiles/Home/Waterways/Restricted-areas/Pdf_restricted_waterski_areas.pdf',
+);
+
+const coastalBarsSchedule: Citation = {
+  reference: 'Transport Operations (Marine Safety) Regulation 2016, schedule 1 (coastal bars)',
+  url: TOMSR_URL,
+};
+
+const lifejacketWear = tomsrCitation('24', 'wearing lifejackets');
 
 const gcwaSpeedLimits: Citation = {
   reference: 'Gold Coast Waterways Authority: speed limits',
@@ -307,7 +324,7 @@ export const localWatersQuestions: Question[] = [
       'None: it only marks the river as smooth waters.',
     ],
     correctIndex: 0,
-    explanation: 'The Noosa River Marine Zone restricts PWC, waterskiing, freestyling, hovercraft and airboats. Marine zones under the 2016 Regulation can exclude craft or specific activities from an area, so check the zone rules before riding or towing on the river.',
+    explanation: 'The Noosa River marine zone, Lake Cootharaba, Lake Cooroibah, Lake Weyba and Doonella Lake included, bans PWC (apart from narrow exceptions), hovercraft and airboats, and bans every vessel from freestyling, surfing or wave jumping, at all hours. In two set areas at Tewantin it allows waterskiing only from 8 am to 5 pm, so check the zone rules before riding or towing on the river.',
     citations: [noosaRiverZone, msqPwc],
     scene: cardScene('local-noosa-river-zone', 'The Noosa River Marine Zone', 'chart', 'Noosa River'),
   },
@@ -316,14 +333,149 @@ export const localWatersQuestions: Question[] = [
     topicId: 'local-sunshine-coast',
     question: 'A friend says the statewide 200 metre rule near houses is the only limit on PWC freestyling on Sunshine Coast waters. Is that right?',
     options: [
-      'No: the Sunshine Coast waterways management plans show where freestyling is banned.',
+      'No: the Transport Infrastructure (Waterways Management) Regulation 2012 lists Sunshine Coast waters where freestyling is banned.',
       'Yes: the 200 metre rule is the only freestyling limit in Queensland.',
-      'No: freestyling is banned on all Sunshine Coast waters.',
+      'No: the Sunshine Coast waterways management plan maps the waters where freestyling is banned.',
       'No: the MSQ water limits maps mark the freestyling zones.',
     ],
     correctIndex: 0,
-    explanation: 'Beyond the statewide rule, the Sunshine Coast waterways management plans show where freestyling is banned, and the Noosa River Marine Zone restricts freestyling and PWC on that river. Check the local rules before freestyling in unfamiliar waters.',
-    citations: [freestylingRestrictions, msqPwc],
+    explanation: 'Beyond the statewide rule, the Waterways Management Regulation lists Sunshine Coast waters where no watercraft may freestyle, surf or wave jump, such as the Mooloolah River and Tooway Creek, and the Noosa River marine zone bans it on that river. The regulation repealed the Sunshine Coast waterways management plan the BoatSafe workbook still mentions, and the water limits maps show water categories, not activity bans.',
+    citations: [sunshineCoastFreestyling, noosaRiverZone, freestylingRestrictions],
     scene: cardScene('local-sunshine-coast-freestyle-plans', 'Freestyling on Sunshine Coast waters', 'pwc', 'Freestyling on the Sunshine Coast'),
+  },
+  {
+    id: 'local-sunshine-coast-mooloolah-freestyle',
+    topicId: 'local-sunshine-coast',
+    question: 'You are on the Mooloolah River in your runabout, well away from houses and other boats. May you carve tight, unpredictable turns and jump your own wake for fun?',
+    options: [
+      'No: no watercraft may freestyle, surf or wave jump anywhere on the Mooloolah River.',
+      'Yes: the Sunshine Coast freestyling bans apply to PWC only.',
+      'Yes: away from houses and other craft, freestyling is allowed on any Sunshine Coast water.',
+      'Yes, but only from 8 am to 5 pm.',
+    ],
+    correctIndex: 0,
+    explanation: 'The Waterways Management Regulation bans anyone using any watercraft, not only a PWC, from freestyling, surfing or wave jumping on the Mooloolah River and its adjoining waters, however far you are from houses and other craft. Other Sunshine Coast waters it lists include Tooway Creek and parts of the Maroochy River and Pumicestone Passage.',
+    citations: [sunshineCoastFreestyling],
+    scene: cardScene('local-sunshine-coast-mooloolah-freestyle', 'A runabout on the Mooloolah River', 'chart', 'Mooloolah River, in a runabout'),
+  },
+  {
+    id: 'local-sunshine-coast-cootharaba-pwc',
+    topicId: 'local-sunshine-coast',
+    question: 'You want to ride your PWC on Lake Cootharaba. What applies?',
+    options: [
+      'PWC may not be operated there, because the lake is part of the Noosa River marine zone.',
+      'PWC may ride there from 8 am to 5 pm.',
+      'PWC may ride there at up to 6 knots.',
+      'PWC may ride there if they keep to the marked navigation channels.',
+    ],
+    correctIndex: 0,
+    explanation: 'The Noosa River marine zone takes in the river and its adjoining waters, including Lake Cootharaba, Lake Cooroibah, Lake Weyba and Doonella Lake, and no PWC may be operated in it at any hour. Its narrow PWC exceptions cover the commercial PWC area and passing through the lower river to or from the sea, not the lakes.',
+    citations: [noosaRiverZone],
+    scene: cardScene('local-sunshine-coast-cootharaba-pwc', 'A PWC at Lake Cootharaba', 'pwc', 'Lake Cootharaba'),
+  },
+  {
+    id: 'local-sunshine-coast-noosa-pwc-transit',
+    topicId: 'local-sunshine-coast',
+    question: 'You launch your private PWC at the Thomas Street boat ramp, Noosaville, inside the Noosa River marine zone, and want to ride out to sea at Laguna Bay. What does the zone allow?',
+    options: [
+      'Passing through to the sea by the most direct route, keeping to a marked channel or near the middle of the river.',
+      'Nothing: no private PWC may be operated anywhere in the zone.',
+      'Riding anywhere on the lower river, as long as you keep to 6 knots.',
+      'Passing through, but only from 8 am to 5 pm.',
+    ],
+    correctIndex: 0,
+    explanation: 'The zone bans PWC, but any PWC, private ones included, may pass through the lower Noosa River, lower Weyba Creek and the canals joining them when travelling between those waters and the sea, by a straight or the most direct suitable route, keeping along or near the middle of the waterway or in a marked channel. The zone rules give this very trip as an example, and the collision regulations still apply.',
+    citations: [noosaRiverZone],
+    scene: cardScene('local-sunshine-coast-noosa-pwc-transit', 'A PWC leaving Noosaville', 'pwc', 'Thomas Street ramp, Noosaville'),
+  },
+  {
+    id: 'local-sunshine-coast-tewantin-ski-hours',
+    topicId: 'local-sunshine-coast',
+    question: 'In two set areas of the Noosa River at Tewantin, the Noosa River marine zone limits when waterskiing may happen. When may you tow a skier there?',
+    options: [
+      'From 8 am to 5 pm.',
+      'From 7 am to 7 pm.',
+      'From sunrise to sunset.',
+      'At any time: the zone sets no waterskiing hours.',
+    ],
+    correctIndex: 0,
+    explanation: 'In two areas of the river at Tewantin that the zone rules fix by coordinates, waterskiing is allowed only from 8 am to 5 pm. Other parts of the river, such as Noosa Sound, are MSQ restricted water ski areas, where no one may be towed at all.',
+    citations: [noosaRiverZone, msqRestrictedWaterSkiAreas],
+    scene: cardScene('local-sunshine-coast-tewantin-ski-hours', 'Waterskiing at Tewantin', 'skiFlag', 'Noosa River at Tewantin'),
+  },
+  {
+    id: 'local-sunshine-coast-noosa-holiday-speed',
+    topicId: 'local-sunshine-coast',
+    question: 'On 28 December you are on the Noosa River between the river mouth and the "T" Boat Jetty at Noosaville, in a stretch whose permanent limit is 20 knots. How fast may you go?',
+    options: [
+      'No more than 6 knots, because a holiday limit covers the lower river over summer.',
+      '20 knots, the permanent limit for that stretch.',
+      '6 knots only on public holidays such as Christmas Day.',
+      '40 knots, the smooth waters limit.',
+    ],
+    correctIndex: 0,
+    explanation: 'On top of the permanent limits, a 6 knot limit covers the Noosa River, Noosa Inlet and their creeks from the river mouth up to near the "T" Boat Jetty on Gympie Terrace, Noosaville, Lake Weyba excepted. It applies over the summer holiday (1 December to 31 January) and at Easter (Good Friday to Easter Monday, plus the Easter school holidays).',
+    citations: [msqSpeedLimitSchedule],
+    scene: cardScene('local-sunshine-coast-noosa-holiday-speed', 'Summer on the Noosa River', 'chart', 'Lower Noosa River, 28 December'),
+  },
+  {
+    id: 'local-sunshine-coast-mooloolah-towing',
+    topicId: 'local-sunshine-coast',
+    question: 'Your runabout is 5.2 metres long. You want to tow a skier on the Mooloolah River, in the reach from 700 metres to 3.7 kilometres upstream of the Mountain Creek junction. May you?',
+    options: [
+      'No: there, only a recreational boat 4.3 metres long or shorter may tow, and only one person.',
+      'Yes: that reach is open to towing by any boat.',
+      'Yes: a boat up to 6.4 metres long may tow there on a single line.',
+      'Yes, but only from 8 am to 5 pm.',
+    ],
+    correctIndex: 0,
+    explanation: 'MSQ\'s restricted water ski areas take in the Mooloolah River and every watercourse and canal running into it, except that reach, where towing is allowed only from a recreational boat 4.3 metres long or shorter towing one person. So a 5.2 metre runabout may not tow anyone, skier or tube, anywhere on the river.',
+    citations: [msqRestrictedWaterSkiAreas],
+    scene: cardScene('local-sunshine-coast-mooloolah-towing', 'Towing on the Mooloolah River', 'skiFlag', 'Mooloolah River'),
+  },
+  {
+    id: 'local-sunshine-coast-currimundi-lake',
+    topicId: 'local-sunshine-coast',
+    question: 'You launch your runabout on Currimundi Lake to tow your children on a tube. What applies?',
+    options: [
+      'A 6 knot limit, and no towing anyone behind the boat.',
+      'The 40 knot smooth waters limit, with towing allowed.',
+      'A 6 knot limit, but towing a tube is allowed.',
+      'Towing allowed from 8 am to 5 pm, at up to 20 knots.',
+    ],
+    correctIndex: 0,
+    explanation: 'The MSQ schedule of speed limits makes Currimundi Lake and every creek and waterway running into it 6 knots, and MSQ\'s restricted water ski areas include the lake and every watercourse and canal running into it. Those areas cover towing anyone on a line, a person on a tube or toboggan as well as a water skier.',
+    citations: [msqSpeedLimitSchedule, msqRestrictedWaterSkiAreas],
+    scene: cardScene('local-sunshine-coast-currimundi-lake', 'A runabout on Currimundi Lake', 'skiFlag', 'Currimundi Lake'),
+  },
+  {
+    id: 'local-sunshine-coast-pumicestone-caloundra',
+    topicId: 'local-sunshine-coast',
+    question: 'You are running your boat down Pumicestone Passage at Caloundra, within 100 metres of the mainland shore, north of Military Jetty. What is the speed limit?',
+    options: [
+      '6 knots.',
+      '20 knots.',
+      '40 knots, the smooth waters limit.',
+      'Any safe speed, slowing to 6 knots within 30 metres of others.',
+    ],
+    correctIndex: 0,
+    explanation: 'The MSQ schedule of speed limits makes a strip 100 metres wide along the mainland shore of Pumicestone Passage at Caloundra, from the passage\'s northern bank south to Military Jetty, 6 knots. The rest of the passage between that strip and Bribie Island over the same stretch is 20 knots.',
+    citations: [msqSpeedLimitSchedule],
+    scene: cardScene('local-sunshine-coast-pumicestone-caloundra', 'A boat in Pumicestone Passage', 'chart', 'Pumicestone Passage, Caloundra'),
+  },
+  {
+    id: 'local-sunshine-coast-mooloolah-bar',
+    topicId: 'local-sunshine-coast',
+    question: 'You take your 6 metre open runabout out through the Mooloolah River mouth at Point Cartwright, where the river meets the sea. Does the bar-crossing lifejacket rule apply?',
+    options: [
+      'Yes: the Mooloolah Bar is a designated coastal bar, so everyone aged 1 year or more on board must wear one.',
+      'No: on the Sunshine Coast only the Noosa Bar is a designated coastal bar.',
+      'No: the rule applies only to open boats under 4.8 metres.',
+      'Only to children under 12, as on any open boat underway.',
+    ],
+    correctIndex: 0,
+    explanation: 'Schedule 1 of the 2016 Regulation names four Sunshine Coast bars as designated coastal bars: the Noosa, Maroochy, Mooloolah and Caloundra bars. Crossing any of them, everyone aged 1 year or more on an open boat of any length must wear a lifejacket, and on other boats everyone aged 1 year or more in an open area must.',
+    citations: [coastalBarsSchedule, lifejacketWear, msqLifejackets],
+    scene: cardScene('local-sunshine-coast-mooloolah-bar', 'Heading out the Mooloolah River mouth', 'bar', 'Mooloolah River mouth'),
   },
 ];
