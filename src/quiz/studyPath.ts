@@ -69,6 +69,11 @@ const PWC_WORKBOOK = 'Workbook s7.0';
 const TOWING = 'Workbook s4.10';
 const PWC_TOWING = 'Workbook s7.5';
 const LAKE_WIVENHOE = 'Lake Wivenhoe marine zone';
+const GOLD_COAST_FREESTYLING = 'Waterways Management Regulation s19';
+const GOLD_COAST_WATERSKIING = 'Waterways Management Regulation s18';
+const MARINE_STADIUM = 'GCWA Marine Stadium notice';
+const SPEED_LIMIT_SCHEDULE = 'MSQ schedule of speed limits';
+const PARADISE_POINT_TRIAL = 'GCWA Paradise Point Channel trial';
 
 export const STUDY_PATH: readonly Lesson[] = [
   {
@@ -827,8 +832,24 @@ export const STUDY_PATH: readonly Lesson[] = [
     points: [
       { text: 'PWC have been banned on Tallebudgera Creek since 1997.', source: PWC_WORKBOOK },
       {
-        text: 'The Gold Coast waterways management plans show where freestyling is banned, on top of the statewide 200 m rule.',
-        source: PWC_WORKBOOK,
+        text: 'No craft may freestyle, surf or wave jump in the Gold Coast waters a regulation lists, such as all canals, or within 30 m of a craft or 60 m of a person in the water.',
+        source: GOLD_COAST_FREESTYLING,
+      },
+      {
+        text: 'Waterskiing, tubes included, is banned on the Coomera River south arm at all times, and on Tallebudgera Creek except from 7 am to 7 pm on one set stretch.',
+        source: GOLD_COAST_WATERSKIING,
+      },
+      {
+        text: 'Powered boats and PWC may not enter, anchor or be left in the Marine Stadium at The Spit, even with the engine off, while the GCWA notice is in force.',
+        source: MARINE_STADIUM,
+      },
+      {
+        text: 'The Burleigh Waters lakes, the Elanora lakes and other residential lakes the schedule names are 6 knots, as are all canals, boat harbours and marinas.',
+        source: SPEED_LIMIT_SCHEDULE,
+      },
+      {
+        text: 'A 12 month trial from September 2026 makes Paradise Point Channel, north of the Sovereign Islands bridge, 6 knots for all vessels and PWC.',
+        source: PARADISE_POINT_TRIAL,
       },
       {
         text: 'In the Broadwater the Seaway counts as the sea entrance, which sets the direction for reading lateral marks.',

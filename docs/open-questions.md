@@ -41,7 +41,9 @@ The domain language agreed in that session lives in /CONTEXT.md.
    fuller 8-12 per region, authored against the real MSQ maps, is still
    to come. For the Gold Coast, the facts those questions need were
    sourced in December 2026 into knowledge-base.md section 19 (see
-   question 7); the questions themselves are a follow-up. The existing
+   question 7), and the Gold Coast now has 11 questions written from
+   them, within the 8-12 goal; Moreton Bay and Brisbane and the
+   Sunshine Coast still have fewer. The existing
    Moreton Bay questions in generated/ops.json and the Broadwater
    buoyage question in generated/marks.json stay in
    their statewide topics, because they come from the statewide
@@ -104,6 +106,18 @@ The domain language agreed in that session lives in /CONTEXT.md.
      damaging wash.
    The 2012 regulation also repealed the Gold Coast and Sunshine Coast
    waterways management plans and now lists the freestyling bans
-   itself. The follow-up should repoint the
-   local-gold-coast-freestyle-plans question, its study path key point
-   and the Gold Coast topic's source references at the regulation.
+   itself.
+   The Gold Coast questions from these facts landed in December 2026,
+   bringing the region to 11: the freestyling bans in listed waters
+   and near other craft and people, the waterskiing bans on the
+   Coomera River south arm and Tallebudgera Creek, the marine zone
+   exemption for rescue work, the Marine Stadium ban and its jetty
+   exemption, the 6 knot limit on named residential lakes and the
+   Paradise Point Channel trial. The local-gold-coast-freestyle-plans question (its id
+   kept so saved progress carries over), its study path key point and
+   the Gold Coast topic's source references now point at the
+   regulation instead of the plans. The Sunshine Coast question and key
+   point still name the plans until Sunshine Coast rules are sourced.
+   The Marine Stadium notice (to March 2027) and the Paradise Point
+   Channel trial (to September 2027) are time-limited, so their
+   questions need checking when those dates pass.
