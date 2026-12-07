@@ -74,6 +74,10 @@ const GOLD_COAST_WATERSKIING = 'Waterways Management Regulation s18';
 const MARINE_STADIUM = 'GCWA Marine Stadium notice';
 const SPEED_LIMIT_SCHEDULE = 'MSQ schedule of speed limits';
 const PARADISE_POINT_TRIAL = 'GCWA Paradise Point Channel trial';
+const NOOSA_RIVER_ZONE = 'TOMSR Schedule 5';
+const SUNSHINE_COAST_FREESTYLING = 'Waterways Management Regulation s19';
+const RESTRICTED_WATER_SKI_AREAS = 'MSQ restricted water ski areas';
+const COASTAL_BARS = 'TOMSR Schedule 1';
 
 export const STUDY_PATH: readonly Lesson[] = [
   {
@@ -865,16 +869,36 @@ export const STUDY_PATH: readonly Lesson[] = [
     topicId: 'local-sunshine-coast',
     points: [
       {
-        text: 'The Noosa River Marine Zone restricts PWC, waterskiing, freestyling, hovercraft and airboats.',
-        source: PWC_WORKBOOK,
+        text: 'The Noosa River marine zone, its lakes included, bans PWC, hovercraft and airboats, and any freestyling, surfing or wave jumping, at all hours.',
+        source: NOOSA_RIVER_ZONE,
       },
       {
-        text: 'The Sunshine Coast waterways management plans show where freestyling is banned, on top of the statewide 200 m rule.',
-        source: PWC_WORKBOOK,
+        text: 'A PWC may still pass through the lower Noosa River to or from the sea by the most direct route, keeping near the middle or in a marked channel.',
+        source: NOOSA_RIVER_ZONE,
       },
       {
-        text: 'Marine zones can shut PWC or particular activities out of an area, so check the local rules before riding unfamiliar water.',
-        source: PWC_WORKBOOK,
+        text: 'In two set areas of the Noosa River at Tewantin, the marine zone allows waterskiing only from 8 am to 5 pm.',
+        source: NOOSA_RIVER_ZONE,
+      },
+      {
+        text: 'No craft may freestyle, surf or wave jump in the Sunshine Coast waters a regulation lists, such as the Mooloolah River, or within 30 m of a craft or 60 m of a person in the water.',
+        source: SUNSHINE_COAST_FREESTYLING,
+      },
+      {
+        text: 'Towing anyone, tubes included, is banned on Currimundi Lake and most of the Mooloolah River; on its one open reach, only boats 4.3 m or shorter may tow one person.',
+        source: RESTRICTED_WATER_SKI_AREAS,
+      },
+      {
+        text: 'Over summer (1 December to 31 January) and at Easter, the Noosa River from its mouth to Noosaville, creeks included, is 6 knots, except Lake Weyba.',
+        source: SPEED_LIMIT_SCHEDULE,
+      },
+      {
+        text: 'Currimundi Lake, the Mooloolah River below McKenzies Bridge and a 100 m strip along the Caloundra shore of Pumicestone Passage are 6 knots.',
+        source: SPEED_LIMIT_SCHEDULE,
+      },
+      {
+        text: 'The Noosa, Maroochy, Mooloolah and Caloundra bars are designated coastal bars: crossing one, everyone aged 1 or more on an open boat must wear a lifejacket.',
+        source: COASTAL_BARS,
       },
     ],
   },

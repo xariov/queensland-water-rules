@@ -42,11 +42,11 @@ The domain language agreed in that session lives in /CONTEXT.md.
    to come. For the Gold Coast, the facts those questions need were
    sourced in December 2026 into knowledge-base.md section 19 (see
    question 7), and the Gold Coast now has 11 questions written from
-   them, within the 8-12 goal; Moreton Bay and Brisbane and the
-   Sunshine Coast still have fewer. For the Sunshine Coast, which has
-   2 questions, the facts were sourced in December 2026 into
-   knowledge-base.md section 20 (see question 7), ready for a
-   follow-up that writes its questions. The existing
+   them, within the 8-12 goal. For the Sunshine Coast, the facts were
+   sourced in December 2026 into knowledge-base.md section 20 (see
+   question 7), and the Sunshine Coast now has 11 questions written
+   from them, also within the goal; Moreton Bay and Brisbane still has
+   fewer. The existing
    Moreton Bay questions in generated/ops.json and the Broadwater
    buoyage question in generated/marks.json stay in
    their statewide topics, because they come from the statewide
@@ -119,10 +119,7 @@ The domain language agreed in that session lives in /CONTEXT.md.
    Paradise Point Channel trial. The local-gold-coast-freestyle-plans question (its id
    kept so saved progress carries over), its study path key point and
    the Gold Coast topic's source references now point at the
-   regulation instead of the plans. The Sunshine Coast question, its
-   key point and the Sunshine Coast topic still name the plans; now
-   that Sunshine Coast rules are sourced (below), a follow-up can
-   point them at the regulation.
+   regulation instead of the plans.
    The Marine Stadium notice (to March 2027) and the Paradise Point
    Channel trial (to September 2027) are time-limited, so their
    questions need checking when those dates pass.
@@ -163,3 +160,20 @@ The domain language agreed in that session lives in /CONTEXT.md.
    - Notices or speed limit maps from the Sunshine Coast Waterways
      Authority, which now decides approvals under the regulation for
      Sunshine Coast waters. A search of qld.gov.au found none.
+   The Sunshine Coast questions from these facts landed in December
+   2026, bringing the region to 11: the freestyling bans on the
+   Mooloolah River and other listed waters, the Noosa River marine
+   zone's PWC ban on its lakes, its PWC transit exception and its
+   8 am to 5 pm waterskiing areas at Tewantin, the restricted water
+   ski areas on the Mooloolah River and Currimundi Lake, the Noosa
+   River holiday 6 knot limit, the Pumicestone Passage 6 knot strip at
+   Caloundra and the Mooloolah Bar as a designated coastal bar. The
+   local-sunshine-coast-freestyle-plans question (its id kept so saved
+   progress carries over), its study path key point and the Sunshine
+   Coast topic now point at the regulation instead of the plan, and
+   the local-noosa-river-zone explanation and citation follow the
+   fuller Schedule 5 record. A bank test now fails if any correct
+   answer, key point, or topic summary or source reference names a
+   waterways management plan, so a repealed plan cannot be taught as
+   current again; explanations and distractors may still mention the
+   old plans.
