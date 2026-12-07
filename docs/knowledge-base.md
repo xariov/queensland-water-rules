@@ -5,7 +5,7 @@ This knowledge base paraphrases the official Queensland BoatSafe study materials
 Conventions used in this file:
 
 - Facts marked **[likely tested]** are the kind of specific, numeric or counter-intuitive facts that licence assessments and quiz questions target.
-- Source citations appear at the end of each cluster of facts in the form (Workbook s4.3, Rules of the road). "Workbook" means the BoatSafe Workbook 6th edition. Other sources: RMDL Standard, PWCL Standard, Safety Equipment Factsheet, Pre-Departure Factsheet, DRSABCD Factsheet, QFES Fire Sheet, Water Limits Maps, Glossary, Voyage Plan Template.
+- Source citations appear at the end of each cluster of facts in the form (Workbook s4.3, Rules of the road). "Workbook" means the BoatSafe Workbook 6th edition. Other sources: RMDL Standard, PWCL Standard, Safety Equipment Factsheet, Pre-Departure Factsheet, DRSABCD Factsheet, QFES Fire Sheet, Water Limits Maps, Glossary, Voyage Plan Template. Section 19 (Local waters: Gold Coast) cites official pages by source name, URL and verified month; its source names are TOMSR Schedule 5 (the Transport Operations (Marine Safety) Regulation 2016), Waterways Management Regulation, Waterways Management Regulation s18 and Waterways Management Regulation s19 (the Transport Infrastructure (Waterways Management) Regulation 2012), MSQ schedule of speed limits, GCWA speed limits, GCWA Paradise Point Channel trial and GCWA Marine Stadium notice. GCWA is the Gold Coast Waterways Authority.
 - Key legislation: Transport Operations (Marine Safety) Act 1994 (TOMSA) and Transport Operations (Marine Safety) Regulation 2016 give effect to the international collision regulations (COLREGS) in Queensland and define water limits (Schedules 7, 8 and 9). Pollution is governed by the Transport Operations (Marine Pollution) Act 1995 and Regulation 2008.
 
 ---
@@ -785,3 +785,81 @@ Exceptions to 6 knots within 60 m of the shore: a waterway narrower than 120 m m
 - Bureau of Meteorology (bom.gov.au): marine forecasts and warnings.
 - Australian Maritime Safety Authority (amsa.gov.au): EPIRB registration.
 - Course structure context: the RMDL BoatSafe course has five units (trip planning, navigation, weather and tides, emergencies, manoeuvring) assessed by a written Common Assessment Tool plus an on-water practical; the PWCL course adds equipment and preparation, legislative requirements, and PWC manoeuvring units with its own written and practical assessment. (RMDL Standard; PWCL Standard)
+
+---
+
+## 19. Local waters: Gold Coast
+
+Gold Coast rules for recreational boats and PWC, taken from official pages fetched in December 2026. This is real-world content for the Local waters area; the CAT tests statewide rules only, so nothing here is marked **[likely tested]**. Speed limits and waterways notices change by gazette or notice, so check the cited page before relying on a number. Citations in this section give the source name, the page URL and the month it was verified.
+
+### Where the Gold Coast rules come from
+
+- For the Gold Coast waterways rules, Gold Coast waters means the waters below high water mark of Moreton Bay, the Broadwater and every river, creek, lake, canal and navigable channel lying south of latitude 27 degrees 41 minutes south and east of longitude 153 degrees east.
+- The Transport Infrastructure (Waterways Management) Regulation 2012 holds the Gold Coast bans on freestyling and waterskiing. It repealed the Transport Infrastructure (Gold Coast Waterways) Management Plan 2000, so the Gold Coast freestyling bans that section 16 credits to a waterways management plan now sit in this regulation. The regulation names the banned waters in a schedule; it has no maps.
+- The regulation applies to any watercraft. It has no rules aimed at PWC alone: no PWC bans, PWC speed limits or PWC hours.
+(Waterways Management Regulation, https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2012-0231, verified December 2026)
+
+### Where PWC may not go
+
+- Tallebudgera Creek is a marine zone under Schedule 5 of the Transport Operations (Marine Safety) Regulation 2016. The zone's single requirement is that no personal watercraft may be operated in it. The schedule makes the whole creek the zone and gives no time window, so the ban applies at all hours.
+- It is the only marine zone in Gold Coast waters. Schedule 5 declares four zones in the whole state: Tallebudgera Creek, Noosa River, Riverston Bay and Lake Wivenhoe.
+- Under section 178, police, the fire and emergency services department, accredited volunteer marine rescue groups and accredited surf life saving clubs may break a marine zone requirement while doing emergency, rescue or life saving work.
+(TOMSR Schedule 5, https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2016-0154, verified December 2026)
+
+- Marine Stadium at The Spit: a GCWA waterways notice bans powered watercraft from the Marine Stadium recreation opportunities area shown on its map. They may not anchor, moor, be left, navigate or otherwise operate there. Powered means fitted with an engine or motor, inboard or outboard, whether it is running or not, so PWC are included.
+- The same notice bars any watercraft from anchoring, mooring or being left in the approach channel to the Marine Stadium jetty and pontoon, or in the area used to manoeuvre, queue and turn at it.
+- The notice does not apply to State-owned watercraft, watercraft doing approved works or water quality testing, a watercraft tied up at the Marine Stadium jetty and pontoon for no more than 20 minutes, or one the Authority approves in writing.
+- Its stated aims are room for swimming, paddling, fishing and sailing, safe access to the jetty and pontoon for larger commercial vessels, and cleaner water. The notice runs from 9 am on 31 March 2026 to 9 am on 31 March 2027 and replaced a notice dated 31 March 2025, so check for a replacement after March 2027.
+(GCWA Marine Stadium notice, https://gcwa.qld.gov.au/wp-content/uploads/2026/03/Waterways-Notice-Marine-Stadium-31-Mar-2026-31-Mar-2027-WEBSITE.pdf, verified December 2026)
+
+### Freestyling, surfing and wave jumping
+
+- Section 19 of the Waterways Management Regulation bans anyone from using any watercraft, not only a PWC, to freestyle, surf or wave jump in the Gold Coast waters it lists. The list includes:
+  - three parts of the Broadwater: between the Gold Coast Bridge (the Nerang River bridge from Southport to Main Beach) and a line running east from the boat ramp near the Southport Olympic swimming pool; within 100 m of the shores of the Sovereign Islands and Ephraim Island; and within 100 m of the Broadwater's western shore, between the Gold Coast Highway bridge at Main Beach and a line running east from the southern tip of Rat Island near the mouth of the Coomera River south arm
+  - the Nerang River and its tributaries upstream of the Gold Coast Bridge
+  - the Coomera River, Currumbin Creek, Tallebudgera Creek, and Biggera, Boobegan, Coombabah, Loders and Mudgeeraba creeks, each with its tributaries
+  - all canals, Hollywell Harbour, Paradise Point Boat Harbour, and the Bundall flood channel between Ashmore Road and Racecourse Road
+  - named residential lakes, including Lake Hugh Muntz, Robina Waters, West Lake, Lake Lido, Lake Orr, Lake Runaway, Paradise Lake, Monterey Keys, Clear Island Lake, Lake Rosser, Lake Cappabella, Pine Lake and the Burleigh Waters lakes.
+- Anywhere in Gold Coast waters, listed or not, freestyling, surfing and wave jumping are also banned within 30 m of another watercraft or within 60 m of a person in the water. Both rules sit on top of the statewide PWC rule that keeps freestyling more than 200 m from shore near visible houses (section 16).
+- Meanings: freestyle is driving with a course or speed too unpredictable for nearby masters to readily work out how to avoid a collision; surf is driving down a breaking wave, wake or swell; wave jump is driving over one to get airborne, other than in the normal course of navigation.
+(Waterways Management Regulation s19, https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2012-0231, verified December 2026)
+
+### Waterskiing bans
+
+- Section 18 of the Waterways Management Regulation bans waterskiing, which here means towing a person on a line, including on a toboggan or tube, in these Gold Coast waters:
+  - the Coomera River south arm, at all times
+  - the Nerang River and adjoining waters upstream of the Gold Coast Bridge, except three stretches: Bosun Parade, Ashmore to Ross Street, Carrara (no hours stated); Ross Street, Carrara to Hoy Street, Broadbeach Waters, from 7 am to 7 pm; and Capri Bridge to Bundall Road Bridge, Sorrento, from 8 am to 4 pm
+  - Tallebudgera Creek, except from 7 am to 7 pm between the Awonga Avenue boat ramp at Burleigh Heads and Mallawa Drive, Palm Beach.
+- The Tallebudgera window is for boats only in practice: the marine zone bans PWC from the creek at all times, so a PWC cannot tow there even in permitted hours.
+(Waterways Management Regulation s18, https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2012-0231, verified December 2026)
+
+### How speed limits work on Gold Coast waters
+
+- Two kinds of speed limit apply: limits made by gazette notice and shown on official speed signs (for example 6, 30 or 40 knots), and the distance-off limits. The distance-off limits are the statewide ones: boats 6 knots within 30 m, PWC 6 knots within 60 m, and PWC no more than 10 knots within 30 m of another moving vessel (sections 3 and 16).
+- Keeping to the speed on a sign does not guarantee your wash is acceptable. Pass through anchorages and mooring areas slowly with minimal wash, watching for people in the water, dinghies and trailing ropes.
+- GCWA publishes speed limit maps for Gold Coast waterways and recommends checking the map before heading out. Water Police, the Queensland Boating and Fisheries Patrol and Maritime Safety Queensland enforce speed limits on the water.
+(GCWA speed limits, https://gcwa.qld.gov.au/portfolio-item/speed-limits/, verified December 2026)
+
+### Gazetted speed limits in Gold Coast waters
+
+The MSQ schedule of speed limits (updated 4 October 2024) lists these limits, among others, under its Gold Coast heading. A limit binds all vessels unless a size is given.
+
+- Statewide items that also apply on the Gold Coast unless an area says otherwise: 6 knots in all canals; 6 knots in all boat harbours and marinas; 40 knots in smooth waters; and 30 knots for hire and drive PWC in all Queensland waters.
+- Broadwater:
+  - Southport: two 6 knot areas, one taking in the Labrador Channel and the water inshore of it, from the foreshore near Brisbane Road to south of Central Street, and one in the southern Broadwater just north of the Gold Coast Highway bridge, between the Southport foreshore near Nerang Street and the western shore of The Spit.
+  - North Wave Break Island anchorage: 6 knots, off the north of Wave Break Island, with lit yellow special mark buoys at its outer corners.
+  - Wave Break Island on Australia Day: a wider 6 knot zone between the mainland foreshore (from Biggera Waters to Labrador, near the Grand Hotel jetty) and the western and southern shores of Wave Break Island. It applies on 26 January and over the Australia Day long weekend: Friday to Sunday when 26 January is a Friday, Saturday to Monday when it falls on a Saturday or Sunday.
+  - Crab Island: 6 knots for vessels 8 m and over, from 8 am to midday only, in the waters between Crab Island's western shore and the Hollywell and Runaway Bay foreshore.
+  - Near Coomera Island and the Coomera River south branch (the waters bounded by the Sovereign Islands, Rat Island, Coomera Island and Paradise Point): 6 knots for vessels 6.5 m and over, 30 knots for vessels under 6.5 m.
+  - Paradise Point Channel: 6 knots near the northern tip of Paradise Point, and 6 knots between the southern end of the Sovereign Islands and Ephraim Island (bounded by the Sovereign Islands and Ephraim Island bridges).
+- Nerang River: 6 knots for vessels 8 m and over upstream of the Gold Coast Highway Bridge, and 6 knots for all vessels in the canals and watercourses flowing into it. Several stretches are 6 knots for all vessels: around Macintosh and Cronin Islands, from the Gold Coast Highway Bridge (Sundale Bridge) to just upstream of Rivage Royale Marina, for 1100 m upstream from the Bundall Road Bridge, and near Broadbeach Waters at Hoy Street.
+- Coomera River: a patchwork of 6 knot limits. Some bind all vessels: a stretch bounded by lines across both branches (listed as the Coomera River including North Branch and South Branch), Foxwell Island to the Coomera River Rail Bridge, the first 850 m above the Dreamworld Parkway Bridge, above the John Muntz Causeway, and all canals and creeks flowing into the river. Others bind only vessels 8 m and over: Hope Island to Foxwell Island, the North Branch below the Coomera Waters entrance, the rail bridge to the Dreamworld Parkway Bridge, and from 850 m above that bridge to the John Muntz Causeway. The Hope Island Channel up to Santa Barbara Road and Wasp Creek are 6 knots for all vessels.
+- Currumbin and Tallebudgera creeks: Currumbin Creek is 6 knots. Tallebudgera Creek is 6 knots seaward of a line across the creek at the Awoonga Avenue boat ramp, Burleigh Waters, and upstream of a line across the creek at Mallawa Drive, Palm Beach.
+- Other creeks: Coombabah Lake and Coombabah, Biggera, Loders, Saltwater and McCoys creeks are 6 knots. The Pimpama River is 6 knots for vessels 8 m and over.
+- Southern Moreton Bay near Jacobs Well: between Jacobs Well and Kangaroo Island, 6 knots for vessels 8 m and over, with 6 knots for all vessels in the canals and creeks flowing in (Behm Creek excepted).
+- Channels and anchorages: McKenzies Channel, Steiglitz Reach near Cabbage Tree Point, Tipplers Passage, Tiger Mullet Channel, Browns Inlet and the Jumpinpin anchorage known as Millionaires Row are 6 knots.
+- Residential lakes, including Monterey Keys, Paradise Lake, Lake Runaway, Lake Rosser, Lake Cappabella, Clear Island Lake, Lake Orr, the Burleigh Waters lakes and the Elanora lakes, are 6 knots.
+(MSQ schedule of speed limits, https://www.msq.qld.gov.au/-/media/TMROnline/msqinternet/MSQFiles/Home/Waterways/Speed-limits/schedule-speed-limits-queensland.pdf, verified December 2026)
+
+- Paradise Point Channel trial: from Monday 14 September 2026, for 12 months, GCWA is trialling one 6 knot limit for all vessels and jet skis in Paradise Point Channel north of the Sovereign Islands bridge, shown by new speed signs. It replaces the channel's earlier mix of a 40 knot limit and distance-off rules, which many small boats and jet skis were not following near anchored boats and private pontoons. GCWA will report after six months and at the end; no decision has been made about permanent arrangements, so check the page before relying on it after September 2027.
+(GCWA Paradise Point Channel trial, https://gcwa.qld.gov.au/2026/09/10/paradise-point-channel-speed-limit-trial/, verified December 2026)
