@@ -844,7 +844,7 @@ export const STUDY_PATH: readonly Lesson[] = [
         source: MARINE_STADIUM,
       },
       {
-        text: 'Gold Coast canals, boat harbours, marinas and residential lakes are all 6 knot waters.',
+        text: 'The Burleigh Waters lakes, the Elanora lakes and other residential lakes the schedule names are 6 knots, as are all canals, boat harbours and marinas.',
         source: SPEED_LIMIT_SCHEDULE,
       },
       {

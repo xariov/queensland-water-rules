@@ -277,7 +277,7 @@ export const localWatersQuestions: Question[] = [
       'Any safe speed, slowing to 6 knots within 30 metres of others.',
     ],
     correctIndex: 0,
-    explanation: 'The MSQ schedule of speed limits makes the Gold Coast residential lakes, the Burleigh Waters lakes among them, 6 knot waters, as are all canals, boat harbours and marinas. The statewide 40 knot smooth waters limit applies only where an area sets no limit of its own, so check the Gold Coast Waterways Authority speed limit maps before heading out.',
+    explanation: 'The MSQ schedule of speed limits makes the Burleigh Waters lakes 6 knot waters, along with other Gold Coast residential lakes it names, such as the Elanora lakes and Lake Orr, and all canals, boat harbours and marinas are 6 knots too. The statewide 40 knot smooth waters limit applies only where an area sets no limit of its own, so check the Gold Coast Waterways Authority speed limit maps before heading out.',
     citations: [msqSpeedLimitSchedule, gcwaSpeedLimits],
     scene: cardScene('local-gold-coast-residential-lakes', 'A runabout on a residential lake', 'chart', 'Burleigh Waters lakes'),
   },

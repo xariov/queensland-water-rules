@@ -112,8 +112,8 @@ The domain language agreed in that session lives in /CONTEXT.md.
    and near other craft and people, the waterskiing bans on the
    Coomera River south arm and Tallebudgera Creek, the marine zone
    exemption for rescue work, the Marine Stadium ban and its jetty
-   exemption, the 6 knot residential lakes and the Paradise Point
-   Channel trial. The local-gold-coast-freestyle-plans question (its id
+   exemption, the 6 knot limit on named residential lakes and the
+   Paradise Point Channel trial. The local-gold-coast-freestyle-plans question (its id
    kept so saved progress carries over), its study path key point and
    the Gold Coast topic's source references now point at the
    regulation instead of the plans. The Sunshine Coast question and key
