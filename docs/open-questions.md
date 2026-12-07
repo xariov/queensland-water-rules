@@ -43,7 +43,10 @@ The domain language agreed in that session lives in /CONTEXT.md.
    sourced in December 2026 into knowledge-base.md section 19 (see
    question 7), and the Gold Coast now has 11 questions written from
    them, within the 8-12 goal; Moreton Bay and Brisbane and the
-   Sunshine Coast still have fewer. The existing
+   Sunshine Coast still have fewer. For the Sunshine Coast, which has
+   2 questions, the facts were sourced in December 2026 into
+   knowledge-base.md section 20 (see question 7), ready for a
+   follow-up that writes its questions. The existing
    Moreton Bay questions in generated/ops.json and the Broadwater
    buoyage question in generated/marks.json stay in
    their statewide topics, because they come from the statewide
@@ -116,8 +119,47 @@ The domain language agreed in that session lives in /CONTEXT.md.
    Paradise Point Channel trial. The local-gold-coast-freestyle-plans question (its id
    kept so saved progress carries over), its study path key point and
    the Gold Coast topic's source references now point at the
-   regulation instead of the plans. The Sunshine Coast question and key
-   point still name the plans until Sunshine Coast rules are sourced.
+   regulation instead of the plans. The Sunshine Coast question, its
+   key point and the Sunshine Coast topic still name the plans; now
+   that Sunshine Coast rules are sourced (below), a follow-up can
+   point them at the regulation.
    The Marine Stadium notice (to March 2027) and the Paradise Point
    Channel trial (to September 2027) are time-limited, so their
    questions need checking when those dates pass.
+   Sunshine Coast rules were sourced in December 2026 into
+   knowledge-base.md section 20, from legislation.qld.gov.au and MSQ
+   PDFs: the regulation's definition of Sunshine Coast waters;
+   confirmation that it repealed the Sunshine Coast waterways
+   management plan, so the plan is no longer in force and the
+   freestyling bans now sit in the regulation's schedule 2; the full
+   Noosa River marine zone (its waters, the freestyling, PWC,
+   hovercraft, airboat and aircraft bans, the 8 am to 5 pm
+   waterskiing areas at Tewantin, and the commercial PWC and transit
+   exceptions); MSQ's restricted water ski areas, which hold the
+   Sunshine Coast waterskiing bans because the regulation has none
+   there; the Sunshine Coast entries in the MSQ schedule of speed
+   limits for Pumicestone Passage, the Mooloolah, Maroochy and Noosa
+   rivers and Currimundi Lake; and the Noosa, Maroochy, Mooloolah and
+   Caloundra designated coastal bars. Pumicestone Passage is recorded
+   in section 20 because both the regulation and the MSQ schedule of
+   speed limits file it under the Sunshine Coast; the regulation's
+   Sunshine Coast waters stop at a line from latitude 27 degrees 6
+   minutes south to South Point on Bribie Island, so anything south
+   of that line is left for a later Moreton Bay section. Looked for
+   but not confirmed on any official page, so left out of the
+   knowledge base:
+   - Which region the Bribie Island Bar belongs to. TOMSR Schedule 1
+     lists it but gives no coordinates, so section 20 records it
+     without saying it is in Sunshine Coast waters; a Moreton Bay
+     section may need it too.
+   - The gazette notices behind the Noosa River commercial PWC area
+     and the restricted water ski areas, and MSQ's maps of the
+     Sunshine Coast speed limits. TOMSR says MSQ's website carries
+     them, but MSQ's HTML pages refused automated fetches (HTTP 403),
+     so section 20 relies on MSQ's speed limit and restricted water
+     ski area PDFs.
+   - A Sunshine Coast PWC curfew, or PWC bans outside the Noosa River
+     marine zone. Neither regulation has one.
+   - Notices or speed limit maps from the Sunshine Coast Waterways
+     Authority, which now decides approvals under the regulation for
+     Sunshine Coast waters. A search of qld.gov.au found none.
