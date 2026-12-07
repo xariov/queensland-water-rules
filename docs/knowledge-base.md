@@ -5,7 +5,7 @@ This knowledge base paraphrases the official Queensland BoatSafe study materials
 Conventions used in this file:
 
 - Facts marked **[likely tested]** are the kind of specific, numeric or counter-intuitive facts that licence assessments and quiz questions target.
-- Source citations appear at the end of each cluster of facts in the form (Workbook s4.3, Rules of the road). "Workbook" means the BoatSafe Workbook 6th edition. Other sources: RMDL Standard, PWCL Standard, Safety Equipment Factsheet, Pre-Departure Factsheet, DRSABCD Factsheet, QFES Fire Sheet, Water Limits Maps, Glossary, Voyage Plan Template. Section 19 (Local waters: Gold Coast) cites official pages by source name, URL and verified month; its source names are TOMSR Schedule 5 (the Transport Operations (Marine Safety) Regulation 2016), Waterways Management Regulation, Waterways Management Regulation s18 and Waterways Management Regulation s19 (the Transport Infrastructure (Waterways Management) Regulation 2012), MSQ schedule of speed limits, GCWA speed limits, GCWA Paradise Point Channel trial and GCWA Marine Stadium notice. GCWA is the Gold Coast Waterways Authority. Section 20 (Local waters: Sunshine Coast) cites official pages the same way; its source names are Waterways Management Regulation and Waterways Management Regulation s19, TOMSR Schedule 5 and TOMSR Schedule 1, MSQ schedule of speed limits and MSQ restricted water ski areas.
+- Source citations appear at the end of each cluster of facts in the form (Workbook s4.3, Rules of the road). "Workbook" means the BoatSafe Workbook 6th edition. Other sources: RMDL Standard, PWCL Standard, Safety Equipment Factsheet, Pre-Departure Factsheet, DRSABCD Factsheet, QFES Fire Sheet, Water Limits Maps, Glossary, Voyage Plan Template. Section 19 (Local waters: Gold Coast) cites official pages by source name, URL and verified month; its source names are TOMSR Schedule 5 (the Transport Operations (Marine Safety) Regulation 2016), Waterways Management Regulation, Waterways Management Regulation s18 and Waterways Management Regulation s19 (the Transport Infrastructure (Waterways Management) Regulation 2012), MSQ schedule of speed limits, GCWA speed limits, GCWA Paradise Point Channel trial and GCWA Marine Stadium notice. GCWA is the Gold Coast Waterways Authority. Section 20 (Local waters: Sunshine Coast) cites official pages the same way; its source names are Waterways Management Regulation and Waterways Management Regulation s19, TOMSR Schedule 5 and TOMSR Schedule 1, MSQ schedule of speed limits and MSQ restricted water ski areas. Section 21 (Local waters: Moreton Bay and Brisbane) cites official pages the same way; its source names are TOMSR Schedule 7, TOMSR Schedule 8 and TOMSR Schedule 1, MSQ Brisbane north water limits map and MSQ Brisbane south water limits map (MSQ's smooth and partially smooth waters and EPIRB limits maps), MSQ schedule of speed limits and Moreton Bay Zoning Plan (the Marine Parks (Moreton Bay) Zoning Plan 2019).
 - Key legislation: Transport Operations (Marine Safety) Act 1994 (TOMSA) and Transport Operations (Marine Safety) Regulation 2016 give effect to the international collision regulations (COLREGS) in Queensland and define water limits (Schedules 7, 8 and 9). Pollution is governed by the Transport Operations (Marine Pollution) Act 1995 and Regulation 2008.
 
 ---
@@ -936,3 +936,69 @@ The MSQ schedule of speed limits (updated 4 October 2024) lists these limits, am
 - The schedule also lists the Bribie Island Bar, the passage between the northern and southern parts of Bribie Island where Pumicestone Passage meets the sea. The schedule gives no coordinates, so it does not settle whether this bar lies in the part of the passage that counts as Sunshine Coast waters.
 - Crossing any of these bars, everyone aged 1 year or more on an open boat of any length must wear a lifejacket, and on other boats everyone aged 1 year or more in an open area must (rule-corrections.md item 5; section 4).
 (TOMSR Schedule 1, https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2016-0154, verified December 2026)
+
+---
+
+## 21. Local waters: Moreton Bay and Brisbane
+
+Moreton Bay and Brisbane rules for recreational boats and PWC, taken from official pages fetched in December 2026. This is real-world content for the Local waters area; the CAT tests statewide rules only, so nothing here is marked **[likely tested]**. The statewide water limit definitions stay in section 5; this section records where Moreton Bay's limits actually run. Speed limits change by gazette notice, so check the cited page before relying on a number. Citations in this section give the source name, the page URL and the month it was verified.
+
+### Where Moreton Bay's partially smooth waters run
+
+- Schedule 7 of the Transport Operations (Marine Safety) Regulation 2016 describes one Brisbane area of partially smooth waters: the central and northern part of Moreton Bay. Its boundary runs from the mainland at latitude 27 degrees 5.899 minutes south across to South Point on Bribie Island, along Bribie Island's southern shore to Skirmish Point, across the bay's northern entrance to Comboyuro Point on Moreton Island, down Moreton Island's western shore to Short Point, across to Amity Point on North Stradbroke Island, and across to Cleveland Point on the mainland. The mainland shore closes the area between Cleveland Point and the starting point.
+- Northern entrance: the boundary runs straight across from Skirmish Point to Comboyuro Point, so the waters seaward of that line are beyond partially smooth waters.
+- South Passage, between Moreton Island and North Stradbroke Island: the boundary crosses the bay end of the passage from Short Point to Amity Point, so South Passage itself is beyond partially smooth waters.
+(TOMSR Schedule 7, https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2016-0154, verified December 2026)
+
+### Smooth waters of southern Moreton Bay and Pumicestone Passage
+
+- Schedule 8 of the same regulation makes two Brisbane areas smooth waters outright:
+  - southern Moreton Bay: everything south of the line from Cleveland Point to Amity Point, bounded by North Stradbroke Island's western shore, a line running due south across the Jumpinpin entrance (at longitude 153 degrees 26.560 minutes east) to South Stradbroke Island, South Stradbroke Island's western shore, and a line across the Gold Coast Seaway between the outer ends of its northern breakwater and its southern breakwater at The Spit
+  - Pumicestone Passage: the waters between Bribie Island's western shore and the mainland, from the line between the mainland at latitude 27 degrees 5.899 minutes south and South Point, north to Bribie Island's northern tip and across to the mainland.
+- The line from Cleveland Point to Amity Point is therefore where smooth southern Moreton Bay meets the partially smooth bay. A boat heading north across it, more than 0.5 nm from land, passes from smooth into partially smooth waters, and the safety equipment for partially smooth waters applies (section 4).
+- At Jumpinpin, the water seaward of the line across the entrance is outside both schedules, so it is beyond partially smooth waters. The Gold Coast Seaway is smooth up to the line between its outer breakwater ends.
+- Schedule 8 names no river. The Brisbane River and the other rivers and creeks running into the bay are smooth waters because the regulation's dictionary makes every river, creek, stream and lake smooth (section 5).
+(TOMSR Schedule 8, https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2016-0154, verified December 2026)
+
+### What MSQ's Brisbane water limits maps show
+
+- MSQ's Brisbane (North) map of smooth and partially smooth waters and EPIRB limits, prepared in January 2023, puts the bay boundary's starting point on the mainland near Toorbul Point, at the southern entrance to Pumicestone Passage, and shows Short Point as the southern tip of Moreton Island.
+- It shades the 0.5 nm smooth strip inside the bay along the mainland shore, including the shores of Deception Bay and Bramble Bay, along the bay sides of Bribie, Moreton and North Stradbroke islands, and around the bay islands such as Mud Island and St Helena Island. The Brisbane and Pine rivers are shaded smooth too. The open middle of the bay beyond those strips is partially smooth.
+- Across the middle of the northern entrance, the map's 2 nm EPIRB line runs along the partially smooth boundary itself, so a boat leaving the bay northwards there passes straight from partially smooth waters into waters where an EPIRB is required.
+- The map draws the 2 nm EPIRB line outside South Passage, off the ocean sides of Moreton and North Stradbroke islands, so the passage is beyond partially smooth waters but inside the 2 nm belt.
+(MSQ Brisbane north water limits map, https://www.msq.qld.gov.au/-/media/MSQInternet/MSQFiles/Home/Safety/Smooth-and-partially-smooth-water-limits/Swl-brisbane/Pdf_s8sw_2_2_brisnt.pdf, verified December 2026)
+
+- MSQ's Brisbane (South) map, prepared in January 2023, shades all of southern Moreton Bay smooth, from the Cleveland Point to Amity Point line south past Peel Island, Russell Island and the other southern bay islands to the Broadwater and the Gold Coast Seaway. The Logan River is shaded smooth too.
+(MSQ Brisbane south water limits map, https://www.msq.qld.gov.au/-/media/MSQInternet/MSQFiles/Home/Safety/Smooth-and-partially-smooth-water-limits/Swl-brisbane/Pdf_s8sw1brissth.pdf, verified December 2026)
+
+### Designated coastal bars
+
+- Schedule 1 of the regulation names two coastal bars on the passages between Moreton Bay and the sea: the South Passage Bar, the passage between North Stradbroke Island and Moreton Island, and the Jumpinpin Bar, the passage between North Stradbroke Island and South Stradbroke Island. The Bribie Island Bar, also in the schedule, is recorded in section 20.
+- The schedule names no bar for the bay's wide northern entrance between Bribie Island and Moreton Island.
+- Crossing the South Passage Bar or the Jumpinpin Bar, everyone aged 1 year or more on an open boat of any length must wear a lifejacket, and on other boats everyone aged 1 year or more in an open area must (rule-corrections.md item 5; section 4).
+(TOMSR Schedule 1, https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2016-0154, verified December 2026)
+
+### Gazetted speed limits in Brisbane and Moreton Bay waters
+
+The MSQ schedule of speed limits (updated 4 October 2024) lists these limits under its Brisbane and Moreton Bay heading. A limit binds all vessels unless it says otherwise. The statewide items listed in section 19 (6 knots in canals and in boat harbours and marinas, 40 knots in smooth waters, 30 knots for hire and drive PWC) apply here too unless an area says otherwise.
+
+- Brisbane River:
+  - 6 knots from the public boat ramp at Kookaburra Park up to Mount Crosby Weir, and in a short reach the schedule fixes by coordinates, where the limit does not bind MSQ, police or Boating and Fisheries Patrol vessels.
+  - 6 knots in every creek and waterway running into the river, except the Bremer River.
+  - 15 knots for vessels 8 m and over between the Story Bridge and the William Jolly Bridge.
+  - 13 knots from the entrance beacons to Luggage Point, and 8 knots upstream of Luggage Point, binding only ships drawing 3.0 m or more.
+- North of the city: Cabbage Tree Creek is 6 knots upstream of a line running roughly south-south-east from Baxter's Jetty. Bald Hills Creek, the Caboolture River and the North and South Pine rivers are 6 knots for vessels 8 m and over.
+- Bayside: Manly Harbour is 6 knots inside a line from its northern breakwater out to the No. 7 starboard lateral beacon, across the channel to the No. 8 port lateral beacon and back to the southern breakwater. Tingalpa Creek is 6 knots from Molle Road, Ransome, upstream to the Tingalpa Reservoir entrance at Capalaba.
+- Moreton Island: the Tangalooma Wrecks anchorage, between the wrecks and Moreton Island's western shore, is 6 knots.
+- Lake Somerset has no speed limit, except a 6 knot area across its northern part that the schedule fixes by coordinates.
+- Logan and Albert rivers: the schedule files these under its Gold Coast heading, and section 19 does not record them. The Logan River is 6 knots in all its tributaries except the Albert River, upstream of the overhead road bridge at Waterford, and in a reach around the M1 bridges marked by advisory signs, from about 180 m upstream of the northbound bridge to about 500 m downstream of the southbound bridge. The Albert River is 6 knots in all its tributaries and above the downstream overhead road bridge at Yatala.
+(MSQ schedule of speed limits, https://www.msq.qld.gov.au/-/media/TMROnline/msqinternet/MSQFiles/Home/Waterways/Speed-limits/schedule-speed-limits-queensland.pdf, verified December 2026)
+
+### Moreton Bay Marine Park go slow areas
+
+- The Marine Parks (Moreton Bay) Zoning Plan 2019 sets two kinds of go slow area in the marine park: go slow areas for turtles and dugongs, and go slow areas for natural values, which protect the natural values of relatively undisturbed places. Its schedule 2 fixes each area by coordinates, shorelines and depth contours; the plan says the department's indicative map of them is not part of the plan.
+- In every go slow area, no one may operate a vessel in planing or non-displacement mode (driving so the hull rides over the top of the water rather than through it) or use a vessel for a motorised water sport. A motorised water sport is driving a motorised vessel other than in a straight line (circling, weaving, or surfing or jumping waves, swell or wash beyond any necessary turn), towing a person such as a water skier or parasailer, or using a PWC other than to travel by the most direct reasonable route between two places. So a PWC may be used in a go slow area only to travel by the most direct reasonable route, off the plane.
+- In go slow areas for turtles and dugongs, no one may drive a vessel in a way or at a speed that could reasonably be expected to strike a turtle or dugong.
+- Go slow areas for turtles and dugongs: Tangalooma, and Moreton Banks further south, off Moreton Island's western side; Amity Banks, inside its 2 m depth contour; Peel Island, along its 2 m depth contour; Price Anchorage, off North Stradbroke Island's western side; and off Lamb Island's eastern side. Four more in the southern bay, Weinam Creek, Garden Island (between Garden Island and Macleay Island), Karragarra Channel and Krummel Passage, are also go slow areas for turtles and dugongs, and they cap vessels more than 8 m long overall at 10 knots as well. The public ferry to the southern bay islands, run by the operator running it when the plan commenced, is exempt from that 10 knot cap if it holds a permission to go faster.
+- Go slow areas for natural values: Westaways Creek at the northern end of Bribie Island; Tripcony Bight-Long Island in Pumicestone Passage, where the rules do not apply in the marked navigation channel; Hays Inlet; Willes Island, off North Stradbroke Island's western side; Swan Bay-Never Never Creek at the southern end of North Stradbroke Island; and McCoys Creek and Coombabah Lake in Gold Coast waters, which also carry the 6 knot limits recorded in section 19.
+(Moreton Bay Zoning Plan, https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2019-0175, verified December 2026)

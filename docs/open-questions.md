@@ -46,7 +46,17 @@ The domain language agreed in that session lives in /CONTEXT.md.
    sourced in December 2026 into knowledge-base.md section 20 (see
    question 7), and the Sunshine Coast now has 11 questions written
    from them, also within the goal; Moreton Bay and Brisbane still has
-   fewer. The existing
+   fewer. For Moreton Bay and Brisbane, the facts were sourced in
+   December 2026 into knowledge-base.md section 21 (see question 7),
+   written against TOMSR Schedules 7 and 8 and MSQ's real Brisbane
+   north and south water limits maps: the partially smooth limits of
+   the bay (South Point and Skirmish Point on Bribie Island, Comboyuro
+   Point and Short Point on Moreton Island, Amity Point and Cleveland
+   Point), smooth southern Moreton Bay south of the Cleveland Point to
+   Amity Point line, smooth Pumicestone Passage, and how the northern
+   entrance, South Passage, Jumpinpin and the Gold Coast Seaway are
+   treated. The region's questions from them are still to come. The
+   existing
    Moreton Bay questions in generated/ops.json and the Broadwater
    buoyage question in generated/marks.json stay in
    their statewide topics, because they come from the statewide
@@ -177,3 +187,45 @@ The domain language agreed in that session lives in /CONTEXT.md.
    waterways management plan, so a repealed plan cannot be taught as
    current again; explanations and distractors may still mention the
    old plans.
+   Moreton Bay and Brisbane rules were sourced in December 2026 into
+   knowledge-base.md section 21, from legislation.qld.gov.au and MSQ
+   PDFs: the partially smooth limits of Moreton Bay (TOMSR Schedule
+   7) and the smooth waters of southern Moreton Bay and Pumicestone
+   Passage (TOMSR Schedule 8), with what MSQ's Brisbane north and
+   south water limits maps show of the 0.5 nm strip, the rivers and
+   the 2 nm EPIRB line in the northern entrance and South Passage; the
+   South Passage and Jumpinpin designated coastal bars, and the absence
+   of a designated bar for the northern entrance; the Brisbane and
+   Moreton Bay entries in the MSQ schedule of speed limits for the
+   Brisbane River, Cabbage Tree, Bald Hills and Tingalpa creeks, the
+   Caboolture and Pine rivers, Manly Harbour, the Tangalooma Wrecks
+   anchorage and Lake Somerset, plus the Logan and Albert rivers, which
+   the schedule files under the Gold Coast; and the Moreton Bay Marine
+   Park go slow areas for turtles and dugongs and for natural values,
+   from the Marine Parks (Moreton Bay) Zoning Plan 2019, with their
+   ban on planing and motorised water sports (which limits a PWC to
+   travelling by the most direct route) and the 10 knot cap for
+   vessels over 8 m in four southern bay areas. Looked for but not
+   confirmed, or left out:
+   - The Riverston Bay marine zone. TOMSR Schedule 5 places it at about
+     latitude 24 degrees south and exempts Gladstone Area Water Board
+     staff, so it is near Gladstone, not in Moreton Bay or Brisbane
+     waters, and section 21 does not record it. No Schedule 5 marine
+     zone lies in Moreton Bay itself; Lake Wivenhoe stays the only one
+     near Brisbane.
+   - Which region the Bribie Island Bar belongs to. Section 21 points
+     to section 20 for it, and the question above stays open.
+   - The other bars in TOMSR Schedule 1 near the region (the Gold
+     Coast Seaway, Currumbin and Tallebudgera bars). They are in Gold
+     Coast waters and are not yet recorded in section 19.
+   - MSQ's speed limit maps (the S8sp series) and the marine parks
+     indicative map of the go slow areas. MSQ's HTML pages refused
+     automated fetches (HTTP 403) and the indicative map is not part
+     of the zoning plan, so section 21 relies on the written
+     descriptions in the speed limit schedule and the plan. One
+     Brisbane River 6 knot reach and the Lake Somerset 6 knot area
+     are fixed by coordinates only, with no named landmark.
+   - The zoning plan's zones and its other designated areas
+     (no-anchoring, mooring and grey nurse shark areas). These were
+     outside this pass, which took boating rules from the go slow
+     areas only and left out fishing rules.
