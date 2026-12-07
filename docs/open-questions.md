@@ -39,8 +39,11 @@ The domain language agreed in that session lives in /CONTEXT.md.
    2 nm EPIRB belt, the Lake Wivenhoe marine zone) written only from
    facts already in the knowledge base and rule-corrections.md. The
    fuller 8-12 per region, authored against the real MSQ maps, is still
-   to come. The existing Moreton Bay questions in generated/ops.json
-   and the Broadwater buoyage question in generated/marks.json stay in
+   to come. For the Gold Coast, the facts those questions need were
+   sourced in December 2026 into knowledge-base.md section 19 (see
+   question 7); the questions themselves are a follow-up. The existing
+   Moreton Bay questions in generated/ops.json and the Broadwater
+   buoyage question in generated/marks.json stay in
    their statewide topics, because they come from the statewide
    workbook and may be on the CAT.
 
@@ -76,5 +79,31 @@ The domain language agreed in that session lives in /CONTEXT.md.
    section and every pool count, pwc-tagged ones included, and the
    first questions cover the Tallebudgera Creek PWC ban, the Noosa
    River Marine Zone and the Gold and Sunshine Coast waterways
-   management plans. Gold Coast PWC curfews and Broadwater zones wait
-   until they are sourced into the knowledge base.
+   management plans. Gold Coast PWC rules and Broadwater zones were
+   sourced in December 2026 into knowledge-base.md section 19, from
+   legislation.qld.gov.au and the Gold Coast Waterways Authority: the
+   Tallebudgera Creek marine zone (the only marine zone in Gold Coast
+   waters), the time-limited Marine Stadium ban on powered watercraft,
+   the freestyling and waterskiing bans in the Transport Infrastructure
+   (Waterways Management) Regulation 2012, the gazetted 6 knot zones in
+   the Broadwater, rivers and creeks from the MSQ schedule of speed
+   limits, and the Paradise Point Channel 6 knot trial. Looked for but
+   not confirmed on any official page, so left out of the knowledge
+   base:
+   - A Gold Coast PWC curfew or time-of-day restriction. Neither
+     regulation has one; the only Gold Coast hours found are
+     waterskiing windows, and the only marine zone with a sunset to
+     sunrise ban is Lake Wivenhoe.
+   - PWC prohibited areas beyond Tallebudgera Creek and Marine Stadium.
+     MSQ's restricted areas, marine zones and personal watercraft pages
+     on msq.qld.gov.au refused automated fetches (HTTP 403), so MSQ's
+     list of other restricted areas (which may name Gold Coast lakes
+     closed to motorised ships) was not checked.
+   - Separate no-wash zones. None are gazetted as such; the only wash
+     rule found is the general one that a posted speed does not excuse
+     damaging wash.
+   The 2012 regulation also repealed the Gold Coast and Sunshine Coast
+   waterways management plans and now lists the freestyling bans
+   itself. The follow-up should repoint the
+   local-gold-coast-freestyle-plans question, its study path key point
+   and the Gold Coast topic's source references at the regulation.
