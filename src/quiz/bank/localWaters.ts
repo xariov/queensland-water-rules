@@ -30,6 +30,8 @@ const noosaRiverZone: Citation = {
 
 const freestylingRestrictions = tomsrCitation('86', 'freestyling restrictions');
 
+const speedNearPeopleAndStructures = tomsrCitation('81', 'speed near people and structures');
+
 const tallebudgeraZone: Citation = {
   reference: 'Transport Operations (Marine Safety) Regulation 2016, schedule 5 (Tallebudgera Creek marine zone)',
   url: TOMSR_URL,
@@ -178,17 +180,17 @@ export const localWatersQuestions: Question[] = [
   {
     id: 'local-gold-coast-freestyle-distances',
     topicId: 'local-gold-coast',
-    question: 'You are freestyling your PWC on Gold Coast waters where it is not banned outright, more than 200 metres from any houses. How close may you come to others while you freestyle?',
+    question: 'You are freestyling your runabout, turning tight and unpredictable circles, on Gold Coast waters where freestyling is not banned outright. How close may you come to others while you freestyle?',
     options: [
       'No closer than 30 metres to another watercraft or 60 metres to a person in the water.',
       'No closer than 60 metres to another watercraft or 30 metres to a person in the water.',
-      'No closer than 200 metres to anyone, afloat or in the water.',
+      'No closer than 30 metres to anyone, afloat or in the water.',
       'Any distance, as long as you keep a proper lookout.',
     ],
     correctIndex: 0,
-    explanation: 'Anywhere in Gold Coast waters, listed or not, freestyling, surfing and wave jumping are banned within 30 metres of another watercraft or within 60 metres of a person in the water. Both limits sit on top of the statewide rule that keeps freestyling more than 200 metres from shore near houses.',
-    citations: [goldCoastFreestyling, freestylingRestrictions],
-    scene: cardScene('local-gold-coast-freestyle-distances', 'Freestyling near other people', 'pwc', 'Freestyling on Gold Coast waters'),
+    explanation: 'Anywhere in Gold Coast waters, listed or not, no one may freestyle, surf or wave jump in any watercraft within 30 metres of another watercraft or within 60 metres of a person in the water. These sit on top of the statewide rules, such as 6 knots within 30 metres of people in the water and of anchored or moored boats, and a PWC must also keep its statewide 60 metre distances.',
+    citations: [goldCoastFreestyling, speedNearPeopleAndStructures, msqPwc],
+    scene: cardScene('local-gold-coast-freestyle-distances', 'Freestyling near other people', 'chart', 'Freestyling a runabout'),
   },
   {
     id: 'local-gold-coast-coomera-tube',

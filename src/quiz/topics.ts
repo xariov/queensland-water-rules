@@ -267,7 +267,7 @@ const localWatersTopics: Topic[] = [
     summary: 'The Tallebudgera Creek PWC ban, the Gold Coast freestyling and waterskiing bans, the Marine Stadium ban and Gold Coast 6 knot waters.',
     sourceRefs: [
       'MSQ personal watercraft guidance', 'TOMSR Sch 5', 'TOMSR s178', 'Waterways Management Regulation s18 and s19',
-      'GCWA waterways notices', 'MSQ schedule of speed limits',
+      'GCWA Marine Stadium notice', 'MSQ schedule of speed limits', 'GCWA speed limits', 'GCWA Paradise Point Channel trial',
     ],
   },
   {
