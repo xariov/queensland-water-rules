@@ -38,15 +38,15 @@ The domain language agreed in that session lives in /CONTEXT.md.
    src/quiz/bank/localWaters.ts (the Moreton Bay 0.5 nm smooth strip and
    2 nm EPIRB belt, the Lake Wivenhoe marine zone) written only from
    facts already in the knowledge base and rule-corrections.md. The
-   fuller 8-12 per region, authored against the real MSQ maps, is still
-   to come. For the Gold Coast, the facts those questions need were
-   sourced in December 2026 into knowledge-base.md section 19 (see
-   question 7), and the Gold Coast now has 11 questions written from
-   them, within the 8-12 goal. For the Sunshine Coast, the facts were
-   sourced in December 2026 into knowledge-base.md section 20 (see
-   question 7), and the Sunshine Coast now has 11 questions written
-   from them, also within the goal; Moreton Bay and Brisbane still has
-   fewer. For Moreton Bay and Brisbane, the facts were sourced in
+   fuller 8-12 per region, authored against the real MSQ maps,
+   followed in December 2026. For the Gold Coast, the facts those
+   questions need were sourced in December 2026 into knowledge-base.md
+   section 19 (see question 7), and the Gold Coast now has 11
+   questions written from them, within the 8-12 goal. For the
+   Sunshine Coast, the facts were sourced in December 2026 into
+   knowledge-base.md section 20 (see question 7), and the Sunshine
+   Coast now has 11 questions written from them, also within the
+   goal. For Moreton Bay and Brisbane, the facts were sourced in
    December 2026 into knowledge-base.md section 21 (see question 7),
    written against TOMSR Schedules 7 and 8 and MSQ's real Brisbane
    north and south water limits maps: the partially smooth limits of
@@ -55,12 +55,12 @@ The domain language agreed in that session lives in /CONTEXT.md.
    Point), smooth southern Moreton Bay south of the Cleveland Point to
    Amity Point line, smooth Pumicestone Passage, and how the northern
    entrance, South Passage, Jumpinpin and the Gold Coast Seaway are
-   treated. The region's questions from them are still to come. The
-   existing
-   Moreton Bay questions in generated/ops.json and the Broadwater
-   buoyage question in generated/marks.json stay in
-   their statewide topics, because they come from the statewide
-   workbook and may be on the CAT.
+   treated. Moreton Bay and Brisbane now has 11 questions written from
+   them, within the goal and led by water limit boundaries (see
+   question 7). The existing Moreton Bay questions in
+   generated/ops.json and the Broadwater buoyage question in
+   generated/marks.json stay in their statewide topics, because they
+   come from the statewide workbook and may be on the CAT.
 
 4. **Question depth vs the 100 percent bar.** Resolved (planning
    session, July 2026): mastered means the last two answers to a
@@ -229,3 +229,25 @@ The domain language agreed in that session lives in /CONTEXT.md.
      (no-anchoring, mooring and grey nurse shark areas). These were
      outside this pass, which took boating rules from the go slow
      areas only and left out fishing rules.
+   The Moreton Bay and Brisbane questions from these facts landed in
+   December 2026, bringing the region to 11. Five test water limit
+   boundaries and what they decide: crossing the Cleveland Point to
+   Amity Point line north from smooth southern Moreton Bay into the
+   partially smooth bay, which needs flares and a V sheet; Pumicestone
+   Passage as smooth waters outright; the northern entrance, where the
+   2 nm EPIRB line runs along the bay's partially smooth limit; South
+   Passage as beyond partially smooth waters, which needs level 100 or
+   higher lifejackets; and the Jumpinpin Bar as a designated coastal
+   bar. The other two cover the Brisbane River's 15 knot limit for
+   vessels 8 m and over between the Story Bridge and the William Jolly
+   Bridge, and what a PWC may do in a Moreton Bay Marine Park go slow
+   area. The Moreton Bay and Brisbane lesson now has eight key points,
+   water limit boundaries first, with its two Lake Wivenhoe points
+   merged into one; the statewide water limits lesson already teaches
+   the 2 nm EPIRB belt around any land, so the region's lesson no
+   longer repeats it. The Brisbane River rowing light stays in its
+   statewide topic. Not yet tested by questions of their own: the
+   other speed limit entries (the Brisbane River's upper reaches and
+   creeks, the Pine and Caboolture rivers, Manly Harbour, the
+   Tangalooma Wrecks anchorage, Lake Somerset and the Logan and Albert
+   rivers) and the go slow areas' 10 knot cap for vessels over 8 m.
