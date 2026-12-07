@@ -28,7 +28,9 @@ it). Browse can narrow practice to your mistakes; once the last one is
 answered right, practice carries on over the whole bank. A Local waters area adds region-specific rules for Moreton Bay
 and Brisbane, the Gold Coast and the Sunshine Coast (Moreton Bay water
 limit boundaries, the Lake Wivenhoe and Noosa River marine zones, the
-Tallebudgera Creek PWC ban), tagged by region; practice deals it like
+Tallebudgera Creek PWC ban, the Gold Coast freestyling and waterskiing
+bans, the Marine Stadium ban and Gold Coast 6 knot waters), tagged by
+region; practice deals it like
 any other area. Includes a mock test mode shaped like the real BoatSafe
 assessment, with a form picker: RMDL (50 questions across all subject
 areas, no PWC content), PWC only (40 questions from the PWC pool), or
