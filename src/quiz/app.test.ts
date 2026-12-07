@@ -222,6 +222,85 @@ describe('a mock test across reloads', () => {
   });
 });
 
+describe('keyboard shortcuts', () => {
+  // Questions with four options, so each of the keys 1-4 has one to choose.
+  const fourOptionIds = allQuestions
+    .filter((question) => question.options.length === 4)
+    .map((question) => question.id);
+
+  /** Boot into practice on these questions, past the first-visit study path. */
+  async function bootPractice(queue: string[] = fourOptionIds.slice(0, 10)): Promise<void> {
+    saveSession(localStorage, { queue, pass: 1, filter: null });
+    await bootApp();
+  }
+
+  /** Press a key with focus on this element, returning the event it fired. */
+  function pressKey(target: HTMLElement, key: string): KeyboardEvent {
+    target.focus();
+    const event = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true });
+    target.dispatchEvent(event);
+    return event;
+  }
+
+  it('leaves Enter to a focused mock test form option while feedback shows', async () => {
+    await bootPractice();
+    answer(true);
+    const answered = shownQuestion().id;
+    element('#mock-test').click();
+
+    const event = pressKey(element('.form-option:not([disabled])'), 'Enter');
+
+    expect(event.defaultPrevented).toBe(false);
+    expect(shownQuestion().id).toBe(answered);
+    expect(element('#feedback').hidden).toBe(false);
+  });
+
+  it('leaves Enter to the focused "Flag this question" link while feedback shows', async () => {
+    await bootPractice();
+    answer(false);
+    const answered = shownQuestion().id;
+    expect(element('#flag').hidden).toBe(false);
+
+    const event = pressKey(element('#flag'), 'Enter');
+
+    expect(event.defaultPrevented).toBe(false);
+    expect(shownQuestion().id).toBe(answered);
+    expect(element('#feedback').hidden).toBe(false);
+  });
+
+  it('advances on Enter from the Next question button or the page body', async () => {
+    const queue = fourOptionIds.slice(0, 10);
+    await bootPractice(queue);
+
+    answer(true);
+    expect(pressKey(element('#next'), 'Enter').defaultPrevented).toBe(true);
+    expect(shownQuestion().id).toBe(queue[1]);
+    expect(element('#feedback').hidden).toBe(true);
+
+    answer(true);
+    expect(pressKey(document.body, 'Enter').defaultPrevented).toBe(true);
+    expect(shownQuestion().id).toBe(queue[2]);
+    expect(element('#feedback').hidden).toBe(true);
+  });
+
+  it('answers with the keys 1-4 in display order when focus is on the page body', async () => {
+    await bootPractice();
+    for (const key of ['1', '2', '3', '4']) {
+      const question = shownQuestion();
+      const chosen = document.querySelectorAll<HTMLButtonElement>('.option')[Number(key) - 1];
+      const right = Number(chosen.dataset.optionIndex) === question.correctIndex;
+
+      pressKey(document.body, key);
+
+      expect(shownQuestion().id).toBe(question.id);
+      expect(element('#feedback').hidden).toBe(false);
+      expect(element('#verdict').textContent).toBe(right ? 'Correct' : 'Not quite');
+      expect(chosen.classList.contains(right ? 'correct' : 'wrong')).toBe(true);
+      pressKey(document.body, 'Enter');
+    }
+  });
+});
+
 describe('practice of my mistakes', () => {
   /** Save progress with each of these questions answered wrong once. */
   function seedMistakes(ids: readonly string[]): void {

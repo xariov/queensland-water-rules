@@ -349,13 +349,22 @@ elements.practiceMistakes.addEventListener('click', () => {
   startRestrictedPractice({ tags: [], search: '', mistakesOnly: true });
 });
 
-// Keyboard: 1-4 answer in display order, Enter advances, P replays.
+const FORM_FIELDS = 'input, select, textarea';
+const CONTROLS = `button, a[href], ${FORM_FIELDS}`;
+
+// Keyboard: 1-4 answer in display order and P replays, unless focus is in a
+// form field. While feedback shows, Enter advances only from the Next
+// question button or from no control at all (such as the page body). On any
+// other button, link or field, Enter is left alone so it activates that control.
 document.addEventListener('keydown', (event) => {
-  if (event.target instanceof HTMLInputElement) return;
+  const target = event.target instanceof Element ? event.target : null;
+  if (target?.closest(FORM_FIELDS)) return;
   if (event.key >= '1' && event.key <= '4') {
     const buttons = elements.options.querySelectorAll<HTMLButtonElement>('.option');
     buttons[Number(event.key) - 1]?.click();
   } else if (event.key === 'Enter' && !elements.feedback.hidden) {
+    const control = target?.closest(CONTROLS);
+    if (control && control !== elements.next) return;
     event.preventDefault();
     elements.next.click();
   } else if (event.key.toLowerCase() === 'p' && !elements.play.hidden) {
