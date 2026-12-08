@@ -57,7 +57,7 @@ Rules:
 - `explanation`: 1 to 3 sentences that teach the why, not just restate the answer. Mention traps where useful.
 - Citation shorthands: `{"tomsr": ["81", "title"]}`, `{"colregs": ["15", "title"]}`, `{"msq": "lifejackets|speedLimits|pwc|safetyEquipment|buoyage|waterLimits"}`, or a full `{"reference": "...", "url": "https://..."}`.
 - A full citation's `url` must link to the cited Act, section or page itself (for an Act, its in-force page on legislation.qld.gov.au, such as `https://www.legislation.qld.gov.au/view/whole/html/inforce/current/act-1994-014`), never a site's home page. The script drops any question with a citation URL whose path is empty or `/`.
-- House style: never use em dashes or en dashes anywhere; use hyphens. Australian English. Exact numbers from the sources.
+- House style: never use em dashes or en dashes anywhere; use hyphens. Australian English. Exact numbers from the sources. A bank test fails on an em or en dash in a question's stem, options, explanation, citation references, scene title, card label or badge, or distance ring labels.
 
 ## Scenes
 
@@ -89,7 +89,12 @@ ring labelled "30 m" is fine when the question says "within 30 metres"
 and asks the speed; wrong when the question asks the distance), to
 lightsView silhouettes on identify-the-vessel questions (use "none"),
 and to icons whose art contains answer text (the mayday icon spells
-MAYDAY - use the radio icon when asking which call to make).
+MAYDAY - use the radio icon when asking which call to make). A bank
+test fails on any number in a card's label or badge, or a distance
+ring's label, that the correct option states but neither the question
+nor any wrong option does (whole numbers, decimals included, so "5"
+never matches "50"). Silhouettes, icon art and worded facts are not
+checked, so review those yourself.
 
 ### Open water (encounters, distance rules, anchoring)
 
