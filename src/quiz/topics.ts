@@ -267,8 +267,9 @@ const localWatersTopics: Topic[] = [
     id: 'local-gold-coast',
     title: 'Gold Coast',
     area: LOCAL_WATERS_AREA,
-    summary: 'The Tallebudgera Creek PWC ban, the Gold Coast freestyling and waterskiing bans, the Marine Stadium ban and Gold Coast 6 knot waters.',
+    summary: 'The water limit at the Seaway, the Gold Coast designated coastal bars, the Tallebudgera Creek PWC ban, the Gold Coast freestyling and waterskiing bans, the Marine Stadium ban and Gold Coast 6 knot waters.',
     sourceRefs: [
+      'TOMSR Sch 8', 'TOMSR Sch 7', 'MSQ Brisbane south water limits map', 'TOMSR Sch 1',
       'MSQ personal watercraft guidance', 'TOMSR Sch 5', 'TOMSR s178', 'Waterways Management Regulation s18 and s19',
       'GCWA Marine Stadium notice', 'MSQ schedule of speed limits', 'GCWA speed limits', 'GCWA Paradise Point Channel trial',
     ],

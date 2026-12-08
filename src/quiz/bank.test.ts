@@ -96,6 +96,21 @@ describe('question bank', () => {
     expect(goldCoast.filter((question) => !isLocalWatersQuestion(question)).map((question) => question.id)).toEqual([]);
   });
 
+  it('tests the Gold Coast water limits and designated coastal bars with Local waters questions', () => {
+    // Knowledge base section 19 "Water limits" and "Designated coastal bars":
+    // the Seaway boundary of TOMSR schedule 8 (smooth waters) and the Gold
+    // Coast bars of schedule 1 (coastal bars). Matching whole schedule
+    // numbers, so schedule 1 is not mistaken for a schedule 10 or 11.
+    const goldCoast = allQuestions.filter((question) => question.topicId === 'local-gold-coast');
+    const citesTomsrSchedule = (question: Question, schedule: number): boolean => {
+      const reference = new RegExp(`^Transport Operations \\(Marine Safety\\) Regulation 2016, schedule ${schedule}\\b`);
+      return question.citations.some((citation) => reference.test(citation.reference));
+    };
+    expect(goldCoast.filter((question) => citesTomsrSchedule(question, 8)).length).toBeGreaterThanOrEqual(1);
+    expect(goldCoast.filter((question) => citesTomsrSchedule(question, 1)).length).toBeGreaterThanOrEqual(1);
+    expect(goldCoast.filter((question) => !isLocalWatersQuestion(question)).map((question) => question.id)).toEqual([]);
+  });
+
   it('covers the Sunshine Coast with Local waters questions no mock test form can deal', () => {
     // Knowledge base section 20 "Local waters: Sunshine Coast": region-specific
     // rules the CAT does not test, so every one must sit in Local waters,

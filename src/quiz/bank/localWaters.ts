@@ -453,6 +453,40 @@ export const localWatersQuestions: Question[] = [
     scene: cardScene('local-gold-coast-paradise-point-trial', 'A PWC in Paradise Point Channel', 'pwc', 'Paradise Point Channel'),
   },
   {
+    id: 'local-gold-coast-seaway-water-limits',
+    topicId: 'local-gold-coast',
+    question: 'Your registered runabout carries level 50 lifejackets and the other gear smooth waters require. You leave the Broadwater through the Gold Coast Seaway and stop to fish 0.3 nautical miles off the beach at Main Beach. How do the water limits treat the water where you are?',
+    options: [
+      'As beyond partially smooth waters, where you need level 100 or higher lifejackets, flares and a V sheet.',
+      'As smooth waters, because you are within 0.5 nautical miles of land.',
+      'As partially smooth waters, where you need flares and a V sheet but level 50 lifejackets still count.',
+      'As smooth waters until you are 2 nautical miles out, where the EPIRB line begins.',
+    ],
+    correctIndex: 0,
+    explanation: 'Schedule 8 of the 2016 Regulation makes southern Moreton Bay, the Broadwater included, smooth waters up to a line between the outer ends of the Seaway\'s breakwaters. No partially smooth area lies off the Gold Coast, and water within 0.5 nautical miles of land counts as smooth only inside partially smooth limits, so seaward of that line you are beyond partially smooth waters however close to the beach. A registered boat there needs level 100, 150 or 275 lifejackets, two red hand flares, two orange smoke signals and a V sheet, plus an EPIRB once more than 2 nautical miles from land. Equip for the whole trip before you leave.',
+    citations: [smoothWatersSchedule, partiallySmoothSchedule, msqBrisbaneSouthMap, lifejacketCarriage, msqSafetyEquipment],
+    // Set by hand: derived tags would read 'registered' as a registration question.
+    tags: ['gold coast', 'lifejackets', 'safety equipment', 'flares'],
+    scene: cardScene('local-gold-coast-seaway-water-limits', 'Fishing off Main Beach', 'chart', 'Off Main Beach, outside the Seaway'),
+  },
+  {
+    id: 'local-gold-coast-seaway-bar',
+    topicId: 'local-gold-coast',
+    question: 'You take your 5.5 metre open runabout from the Broadwater out to sea through the Gold Coast Seaway, between its two breakwaters, with adult friends aboard. Must they wear lifejackets for the crossing?',
+    options: [
+      'Yes: the Gold Coast Seaway is a designated coastal bar, so everyone aged 1 or more on board must.',
+      'No: the Seaway runs between breakwaters, so it is not a coastal bar.',
+      'No: on the Gold Coast only the Currumbin and Tallebudgera bars are designated coastal bars.',
+      'No: the bar-crossing rule covers only open boats under 4.8 metres.',
+    ],
+    correctIndex: 0,
+    explanation: 'Schedule 1 of the 2016 Regulation names three Gold Coast bars as designated coastal bars: the Gold Coast Seaway Bar, the passage between Nerang Head and Porpoise Point on South Stradbroke Island, and the Currumbin and Tallebudgera bars. The schedule lists bars by name, so the Seaway\'s breakwaters do not take it off the list. Crossing any of them, everyone aged 1 year or more on an open boat of any length must wear a lifejacket, and on other boats everyone aged 1 year or more in an open area must. The old rule covering only open boats under 4.8 metres no longer applies.',
+    citations: [coastalBarsSchedule, lifejacketWear, msqLifejackets],
+    // Set by hand: derived tags would miss the bar crossing, which no wording they read names.
+    tags: ['gold coast', 'lifejackets', 'bar crossings'],
+    scene: cardScene('local-gold-coast-seaway-bar', 'Out through the Gold Coast Seaway', 'lifejacket', 'Gold Coast Seaway'),
+  },
+  {
     id: 'local-noosa-river-zone',
     topicId: 'local-sunshine-coast',
     question: 'Which activities does the Noosa River Marine Zone restrict?',
