@@ -1,16 +1,19 @@
 // @vitest-environment happy-dom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { allQuestions } from './bank/index.ts';
+import { repositoryUrl } from './config.ts';
 import { filterQuestions, type QuestionFilter } from './filter.ts';
 import { isLocalWatersQuestion } from './mockTest.ts';
 import {
-  emptyProgress, loadProgress, loadSession, masteredCount, recordAnswer, saveProgress, saveSession, saveStudied,
-  STUDY_KEY,
+  emptyProgress, loadProgress, loadSession, masteredCount, PROGRESS_KEY, recordAnswer, saveProgress, saveSession,
+  saveStudied, SESSION_KEY, STUDY_KEY,
 } from './progress.ts';
 import type { Question } from './model.ts';
 import { loadMockTestSession, MOCK_TEST_KEY } from './mockTestSession.ts';
+import { PRACTICAL_DAY } from './practicalDay.ts';
+import { shareUrl } from './shareLink.ts';
 import { STUDY_PATH } from './studyPath.ts';
-import { topics } from './topics.ts';
+import { LOCAL_WATERS_AREA, topics } from './topics.ts';
 
 const allIds = allQuestions.map((question) => question.id);
 
@@ -72,6 +75,57 @@ const toastTexts = (): string[] =>
 /** The text of each miss reviewed on the result screen. */
 const reviewedMisses = (): string[] =>
   [...document.querySelectorAll('.test-miss-question')].map((node) => node.textContent ?? '');
+
+/** The text of each node matching this selector, in page order. */
+const texts = (selector: string, within: ParentNode = document): string[] =>
+  [...within.querySelectorAll(selector)].map((node) => node.textContent ?? '');
+
+/** The panels opened from the header, each with the button that toggles it. */
+const headerPanels = [
+  { panel: '#study', toggle: '#study-toggle' },
+  { panel: '#browse', toggle: '#browse-toggle' },
+  { panel: '#awards', toggle: '#awards-toggle' },
+  { panel: '#practical', toggle: '#practical-toggle' },
+  { panel: '#mock-picker', toggle: '#mock-test' },
+];
+
+/**
+ * Open each other header panel in turn, then this one from its toggle,
+ * which must leave it showing and every other panel hidden.
+ */
+function expectOpeningHidesOtherPanels(panel: string): void {
+  const own = headerPanels.find((candidate) => candidate.panel === panel);
+  if (own === undefined) throw new Error(`No header panel ${panel}`);
+  const others = headerPanels.filter((candidate) => candidate !== own);
+  for (const other of others) {
+    if (element(other.panel).hidden) element(other.toggle).click();
+    expect(element(other.panel).hidden).toBe(false);
+
+    element(own.toggle).click();
+
+    expect(element(panel).hidden).toBe(false);
+    for (const hidden of others) expect(element(hidden.panel).hidden).toBe(true);
+  }
+}
+
+/** Boot into whole-bank practice on this queue. */
+async function bootQueue(queue: readonly string[] = allIds.slice(0, 10)): Promise<void> {
+  saveSession(localStorage, { queue: [...queue], pass: 1, filter: null });
+  await bootApp();
+}
+
+/** Every key and value in localStorage. */
+function storedEntries(): Record<string, string | null> {
+  const entries: Record<string, string | null> = {};
+  for (let index = 0; index < localStorage.length; index += 1) {
+    const key = localStorage.key(index)!;
+    entries[key] = localStorage.getItem(key);
+  }
+  return entries;
+}
+
+/** Let pending promise callbacks run. */
+const settle = (): Promise<void> => new Promise((resolve) => { setTimeout(resolve, 0); });
 
 // No mock test form draws Local waters questions, so these can never be
 // confused with a question dealt by the test.
@@ -888,5 +942,176 @@ describe('browse and selections', () => {
     expect(localStorage.getItem(MOCK_TEST_KEY)).toBeNull();
     expect(element('#stats').textContent).toBe(selectedStats(selection));
     answerFromSelection(selection, 3);
+  });
+});
+
+describe('the Awards panel', () => {
+  const areaOf = new Map(topics.map((topic) => [topic.id, topic.area]));
+  const localWatersAreaIds = allQuestions
+    .filter((question) => areaOf.get(question.topicId) === LOCAL_WATERS_AREA)
+    .map((question) => question.id);
+
+  /** The coverage summary, with its line break collapsed. */
+  const coverageSummary = (): string =>
+    (element('#awards .coverage-summary').textContent ?? '').replace(/\s+/g, ' ').trim();
+
+  /** The percentage shown on this area's coverage row. */
+  function areaPercent(area: string): string {
+    const row = [...document.querySelectorAll('#awards .coverage-row')]
+      .find((candidate) => candidate.querySelector('.coverage-name')?.textContent === area);
+    if (row === undefined) throw new Error(`No coverage row for ${area}`);
+    return row.querySelector('.coverage-percent')?.textContent ?? '';
+  }
+
+  it('shows no awards with empty progress, hides the other panels, and closes again', async () => {
+    await bootApp();
+
+    expectOpeningHidesOtherPanels('#awards');
+    expect(texts('#awards h2')).toContain('Awards (0)');
+    expect(element('#award-grid').textContent).toContain('No awards yet');
+    expect(document.querySelectorAll('#award-grid .award')).toHaveLength(0);
+    expect(coverageSummary()).toBe(`You have mastered 0 of ${allIds.length} questions (0%). Best streak: 0.`);
+
+    element('#awards-toggle').click();
+    expect(element('#awards').hidden).toBe(true);
+  });
+
+  it('shows Local waters at 100% with its Gold award once every Local waters question is mastered', async () => {
+    expect(localWatersAreaIds.length).toBeGreaterThan(0);
+    let progress = emptyProgress();
+    for (const id of [...localWatersAreaIds, ...localWatersAreaIds]) progress = recordAnswer(progress, id, true);
+    saveProgress(localStorage, progress);
+    await bootApp();
+
+    element('#awards-toggle').click();
+
+    expect(areaPercent(LOCAL_WATERS_AREA)).toBe('100%');
+    const chips = texts('#award-grid .award');
+    expect(chips).toContain(`${LOCAL_WATERS_AREA} - Gold`);
+    expect(chips).toContain('First steps');
+    expect(texts('#awards h2')).toContain(`Awards (${chips.length})`);
+    const mastered = localWatersAreaIds.length;
+    const percent = Math.round((mastered / allIds.length) * 100);
+    expect(coverageSummary())
+      .toBe(`You have mastered ${mastered} of ${allIds.length} questions (${percent}%). Best streak: ${progress.bestStreak}.`);
+  });
+});
+
+describe('the Practical day page', () => {
+  it('lists every section, group and item with its source, hides the other panels, and closes again', async () => {
+    await bootApp();
+
+    expectOpeningHidesOtherPanels('#practical');
+    const sections = [...element('#practical').querySelectorAll('.practical-section')];
+    expect(sections).toHaveLength(PRACTICAL_DAY.length);
+    PRACTICAL_DAY.forEach((section, index) => {
+      const block = sections[index];
+      expect(texts('h2', block)).toEqual([section.title]);
+      expect(texts('h3', block)).toEqual(section.groups.map((group) => group.title));
+      const items = [...block.querySelectorAll('li')].map((item) => ({
+        text: item.querySelector('.practical-text')?.textContent,
+        source: item.querySelector('.practical-source')?.textContent,
+      }));
+      expect(items).toEqual(section.groups.flatMap((group) =>
+        group.items.map((item) => ({ text: item.text, source: item.source }))));
+    });
+
+    element('#practical-toggle').click();
+    expect(element('#practical').hidden).toBe(true);
+  });
+
+  it('stores nothing for the page when a question is answered while it is open', async () => {
+    await bootQueue();
+    const page = element('#practical');
+    const before = storedEntries();
+
+    element('#practical-toggle').click();
+    const shown = page.innerHTML;
+    expect(storedEntries()).toEqual(before);
+
+    answer(true);
+
+    expect(element('#feedback').hidden).toBe(false);
+    expect(Object.keys(storedEntries()).sort()).toEqual([PROGRESS_KEY, SESSION_KEY].sort());
+    expect(Object.keys(loadProgress(localStorage).questions)).toEqual([shownQuestion().id]);
+    expect(page.hidden).toBe(false);
+    expect(page.innerHTML).toBe(shown);
+  });
+});
+
+describe('the Share button', () => {
+  const restores: (() => void)[] = [];
+
+  /** Replace a navigator property for this test; it is put back afterwards. */
+  function stubNavigator(name: 'share' | 'clipboard', value: unknown): void {
+    const own = Object.getOwnPropertyDescriptor(navigator, name);
+    Object.defineProperty(navigator, name, { configurable: true, writable: true, value });
+    restores.push(() => {
+      if (own === undefined) delete (navigator as unknown as Record<string, unknown>)[name];
+      else Object.defineProperty(navigator, name, own);
+    });
+  }
+
+  afterEach(() => {
+    while (restores.length > 0) restores.pop()!();
+  });
+
+  /** The share link for the question on screen. */
+  const shownShareUrl = (): string =>
+    shareUrl(window.location.origin, window.location.pathname, shownQuestion().id);
+
+  it('copies the link to the shown question and confirms once the copy settles', async () => {
+    const writeText = vi.fn((_text: string) => Promise.resolve());
+    stubNavigator('share', undefined);
+    stubNavigator('clipboard', { writeText });
+    await bootQueue();
+    const url = shownShareUrl();
+
+    element('#share').click();
+
+    expect(writeText).toHaveBeenCalledTimes(1);
+    expect(writeText).toHaveBeenCalledWith(url);
+    expect(toastTexts()).toEqual([]);
+    await settle();
+    expect(toastTexts()).toEqual(['Link copied']);
+  });
+
+  it('hands the link to the share sheet when there is one, with no toast', async () => {
+    const share = vi.fn((_data: ShareData) => Promise.resolve());
+    const writeText = vi.fn((_text: string) => Promise.resolve());
+    stubNavigator('share', share);
+    stubNavigator('clipboard', { writeText });
+    await bootQueue();
+    const url = shownShareUrl();
+
+    element('#share').click();
+    await settle();
+
+    expect(share).toHaveBeenCalledTimes(1);
+    expect(share).toHaveBeenCalledWith(expect.objectContaining({ url }));
+    expect(writeText).not.toHaveBeenCalled();
+    expect(toastTexts()).toEqual([]);
+  });
+});
+
+describe('the "Flag this question" link', () => {
+  it('opens a prefilled issue naming the answered question and every rule it cites', async () => {
+    const question = allQuestions.find((candidate) => candidate.citations.length >= 2);
+    if (question === undefined) throw new Error('No question cites two rules');
+    expect(repositoryUrl).not.toBeNull();
+    await bootQueue([question.id, ...allIds.filter((id) => id !== question.id).slice(0, 9)]);
+    expect(shownQuestion().id).toBe(question.id);
+    expect(element('#flag').hidden).toBe(true);
+
+    answer(false);
+
+    const flag = element<HTMLAnchorElement>('#flag');
+    expect(flag.hidden).toBe(false);
+    expect(flag.href.startsWith(`${repositoryUrl}/issues/new?`)).toBe(true);
+    const parameters = new URL(flag.href).searchParams;
+    expect(parameters.get('title')).toBe(`Question flag: ${question.id}`);
+    const body = parameters.get('body') ?? '';
+    expect(body).toContain(question.question);
+    for (const citation of question.citations) expect(body).toContain(citation.reference);
   });
 });

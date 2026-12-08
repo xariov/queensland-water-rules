@@ -548,7 +548,7 @@ function renderAwardsPanel(): void {
 
   elements.awardsPanel.innerHTML = `
     <h2>Knowledge coverage</h2>
-    <p class="coverage-summary">You have demonstrated ${mastered} of ${allIds.length} questions (${overallPercent}%).
+    <p class="coverage-summary">You have mastered ${mastered} of ${allIds.length} questions (${overallPercent}%).
        Best streak: ${progress.bestStreak ?? 0}.</p>
     <div class="coverage" id="coverage"></div>
     <h2>Awards (${awards.length})</h2>
