@@ -1,9 +1,11 @@
 // @vitest-environment happy-dom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { allQuestions } from './bank/index.ts';
+import { filterQuestions, type QuestionFilter } from './filter.ts';
 import { isLocalWatersQuestion } from './mockTest.ts';
 import {
-  emptyProgress, loadProgress, loadSession, recordAnswer, saveProgress, saveSession, saveStudied, STUDY_KEY,
+  emptyProgress, loadProgress, loadSession, masteredCount, recordAnswer, saveProgress, saveSession, saveStudied,
+  STUDY_KEY,
 } from './progress.ts';
 import type { Question } from './model.ts';
 import { loadMockTestSession, MOCK_TEST_KEY } from './mockTestSession.ts';
@@ -587,5 +589,238 @@ describe('the study path', () => {
     expect(loadProgress(localStorage).questions).toEqual({});
     expect(element('#stats').textContent).toBe(`Mastered 0 of ${allIds.length}`);
     expect(element('#practice-mistakes').textContent).toBe('Practice my mistakes (0)');
+  });
+});
+
+describe('browse and selections', () => {
+  /** Browse lists at most this many results, then a row counting the rest. */
+  const RESULTS_SHOWN = 60;
+
+  /** The ids of the questions a Browse selection picks from the whole bank. */
+  const selectionIds = (filter: QuestionFilter): string[] =>
+    filterQuestions(allQuestions, filter, topics).map((question) => question.id);
+
+  /** The header stats while practising this selection. */
+  const selectedStats = (selection: readonly string[]): string =>
+    `Mastered ${masteredCount(loadProgress(localStorage), selection)} of ${selection.length} selected`;
+
+  /** The tags shown selected in the Browse tag picker. */
+  const selectedTags = (): string[] =>
+    [...document.querySelectorAll<HTMLButtonElement>('#tag-picker .tag.selected')]
+      .map((chip) => chip.dataset.tag ?? '');
+
+  const resultButtons = (): HTMLButtonElement[] =>
+    [...document.querySelectorAll<HTMLButtonElement>('#results button')];
+
+  const searchBox = (): HTMLInputElement => element<HTMLInputElement>('#search');
+
+  /** Boot into whole-bank practice, past the first-visit study path. */
+  async function bootPractice(): Promise<void> {
+    saveSession(localStorage, { queue: allIds.slice(0, 10), pass: 1, filter: null });
+    await bootApp();
+  }
+
+  function openBrowse(): void {
+    if (element('#browse').hidden) element('#browse-toggle').click();
+    expect(element('#browse').hidden).toBe(false);
+  }
+
+  /** Type into the Browse search box. */
+  function search(text: string): void {
+    searchBox().value = text;
+    searchBox().dispatchEvent(new Event('input'));
+  }
+
+  function pickTag(tag: string): void {
+    element(`#tag-picker .tag[data-tag="${tag}"]`).click();
+  }
+
+  /** Answer this many questions in a row, each from the selection. */
+  function answerFromSelection(selection: readonly string[], times: number): void {
+    for (let answered = 0; answered < times; answered += 1) {
+      expect(selection).toContain(shownQuestion().id);
+      answer(answered % 2 === 0);
+      expect(element('#stats').textContent).toBe(selectedStats(selection));
+      element('#next').click();
+    }
+  }
+
+  // A search matching more questions than Browse lists, one matching fewer,
+  // and a tag that adds questions the narrow search does not match.
+  const broadSearch = 'boat';
+  const narrowSearch = 'cardinal mark';
+  const tag = 'sound signals';
+  const tagAndSearch: QuestionFilter = { tags: [tag], search: narrowSearch };
+
+  /** Draft the tag plus narrow search in Browse and practise it. */
+  function practiseTagAndSearch(): string[] {
+    openBrowse();
+    pickTag(tag);
+    search(narrowSearch);
+    element('#practice-selection').click();
+    return selectionIds(tagAndSearch);
+  }
+
+  it('counts a search and lists the first matches, with a row for the rest', async () => {
+    const matches = selectionIds({ tags: [], search: broadSearch });
+    expect(matches.length).toBeGreaterThan(RESULTS_SHOWN);
+    await bootPractice();
+    openBrowse();
+
+    search(broadSearch);
+
+    expect(element('#browse-count').textContent).toBe(`${matches.length} matching questions`);
+    expect(resultButtons()).toHaveLength(RESULTS_SHOWN);
+    expect(element('#results .results-more').textContent)
+      .toBe(`...and ${matches.length - RESULTS_SHOWN} more`);
+    expect(element<HTMLButtonElement>('#practice-selection').disabled).toBe(false);
+  });
+
+  it('lists every match with no extra row when a search matches few', async () => {
+    const matches = selectionIds({ tags: [], search: narrowSearch });
+    expect(matches.length).toBeGreaterThan(1);
+    expect(matches.length).toBeLessThanOrEqual(RESULTS_SHOWN);
+    await bootPractice();
+    openBrowse();
+
+    search(narrowSearch);
+
+    expect(element('#browse-count').textContent).toBe(`${matches.length} matching questions`);
+    expect(resultButtons()).toHaveLength(matches.length);
+    expect(document.querySelector('#results .results-more')).toBeNull();
+  });
+
+  it('shows no matches and cannot practise a search that matches nothing', async () => {
+    const nothing = 'zzqxzzqx';
+    expect(selectionIds({ tags: [], search: nothing })).toHaveLength(0);
+    await bootPractice();
+    openBrowse();
+
+    search(nothing);
+
+    expect(element('#browse-count').textContent).toBe('0 matching questions');
+    expect(resultButtons()).toHaveLength(0);
+    expect(document.querySelector('#results .results-more')).toBeNull();
+    expect(element<HTMLButtonElement>('#practice-selection').disabled).toBe(true);
+  });
+
+  it('counts a tag plus a search as the union of both', async () => {
+    const union = selectionIds(tagAndSearch);
+    const tagOnly = selectionIds({ tags: [tag], search: '' });
+    const searchOnly = selectionIds({ tags: [], search: narrowSearch });
+    expect(union.length).toBeGreaterThan(Math.max(tagOnly.length, searchOnly.length));
+    await bootPractice();
+    openBrowse();
+
+    pickTag(tag);
+    expect(selectedTags()).toEqual([tag]);
+    expect(element('#browse-count').textContent).toBe(`${tagOnly.length} matching questions`);
+    search(narrowSearch);
+
+    expect(element('#browse-count').textContent).toBe(`${union.length} matching questions`);
+  });
+
+  it('practises only the selection, with selected stats and the All button', async () => {
+    await bootPractice();
+    const selection = practiseTagAndSearch();
+
+    expect(element('#browse').hidden).toBe(true);
+    expect(element('#stats').textContent).toBe(selectedStats(selection));
+    expect(element('#clear-pool').hidden).toBe(false);
+    answerFromSelection(selection, 6);
+    expect(loadSession(localStorage, allIds)!.filter).toEqual(tagAndSearch);
+  });
+
+  it('keeps the selection across a reload, in practice and in Browse', async () => {
+    await bootPractice();
+    const selection = practiseTagAndSearch();
+    answerFromSelection(selection, 2);
+
+    await bootApp();
+    expect(element('#stats').textContent).toBe(selectedStats(selection));
+    expect(element('#clear-pool').hidden).toBe(false);
+    answerFromSelection(selection, 3);
+
+    openBrowse();
+    expect(selectedTags()).toEqual([tag]);
+    expect(searchBox().value).toBe(narrowSearch);
+    expect(element('#browse-count').textContent).toBe(`${selection.length} matching questions`);
+  });
+
+  it('starts practice with a clicked result first', async () => {
+    const matches = selectionIds({ tags: [], search: narrowSearch });
+    await bootPractice();
+    openBrowse();
+    search(narrowSearch);
+
+    // The last result listed, so it is not first by chance.
+    const index = resultButtons().length - 1;
+    expect(index).toBeGreaterThan(0);
+    resultButtons()[index].click();
+
+    expect(element('#browse').hidden).toBe(true);
+    expect(shownQuestion().id).toBe(matches[index]);
+    expect(element('#stats').textContent).toBe(selectedStats(matches));
+    answerFromSelection(matches, 3);
+  });
+
+  it('returns to the whole bank from the All button and forgets the selection', async () => {
+    await bootPractice();
+    practiseTagAndSearch();
+    answer(false);
+    element('#next').click();
+
+    element('#clear-pool').click();
+
+    expect(element('#stats').textContent)
+      .toBe(`Mastered ${masteredCount(loadProgress(localStorage), allIds)} of ${allIds.length}`);
+    expect(element('#clear-pool').hidden).toBe(true);
+    expect(allIds).toContain(shownQuestion().id);
+    expect(loadSession(localStorage, allIds)!.filter).toBeNull();
+    openBrowse();
+    expect(selectedTags()).toEqual([]);
+    expect(searchBox().value).toBe('');
+    expect(element('#browse-count').textContent).toBe(`${allIds.length} matching questions`);
+  });
+
+  it('practises only one tag from a chip on the question, replacing the Browse selection', async () => {
+    // A question with two tags, practised as part of a selection of its first.
+    const question = allQuestions.find((candidate) => (candidate.tags ?? []).length >= 2);
+    if (question === undefined) throw new Error('No question carries two tags');
+    const [browsedTag, chipTag] = question.tags!;
+    saveSession(localStorage, { queue: [question.id], pass: 1, filter: { tags: [browsedTag], search: '' } });
+    await bootApp();
+    expect(shownQuestion().id).toBe(question.id);
+
+    const chip = [...element('#tags').querySelectorAll<HTMLButtonElement>('button')]
+      .find((button) => button.textContent === chipTag);
+    if (chip === undefined) throw new Error(`No "${chipTag}" chip on the question`);
+    chip.click();
+
+    const selection = selectionIds({ tags: [chipTag], search: '' });
+    expect(element('#stats').textContent).toBe(selectedStats(selection));
+    expect(element('#clear-pool').hidden).toBe(false);
+    answerFromSelection(selection, 5);
+    expect(loadSession(localStorage, allIds)!.filter).toEqual({ tags: [chipTag], search: '' });
+
+    openBrowse();
+    expect(selectedTags()).toEqual([chipTag]);
+    expect(searchBox().value).toBe('');
+    expect(element('#browse-count').textContent).toBe(`${selection.length} matching questions`);
+  });
+
+  it('ends a running mock test when a selection is practised', async () => {
+    await bootPractice();
+    startMockTest();
+    answer(true);
+    expect(element('#mock-test').textContent).toBe('Exit test');
+    expect(localStorage.getItem(MOCK_TEST_KEY)).not.toBeNull();
+
+    const selection = practiseTagAndSearch();
+
+    expect(element('#mock-test').textContent).toBe('Mock test');
+    expect(localStorage.getItem(MOCK_TEST_KEY)).toBeNull();
+    expect(element('#stats').textContent).toBe(selectedStats(selection));
+    answerFromSelection(selection, 3);
   });
 });

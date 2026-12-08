@@ -317,6 +317,13 @@ for (const tag of TAG_VOCABULARY) {
 refreshTagChips();
 elements.search.value = draft.search;
 
+/** Show the drafted tags, and only those, as selected in the tag picker. */
+function showDraftTags(): void {
+  for (const chip of elements.tagPicker.querySelectorAll<HTMLButtonElement>('.tag')) {
+    chip.classList.toggle('selected', draft.tags.includes(chip.dataset.tag!));
+  }
+}
+
 function refreshMistakesButton(): void {
   const count = allIds.filter((id) => isMistake(progress, id)).length;
   elements.practiceMistakes.textContent = `Practice my mistakes (${count})`;
@@ -333,7 +340,7 @@ function startRestrictedPractice(filter: QuestionFilter): void {
   draft.tags.length = 0;
   draft.search = '';
   elements.search.value = '';
-  for (const chip of elements.tagPicker.querySelectorAll('.selected')) chip.classList.remove('selected');
+  showDraftTags();
   currentFilter = filter;
   poolIds = poolFor(currentFilter);
   if (poolIds.length === 0) return;
@@ -643,9 +650,7 @@ function clearSelection(): void {
   draft.tags.length = 0;
   draft.search = '';
   elements.search.value = '';
-  for (const chip of elements.tagPicker.querySelectorAll('.selected')) {
-    chip.classList.remove('selected');
-  }
+  showDraftTags();
   poolIds = poolFor(null);
   queueState = newPass(poolIds, Math.random, 1, passPriority());
   persistSession(queueState);
@@ -930,6 +935,7 @@ function renderQuestion(): void {
         draft.tags.push(tag);
         draft.search = '';
         elements.search.value = '';
+        showDraftTags();
         startSelection();
       });
       elements.tags.append(chip);
