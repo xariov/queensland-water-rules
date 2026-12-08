@@ -134,6 +134,22 @@ describe('question bank', () => {
     expect(tangalooma.filter((question) => !isLocalWatersQuestion(question)).map((question) => question.id)).toEqual([]);
   });
 
+  it('tests the 10 knot cap in the southern bay go slow areas with a Local waters question', () => {
+    // Knowledge base section 21 "Moreton Bay Marine Park go slow areas":
+    // Weinam Creek, Garden Island, Karragarra Channel and Krummel Passage are
+    // go slow areas for turtles and dugongs that also cap vessels more than
+    // 8 m long overall at 10 knots.
+    const goSlowCap = allQuestions.filter(
+      (question) =>
+        question.topicId === 'local-moreton-bay-brisbane' &&
+        /\b(?:Weinam Creek|Garden Island|Karragarra Channel|Krummel Passage)\b/.test(question.question) &&
+        /\b10 knots\b/.test(question.options[question.correctIndex]) &&
+        question.citations.some((citation) => /\bMarine Parks \(Moreton Bay\) Zoning Plan 2019\b/.test(citation.reference)),
+    );
+    expect(goSlowCap.length).toBeGreaterThanOrEqual(1);
+    expect(goSlowCap.filter((question) => !isLocalWatersQuestion(question)).map((question) => question.id)).toEqual([]);
+  });
+
   it('covers the Gold Coast with Local waters questions no mock test form can deal', () => {
     // Knowledge base section 19 "Local waters: Gold Coast": region-specific
     // rules the CAT does not test, so every one must sit in Local waters,

@@ -307,6 +307,23 @@ export const localWatersQuestions: Question[] = [
     scene: cardScene('local-moreton-bay-go-slow-pwc', 'A PWC at Peel Island', 'pwc', 'Peel Island go slow area'),
   },
   {
+    id: 'local-moreton-bay-go-slow-10-knots',
+    topicId: 'local-moreton-bay-brisbane',
+    question: 'You are motoring your 9 metre cruiser through Krummel Passage, a Moreton Bay Marine Park go slow area in the southern bay. How fast may you go?',
+    options: [
+      'No more than 10 knots, and never on the plane.',
+      'Up to 40 knots, because southern Moreton Bay is smooth waters.',
+      'At any speed off the plane, because the 10 knot cap binds only PWC.',
+      'No more than 6 knots, the limit in every go slow area.',
+    ],
+    correctIndex: 0,
+    explanation: 'Weinam Creek, Garden Island (between Garden Island and Macleay Island), Karragarra Channel and Krummel Passage are go slow areas for turtles and dugongs, where the rules of every go slow area bind every vessel: no planing, no motorised water sports, and no driving in a way or at a speed that could be expected to strike a turtle or dugong. These four southern bay areas also cap vessels more than 8 metres long overall at 10 knots, so your cruiser must keep to 10 knots or less as well as staying off the plane. The 40 knot smooth waters limit gives way to these rules, and the cap binds every vessel over 8 metres, not just PWC.',
+    citations: [moretonBayZoningPlan],
+    // Set by hand: the stem never says 'speed', so derived tags would miss 'speed limits'.
+    tags: ['moreton bay and brisbane', 'speed limits'],
+    scene: cardScene('local-moreton-bay-go-slow-10-knots', 'A cruiser in Krummel Passage', 'chart', 'Krummel Passage, southern Moreton Bay'),
+  },
+  {
     id: 'local-tallebudgera-pwc',
     topicId: 'local-gold-coast',
     question: 'You plan to launch your PWC for a ride up Tallebudgera Creek on the Gold Coast. What applies?',
