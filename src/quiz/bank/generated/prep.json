@@ -668,7 +668,7 @@
   "citations": [
    {
     "reference": "AMSA: using distress beacons",
-    "url": "https://beacons.amsa.gov.au"
+    "url": "https://beacons.amsa.gov.au/activation/"
    },
    {
     "reference": "COLREGS, rule Annex IV (distress signals)",
@@ -700,8 +700,8 @@
   "explanation": "Once activated, leave the EPIRB on until rescuers tell you otherwise - switching it off interrupts the transmissions search aircraft home in on. Keep it with you and the people in the water, antenna upright with a clear view of the sky, and float it if it is designed to operate in the water.",
   "citations": [
    {
-    "reference": "AMSA: using distress beacons",
-    "url": "https://beacons.amsa.gov.au"
+    "reference": "AMSA: how distress beacons work",
+    "url": "https://beacons.amsa.gov.au/about/how-they-work.asp"
    }
   ],
   "scene": {

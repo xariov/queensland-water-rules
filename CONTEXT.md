@@ -88,8 +88,12 @@ resets it.
 _Avoid_: learned, known
 
 **Citation**:
-The rule reference every question carries - a TOMSR section, COLREGS
-rule, or MSQ guidance page.
+The rule reference every question carries - usually a TOMSR section,
+COLREGS rule, or MSQ guidance page. **Local waters** questions also cite
+the Transport Infrastructure (Waterways Management) Regulation 2012, the
+Marine Parks (Moreton Bay) Zoning Plan 2019, and Gold Coast Waterways
+Authority notices and pages. Its link opens the cited Act, section or
+page itself, never a site's home page.
 
 **Local waters**:
 The Area holding region-specific content (water limit boundaries, local

@@ -56,6 +56,7 @@ Rules:
 - `question`: one clear scenario or fact question, second person where natural.
 - `explanation`: 1 to 3 sentences that teach the why, not just restate the answer. Mention traps where useful.
 - Citation shorthands: `{"tomsr": ["81", "title"]}`, `{"colregs": ["15", "title"]}`, `{"msq": "lifejackets|speedLimits|pwc|safetyEquipment|buoyage|waterLimits"}`, or a full `{"reference": "...", "url": "https://..."}`.
+- A full citation's `url` must link to the cited Act, section or page itself (for an Act, its in-force page on legislation.qld.gov.au, such as `https://www.legislation.qld.gov.au/view/whole/html/inforce/current/act-1994-014`), never a site's home page. The script drops any question with a citation URL whose path is empty or `/`.
 - House style: never use em dashes or en dashes anywhere; use hyphens. Australian English. Exact numbers from the sources.
 
 ## Scenes

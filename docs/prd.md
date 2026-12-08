@@ -29,8 +29,11 @@ practice queue with spaced repetition, tags, awards and progress, all
 static and hosted on GitHub Pages. Replace the road domain with a water
 domain: open water encounters, marked channels, night lights views and
 equipment pictogram cards. Every question cites the actual rule (TOMSR
-section, COLREGS rule, or MSQ guidance) and current law overrides the
-workbook wherever they differ (docs/rule-corrections.md).
+section, COLREGS rule, or MSQ guidance; Local waters questions also cite
+the Transport Infrastructure (Waterways Management) Regulation 2012, the
+Marine Parks (Moreton Bay) Zoning Plan 2019 and Gold Coast Waterways
+Authority notices and pages) and current law overrides the workbook
+wherever they differ (docs/rule-corrections.md).
 
 ## Scope
 
