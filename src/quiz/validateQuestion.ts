@@ -7,6 +7,18 @@
 import { validateScene } from '../scene/validate.ts';
 import type { Question, Topic } from './model.ts';
 
+/**
+ * Whether a citation URL has an empty path, so it lands on a site's home
+ * page and the reader cannot check the rule it names.
+ */
+function isSiteHomePage(url: string): boolean {
+  try {
+    return new URL(url).pathname === '/';
+  } catch {
+    return false;
+  }
+}
+
 export function validateQuestion(question: Question, topics: Topic[]): string[] {
   const errors: string[] = [];
   const report = (message: string): void => {
@@ -41,6 +53,9 @@ export function validateQuestion(question: Question, topics: Topic[]): string[] 
     if (citation.reference.trim() === '') report('citation reference is empty');
     if (!citation.url.startsWith('https://')) {
       report(`citation url '${citation.url}' is not https`);
+    }
+    if (isSiteHomePage(citation.url)) {
+      report(`citation url '${citation.url}' links to a site's home page, not the rule it cites`);
     }
   }
   if (question.scene.id !== question.id) {

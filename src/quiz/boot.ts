@@ -39,8 +39,11 @@ if (localStorage.getItem(DISCLAIMER_ACCEPTED_KEY) !== null) {
           <a href="https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2016-0154"
              target="_blank" rel="noreferrer">Transport Operations (Marine
           Safety) Regulation 2016</a>, the international collision
-          regulations (COLREGS) and Maritime Safety Queensland guidance, and
-          cite what they test so you can check the rules for yourself.
+          regulations (COLREGS) and Maritime Safety Queensland guidance.
+          Local waters questions also use Queensland waterways regulations,
+          the Moreton Bay marine park zoning plan and the Gold Coast
+          Waterways Authority. Every question cites what it tests so you can
+          check the rules for yourself.
         </li>
         <li>
           It is a best-effort study aid. Questions, answers and diagrams are

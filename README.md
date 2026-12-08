@@ -4,8 +4,11 @@ Practice for the knowledge side of the Queensland recreational marine
 driver licence (RMDL) and personal watercraft licence (PWCL): visual
 scenario questions with animated give-way encounters, marked channels,
 night lights identification and safety equipment cards. Every question
-cites the rule it tests - the Transport Operations (Marine Safety)
-Regulation 2016, the COLREGS, or Maritime Safety Queensland guidance.
+cites the rule it tests, mostly the Transport Operations (Marine Safety)
+Regulation 2016, the COLREGS or Maritime Safety Queensland guidance.
+Local waters questions also cite the Transport Infrastructure
+(Waterways Management) Regulation 2012, the Marine Parks (Moreton Bay)
+Zoning Plan 2019 and Gold Coast Waterways Authority notices and pages.
 
 A study path comes before the questions, so the content is learnt in
 small steps instead of read as one long document: one short lesson per
@@ -109,7 +112,11 @@ topic and only sources those two files record.
 Sources: the official BoatSafe workbook, RMDL/PWCL competency standards
 and MSQ factsheets (not distributed in this repo), the in-force
 Transport Operations (Marine Safety) Regulation 2016 on
-legislation.qld.gov.au, and msq.qld.gov.au guidance pages.
+legislation.qld.gov.au, and msq.qld.gov.au guidance pages. Local waters
+content also draws on the in-force Transport Infrastructure (Waterways
+Management) Regulation 2012 and Marine Parks (Moreton Bay) Zoning Plan
+2019 on legislation.qld.gov.au, and Gold Coast Waterways Authority
+notices and pages on gcwa.qld.gov.au.
 
 ## Deploying
 
