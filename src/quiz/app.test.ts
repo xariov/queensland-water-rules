@@ -65,6 +65,10 @@ function finishMockTest(misses: number): string[] {
   return missed;
 }
 
+/** The text of each toast on screen. */
+const toastTexts = (): string[] =>
+  [...element('#toasts').children].map((toast) => toast.textContent ?? '');
+
 /** The text of each miss reviewed on the result screen. */
 const reviewedMisses = (): string[] =>
   [...document.querySelectorAll('.test-miss-question')].map((node) => node.textContent ?? '');
@@ -303,6 +307,37 @@ describe('keyboard shortcuts', () => {
   });
 });
 
+describe('award toasts', () => {
+  const goldCoastIds = allQuestions
+    .filter((question) => question.tags?.includes('gold coast'))
+    .map((question) => question.id);
+
+  it('shows no award toast when a wrong answer drops a held award to a lower tier', async () => {
+    let progress = emptyProgress();
+    for (const id of [...goldCoastIds, ...goldCoastIds]) progress = recordAnswer(progress, id, true);
+    saveProgress(localStorage, progress);
+    const rest = allIds.filter((id) => !goldCoastIds.includes(id)).slice(0, 9);
+    saveSession(localStorage, { queue: [goldCoastIds[0], ...rest], pass: 1, filter: null });
+    await bootApp();
+    expect(shownQuestion().id).toBe(goldCoastIds[0]);
+
+    answer(false);
+    expect(element('#verdict').textContent).toBe('Not quite');
+    expect(toastTexts().filter((text) => text.startsWith('Award earned'))).toEqual([]);
+  });
+
+  it('still toasts an award earned by a right answer', async () => {
+    const [first, ...rest] = allIds.slice(0, 10);
+    saveProgress(localStorage, recordAnswer(emptyProgress(), first, true));
+    saveSession(localStorage, { queue: [first, ...rest], pass: 1, filter: null });
+    await bootApp();
+    expect(shownQuestion().id).toBe(first);
+
+    answer(true);
+    expect(toastTexts()).toContain('Award earned: First steps');
+  });
+});
+
 describe('practice of my mistakes', () => {
   /** Save progress with each of these questions answered wrong once. */
   function seedMistakes(ids: readonly string[]): void {
@@ -323,9 +358,6 @@ describe('practice of my mistakes', () => {
     expect(options.length).toBeGreaterThan(0);
     expect(options.every((option) => !option.disabled)).toBe(true);
   }
-
-  const toastTexts = (): string[] =>
-    [...element('#toasts').children].map((toast) => toast.textContent ?? '');
 
   it('carries on over the whole bank once the last mistake is answered right', async () => {
     const mistake = localWatersIds[0];

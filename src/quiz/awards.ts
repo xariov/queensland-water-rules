@@ -5,6 +5,8 @@
  * (bronze 50%, silver 80%, gold 100% of the pool mastered); milestones
  * cover whole-bank coverage and answer streaks. Awards are derived from
  * progress on the fly - nothing extra is stored, so they can never drift.
+ * A tag or area award is newly earned only when its pool climbs to a higher
+ * tier; dropping to a lower tier after a wrong answer earns nothing.
  */
 
 import type { Question, Topic } from './model.ts';
@@ -18,9 +20,12 @@ export interface Award {
   title: string;
   tier: AwardTier;
   detail: string;
+  /** The tag or area pool a tiered award belongs to (e.g. `tag:gold coast`); absent for milestones. */
+  pool?: string;
 }
 
 const TIERS: [AwardTier, number][] = [['gold', 1], ['silver', 0.8], ['bronze', 0.5]];
+const TIER_THRESHOLDS = new Map(TIERS);
 
 /** Smallest pool worth an award; tiny pools would gild too easily. */
 const MINIMUM_POOL = 4;
@@ -40,6 +45,7 @@ function poolAward(
         title: name,
         tier,
         detail: `${mastered} of ${ids.length} mastered`,
+        pool: `${kind}:${name}`,
       };
     }
   }
@@ -102,8 +108,18 @@ export function earnedAwards(
   return awards;
 }
 
-/** Awards in `after` that are not in `before` (for the earned toast). */
+/**
+ * Awards in `after` newly earned since `before` (for the earned toast). A
+ * tag or area award is new only when its pool had no award before, or a
+ * lower tier; a milestone is new when it was absent before.
+ */
 export function newAwards(before: Award[], after: Award[]): Award[] {
   const seen = new Set(before.map((award) => award.id));
-  return after.filter((award) => !seen.has(award.id));
+  const heldThreshold = new Map<string, number>();
+  for (const award of before) {
+    if (award.pool !== undefined) heldThreshold.set(award.pool, TIER_THRESHOLDS.get(award.tier) ?? 0);
+  }
+  return after.filter((award) => award.pool === undefined
+    ? !seen.has(award.id)
+    : (TIER_THRESHOLDS.get(award.tier) ?? 0) > (heldThreshold.get(award.pool) ?? 0));
 }
