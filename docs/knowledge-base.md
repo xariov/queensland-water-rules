@@ -5,7 +5,7 @@ This knowledge base paraphrases the official Queensland BoatSafe study materials
 Conventions used in this file:
 
 - Facts marked **[likely tested]** are the kind of specific, numeric or counter-intuitive facts that licence assessments and quiz questions target.
-- Source citations appear at the end of each cluster of facts in the form (Workbook s4.3, Rules of the road). "Workbook" means the BoatSafe Workbook 6th edition. Other sources: RMDL Standard, PWCL Standard, Safety Equipment Factsheet, Pre-Departure Factsheet, DRSABCD Factsheet, QFES Fire Sheet, Water Limits Maps, Glossary, Voyage Plan Template. Section 19 (Local waters: Gold Coast) cites official pages by source name, URL and verified month; its source names are TOMSR Schedule 5 (the Transport Operations (Marine Safety) Regulation 2016), Waterways Management Regulation, Waterways Management Regulation s18 and Waterways Management Regulation s19 (the Transport Infrastructure (Waterways Management) Regulation 2012), MSQ schedule of speed limits, GCWA speed limits, GCWA Paradise Point Channel trial and GCWA Marine Stadium notice. GCWA is the Gold Coast Waterways Authority. Section 20 (Local waters: Sunshine Coast) cites official pages the same way; its source names are Waterways Management Regulation and Waterways Management Regulation s19, TOMSR Schedule 5 and TOMSR Schedule 1, MSQ schedule of speed limits and MSQ restricted water ski areas. Section 21 (Local waters: Moreton Bay and Brisbane) cites official pages the same way; its source names are TOMSR Schedule 7, TOMSR Schedule 8 and TOMSR Schedule 1, MSQ Brisbane north water limits map and MSQ Brisbane south water limits map (MSQ's smooth and partially smooth waters and EPIRB limits maps), MSQ schedule of speed limits and Moreton Bay Zoning Plan (the Marine Parks (Moreton Bay) Zoning Plan 2019).
+- Source citations appear at the end of each cluster of facts in the form (Workbook s4.3, Rules of the road). "Workbook" means the BoatSafe Workbook 6th edition. Other sources: RMDL Standard, PWCL Standard, Safety Equipment Factsheet, Pre-Departure Factsheet, DRSABCD Factsheet, QFES Fire Sheet, Water Limits Maps, Glossary, Voyage Plan Template. Section 19 (Local waters: Gold Coast) cites official pages by source name, URL and verified month; its source names are TOMSR Schedule 5, TOMSR Schedule 8, TOMSR Schedule 7 and TOMSR Schedule 1 (the Transport Operations (Marine Safety) Regulation 2016), MSQ Brisbane south water limits map, Waterways Management Regulation, Waterways Management Regulation s18 and Waterways Management Regulation s19 (the Transport Infrastructure (Waterways Management) Regulation 2012), MSQ schedule of speed limits, GCWA speed limits, GCWA Paradise Point Channel trial and GCWA Marine Stadium notice. GCWA is the Gold Coast Waterways Authority. Section 20 (Local waters: Sunshine Coast) cites official pages the same way; its source names are Waterways Management Regulation and Waterways Management Regulation s19, TOMSR Schedule 5 and TOMSR Schedule 1, MSQ schedule of speed limits and MSQ restricted water ski areas. Section 21 (Local waters: Moreton Bay and Brisbane) cites official pages the same way; its source names are TOMSR Schedule 7, TOMSR Schedule 8 and TOMSR Schedule 1, MSQ Brisbane north water limits map and MSQ Brisbane south water limits map (MSQ's smooth and partially smooth waters and EPIRB limits maps), MSQ schedule of speed limits and Moreton Bay Zoning Plan (the Marine Parks (Moreton Bay) Zoning Plan 2019).
 - Key legislation: Transport Operations (Marine Safety) Act 1994 (TOMSA) and Transport Operations (Marine Safety) Regulation 2016 give effect to the international collision regulations (COLREGS) in Queensland and define water limits (Schedules 7, 8 and 9). Pollution is governed by the Transport Operations (Marine Pollution) Act 1995 and Regulation 2008.
 
 ---
@@ -799,6 +799,28 @@ Gold Coast rules for recreational boats and PWC, taken from official pages fetch
 - The regulation applies to any watercraft. It has no rules aimed at PWC alone: no PWC bans, PWC speed limits or PWC hours.
 (Waterways Management Regulation, https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2012-0231, verified December 2026)
 
+### Water limits
+
+- The Broadwater is part of the smooth waters of southern Moreton Bay that Schedule 8 of the Transport Operations (Marine Safety) Regulation 2016 describes (section 21). Their boundary crosses the Gold Coast Seaway on a line between the outer ends of its northern and southern breakwaters, so the Seaway is smooth up to that line.
+- The Nerang and Coomera rivers, Currumbin and Tallebudgera creeks and the residential lakes are smooth waters too, because the regulation's dictionary makes every river, creek, stream and lake smooth (section 5).
+(TOMSR Schedule 8, https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2016-0154, verified December 2026)
+
+- Schedule 7 describes no partially smooth waters in Gold Coast waters. Its nearest area, the Brisbane one, ends at the line from Cleveland Point to Amity Point (section 21).
+- The dictionary counts water within 0.5 nm of land as smooth only where it lies inside Schedule 7 waters, so no smooth strip runs along the Gold Coast's ocean beaches.
+- The water seaward of the line across the Seaway's breakwaters is therefore beyond partially smooth waters, however close to the beach. A boat leaving the Broadwater through the Seaway passes straight from smooth waters into beyond partially smooth waters, with no partially smooth waters between. There a registered boat needs level 100 or higher lifejackets, two red hand flares, two orange smoke signals and a V sheet, plus an EPIRB once it is more than 2 nm from land (section 4; rule-corrections.md, levels required by water).
+(TOMSR Schedule 7, https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2016-0154, verified December 2026)
+
+- MSQ's Brisbane (South) map shades the Broadwater and the Nerang River smooth, with the shading stopping at the mouth of the Seaway. It leaves the ocean off South Stradbroke Island and the Gold Coast beaches unshaded, neither smooth nor partially smooth, and draws the 2 nm EPIRB line offshore, marked no EPIRB required inside it and EPIRB required beyond it.
+(MSQ Brisbane south water limits map, https://www.msq.qld.gov.au/-/media/MSQInternet/MSQFiles/Home/Safety/Smooth-and-partially-smooth-water-limits/Swl-brisbane/Pdf_s8sw1brissth.pdf, verified December 2026)
+
+### Designated coastal bars
+
+- Schedule 1 of the regulation names three coastal bars on the Gold Coast: the Gold Coast Seaway Bar, the passage between Nerang Head and Porpoise Point on South Stradbroke Island (commonly known as the Gold Coast Seaway); the Currumbin Bar near the town of Currumbin, where Currumbin Creek meets the sea; and the Tallebudgera Bar near Burleigh Heads, where Tallebudgera Creek meets the sea.
+- The schedule lists bars by name, so the Seaway is a designated coastal bar even though it runs between breakwaters.
+- The Jumpinpin Bar, at the northern end of South Stradbroke Island, is also in the schedule and is recorded in section 21.
+- Crossing the Gold Coast Seaway Bar, the Currumbin Bar or the Tallebudgera Bar, everyone aged 1 year or more on an open boat of any length must wear a lifejacket, and on other boats everyone aged 1 year or more in an open area must (rule-corrections.md item 5; section 4).
+(TOMSR Schedule 1, https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2016-0154, verified December 2026)
+
 ### Where PWC may not go
 
 - Tallebudgera Creek is a marine zone under Schedule 5 of the Transport Operations (Marine Safety) Regulation 2016. The zone's single requirement is that no personal watercraft may be operated in it. The schedule makes the whole creek the zone and gives no time window, so the ban applies at all hours.
@@ -973,7 +995,7 @@ Moreton Bay and Brisbane rules for recreational boats and PWC, taken from offici
 
 ### Designated coastal bars
 
-- Schedule 1 of the regulation names two coastal bars on the passages between Moreton Bay and the sea: the South Passage Bar, the passage between North Stradbroke Island and Moreton Island, and the Jumpinpin Bar, the passage between North Stradbroke Island and South Stradbroke Island. The Bribie Island Bar, also in the schedule, is recorded in section 20.
+- Schedule 1 of the regulation names two coastal bars on the passages between Moreton Bay and the sea: the South Passage Bar, the passage between North Stradbroke Island and Moreton Island, and the Jumpinpin Bar, the passage between North Stradbroke Island and South Stradbroke Island. The Bribie Island Bar, also in the schedule, is recorded in section 20, and the Gold Coast Seaway, Currumbin and Tallebudgera bars in section 19.
 - The schedule names no bar for the bay's wide northern entrance between Bribie Island and Moreton Island.
 - Crossing the South Passage Bar or the Jumpinpin Bar, everyone aged 1 year or more on an open boat of any length must wear a lifejacket, and on other boats everyone aged 1 year or more in an open area must (rule-corrections.md item 5; section 4).
 (TOMSR Schedule 1, https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2016-0154, verified December 2026)

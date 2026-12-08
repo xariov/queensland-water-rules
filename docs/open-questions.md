@@ -41,8 +41,13 @@ The domain language agreed in that session lives in /CONTEXT.md.
    fuller 8-12 per region, authored against the real MSQ maps,
    followed in December 2026. For the Gold Coast, the facts those
    questions need were sourced in December 2026 into knowledge-base.md
-   section 19 (see question 7), and the Gold Coast now has 11
-   questions written from them, within the 8-12 goal. For the
+   section 19 (see question 7), and the Gold Coast had 11 questions
+   written from them, within the 8-12 goal. None of those tested a
+   water limit or a coastal bar, so the Gold Coast water limits and
+   designated coastal bars were sourced into section 19 in December
+   2026 too, and two more questions now test the Seaway water limit
+   boundary and the Gold Coast Seaway Bar (see question 7), bringing
+   the Gold Coast to 13, in line with the roughly 8-12 goal. For the
    Sunshine Coast, the facts were sourced in December 2026 into
    knowledge-base.md section 20 (see question 7), and the Sunshine
    Coast now has 11 questions written from them, also within the
@@ -216,8 +221,9 @@ The domain language agreed in that session lives in /CONTEXT.md.
    - Which region the Bribie Island Bar belongs to. Section 21 points
      to section 20 for it, and the question above stays open.
    - The other bars in TOMSR Schedule 1 near the region (the Gold
-     Coast Seaway, Currumbin and Tallebudgera bars). They are in Gold
-     Coast waters and are not yet recorded in section 19.
+     Coast Seaway, Currumbin and Tallebudgera bars). They are on the
+     Gold Coast, so they were left for section 19, which now records
+     them (below).
    - MSQ's speed limit maps (the S8sp series) and the marine parks
      indicative map of the go slow areas. MSQ's HTML pages refused
      automated fetches (HTTP 403) and the indicative map is not part
@@ -251,3 +257,29 @@ The domain language agreed in that session lives in /CONTEXT.md.
    creeks, the Pine and Caboolture rivers, Manly Harbour, the
    Tangalooma Wrecks anchorage, Lake Somerset and the Logan and Albert
    rivers) and the go slow areas' 10 knot cap for vessels over 8 m.
+   The Gold Coast water limits and designated coastal bars were
+   sourced in December 2026 into knowledge-base.md section 19, from
+   TOMSR Schedules 1, 7 and 8 and MSQ's Brisbane south water limits
+   map. The Broadwater is part of the smooth waters of southern Moreton
+   Bay, which end at the line between the outer ends of the Seaway's
+   breakwaters, and the rivers, creeks and lakes such as the Nerang
+   River are smooth. Schedule 7 describes no partially smooth waters
+   on the Gold Coast, and the 0.5 nm smooth strip applies only inside
+   Schedule 7 waters, so the water seaward of the Seaway is beyond
+   partially smooth waters however close to the beach; the map shows
+   the 2 nm EPIRB line offshore. Schedule 1 names all three expected
+   bars: the Gold Coast Seaway Bar (the passage between Nerang Head
+   and Porpoise Point), the Currumbin Bar and the Tallebudgera Bar.
+   Two questions from these facts bring the Gold Coast to 13: what a
+   registered boat with smooth waters gear needs once it fishes just
+   outside the Seaway (level 100 or higher lifejackets, flares and a
+   V sheet, because no partially smooth waters or 0.5 nm smooth
+   strip lie there), and crossing the Gold Coast Seaway Bar, a
+   designated coastal bar despite its breakwaters, where everyone aged
+   1 or more on an open boat must wear a lifejacket. The Gold Coast lesson now
+   leads with a water limits key point and a coastal bars key point.
+   They replace the point naming the map the Broadwater is on and the
+   Broadwater buoyage point, which the statewide lateral marks lesson
+   already teaches; the Broadwater buoyage question stays in its
+   statewide topic. Not yet tested by questions of their own: the
+   Currumbin and Tallebudgera bars.

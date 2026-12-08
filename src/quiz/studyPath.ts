@@ -850,6 +850,14 @@ export const STUDY_PATH: readonly Lesson[] = [
   {
     topicId: 'local-gold-coast',
     points: [
+      {
+        text: 'The Broadwater is smooth up to a line between the Seaway breakwaters\' outer ends. Seaward, even near the beach, is beyond partially smooth: level 100 or higher lifejackets, flares and a V sheet.',
+        source: SMOOTH_WATERS_SCHEDULE,
+      },
+      {
+        text: 'The Gold Coast Seaway, Currumbin and Tallebudgera bars are designated coastal bars: crossing one, everyone aged 1 or more on an open boat must wear a lifejacket.',
+        source: COASTAL_BARS,
+      },
       { text: 'PWC have been banned on Tallebudgera Creek since 1997.', source: PWC_WORKBOOK },
       {
         text: 'No craft may freestyle, surf or wave jump in the Gold Coast waters a regulation lists, such as all canals, or within 30 m of a craft or 60 m of a person in the water.',
@@ -870,14 +878,6 @@ export const STUDY_PATH: readonly Lesson[] = [
       {
         text: 'A 12 month trial from September 2026 makes Paradise Point Channel, north of the Sovereign Islands bridge, 6 knots for all vessels and PWC.',
         source: PARADISE_POINT_TRIAL,
-      },
-      {
-        text: 'In the Broadwater the Seaway counts as the sea entrance, which sets the direction for reading lateral marks.',
-        source: BUOYAGE,
-      },
-      {
-        text: 'The Broadwater, Jumpinpin, the Gold Coast Seaway and the Nerang River are on the Brisbane south water limits map.',
-        source: WATER_LIMITS_MAPS,
       },
     ],
   },
