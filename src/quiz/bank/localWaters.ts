@@ -275,6 +275,23 @@ export const localWatersQuestions: Question[] = [
     scene: cardScene('local-brisbane-river-city-speed', 'A cruiser in the city reach', 'chart', 'Brisbane River, city reach'),
   },
   {
+    id: 'local-moreton-bay-tangalooma-wrecks-speed',
+    topicId: 'local-moreton-bay-brisbane',
+    question: 'You are motoring your runabout through the Tangalooma Wrecks anchorage, between the wrecks and Moreton Island\'s western shore, more than 30 metres from every anchored boat and swimmer. How fast may you go?',
+    options: [
+      'No more than 6 knots, anywhere in the anchorage.',
+      'Up to 40 knots, the smooth waters limit.',
+      'At any safe speed, because the 6 knot rule binds only within 30 metres of anchored boats and people in the water.',
+      'At any safe speed, because the anchorage\'s 6 knot limit binds only vessels 8 metres and over.',
+    ],
+    correctIndex: 0,
+    explanation: 'The MSQ schedule of speed limits makes the Tangalooma Wrecks anchorage, between the wrecks and Moreton Island\'s western shore, 6 knots for every vessel, wherever you are in it, so the 40 knot smooth waters limit does not apply there. The statewide 6 knot limit within 30 metres of anchored boats and people in the water applies on top, not instead. Off Moreton Island\'s western side, the Moreton Bay Marine Park\'s Tangalooma go slow area for turtles and dugongs also bans driving on the plane.',
+    citations: [msqSpeedLimitSchedule, speedNearPeopleAndStructures, moretonBayZoningPlan],
+    // Set by hand: derived tags would read 'anchorage' as an anchoring question.
+    tags: ['moreton bay and brisbane', 'speed limits', 'distance rules'],
+    scene: cardScene('local-moreton-bay-tangalooma-wrecks-speed', 'Motoring past the Tangalooma Wrecks', 'chart', 'Tangalooma Wrecks, Moreton Island'),
+  },
+  {
     id: 'local-moreton-bay-go-slow-pwc',
     topicId: 'local-moreton-bay-brisbane',
     question: 'You ride your PWC into the Moreton Bay Marine Park go slow area for turtles and dugongs at Peel Island. How may you use it there?',

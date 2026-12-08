@@ -32,7 +32,7 @@ answered right, practice carries on over the whole bank. A Local waters area add
 and Brisbane, the Gold Coast and the Sunshine Coast (Moreton Bay water
 limit boundaries and the EPIRB line at its northern entrance, the
 Gold Coast Seaway water limit, the Moreton Bay, Gold Coast and
-Sunshine Coast coastal bars, Brisbane River and
+Sunshine Coast coastal bars, Brisbane River, Tangalooma Wrecks and
 Sunshine Coast speed limits, Moreton Bay Marine Park go slow areas,
 the Lake Wivenhoe and Noosa River marine zones, the Tallebudgera Creek
 PWC ban, the Gold Coast and Sunshine Coast freestyling and waterskiing
