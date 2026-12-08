@@ -346,6 +346,18 @@ describe('practice of my mistakes', () => {
     saveProgress(localStorage, progress);
   }
 
+  /** Save progress with each question's answers recorded in order (true for right). */
+  function seedAnswers(answers: Record<string, readonly boolean[]>): void {
+    let progress = emptyProgress();
+    for (const [id, results] of Object.entries(answers)) {
+      for (const correct of results) progress = recordAnswer(progress, id, correct);
+    }
+    saveProgress(localStorage, progress);
+  }
+
+  /** Missed three times, then right twice: Mastered, though missed more often than right. */
+  const masteredAfterMisses = [false, false, false, true, true];
+
   function startMistakesPractice(): void {
     element('#browse-toggle').click();
     element('#practice-mistakes').click();
@@ -419,6 +431,28 @@ describe('practice of my mistakes', () => {
     expect(element('#clear-pool').hidden).toBe(false);
     expect(element('#practice-mistakes').textContent).toBe('Practice my mistakes (1)');
     expect(loadSession(localStorage, allIds)!.filter).toEqual({ tags: [], search: '', mistakesOnly: true });
+  });
+
+  it('does not count a question mastered after earlier misses as a mistake', async () => {
+    seedAnswers({ [localWatersIds[0]]: masteredAfterMisses });
+    await bootApp();
+
+    const mistakesButton = element<HTMLButtonElement>('#practice-mistakes');
+    expect(mistakesButton.textContent).toBe('Practice my mistakes (0)');
+    expect(mistakesButton.disabled).toBe(true);
+  });
+
+  it('practises only the unmastered mistake when another was mastered after misses', async () => {
+    const [mastered, mistake] = localWatersIds;
+    seedAnswers({ [mastered]: masteredAfterMisses, [mistake]: [false] });
+    await bootApp();
+
+    startMistakesPractice();
+    expect(shownQuestion().id).toBe(mistake);
+    expect(element('#stats').textContent).toBe('Mastered 0 of 1 selected');
+
+    answer(true);
+    expect(toastTexts()).toContain('No mistakes left');
   });
 
   it('drops a stored lesson topic that selects nothing and carries on over the whole bank', async () => {

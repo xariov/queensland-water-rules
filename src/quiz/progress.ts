@@ -97,10 +97,15 @@ export function recordAnswer(
   };
 }
 
-/** Questions the user is still getting wrong (for mistake practice). */
+/**
+ * Mistake: a question the user is still getting wrong, for mistake practice
+ * (see CONTEXT.md). Its last answer was wrong, or it has been missed more
+ * often than answered right and is not yet Mastered. A Mastered question is
+ * never a mistake.
+ */
 export function isMistake(progress: ProgressV1, questionId: string): boolean {
   const record = progress.questions[questionId];
-  if (!record) return false;
+  if (!record || isMastered(progress, questionId)) return false;
   return record.lastResult === 'wrong' || record.wrong > record.correct;
 }
 
