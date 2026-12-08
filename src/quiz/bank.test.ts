@@ -120,6 +120,20 @@ describe('question bank', () => {
     expect(moretonBay.filter((question) => !isLocalWatersQuestion(question)).map((question) => question.id)).toEqual([]);
   });
 
+  it('tests the Tangalooma Wrecks anchorage speed limit with a Local waters question', () => {
+    // Knowledge base section 21 "Gazetted speed limits in Brisbane and Moreton
+    // Bay waters": the MSQ schedule of speed limits makes the Tangalooma Wrecks
+    // anchorage, between the wrecks and Moreton Island's western shore, 6 knots.
+    const tangalooma = allQuestions.filter(
+      (question) =>
+        question.topicId === 'local-moreton-bay-brisbane' &&
+        /\bTangalooma Wrecks\b/.test(question.question) &&
+        question.citations.some((citation) => /\bschedule of speed limits\b/.test(citation.reference)),
+    );
+    expect(tangalooma.length).toBeGreaterThanOrEqual(1);
+    expect(tangalooma.filter((question) => !isLocalWatersQuestion(question)).map((question) => question.id)).toEqual([]);
+  });
+
   it('covers the Gold Coast with Local waters questions no mock test form can deal', () => {
     // Knowledge base section 19 "Local waters: Gold Coast": region-specific
     // rules the CAT does not test, so every one must sit in Local waters,

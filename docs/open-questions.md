@@ -60,7 +60,7 @@ The domain language agreed in that session lives in /CONTEXT.md.
    Point), smooth southern Moreton Bay south of the Cleveland Point to
    Amity Point line, smooth Pumicestone Passage, and how the northern
    entrance, South Passage, Jumpinpin and the Gold Coast Seaway are
-   treated. Moreton Bay and Brisbane now has 11 questions written from
+   treated. Moreton Bay and Brisbane now has 12 questions written from
    them, within the goal and led by water limit boundaries (see
    question 7). The existing Moreton Bay questions in
    generated/ops.json and the Broadwater buoyage question in
@@ -247,16 +247,20 @@ The domain language agreed in that session lives in /CONTEXT.md.
    bar. The other two cover the Brisbane River's 15 knot limit for
    vessels 8 m and over between the Story Bridge and the William Jolly
    Bridge, and what a PWC may do in a Moreton Bay Marine Park go slow
-   area. The Moreton Bay and Brisbane lesson now has eight key points,
+   area. A twelfth question, added later in December 2026, tests the 6
+   knot limit across the Tangalooma Wrecks anchorage, between the wrecks
+   and Moreton Island's western shore, against the 40 knot smooth waters
+   limit and the statewide 6 knot rule within 30 m of anchored boats and
+   people. The Moreton Bay and Brisbane lesson now has eight key points,
    water limit boundaries first, with its two Lake Wivenhoe points
    merged into one; the statewide water limits lesson already teaches
    the 2 nm EPIRB belt around any land, so the region's lesson no
    longer repeats it. The Brisbane River rowing light stays in its
    statewide topic. Not yet tested by questions of their own: the
    other speed limit entries (the Brisbane River's upper reaches and
-   creeks, the Pine and Caboolture rivers, Manly Harbour, the
-   Tangalooma Wrecks anchorage, Lake Somerset and the Logan and Albert
-   rivers) and the go slow areas' 10 knot cap for vessels over 8 m.
+   creeks, the Pine and Caboolture rivers, Manly Harbour, Lake
+   Somerset and the Logan and Albert rivers) and the go slow areas' 10
+   knot cap for vessels over 8 m.
    The Gold Coast water limits and designated coastal bars were
    sourced in December 2026 into knowledge-base.md section 19, from
    TOMSR Schedules 1, 7 and 8 and MSQ's Brisbane south water limits
