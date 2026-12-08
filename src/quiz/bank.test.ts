@@ -7,6 +7,39 @@ import { renderScene } from '../render/renderScene.ts';
 import { TAG_VOCABULARY } from './tags.ts';
 import { isLocalWatersQuestion } from './mockTest.ts';
 import { STUDY_PATH } from './studyPath.ts';
+import type { Layout, Scene } from '../scene/model.ts';
+
+/** The text a scene draws: a card's label and badge, and every distance ring's label. */
+function drawnSceneText(scene: Scene): string[] {
+  const { layout } = scene;
+  if (layout.kind === 'card') return [layout.label, layout.badge].filter((text): text is string => text !== undefined);
+  if (layout.kind === 'openWater' || layout.kind === 'channel') {
+    return (layout.features ?? []).flatMap((feature) => (feature.kind === 'distanceRing' ? [feature.label] : []));
+  }
+  return [];
+}
+
+/** Whole number tokens, decimals included: '0.05' is one token, never '0.5' or '5'. */
+const numberTokens = (text: string): string[] => text.match(/\d+(?:\.\d+)?/g) ?? [];
+
+/**
+ * The numbers a question's scene gives away: a number in its drawn text
+ * (see drawnSceneText) that the correct option states but neither the
+ * question nor any wrong option does. Matching whole number tokens,
+ * decimals included, so 5 is not mistaken for 50, nor 0.5 for 0.05.
+ */
+function sceneGiveaways(
+  question: Pick<Question, 'question' | 'options' | 'correctIndex' | 'scene'>,
+): { text: string; number: string }[] {
+  const answered = new Set(numberTokens(question.options[question.correctIndex]));
+  const wrongOptions = question.options.filter((_, index) => index !== question.correctIndex);
+  const stated = new Set([question.question, ...wrongOptions].flatMap((text) => numberTokens(text)));
+  return drawnSceneText(question.scene).flatMap((text) =>
+    [...new Set(numberTokens(text))]
+      .filter((number) => answered.has(number) && !stated.has(number))
+      .map((number) => ({ text, number })),
+  );
+}
 
 describe('question bank', () => {
   it('is structurally valid', () => {
@@ -160,6 +193,65 @@ describe('question bank', () => {
         expect(indexedAmount.test(text), `${question.id}: '${text.slice(0, 60)}'`).toBe(false);
       }
     }
+  });
+
+  it('never shows a number in a scene that only the correct option states (see the authoring guide)', () => {
+    // The check itself, on the authoring guide's examples: a ring labelled
+    // 30 m gives the answer away on a question that asks the distance, but
+    // not on one that states the distance and asks the speed; a badge
+    // CH 16 gives away a which-channel answer; a number a wrong option also
+    // states gives nothing away; and whole tokens never match a part, so 5
+    // is not 50 and 0.5 is not 0.05.
+    const example = (question: string, options: string[], layout: Layout) => ({
+      question,
+      options,
+      correctIndex: 0,
+      scene: { id: 'example', title: 'Example', layout, vessels: [] },
+    });
+    const ring = (label: string): Layout => ({
+      kind: 'openWater',
+      width: 110,
+      height: 95,
+      features: [{ kind: 'distanceRing', id: 'ring', around: { x: 0, y: 0 }, radius: 30, label }],
+    });
+    const card = (label: string, badge: string): Layout => ({ kind: 'card', icon: 'radio', label, badge });
+    expect(
+      sceneGiveaways(example('Within what distance of a moored boat must you slow down?', ['30 metres.', '60 metres.', '10 metres.'], ring('30 m'))),
+    ).toEqual([{ text: '30 m', number: '30' }]);
+    expect(
+      sceneGiveaways(example('What is the maximum speed within 30 metres of a moored boat?', ['6 knots.', '10 knots.', '4 knots.'], ring('30 m'))),
+    ).toEqual([]);
+    expect(
+      sceneGiveaways(example('Which channel do you call for help on?', ['VHF channel 16.', 'VHF channel 22.', 'VHF channel 67.'], card('Marine radio', 'CH 16'))),
+    ).toEqual([{ text: 'CH 16', number: '16' }]);
+    expect(
+      sceneGiveaways(example('Within what distance must you slow down?', ['30 metres.', '30 metres, but only by day.', '60 metres.'], ring('30 m'))),
+    ).toEqual([]);
+    expect(sceneGiveaways(example('How far off must you stay?', ['50 metres.', '100 metres.', '200 metres.'], ring('5 m')))).toEqual([]);
+    expect(
+      sceneGiveaways(example('How wide is the smooth waters strip?', ['0.5 nautical miles.', '1 nautical mile.', '2 nautical miles.'], card('Water limits', '0.05'))),
+    ).toEqual([]);
+    const problems = allQuestions.flatMap((question) =>
+      sceneGiveaways(question).map(({ text, number }) => `${question.id}: scene text '${text}' gives away ${number}`),
+    );
+    expect(problems).toEqual([]);
+  });
+
+  it('uses no em dash or en dash (see the authoring guide)', () => {
+    const dash = /[\u2013\u2014]/;
+    const problems: string[] = [];
+    for (const question of allQuestions) {
+      const texts = [
+        question.question,
+        ...question.options,
+        question.explanation,
+        ...question.citations.map((citation) => citation.reference),
+        question.scene.title,
+        ...drawnSceneText(question.scene),
+      ];
+      for (const text of texts) if (dash.test(text)) problems.push(`${question.id}: '${text}'`);
+    }
+    expect(problems).toEqual([]);
   });
 
   it('teaches the EPIRB carriage rule as two conditions that must both hold', () => {
