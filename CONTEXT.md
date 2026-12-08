@@ -87,6 +87,12 @@ A question whose last two answers were both correct; any wrong answer
 resets it.
 _Avoid_: learned, known
 
+**Mistake**:
+A question the user is still getting wrong: its last answer was wrong,
+or it has been missed more often than answered right and is not yet
+**Mastered**. A **Mastered** question is never a mistake. "Practice my
+mistakes" deals only these.
+
 **Citation**:
 The rule reference every question carries - usually a TOMSR section,
 COLREGS rule, or MSQ guidance page. **Local waters** questions also cite

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  emptyProgress, isMastered, loadProgress, loadSession, loadStudied, markStudied, masteredCount,
+  emptyProgress, isMastered, isMistake, loadProgress, loadSession, loadStudied, markStudied, masteredCount,
   PROGRESS_KEY, type ProgressV1, recordAnswer, saveProgress, saveSession, saveStudied, SESSION_KEY,
   type StringStorage, STUDY_KEY,
 } from './progress.ts';
@@ -107,6 +107,38 @@ describe('mastery', () => {
     const storage = memoryStorage();
     saveProgress(storage, answer(emptyProgress(), 'q1', true, true));
     expect(isMastered(loadProgress(storage), 'q1')).toBe(true);
+  });
+});
+
+describe('mistakes', () => {
+  const answer = (progress: ProgressV1, id: string, ...results: boolean[]): ProgressV1 =>
+    results.reduce((current, correct) => recordAnswer(current, id, correct, fixedNow), progress);
+
+  it('does not count a question never answered', () => {
+    expect(isMistake(emptyProgress(), 'q1')).toBe(false);
+  });
+
+  it('counts a question whose last answer was wrong', () => {
+    expect(isMistake(answer(emptyProgress(), 'q1', false), 'q1')).toBe(true);
+  });
+
+  it('counts a question missed more often than answered right', () => {
+    expect(isMistake(answer(emptyProgress(), 'q1', false, false, true), 'q1')).toBe(true);
+  });
+
+  it('does not count a question answered right as often as it was missed', () => {
+    expect(isMistake(answer(emptyProgress(), 'q1', false, true), 'q1')).toBe(false);
+  });
+
+  it('does not count a mastered question, however often it was missed before', () => {
+    const progress = answer(emptyProgress(), 'q1', false, false, false, true, true);
+    expect(isMastered(progress, 'q1')).toBe(true);
+    expect(isMistake(progress, 'q1')).toBe(false);
+  });
+
+  it('counts a mastered question again once it is answered wrong', () => {
+    const progress = answer(emptyProgress(), 'q1', true, true, false);
+    expect(isMistake(progress, 'q1')).toBe(true);
   });
 });
 
