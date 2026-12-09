@@ -223,7 +223,7 @@ export const localWatersQuestions: Question[] = [
     correctIndex: 0,
     explanation: 'Beyond partially smooth waters an EPIRB is needed more than 2 nautical miles from land. The bay\'s partially smooth limit runs straight across the entrance from Skirmish Point to Comboyuro Point, and MSQ\'s Brisbane north map draws the 2 nautical mile EPIRB line along that limit across the middle of the entrance, so you pass straight from partially smooth waters, which never need an EPIRB, into waters that do. Have it aboard before you set out, since you equip for the whole trip.',
     citations: [partiallySmoothSchedule, epirbCarriage, msqBrisbaneNorthMap],
-    // Set by hand: derived tags would read 'Skirmish Point' as a skiing question.
+    // Set by hand: derived tags would miss 'safety equipment', which no wording they read names.
     tags: ['moreton bay and brisbane', 'epirb', 'safety equipment'],
     scene: cardScene('local-moreton-bay-northern-entrance-epirb', 'Leaving Moreton Bay to the north', 'epirb', 'Northern entrance, Moreton Bay'),
   },
