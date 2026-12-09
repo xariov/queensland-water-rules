@@ -380,6 +380,21 @@ describe('question bank', () => {
     expect(problems).toEqual([]);
   });
 
+  it('never teaches an anchor scope below 5 to 1 as enough', () => {
+    // Knowledge base section 9 "Scope": 5 to 1 in normal conditions and
+    // up to 8 to 1 in extreme conditions. Distractors are not checked:
+    // they may hold the 3 to 1 misconception.
+    const shortScope = /\b3 ?(?:to|:) ?1\b|\b3 to 5 times\b/i;
+    const problems = allQuestions
+      .filter((question) => question.topicId === 'anchoring')
+      .flatMap((question) =>
+        [question.options[question.correctIndex], question.explanation]
+          .filter((text) => shortScope.test(text))
+          .map((text) => `${question.id}: '${text}'`),
+      );
+    expect(problems).toEqual([]);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);
