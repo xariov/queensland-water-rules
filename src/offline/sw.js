@@ -3,7 +3,9 @@
 // app shell). Install caches the whole app shell, so the app loads
 // offline after a single visit; activate removes this app's caches from
 // older builds. Hashed assets are immutable (cache-first); pages go
-// network-first so new deploys are picked up immediately.
+// network-first so new deploys are picked up immediately. A failed
+// response (404, 500, 503) is passed to the page but never replaces the
+// cached copy, so offline launches keep the last good page.
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -50,8 +52,12 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(event.request)
         .then((response) => {
-          const copy = response.clone();
-          caches.open(CACHE).then((cache) => cache.put(event.request, copy));
+          // Only a successful response updates the cached copy, so a
+          // one-off 404 or 503 never replaces the page offline launches use.
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE).then((cache) => cache.put(event.request, copy));
+          }
           return response;
         })
         .catch(() => caches.match(event.request)),
