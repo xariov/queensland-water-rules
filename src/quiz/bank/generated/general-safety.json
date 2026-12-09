@@ -1,0 +1,231 @@
+[
+ {
+  "id": "general-safety-who-it-binds",
+  "topicId": "incidents",
+  "question": "Who does the general safety obligation make responsible for a recreational boat being safe and operated safely?",
+  "options": [
+   "The owner and the master: the boat must be seaworthy, properly equipped and crewed, and operated safely.",
+   "Only the owner, since the master is just the person driving.",
+   "Only the master, and only while the boat is under way.",
+   "Nobody, as it binds commercial operators and not recreational boats."
+  ],
+  "explanation": "The owner and the master (the person in charge) must not operate a boat unless it is safe, meaning seaworthy and properly equipped and crewed, and no one involved in running it may operate it unsafely. It applies to recreational boats as much as commercial ones, and breaching it can lead to prosecution.",
+  "citations": [
+   {
+    "reference": "Transport Operations (Marine Safety) Act 1994, sections 41 and 43 (general safety obligations)",
+    "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/act-1994-014#sec.41"
+   }
+  ],
+  "scene": {
+   "title": "Who the general safety obligation binds",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Who the obligation binds"
+   },
+   "vessels": [],
+   "id": "general-safety-who-it-binds"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "general-safety-breach",
+  "topicId": "incidents",
+  "question": "Which of these is a breach of the general safety obligation?",
+  "options": [
+   "Heading out without showing your passengers where the lifejackets are and how to put them on.",
+   "Carrying fewer people than the capacity plate allows because the water is rough.",
+   "Turning back early because the wind has picked up.",
+   "Asking a passenger to keep a lookout while you drive."
+  ],
+  "explanation": "The general safety obligation requires the boat to be safe, properly equipped and crewed, and operated safely, so passengers who cannot find or put on a lifejacket breach it. Overloading a boat until it swamps, or getting lost because you cannot read a chart or use a compass, are breaches too. Carrying fewer people in rough water and turning back early are exactly what a careful skipper does.",
+  "citations": [
+   {
+    "reference": "Transport Operations (Marine Safety) Act 1994, sections 41 and 43 (general safety obligations)",
+    "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/act-1994-014#sec.41"
+   }
+  ],
+  "scene": {
+   "title": "Breaching the general safety obligation",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "The general safety obligation"
+   },
+   "vessels": [],
+   "id": "general-safety-breach"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "general-safety-marina-speed",
+  "topicId": "speed-distance",
+  "question": "You are motoring along a marina fairway. Nobody is in the water within 30 metres of you, and there is no speed sign in sight. What speed limit applies?",
+  "options": [
+   "6 knots, as in every boat harbour and marina, signed or not.",
+   "None is set, so any safe speed is allowed.",
+   "10 knots, unless a sign posts a lower limit.",
+   "6 knots only if people are in the water within 30 metres; otherwise any safe speed."
+  ],
+  "explanation": "You must not exceed 6 knots anywhere in a boat harbour or marina, whether or not a sign is posted. It is a statewide rule of its own, separate from the 30 metre rules near people, moored boats, jetties and ramps, so it applies even with nobody in the water nearby.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: schedule of speed limits",
+    "url": "https://www.msq.qld.gov.au/-/media/TMROnline/msqinternet/MSQFiles/Home/Waterways/Speed-limits/schedule-speed-limits-queensland.pdf"
+   }
+  ],
+  "scene": {
+   "title": "Motoring along a marina fairway",
+   "layout": {
+    "kind": "openWater",
+    "width": 160,
+    "height": 120,
+    "shores": [
+     {
+      "side": "south",
+      "depth": 22,
+      "kind": "built"
+     }
+    ],
+    "features": [
+     {
+      "kind": "jetty",
+      "id": "pontoon-west",
+      "side": "south",
+      "at": -30,
+      "length": 30
+     },
+     {
+      "kind": "jetty",
+      "id": "pontoon-east",
+      "side": "south",
+      "at": 30,
+      "length": 30
+     }
+    ]
+   },
+   "vessels": [
+    {
+     "id": "A",
+     "x": -55,
+     "y": -22,
+     "heading": 90,
+     "movement": {
+      "kind": "straight",
+      "distance": 80
+     }
+    },
+    {
+     "id": "B",
+     "x": -35,
+     "y": 24,
+     "heading": 0,
+     "moored": true
+    },
+    {
+     "id": "C",
+     "x": -25,
+     "y": 24,
+     "heading": 0,
+     "moored": true
+    },
+    {
+     "id": "D",
+     "x": 25,
+     "y": 24,
+     "heading": 0,
+     "moored": true
+    },
+    {
+     "id": "E",
+     "x": 35,
+     "y": 24,
+     "heading": 0,
+     "vesselKind": "sailboat",
+     "sails": "down",
+     "moored": true
+    }
+   ],
+   "id": "general-safety-marina-speed"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "general-safety-cable-ferry",
+  "topicId": "speed-distance",
+  "question": "Ahead of you, a cable ferry crossing the river is showing a flashing red light. What should you do?",
+  "options": [
+   "Slow to 6 knots or less within 100 metres, then sound one long blast and pass astern of it, or wait until it reaches the shore.",
+   "Slow to 6 knots or less within 30 metres, then sound one long blast and pass astern of it.",
+   "Sound two short blasts and pass ahead of it, keeping well clear of its bow.",
+   "Hold your speed and pass ahead of it, since the light is only for vehicles waiting ashore."
+  ],
+  "explanation": "The flashing red light warns that the ferry's cables are obstructing the river, so never cross ahead of it. Within 100 metres of a cable ferry, slow to 6 knots or less and sound one long blast before passing astern; better still, wait until it reaches the shore. Two short blasts means you are altering course to port, which is no warning to the ferry.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: speed limits",
+    "url": "https://www.msq.qld.gov.au/waterways/speed-limits"
+   }
+  ],
+  "scene": {
+   "title": "A cable ferry crossing the river ahead",
+   "animate": false,
+   "layout": {
+    "kind": "openWater",
+    "width": 170,
+    "height": 130,
+    "shores": [
+     {
+      "side": "north",
+      "depth": 20,
+      "kind": "beach"
+     },
+     {
+      "side": "south",
+      "depth": 20,
+      "kind": "beach"
+     }
+    ],
+    "features": [
+     {
+      "kind": "boatRamp",
+      "id": "landing-north",
+      "side": "north",
+      "at": 30
+     },
+     {
+      "kind": "boatRamp",
+      "id": "landing-south",
+      "side": "south",
+      "at": 30
+     }
+    ]
+   },
+   "vessels": [
+    {
+     "id": "A",
+     "x": -60,
+     "y": 0,
+     "heading": 90,
+     "movement": {
+      "kind": "straight",
+      "distance": 30
+     }
+    },
+    {
+     "id": "B",
+     "vesselKind": "ship",
+     "x": 30,
+     "y": 5,
+     "heading": 0,
+     "movement": {
+      "kind": "straight",
+      "distance": 20
+     }
+    }
+   ],
+   "id": "general-safety-cable-ferry"
+  },
+  "correctIndex": 0
+ }
+]
