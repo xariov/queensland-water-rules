@@ -8,11 +8,28 @@ export const TOMSR_URL =
 export const COLREGS_URL =
   'https://www.amsa.gov.au/safety-navigation/navigating-coastal-waters/international-regulations-preventing-collisions-sea';
 
-/** Transport Operations (Marine Safety) Regulation 2016. */
+/** The anchor legislation.qld.gov.au gives each kind of provision: #sec.24, #sch.1. */
+const PROVISION_ANCHORS = { section: 'sec', schedule: 'sch' } as const;
+
+/**
+ * Links to one section or schedule of a Queensland Act or regulation, given
+ * its whole in-force page on legislation.qld.gov.au, so the reader lands on
+ * the provision instead of the top of the Act. A section number may carry a
+ * letter suffix, such as 23A.
+ */
+export function provisionUrl(
+  actUrl: string,
+  provision: keyof typeof PROVISION_ANCHORS,
+  number: string,
+): string {
+  return `${actUrl}#${PROVISION_ANCHORS[provision]}.${number}`;
+}
+
+/** Transport Operations (Marine Safety) Regulation 2016, linked to the cited section. */
 export function tomsrCitation(section: string, title: string): Citation {
   return {
     reference: `Transport Operations (Marine Safety) Regulation 2016, section ${section} (${title})`,
-    url: TOMSR_URL,
+    url: provisionUrl(TOMSR_URL, 'section', section),
   };
 }
 
