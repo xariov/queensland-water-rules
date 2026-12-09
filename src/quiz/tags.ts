@@ -102,7 +102,8 @@ const KEYWORD_TAGS: [RegExp, Tag][] = [
   [/\blicence|licensed|rmdl|pwcl\b/i, 'licensing'],
   [/\bregist/i, 'registration'],
   [/\bchild|children|under 12\b/i, 'children'],
-  [/\bski|towing|tow rope|tube\b/i, 'towing and skiing'],
+  // Whole words only, so 'skipper' and 'Skirmish Point' are not read as skiing.
+  [/\b(?:(?:water[ -]?)?ski(?:s|er|ers|ing)?|towing|tow ropes?|tubes?)\b/i, 'towing and skiing'],
   [/\bchannel(?! 16)|fairway\b/i, 'channels'],
   [/\bship\b/i, 'ships'],
 ];
