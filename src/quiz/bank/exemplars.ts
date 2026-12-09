@@ -298,15 +298,15 @@ export const exemplarQuestions: Question[] = [
   {
     id: 'anc-scope',
     topicId: 'anchoring',
-    question: 'In good conditions, how much anchor line should you let out relative to the water depth?',
+    question: 'You anchor in 10 m of water in average weather. About how much anchor line should you let out?',
     options: [
-      'At least 3 to 5 times the depth.',
-      'Exactly the depth, so the boat stays directly above the anchor.',
-      'Twice the depth, at most.',
-      'Ten times the depth in all conditions.',
+      'About 50 m, five times the depth.',
+      'About 30 m, three times the depth.',
+      'About 10 m, so the boat stays directly above the anchor.',
+      'About 80 m, eight times the depth.',
     ],
     correctIndex: 0,
-    explanation: 'Scope gives the anchor a horizontal pull so it digs in. A ratio of at least 3:1 in calm conditions, and 5:1 or more as wind and sea build, is standard practice; short scope pulls the anchor out.',
+    explanation: 'Scope is the ratio of anchor line paid out to water depth: use 5 to 1 in normal conditions and up to 8 to 1 in extreme conditions. In 10 m of water in average weather that is about 50 m of line, and the flatter pull holds better than a short line.',
     citations: [tomsrCitation('13', 'equipment for boats'), msqCitationFallback()],
     scene: openWaterScene('anc-scope', 'Anchored boat with scope laid out', [
       { id: 'A', x: 8, y: 10, heading: 30, anchored: true },
