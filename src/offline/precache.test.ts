@@ -120,25 +120,62 @@ describe('public files', () => {
 });
 
 describe('emitted service worker', () => {
-  type Listener = (event: { waitUntil: (work: Promise<unknown>) => void }) => void;
+  interface WorkerRequest {
+    url: string;
+    method: string;
+  }
+  type LifecycleEvent = { waitUntil: (work: Promise<unknown>) => void };
+  type FetchEvent = { request: WorkerRequest; respondWith: (response: Promise<Response | undefined>) => void };
+  type Listener = (event: LifecycleEvent | FetchEvent) => void;
+
+  const origin = 'https://example.test';
+  const page = `${origin}/queensland-water-rules/`;
+  const asset = `${origin}/queensland-water-rules/assets/main-a1.js`;
+  const get = (url: string): WorkerRequest => ({ url, method: 'GET' });
 
   // Runs the real worker template against fake worker globals and
-  // returns a trigger for its lifecycle events.
-  function loadWorker(existingCaches: string[]) {
+  // returns triggers for its lifecycle and fetch events. `cached` seeds
+  // this build's cache by URL; `network` answers the worker's fetch calls.
+  function loadWorker(
+    existingCaches: string[] = [],
+    {
+      cached = {},
+      network = async () => new Response('network'),
+    }: { cached?: Record<string, Response>; network?: (request: WorkerRequest) => Promise<Response> } = {},
+  ) {
     const listeners = new Map<string, Listener>();
     const precached = new Map<string, { url: string; cache: string }[]>();
     const deleted: string[] = [];
+    const stored = new Map([[cacheName(urls), new Map(Object.entries(cached))]]);
+    const puts: { cache: string; url: string }[] = [];
+    const fetched: string[] = [];
+    const responded: string[] = [];
     const fakeSelf = {
+      location: { origin },
       addEventListener: (type: string, listener: Listener) => listeners.set(type, listener),
       skipWaiting: async () => {},
       clients: { claim: async () => {} },
     };
     const fakeCaches = {
-      open: async (name: string) => ({
-        addAll: async (requests: { url: string; cache: string }[]) => void precached.set(name, requests),
-      }),
+      open: async (name: string) => {
+        const entries = stored.get(name) ?? new Map<string, Response>();
+        stored.set(name, entries);
+        return {
+          addAll: async (requests: { url: string; cache: string }[]) => void precached.set(name, requests),
+          match: async (request: WorkerRequest) => entries.get(request.url),
+          put: async (request: WorkerRequest, response: Response) => {
+            puts.push({ cache: name, url: request.url });
+            entries.set(request.url, response);
+          },
+        };
+      },
+      match: async (request: WorkerRequest) => [...stored.values()].map((entries) => entries.get(request.url)).find(Boolean),
       keys: async () => existingCaches,
       delete: async (name: string) => void deleted.push(name),
+    };
+    const fakeFetch = (request: WorkerRequest) => {
+      fetched.push(request.url);
+      return network(request);
     };
     class FakeRequest {
       cache: string;
@@ -150,13 +187,35 @@ describe('emitted service worker', () => {
       }
     }
     const template = readFileSync(new URL('sw.js', import.meta.url), 'utf8');
-    new Function('self', 'caches', 'Request', renderServiceWorker(template, urls))(fakeSelf, fakeCaches, FakeRequest);
+    new Function('self', 'caches', 'Request', 'fetch', renderServiceWorker(template, urls))(
+      fakeSelf,
+      fakeCaches,
+      FakeRequest,
+      fakeFetch,
+    );
     const fire = async (type: string) => {
       let work: Promise<unknown> = Promise.resolve();
       listeners.get(type)!({ waitUntil: (promise) => (work = promise) });
       await work;
     };
-    return { fire, precached, deleted };
+    // Dispatches a fetch event and resolves to the worker's response. The
+    // page branch stores its copy without awaiting it, so this also lets
+    // pending promises settle before returning.
+    const request = async (workerRequest: WorkerRequest) => {
+      let response: Promise<Response | undefined> = Promise.resolve(undefined);
+      listeners.get('fetch')!({
+        request: workerRequest,
+        respondWith: (promise) => {
+          responded.push(workerRequest.url);
+          response = promise;
+        },
+      });
+      const result = await response;
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      return result;
+    };
+    const cachedCopy = (url: string) => stored.get(cacheName(urls))!.get(url);
+    return { fire, request, precached, deleted, puts, fetched, responded, cachedCopy };
   }
 
   it('precaches every URL into this build cache on install, bypassing the HTTP cache', async () => {
@@ -170,5 +229,69 @@ describe('emitted service worker', () => {
     const worker = loadWorker(['qwr-v1', 'qwr-0123456789ab', cacheName(urls), 'qrr-v1']);
     await worker.fire('activate');
     expect(worker.deleted).toEqual(['qwr-v1', 'qwr-0123456789ab']);
+  });
+
+  it('serves a page from the network and stores a successful response in this build cache', async () => {
+    const fresh = new Response('new page');
+    const worker = loadWorker([], { cached: { [page]: new Response('old page') }, network: async () => fresh });
+    const response = await worker.request(get(page));
+    expect(response).toBe(fresh);
+    expect(worker.puts).toEqual([{ cache: cacheName(urls), url: page }]);
+    expect(await worker.cachedCopy(page)!.text()).toBe('new page');
+    expect(await response!.text()).toBe('new page');
+  });
+
+  it.each([404, 503])('passes a %i page response through without replacing the cached copy', async (status) => {
+    const failed = new Response('error page', { status });
+    const offlineCopy = new Response('old page');
+    const worker = loadWorker([], { cached: { [page]: offlineCopy }, network: async () => failed });
+    expect(await worker.request(get(page))).toBe(failed);
+    expect(worker.puts).toEqual([]);
+    expect(worker.cachedCopy(page)).toBe(offlineCopy);
+  });
+
+  it('serves the cached page when offline', async () => {
+    const offlineCopy = new Response('old page');
+    const worker = loadWorker([], {
+      cached: { [page]: offlineCopy },
+      network: async () => {
+        throw new TypeError('Failed to fetch');
+      },
+    });
+    expect(await worker.request(get(page))).toBe(offlineCopy);
+    expect(worker.puts).toEqual([]);
+  });
+
+  it('serves a cached asset without going to the network', async () => {
+    const hit = new Response('cached asset');
+    const worker = loadWorker([], { cached: { [asset]: hit } });
+    expect(await worker.request(get(asset))).toBe(hit);
+    expect(worker.fetched).toEqual([]);
+  });
+
+  it('fetches an uncached asset and stores it when the response is ok', async () => {
+    const fresh = new Response('asset');
+    const worker = loadWorker([], { network: async () => fresh });
+    expect(await worker.request(get(asset))).toBe(fresh);
+    expect(worker.fetched).toEqual([asset]);
+    expect(worker.puts).toEqual([{ cache: cacheName(urls), url: asset }]);
+    expect(await worker.cachedCopy(asset)!.text()).toBe('asset');
+  });
+
+  it('fetches an uncached asset and does not store a failed response', async () => {
+    const failed = new Response('not found', { status: 404 });
+    const worker = loadWorker([], { network: async () => failed });
+    expect(await worker.request(get(asset))).toBe(failed);
+    expect(worker.puts).toEqual([]);
+    expect(worker.cachedCopy(asset)).toBeUndefined();
+  });
+
+  it('leaves non-GET and cross-origin requests to the browser', async () => {
+    const worker = loadWorker();
+    await worker.request({ url: page, method: 'POST' });
+    await worker.request(get('https://fonts.example.net/font.woff2'));
+    expect(worker.responded).toEqual([]);
+    expect(worker.fetched).toEqual([]);
+    expect(worker.puts).toEqual([]);
   });
 });
