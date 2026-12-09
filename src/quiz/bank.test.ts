@@ -398,6 +398,26 @@ describe('question bank', () => {
     expect(problems).toEqual([]);
   });
 
+  it('tests the towed person lifejacket and recovering a skier with the engine stopped', () => {
+    // Knowledge base section 15 "Waterskiing and towing rules": the towed
+    // person wears a level 50, 50S or 100 lifejacket, and skiers are
+    // recovered with the engine stopped. Statewide workbook content the CAT
+    // may test, so none of it may sit in Local waters.
+    const towing = allQuestions.filter((question) => question.topicId === 'towing');
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const lifejacket = towing.filter(
+      (question) =>
+        /\b(?:skiers?|tubes?|towed (?:person|people))\b/i.test(question.question) &&
+        /\blevel 50\b/.test(correctOption(question)),
+    );
+    expect(lifejacket.length).toBeGreaterThanOrEqual(1);
+    const recovery = towing.filter((question) =>
+      /\bengine (?:stopped|off)\b|\bstop (?:the|your) engine\b/i.test(correctOption(question)),
+    );
+    expect(recovery.length).toBeGreaterThanOrEqual(1);
+    expect([...lifejacket, ...recovery].filter(isLocalWatersQuestion).map((question) => question.id)).toEqual([]);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);

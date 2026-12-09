@@ -16,6 +16,7 @@ import pwcExtra from './pwc-extra.json' with { type: 'json' };
 import pwctow from './pwctow.json' with { type: 'json' };
 import safety from './safety.json' with { type: 'json' };
 import sea from './sea.json' with { type: 'json' };
+import towingExtra from './towing-extra.json' with { type: 'json' };
 
 export const generatedQuestions: Question[] = [
   ...(environment as Question[]),
@@ -30,4 +31,5 @@ export const generatedQuestions: Question[] = [
   ...(pwctow as Question[]),
   ...(safety as Question[]),
   ...(sea as Question[]),
+  ...(towingExtra as Question[]),
 ];

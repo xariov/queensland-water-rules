@@ -1,0 +1,97 @@
+[
+ {
+  "id": "towing-extra-towed-lifejacket",
+  "topicId": "towing",
+  "question": "You are about to tow a friend on a tube along a river in smooth waters. Which lifejacket must they wear while being towed?",
+  "options": [
+   "A level 50, level 50S or level 100 lifejacket.",
+   "A level 150 or level 275 lifejacket only, since nothing lighter is accepted for towing.",
+   "None, provided they are a strong swimmer.",
+   "None, as long as a lifejacket for them is carried in the boat."
+  ],
+  "explanation": "Anyone being towed, on skis, a tube or anything else, must wear a level 50, 50S or 100 lifejacket, and the driver must not tow them until they do. Being a strong swimmer is no exemption, and a jacket carried in the boat does not count.",
+  "citations": [
+   {
+    "reference": "Transport Operations (Marine Safety) Regulation 2016, section 199 (waterskiing)",
+    "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2016-0154#sec.199"
+   },
+   {
+    "reference": "Maritime Safety Queensland: waterskiing and towed water sports",
+    "url": "https://www.msq.qld.gov.au/safety"
+   },
+   {
+    "reference": "Maritime Safety Queensland: lifejacket laws",
+    "url": "https://www.msq.qld.gov.au/safety/lifejackets"
+   }
+  ],
+  "scene": {
+   "title": "Lifejacket for a person towed on a tube",
+   "layout": {
+    "kind": "card",
+    "icon": "lifejacket",
+    "label": "Towing a tube on a river"
+   },
+   "vessels": [],
+   "id": "towing-extra-towed-lifejacket"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "towing-extra-recover-skier",
+  "topicId": "towing",
+  "question": "Your skier has fallen and you turn back to pick them up. How should you bring them aboard?",
+  "options": [
+   "Stop the engine at a safe distance; they leave their skis in the water and board over the stern.",
+   "Idle up beside them in neutral and help them in over the side, skis and all.",
+   "Keep the engine running in gear to hold position, and have them climb over the bow.",
+   "Have them pass their skis up first, then climb in over the stern while the engine idles."
+  ],
+  "explanation": "A turning propeller can badly injure a person in the water, and idling in neutral is not enough because one knock of the gear lever spins it, so stop the engine while still a safe distance away. The skier leaves the skis in the water to collect afterwards and climbs in over the stern.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: waterskiing and towed water sports",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Picking up a fallen skier",
+   "layout": {
+    "kind": "card",
+    "icon": "skiFlag",
+    "label": "Picking up a fallen skier"
+   },
+   "vessels": [],
+   "id": "towing-extra-recover-skier"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "towing-extra-ski-tip-start",
+  "topicId": "towing",
+  "question": "A waterskier is in the water holding the tow rope, ready to start. What should show before your boat gets under way?",
+  "options": [
+   "The ski tips, above the water.",
+   "Nothing: the skis should be flat and fully under the water.",
+   "The skier's hands, clasped together overhead.",
+   "The whole of both skis, resting flat on the surface."
+  ],
+  "explanation": "With the ski tips showing above the water, the skier is in the start position and the skis rise onto the surface as the boat pulls away; skis buried flat dig in and drag the skier under. Hands clasped overhead is the signal a fallen skier gives to say they are OK, not a signal to start.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: waterskiing and towed water sports",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Skier in the water ready to start",
+   "layout": {
+    "kind": "card",
+    "icon": "skiFlag",
+    "label": "Starting a waterskier"
+   },
+   "vessels": [],
+   "id": "towing-extra-ski-tip-start"
+  },
+  "correctIndex": 0
+ }
+]
