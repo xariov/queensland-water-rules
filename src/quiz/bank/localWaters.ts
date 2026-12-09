@@ -538,6 +538,23 @@ export const localWatersQuestions: Question[] = [
     scene: cardScene('local-gold-coast-seaway-bar', 'Out through the Gold Coast Seaway', 'lifejacket', 'Gold Coast Seaway'),
   },
   {
+    id: 'local-gold-coast-currumbin-bar',
+    topicId: 'local-gold-coast',
+    question: 'In daylight you take your 4.5 metre open runabout, with one adult friend aboard, from Currumbin Creek out through the creek mouth to fish offshore. Must you both wear lifejackets while crossing the mouth?',
+    options: [
+      'Yes: the Currumbin Bar is a designated coastal bar, so everyone aged 1 or more on an open boat must wear one while crossing.',
+      'No: on the Gold Coast only the Seaway is a designated coastal bar.',
+      'No: with two adults aboard in daylight, no wear rule applies to an open boat under 4.8 metres.',
+      'Only the skipper must, as the person in control of the boat.',
+    ],
+    correctIndex: 0,
+    explanation: 'Schedule 1 of the 2016 Regulation names the Currumbin Bar, where Currumbin Creek meets the sea, and the Tallebudgera Bar, near Burleigh Heads, as designated coastal bars, as well as the Gold Coast Seaway. Crossing any of them, everyone aged 1 year or more on an open boat of any length must wear a lifejacket. Away from the bar, in daylight with two adults aboard, the open boat wear rules would not require it, so the bar is the only rule here that makes either of you wear one.',
+    citations: [coastalBarsSchedule, lifejacketWear, msqLifejackets],
+    // Set by hand: derived tags would miss the bar crossing, which the stem calls only the creek mouth.
+    tags: ['gold coast', 'lifejackets', 'bar crossings'],
+    scene: cardScene('local-gold-coast-currumbin-bar', 'Out through the Currumbin Creek mouth', 'bar', 'Currumbin Creek mouth'),
+  },
+  {
     id: 'local-noosa-river-zone',
     topicId: 'local-sunshine-coast',
     question: 'Which activities does the Noosa River Marine Zone restrict?',

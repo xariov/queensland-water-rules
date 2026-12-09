@@ -47,7 +47,9 @@ The domain language agreed in that session lives in /CONTEXT.md.
    designated coastal bars were sourced into section 19 in December
    2026 too, and two more questions now test the Seaway water limit
    boundary and the Gold Coast Seaway Bar (see question 7), bringing
-   the Gold Coast to 13, in line with the roughly 8-12 goal. For the
+   the Gold Coast to 13. A fourteenth, added later in December 2026,
+   tests the Currumbin Bar (see question 7), bringing the Gold Coast
+   to 14, a little over the roughly 8-12 goal. For the
    Sunshine Coast, the facts were sourced in December 2026 into
    knowledge-base.md section 20 (see question 7), and the Sunshine
    Coast now has 11 questions written from them, also within the
@@ -295,5 +297,13 @@ The domain language agreed in that session lives in /CONTEXT.md.
    They replace the point naming the map the Broadwater is on and the
    Broadwater buoyage point, which the statewide lateral marks lesson
    already teaches; the Broadwater buoyage question stays in its
-   statewide topic. Not yet tested by questions of their own: the
-   Currumbin and Tallebudgera bars.
+   statewide topic. A fourteenth question, added later in December
+   2026, brings the Gold Coast to 14: crossing the Currumbin Creek
+   mouth in daylight in a 4.5 m open runabout with two adults aboard,
+   where the Currumbin Bar, a designated coastal bar, is the only rule
+   that makes either of them wear a lifejacket, against the Seaway
+   being the only Gold Coast bar, no wear rule for two adults in
+   daylight, and only the skipper having to wear one. Not yet tested
+   by a question of its own: the Tallebudgera Bar, which the Currumbin
+   explanation and the Gold Coast lesson mention but no question asks
+   about.

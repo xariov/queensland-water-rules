@@ -42,6 +42,16 @@ function sceneGiveaways(
   );
 }
 
+/**
+ * Whether a question cites a schedule of the 2016 Regulation (TOMSR).
+ * Matching whole schedule numbers, so schedule 1 is not mistaken for a
+ * schedule 10 or 11.
+ */
+function citesTomsrSchedule(question: Question, schedule: number): boolean {
+  const reference = new RegExp(`^Transport Operations \\(Marine Safety\\) Regulation 2016, schedule ${schedule}\\b`);
+  return question.citations.some((citation) => reference.test(citation.reference));
+}
+
 describe('question bank', () => {
   it('is structurally valid', () => {
     expect(validateBank(allQuestions, topics)).toEqual([]);
@@ -180,16 +190,26 @@ describe('question bank', () => {
   it('tests the Gold Coast water limits and designated coastal bars with Local waters questions', () => {
     // Knowledge base section 19 "Water limits" and "Designated coastal bars":
     // the Seaway boundary of TOMSR schedule 8 (smooth waters) and the Gold
-    // Coast bars of schedule 1 (coastal bars). Matching whole schedule
-    // numbers, so schedule 1 is not mistaken for a schedule 10 or 11.
+    // Coast bars of schedule 1 (coastal bars).
     const goldCoast = allQuestions.filter((question) => question.topicId === 'local-gold-coast');
-    const citesTomsrSchedule = (question: Question, schedule: number): boolean => {
-      const reference = new RegExp(`^Transport Operations \\(Marine Safety\\) Regulation 2016, schedule ${schedule}\\b`);
-      return question.citations.some((citation) => reference.test(citation.reference));
-    };
     expect(goldCoast.filter((question) => citesTomsrSchedule(question, 8)).length).toBeGreaterThanOrEqual(1);
     expect(goldCoast.filter((question) => citesTomsrSchedule(question, 1)).length).toBeGreaterThanOrEqual(1);
     expect(goldCoast.filter((question) => !isLocalWatersQuestion(question)).map((question) => question.id)).toEqual([]);
+  });
+
+  it('tests the Currumbin Bar as a designated coastal bar with a Local waters question', () => {
+    // Knowledge base section 19 "Designated coastal bars": TOMSR schedule 1
+    // names the Currumbin Bar, where Currumbin Creek meets the sea, so a
+    // small creek mouth brings the bar-crossing lifejacket rule.
+    const currumbin = allQuestions.filter(
+      (question) =>
+        question.topicId === 'local-gold-coast' &&
+        /\bCurrumbin\b/.test(question.question) &&
+        /\bdesignated coastal bar\b/.test(question.options[question.correctIndex]) &&
+        citesTomsrSchedule(question, 1),
+    );
+    expect(currumbin.length).toBeGreaterThanOrEqual(1);
+    expect(currumbin.filter((question) => !isLocalWatersQuestion(question)).map((question) => question.id)).toEqual([]);
   });
 
   it('covers the Sunshine Coast with Local waters questions no mock test form can deal', () => {
