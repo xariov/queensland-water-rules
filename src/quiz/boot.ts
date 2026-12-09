@@ -7,7 +7,7 @@
 
 import '../style.css';
 
-const DISCLAIMER_ACCEPTED_KEY = 'queensland-water-rules.disclaimer.v1';
+export const DISCLAIMER_ACCEPTED_KEY = 'queensland-water-rules.disclaimer.v1';
 
 function startQuiz(): void {
   void import('./app.ts');
