@@ -19,8 +19,9 @@ one at a time, each with its source reference, then offers practice of
 just that topic's questions, which picks up where it left off after a
 reload. Reading a lesson to its last point marks it studied, and the
 path always offers the next unstudied lesson; nothing is locked. A first
-visit opens the study path above the first question; a shared question
-link goes straight to its question instead.
+visit shows a one-time disclaimer, and once it is accepted the study
+path opens above the first question; a shared question link opens its
+question instead, once the disclaimer is accepted.
 
 Sibling project of
 [queensland-road-rules](https://github.com/xariov/queensland-road-rules)
@@ -76,7 +77,8 @@ npm run build    # type check + static bundle in dist/
 ```
 
 Tests run under Node by default. App-level tests that drive the page
-(`src/quiz/app.test.ts`) opt into a happy-dom browser environment with a
+(`src/quiz/app.test.ts`, and `src/quiz/boot.test.ts` for the disclaimer
+gate) opt into a happy-dom browser environment with a
 `// @vitest-environment happy-dom` comment at the top of the file.
 
 `demo.html` renders the scene gallery for eyeballing the renderer.
