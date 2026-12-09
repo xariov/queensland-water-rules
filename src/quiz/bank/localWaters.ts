@@ -45,8 +45,8 @@ const moretonBayZoningPlan: Citation = {
 };
 
 const lakeWivenhoeZone: Citation = {
-  reference: 'Transport Operations (Marine Safety) Regulation 2016 (Lake Wivenhoe marine zone)',
-  url: TOMSR_URL,
+  reference: 'Transport Operations (Marine Safety) Regulation 2016, schedule 5 (Lake Wivenhoe marine zone)',
+  url: provisionUrl(TOMSR_URL, 'schedule', '5'),
 };
 
 const noosaRiverZone: Citation = {

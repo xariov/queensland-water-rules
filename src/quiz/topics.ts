@@ -248,7 +248,7 @@ const pwcTopics: Topic[] = [
     title: 'Waterskiing and towing',
     area: 'PWC and towing',
     summary: 'Observers, tow rules, skier signals and keeping clear while towing.',
-    sourceRefs: ['TOMSR s83', 'MSQ towing guidance'],
+    sourceRefs: ['TOMSR s199', 'MSQ towing guidance'],
   },
 ];
 
