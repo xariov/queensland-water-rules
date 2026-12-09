@@ -9,8 +9,12 @@
    "None, provided they are a strong swimmer.",
    "None, as long as a lifejacket for them is carried in the boat."
   ],
-  "explanation": "Anyone being towed, on skis, a tube or anything else, must wear a level 50, 50S or 100 lifejacket; a jacket carried in the boat or swimming ability does not count. A level 50S, or a wetsuit with built-in buoyancy approved as one, is enough only in smooth waters, so in partially smooth waters the towed person needs at least a level 50.",
+  "explanation": "Anyone being towed, on skis, a tube or anything else, must wear a level 50, 50S or 100 lifejacket, and the driver must not tow them until they do. Being a strong swimmer is no exemption, and a jacket carried in the boat does not count.",
   "citations": [
+   {
+    "reference": "Transport Operations (Marine Safety) Regulation 2016, section 199 (waterskiing)",
+    "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2016-0154#sec.199"
+   },
    {
     "reference": "Maritime Safety Queensland: waterskiing and towed water sports",
     "url": "https://www.msq.qld.gov.au/safety"
