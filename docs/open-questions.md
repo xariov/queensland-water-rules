@@ -60,9 +60,9 @@ The domain language agreed in that session lives in /CONTEXT.md.
    Point), smooth southern Moreton Bay south of the Cleveland Point to
    Amity Point line, smooth Pumicestone Passage, and how the northern
    entrance, South Passage, Jumpinpin and the Gold Coast Seaway are
-   treated. Moreton Bay and Brisbane now has 13 questions written from
-   them, within the goal and led by water limit boundaries (see
-   question 7). The existing Moreton Bay questions in
+   treated. Moreton Bay and Brisbane now has 14 questions written from
+   them, a little over the roughly 8-12 goal and led by water limit
+   boundaries (see question 7). The existing Moreton Bay questions in
    generated/ops.json and the Broadwater buoyage question in
    generated/marks.json stay in their statewide topics, because they
    come from the statewide workbook and may be on the CAT.
@@ -256,7 +256,12 @@ The domain language agreed in that session lives in /CONTEXT.md.
    bay go slow areas (with Weinam Creek, Garden Island and Karragarra
    Channel) that cap vessels more than 8 m long overall at 10 knots on
    top of the ban on planing, against the 40 knot smooth waters limit, a
-   cap binding only PWC and a 6 knot limit in every go slow area. The
+   cap binding only PWC and a 6 knot limit in every go slow area. A
+   fourteenth, added later in December 2026, tests where the Manly
+   Harbour 6 knot area ends: past the breakwaters at the line through
+   the No. 7 starboard and No. 8 port lateral beacons, against clearing
+   the breakwaters, the 0.5 nm smooth waters strip and the statewide 6
+   knot rule within 30 m of moored boats. The
    Moreton Bay and Brisbane lesson now has eight key points,
    water limit boundaries first, with its two Lake Wivenhoe points
    merged into one; the statewide water limits lesson already teaches
@@ -264,8 +269,8 @@ The domain language agreed in that session lives in /CONTEXT.md.
    longer repeats it. The Brisbane River rowing light stays in its
    statewide topic. Not yet tested by questions of their own: the
    other speed limit entries (the Brisbane River's upper reaches and
-   creeks, the Pine and Caboolture rivers, Manly Harbour, Lake
-   Somerset and the Logan and Albert rivers).
+   creeks, the Pine and Caboolture rivers, Lake Somerset and the
+   Logan and Albert rivers).
    The Gold Coast water limits and designated coastal bars were
    sourced in December 2026 into knowledge-base.md section 19, from
    TOMSR Schedules 1, 7 and 8 and MSQ's Brisbane south water limits

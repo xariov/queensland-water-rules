@@ -292,6 +292,23 @@ export const localWatersQuestions: Question[] = [
     scene: cardScene('local-moreton-bay-tangalooma-wrecks-speed', 'Motoring past the Tangalooma Wrecks', 'chart', 'Tangalooma Wrecks, Moreton Island'),
   },
   {
+    id: 'local-moreton-bay-manly-harbour-speed',
+    topicId: 'local-moreton-bay-brisbane',
+    question: 'You motor your runabout out of Manly Harbour through the breakwater entrance and along the marked channel into Moreton Bay, well clear of people in the water, moored boats and jetties. Where may you first go faster than 6 knots?',
+    options: [
+      'Once past the line between the No. 7 starboard and No. 8 port lateral beacons outside the breakwaters.',
+      'As soon as you clear the ends of the breakwaters.',
+      'Only once you are more than 0.5 nautical miles from land, where the smooth waters strip ends.',
+      'Once you are more than 30 metres past the last moored boat in the harbour.',
+    ],
+    correctIndex: 0,
+    explanation: 'Manly Harbour is 6 knots like every boat harbour, and the MSQ schedule of speed limits carries its 6 knot area out past the breakwaters to the line running from the northern breakwater to the No. 7 starboard lateral beacon, across the channel to the No. 8 port lateral beacon and back to the southern breakwater. Beyond that line the statewide 6 knot limit within 30 metres of people in the water, moored boats, jetties and pontoons still applies. The 0.5 nautical mile smooth waters strip is a water limit that sets the gear you carry, not where the 6 knot area ends.',
+    citations: [msqSpeedLimitSchedule, speedNearPeopleAndStructures],
+    // Set by hand: the stem never says 'speed', so derived tags would miss 'speed limits'.
+    tags: ['moreton bay and brisbane', 'speed limits', 'channels'],
+    scene: cardScene('local-moreton-bay-manly-harbour-speed', 'Leaving Manly Harbour', 'chart', 'Manly Harbour entrance'),
+  },
+  {
     id: 'local-moreton-bay-go-slow-pwc',
     topicId: 'local-moreton-bay-brisbane',
     question: 'You ride your PWC into the Moreton Bay Marine Park go slow area for turtles and dugongs at Peel Island. How may you use it there?',

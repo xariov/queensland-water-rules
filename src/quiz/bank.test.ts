@@ -161,6 +161,23 @@ describe('question bank', () => {
     expect(tangalooma.filter((question) => !isLocalWatersQuestion(question)).map((question) => question.id)).toEqual([]);
   });
 
+  it('tests where the Manly Harbour 6 knot area ends with a Local waters question', () => {
+    // Knowledge base section 21 "Gazetted speed limits in Brisbane and Moreton
+    // Bay waters": the MSQ schedule of speed limits makes Manly Harbour 6 knots
+    // inside a line from its breakwaters out to the No. 7 starboard and No. 8
+    // port lateral beacons.
+    const manly = allQuestions.filter(
+      (question) =>
+        question.topicId === 'local-moreton-bay-brisbane' &&
+        /\bManly Harbour\b/.test(question.question) &&
+        /\b7\b/.test(question.options[question.correctIndex]) &&
+        /\b8\b/.test(question.options[question.correctIndex]) &&
+        question.citations.some((citation) => /\bschedule of speed limits\b/.test(citation.reference)),
+    );
+    expect(manly.length).toBeGreaterThanOrEqual(1);
+    expect(manly.filter((question) => !isLocalWatersQuestion(question)).map((question) => question.id)).toEqual([]);
+  });
+
   it('tests the 10 knot cap in the southern bay go slow areas with a Local waters question', () => {
     // Knowledge base section 21 "Moreton Bay Marine Park go slow areas":
     // Weinam Creek, Garden Island, Karragarra Channel and Krummel Passage are
