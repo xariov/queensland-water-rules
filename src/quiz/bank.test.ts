@@ -418,6 +418,34 @@ describe('question bank', () => {
     expect([...lifejacket, ...recovery].filter(isLocalWatersQuestion).map((question) => question.id)).toEqual([]);
   });
 
+  it('tests the general safety obligation, 6 knots in harbours and marinas, and passing a cable ferry', () => {
+    // Knowledge base section 3 "The general safety obligation (GSO)" and
+    // "Speed and distance rules": the owner and master must keep the boat
+    // safe and operate it safely; 6 knots in harbours and marinas, signed or
+    // not; and within 100 m of a cable ferry, slow to 6 knots, sound one long
+    // blast and pass astern. Statewide workbook content the CAT may test, so
+    // only questions outside Local waters count.
+    const statewide = allQuestions.filter((question) => !isLocalWatersQuestion(question));
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const obligation = statewide.filter(
+      (question) =>
+        /general safety obligation/i.test(question.question) || /general safety obligation/i.test(correctOption(question)),
+    );
+    expect(obligation.length).toBeGreaterThanOrEqual(1);
+    const marina = statewide.filter(
+      (question) =>
+        question.topicId === 'speed-distance' &&
+        /\b(?:marina|harbour)\b/i.test(question.question) &&
+        /\b6 knots\b/.test(correctOption(question)),
+    );
+    expect(marina.length).toBeGreaterThanOrEqual(1);
+    const cableFerry = statewide.filter(
+      (question) =>
+        /\bcable ferry\b/i.test(question.question) && /\b100 (?:m|metres)\b/.test(correctOption(question)),
+    );
+    expect(cableFerry.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);
