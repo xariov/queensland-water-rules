@@ -27,10 +27,10 @@ function rawQuestion(overrides: Partial<RawQuestion> = {}): RawQuestion {
 }
 
 describe('expandCitation', () => {
-  it('expands the tomsr shorthand to a regulation section', () => {
+  it('expands the tomsr shorthand to a regulation section, linked to that section', () => {
     expect(expandCitation({ tomsr: ['81', 'speed near people'] })).toEqual({
       reference: 'Transport Operations (Marine Safety) Regulation 2016, section 81 (speed near people)',
-      url: TOMSR_URL,
+      url: `${TOMSR_URL}#sec.81`,
     });
   });
 

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { allQuestions } from './bank/index.ts';
+import { provisionUrl } from './citations.ts';
 import type { Question } from './model.ts';
 import { topics } from './topics.ts';
 import { validateBank } from './validateQuestion.ts';
@@ -18,6 +19,32 @@ function drawnSceneText(scene: Scene): string[] {
   }
   return [];
 }
+
+/**
+ * Questions whose legislation citation names a section that, on the
+ * in-force page, is headed for something else, so the number looks wrong.
+ * Each keeps the whole-Act link until its citation is corrected.
+ */
+const WHOLE_ACT_CITATIONS = new Set([
+  // TOMSR s83 is "Speed limit for ship if wash can cause marine incident or shoreline damage", not towing.
+  'ops-lic-towing-skier',
+  // TOMSR s26 is "Application of registration requirements", not registration symbols.
+  'ops-reg-symbols-display',
+  // TOMSR s26 is "Application of registration requirements", not registration symbols.
+  'ops-reg-planing-height',
+  // TOMSR s26 is "Application of registration requirements", not transfer of registration.
+  'ops-reg-transfer-14-days',
+  // TOMSR s83 is "Speed limit for ship if wash can cause marine incident or shoreline damage", not towing.
+  'pwctow-tow-observer-required',
+  // TOMSR s83 is "Speed limit for ship if wash can cause marine incident or shoreline damage", not towing.
+  'pwctow-tow-driver-lookout',
+  // TOMSR s83 is "Speed limit for ship if wash can cause marine incident or shoreline damage", not towing.
+  'pwctow-tow-near-others',
+  // TOMSR s83 is "Speed limit for ship if wash can cause marine incident or shoreline damage", not towing.
+  'pwctow-tow-drop-off-shore',
+  // TOMSR s83 is "Speed limit for ship if wash can cause marine incident or shoreline damage", not towing.
+  'pwctow-tow-with-pwc',
+]);
 
 /** Whole number tokens, decimals included: '0.05' is one token, never '0.5' or '5'. */
 const numberTokens = (text: string): string[] => text.match(/\d+(?:\.\d+)?/g) ?? [];
@@ -213,6 +240,28 @@ describe('question bank', () => {
     for (const question of allQuestions) {
       expect(question.citations.length, question.id).toBeGreaterThan(0);
     }
+  });
+
+  it('links every legislation citation naming a section or schedule to it (see the authoring guide)', () => {
+    const misdirected: string[] = [];
+    let linked = 0;
+    for (const question of allQuestions) {
+      for (const citation of question.citations) {
+        const url = new URL(citation.url);
+        const cited = citation.reference.match(/\b(section|schedule)s? (\d+[A-Z]?)\b/);
+        if (url.hostname !== 'www.legislation.qld.gov.au' || cited === null) continue;
+        const actUrl = `${url.origin}${url.pathname}`;
+        const expected = WHOLE_ACT_CITATIONS.has(question.id)
+          ? actUrl
+          : provisionUrl(actUrl, cited[1] as 'section' | 'schedule', cited[2]);
+        if (citation.url === expected) linked += 1;
+        else misdirected.push(`${question.id}: ${citation.reference} links to ${citation.url}, not ${expected}`);
+      }
+    }
+    expect(misdirected).toEqual([]);
+    expect(linked).toBeGreaterThan(WHOLE_ACT_CITATIONS.size);
+    const ids = new Set(allQuestions.map((question) => question.id));
+    for (const id of WHOLE_ACT_CITATIONS) expect(ids.has(id), id).toBe(true);
   });
 
   it('never tests an indexed amount (see the authoring guide)', () => {

@@ -11,18 +11,18 @@
 
 import type { Citation, Question } from '../model.ts';
 import {
-  msqCitation, msqLifejackets, msqPwc, msqSafetyEquipment, msqWaterLimits, TOMSR_URL, tomsrCitation,
+  msqCitation, msqLifejackets, msqPwc, msqSafetyEquipment, msqWaterLimits, provisionUrl, TOMSR_URL, tomsrCitation,
 } from '../citations.ts';
 import { cardScene } from './scenes.ts';
 
 const partiallySmoothSchedule: Citation = {
   reference: 'Transport Operations (Marine Safety) Regulation 2016, schedule 7 (partially smooth waters)',
-  url: TOMSR_URL,
+  url: provisionUrl(TOMSR_URL, 'schedule', '7'),
 };
 
 const smoothWatersSchedule: Citation = {
   reference: 'Transport Operations (Marine Safety) Regulation 2016, schedule 8 (smooth waters)',
-  url: TOMSR_URL,
+  url: provisionUrl(TOMSR_URL, 'schedule', '8'),
 };
 
 const msqBrisbaneNorthMap = msqCitation(
@@ -51,7 +51,7 @@ const lakeWivenhoeZone: Citation = {
 
 const noosaRiverZone: Citation = {
   reference: 'Transport Operations (Marine Safety) Regulation 2016, schedule 5 (Noosa River marine zone)',
-  url: TOMSR_URL,
+  url: provisionUrl(TOMSR_URL, 'schedule', '5'),
 };
 
 const freestylingRestrictions = tomsrCitation('86', 'freestyling restrictions');
@@ -60,7 +60,7 @@ const speedNearPeopleAndStructures = tomsrCitation('81', 'speed near people and 
 
 const tallebudgeraZone: Citation = {
   reference: 'Transport Operations (Marine Safety) Regulation 2016, schedule 5 (Tallebudgera Creek marine zone)',
-  url: TOMSR_URL,
+  url: provisionUrl(TOMSR_URL, 'schedule', '5'),
 };
 
 const marineZoneRescueWork = tomsrCitation('178', 'marine zone requirements and rescue work');
@@ -70,17 +70,17 @@ const WATERWAYS_MANAGEMENT_URL =
 
 const goldCoastWaterskiing: Citation = {
   reference: 'Transport Infrastructure (Waterways Management) Regulation 2012, section 18 (waterskiing in Gold Coast waters)',
-  url: WATERWAYS_MANAGEMENT_URL,
+  url: provisionUrl(WATERWAYS_MANAGEMENT_URL, 'section', '18'),
 };
 
 const goldCoastFreestyling: Citation = {
   reference: 'Transport Infrastructure (Waterways Management) Regulation 2012, section 19 (freestyling, surfing and wave jumping in Gold Coast waters)',
-  url: WATERWAYS_MANAGEMENT_URL,
+  url: provisionUrl(WATERWAYS_MANAGEMENT_URL, 'section', '19'),
 };
 
 const sunshineCoastFreestyling: Citation = {
   reference: 'Transport Infrastructure (Waterways Management) Regulation 2012, section 19 (freestyling, surfing and wave jumping in Sunshine Coast waters)',
-  url: WATERWAYS_MANAGEMENT_URL,
+  url: provisionUrl(WATERWAYS_MANAGEMENT_URL, 'section', '19'),
 };
 
 const marineStadiumNotice: Citation = {
@@ -100,7 +100,7 @@ const msqRestrictedWaterSkiAreas = msqCitation(
 
 const coastalBarsSchedule: Citation = {
   reference: 'Transport Operations (Marine Safety) Regulation 2016, schedule 1 (coastal bars)',
-  url: TOMSR_URL,
+  url: provisionUrl(TOMSR_URL, 'schedule', '1'),
 };
 
 const lifejacketWear = tomsrCitation('24', 'wearing lifejackets');
