@@ -498,6 +498,39 @@ describe('question bank', () => {
     expect(drogue.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests winds around highs and lows, squalls, pressure and tide heights, and charted overhead clearances', () => {
+    // Knowledge base section 10 "Reading a weather map": wind flows
+    // anticlockwise out of a high and clockwise into a low; "Wind and
+    // waves": in a sudden squall keep the bow into or slightly off the
+    // wind; "Tides": low pressure raises the actual sea level, and charted
+    // overhead clearances are measured above highest astronomical tide.
+    // Statewide workbook content the CAT may test, so only questions
+    // outside Local waters count.
+    const statewide = allQuestions.filter((question) => !isLocalWatersQuestion(question));
+    const weather = statewide.filter((question) => question.topicId === 'weather');
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const highsAndLows = weather.filter(
+      (question) =>
+        /\b(?:high|low)\b/i.test(question.question) && /\b(?:anti)?clockwise\b/i.test(correctOption(question)),
+    );
+    expect(highsAndLows.length).toBeGreaterThanOrEqual(1);
+    const squall = weather.filter(
+      (question) => /\bsquall\b/i.test(question.question) && /\bbow\b/i.test(correctOption(question)),
+    );
+    expect(squall.length).toBeGreaterThanOrEqual(1);
+    const pressure = statewide.filter(
+      (question) =>
+        question.topicId === 'tides-bars' &&
+        (/\b(?:low|high) pressure\b/i.test(question.question) ||
+          /\b(?:low|high) pressure\b/i.test(correctOption(question))),
+    );
+    expect(pressure.length).toBeGreaterThanOrEqual(1);
+    const clearance = statewide.filter((question) =>
+      /\bhighest astronomical tide\b|\bHAT\b/.test(correctOption(question)),
+    );
+    expect(clearance.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);

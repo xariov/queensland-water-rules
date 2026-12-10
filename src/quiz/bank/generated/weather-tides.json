@@ -1,0 +1,134 @@
+[
+ {
+  "id": "weather-tides-highs-and-lows",
+  "topicId": "weather",
+  "question": "On a southern hemisphere weather map, how does the wind flow around a high and a low?",
+  "options": [
+   "Anticlockwise and outward around a high, clockwise and inward around a low.",
+   "Clockwise and outward around a high, anticlockwise and inward around a low.",
+   "Anticlockwise and inward around a high, clockwise and outward around a low.",
+   "Straight from the high to the low, at right angles to the isobars."
+  ],
+  "explanation": "In the southern hemisphere wind flows anticlockwise out of a high, which usually brings stable, fine weather, and clockwise into a low, which brings unstable, gusty and possibly stormy weather. The northern hemisphere is the mirror image, so do not trust a rule of thumb learned from overseas sources.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 2.9: weather",
+    "url": "https://www.msq.qld.gov.au/safety"
+   },
+   {
+    "reference": "Bureau of Meteorology: marine forecasts and warnings",
+    "url": "https://www.bom.gov.au/marine/"
+   }
+  ],
+  "scene": {
+   "title": "Winds around highs and lows",
+   "layout": {
+    "kind": "card",
+    "icon": "weather",
+    "label": "Southern hemisphere weather map"
+   },
+   "vessels": [],
+   "id": "weather-tides-highs-and-lows"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "weather-tides-squall-bow-to-wind",
+  "topicId": "weather",
+  "question": "A sudden squall hits while you are out in open water in a small powerboat. How should you handle the boat?",
+  "options": [
+   "Keep the bow into or slightly off the wind, with just enough speed to steer.",
+   "Turn and run before it at speed to get clear of the squall quickly.",
+   "Turn beam on to the wind so the boat rides over the waves.",
+   "Stop the engine and drift until the squall has passed."
+  ],
+  "explanation": "Holding the bow into or just off the wind lets the boat meet the wind and the short, steep seas where it is strongest, and just enough speed to steer keeps control without slamming. Running before it at speed risks surfing and broaching, a boat beam on to the seas can be rolled, and a drifting boat with no steerage soon lies beam on anyway.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 2.9: weather",
+    "url": "https://www.msq.qld.gov.au/safety"
+   },
+   {
+    "reference": "Bureau of Meteorology: marine forecasts and warnings",
+    "url": "https://www.bom.gov.au/marine/"
+   }
+  ],
+  "scene": {
+   "title": "Caught in a squall",
+   "layout": {
+    "kind": "card",
+    "icon": "weather",
+    "label": "Sudden squall in open water"
+   },
+   "vessels": [],
+   "id": "weather-tides-squall-bow-to-wind"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "weather-tides-low-pressure-tide",
+  "topicId": "tides-bars",
+  "question": "A deep low pressure system is sitting over the coast. How is the actual tide likely to compare with the tide table prediction?",
+  "options": [
+   "Higher than predicted, because low pressure lets the sea level rise.",
+   "Lower than predicted, because the low draws water away from the coast.",
+   "Exactly as predicted, because the tables already allow for the weather.",
+   "At different times, but always at the predicted heights."
+  ],
+  "explanation": "Weather modifies the tide the tables predict: low pressure raises the actual sea level and high pressure lowers it. Strong, prolonged wind also pushes water in the direction it blows, so a deep low with onshore winds can bring the tide well above the table figure.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 2.10: tides",
+    "url": "https://www.msq.qld.gov.au/safety"
+   },
+   {
+    "reference": "Queensland Tide Tables, Maritime Safety Queensland",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Weather and tide heights",
+   "layout": {
+    "kind": "card",
+    "icon": "weather",
+    "label": "Deep low over the coast"
+   },
+   "vessels": [],
+   "id": "weather-tides-low-pressure-tide"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "weather-tides-overhead-clearance-hat",
+  "topicId": "tides-bars",
+  "question": "A Queensland chart gives an overhead clearance for a bridge across the river. What is that clearance measured from?",
+  "options": [
+   "Above highest astronomical tide (HAT), so king tides and floods can leave less room than charted.",
+   "Above lowest astronomical tide (LAT), the same chart datum the soundings use.",
+   "Above mean sea level, so the figure is exact at half tide.",
+   "Above the water level on the day the bridge was surveyed."
+  ],
+  "explanation": "Overhead clearances on Queensland charts are measured above highest astronomical tide (HAT), with an extra safety margin built in for power lines. King tides and floods can shrink the clearance below the charted figure, and the maximum clearance may not be over the deepest channel, so know your height and watch for overhead wires.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 2.10: tides",
+    "url": "https://www.msq.qld.gov.au/safety"
+   },
+   {
+    "reference": "Queensland Tide Tables, Maritime Safety Queensland",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Charted overhead clearances",
+   "layout": {
+    "kind": "card",
+    "icon": "chart",
+    "label": "Charted clearance under a bridge"
+   },
+   "vessels": [],
+   "id": "weather-tides-overhead-clearance-hat"
+  },
+  "correctIndex": 0
+ }
+]
