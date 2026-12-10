@@ -510,6 +510,10 @@ export const STUDY_PATH: readonly Lesson[] = [
         text: 'Tie the boat to a fixed point with a bowline, the knot the RMDL practical requires.',
         source: BERTHING,
       },
+      {
+        text: 'Pick up a mooring slowly, heading into whichever of the wind or tide is stronger so it acts as a brake, and do not overrun it: the mooring line can foul the propeller.',
+        source: BERTHING,
+      },
     ],
   },
   {
