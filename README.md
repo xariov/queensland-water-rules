@@ -108,7 +108,9 @@ already in the bank, is dropped. Each batch becomes a new slice file in
 `src/quiz/bank/generated/`; the script refuses to overwrite an existing
 slice unless passed `--replace`. See
 `docs/authoring-guide.md` for the authoring contract and
-`docs/knowledge-base.md` for the digested source facts.
+`docs/knowledge-base.md` for the digested source facts. Facts current
+law has replaced are marked superseded there, and a test checks each
+marker names where the current rule lives.
 
 Study lessons live in `src/quiz/studyPath.ts`: key points paraphrased
 from `docs/knowledge-base.md` and `docs/rule-corrections.md` (current
