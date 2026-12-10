@@ -62,7 +62,7 @@ The domain language agreed in that session lives in /CONTEXT.md.
    Point), smooth southern Moreton Bay south of the Cleveland Point to
    Amity Point line, smooth Pumicestone Passage, and how the northern
    entrance, South Passage, Jumpinpin and the Gold Coast Seaway are
-   treated. Moreton Bay and Brisbane now has 16 questions written from
+   treated. Moreton Bay and Brisbane now has 18 questions written from
    them, over the roughly 8-12 goal and led by water limit
    boundaries (see question 7). The existing Moreton Bay questions in
    generated/ops.json and the Broadwater buoyage question in
@@ -273,7 +273,18 @@ The domain language agreed in that session lives in /CONTEXT.md.
    limit for every vessel in the creeks running into the Brisbane
    River, the Bremer River excepted, against the 40 knot smooth waters
    limit, the city reach's 15 knots and a limit binding only vessels
-   8 m and over. The
+   8 m and over. Two more, added later in December 2026, bring the
+   region to 18: one tests the 6 knot limit for every vessel on the
+   Logan River upstream of the overhead road bridge at Waterford, like
+   the Albert River's above the downstream overhead road bridge at
+   Yatala, against the 40 knot smooth waters limit with a limit
+   binding only vessels 8 m and over, the city reach's 15 knots and a
+   limit covering only the river's tributaries; the other tests the 6
+   knot limit for every vessel on Tingalpa Creek upstream of Molle
+   Road, Ransome, like Cabbage Tree Creek's upstream of the line off
+   Baxter's Jetty, against a limit binding only vessels 8 m and over
+   as on Bald Hills Creek, the 40 knot smooth waters limit and the city
+   reach's 15 knots. The
    Moreton Bay and Brisbane lesson now has eight key points,
    water limit boundaries first, with its two Lake Wivenhoe points
    merged into one; the statewide water limits lesson already teaches
@@ -281,9 +292,8 @@ The domain language agreed in that session lives in /CONTEXT.md.
    longer repeats it. The Brisbane River rowing light stays in its
    statewide topic. Not yet tested by questions of their own: the
    other speed limit entries (the Brisbane River's 6 knot reach from
-   Kookaburra Park up to Mount Crosby Weir, Cabbage Tree, Bald Hills
-   and Tingalpa creeks, Lake Somerset and the Logan and Albert
-   rivers).
+   Kookaburra Park up to Mount Crosby Weir, Bald Hills Creek and Lake
+   Somerset).
    The Gold Coast water limits and designated coastal bars were
    sourced in December 2026 into knowledge-base.md section 19, from
    TOMSR Schedules 1, 7 and 8 and MSQ's Brisbane south water limits

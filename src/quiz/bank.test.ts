@@ -191,6 +191,33 @@ describe('question bank', () => {
     expect(brisbaneRiverCreeks.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests the Logan and Albert rivers and the Tingalpa and Cabbage Tree creeks speed limits with Local waters questions', () => {
+    // Knowledge base section 21 "Gazetted speed limits in Brisbane and Moreton
+    // Bay waters": the Logan River upstream of the overhead road bridge at
+    // Waterford, the Albert River above the downstream overhead road bridge
+    // at Yatala, Tingalpa Creek from Molle Road, Ransome, and Cabbage Tree
+    // Creek upstream of the line off Baxter's Jetty are all 6 knots for
+    // every vessel, whatever its length.
+    const speedLimitQuestions = allQuestions.filter(
+      (question) =>
+        isLocalWatersQuestion(question) &&
+        question.topicId === 'local-moreton-bay-brisbane' &&
+        question.citations.some((citation) => /\bschedule of speed limits\b/.test(citation.reference)),
+    );
+    const loganOrAlbert = speedLimitQuestions.filter(
+      (question) =>
+        /\b(?:Logan|Albert) River\b/.test(question.question) &&
+        /\b6 knots\b/.test(question.options[question.correctIndex]),
+    );
+    const tingalpaOrCabbageTree = speedLimitQuestions.filter(
+      (question) =>
+        /\b(?:Tingalpa|Cabbage Tree) Creek\b/.test(question.question) &&
+        /\b6 knots\b/.test(question.options[question.correctIndex]),
+    );
+    expect(loganOrAlbert.length).toBeGreaterThanOrEqual(1);
+    expect(tingalpaOrCabbageTree.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('tests the 10 knot cap in the southern bay go slow areas with a Local waters question', () => {
     // Knowledge base section 21 "Moreton Bay Marine Park go slow areas":
     // Weinam Creek, Garden Island, Karragarra Channel and Krummel Passage are
