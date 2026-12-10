@@ -223,7 +223,7 @@ const planningTopics: Topic[] = [
     id: 'emergencies',
     title: 'Capsize, overboard and first aid',
     area: 'Planning and emergencies',
-    summary: 'Person overboard, capsize, staying with the boat, hypothermia and DRSABCD.',
+    summary: 'Person overboard, capsize, staying with the boat, fire afloat, hypothermia and DRSABCD.',
     sourceRefs: ['BoatSafe workbook s6', 'DRSABCD factsheet'],
   },
   {

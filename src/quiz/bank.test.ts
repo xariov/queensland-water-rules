@@ -560,6 +560,40 @@ describe('question bank', () => {
     expect(clearance.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests fighting a fire afloat, abandoning a burning boat, an LPG leak and the gas and cooking oil fire classes', () => {
+    // Knowledge base section 13 "Fire": turn so the wind carries the
+    // flames outboard; leave a burning boat, or approach one, from
+    // windward; the LPG emergency drill; and section 4 "Fire fighting
+    // equipment": C combustible gases such as LPG, F cooking oils and fats.
+    // Statewide workbook content the CAT may test, so only questions
+    // outside Local waters count.
+    const statewide = allQuestions.filter((question) => !isLocalWatersQuestion(question));
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const fightingFire = statewide.filter(
+      (question) =>
+        (question.topicId === 'emergencies' || question.topicId === 'fire-safety') &&
+        /\bfire\b/i.test(question.question) &&
+        /\bwind\b/i.test(correctOption(question)),
+    );
+    expect(fightingFire.length).toBeGreaterThanOrEqual(1);
+    const abandoning = statewide.filter(
+      (question) =>
+        /\b(?:abandon\w*|burning)\b/i.test(question.question) &&
+        /\b(?:windward|upwind)\b/i.test(correctOption(question)),
+    );
+    expect(abandoning.length).toBeGreaterThanOrEqual(1);
+    const fireSafety = statewide.filter((question) => question.topicId === 'fire-safety');
+    const gasLeak = fireSafety.filter(
+      (question) =>
+        (/\b(?:LPG|gas)\b/i.test(question.question) || /\b(?:LPG|gas)\b/i.test(correctOption(question))) &&
+        /\bvalves?\b/i.test(correctOption(question)) &&
+        /\bswitch(?:es)?\b/i.test(correctOption(question)),
+    );
+    expect(gasLeak.length).toBeGreaterThanOrEqual(1);
+    const fireClass = fireSafety.filter((question) => /\bclass [CF]\b/i.test(correctOption(question)));
+    expect(fireClass.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);
