@@ -1,0 +1,89 @@
+[
+ {
+  "id": "radio-vhf-certificate",
+  "topicId": "distress",
+  "question": "You fit a VHF marine radio to your boat. What do you need before you transmit on it?",
+  "options": [
+   "An operator's certificate, normally the Marine Radio Operators Certificate of Proficiency, but no station licence for the set.",
+   "A station licence for the set, but no operator's certificate.",
+   "Nothing, the same as for a 27 MHz set.",
+   "Nothing extra, because your marine licence covers marine radio use."
+  ],
+  "explanation": "VHF operators must hold an operating certificate, normally the Marine Radio Operators Certificate of Proficiency (MROCP). Station licences are no longer needed for VHF or 27 MHz sets and remain only for MF/HF, while 27 MHz is the set that needs no operator certificate. Your marine licence is a separate qualification and does not cover radio use.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: marine radio and emergency calls",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Operating a VHF marine radio",
+   "layout": {
+    "kind": "card",
+    "icon": "radio",
+    "label": "Fitting a VHF radio"
+   },
+   "vessels": [],
+   "id": "radio-vhf-certificate"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "radio-mobile-phone-backup",
+  "topicId": "distress",
+  "question": "Why is a mobile phone no substitute for a marine radio in an emergency?",
+  "options": [
+   "Nearby boats cannot hear a phone call, rescuers cannot direction-find a phone, and phone calls get no distress priority.",
+   "It is a full substitute, as triple zero reaches the same rescuers, so a radio is only needed for routine calls.",
+   "It is a full substitute, as long as you have mobile coverage where you are boating.",
+   "A phone call to triple zero is broadcast to every boat nearby, so it works the same as a mayday."
+  ],
+  "explanation": "A phone call is point to point, so the boats closest to you, often the fastest help, never hear it, and rescue direction finders cannot trace a phone the way they home in on a radio transmission. The cellular network gives no distress priority, and coverage, flat batteries and water damage can all leave you without a phone, so carry it only as a backup.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: marine radio and emergency calls",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Phones and marine radio",
+   "layout": {
+    "kind": "card",
+    "icon": "radio",
+    "label": "Calling for help"
+   },
+   "vessels": [],
+   "id": "radio-mobile-phone-backup"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "radio-27mhz-listeners",
+  "topicId": "distress",
+  "question": "Your only radio is a 27 MHz set and you are heading offshore near shipping. Who is likely to hear your call?",
+  "options": [
+   "Volunteer marine rescue groups, most of which monitor channel 88, but not larger ships, which do not listen on 27 MHz.",
+   "Larger ships, which keep a listening watch on 27 MHz as well as VHF.",
+   "Nobody, because 27 MHz is no longer monitored by anyone.",
+   "Only other recreational boats, because rescue groups listen on VHF alone."
+  ],
+  "explanation": "Most volunteer marine rescue groups monitor 27 MHz channel 88, but larger ships at sea do not listen on 27 MHz, so they will not hear you. A 27 MHz set is cheap and needs no operator certificate, but its range is line of sight and it is prone to interference, so VHF is the preferred short range radio.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: marine radio and emergency calls",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Who listens on 27 MHz",
+   "layout": {
+    "kind": "card",
+    "icon": "radio",
+    "label": "27 MHz marine radio"
+   },
+   "vessels": [],
+   "id": "radio-27mhz-listeners"
+  },
+  "correctIndex": 0
+ }
+]
