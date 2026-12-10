@@ -1,0 +1,89 @@
+[
+ {
+  "id": "maintenance-breakdown-causes",
+  "topicId": "planning",
+  "question": "What are the major causes of breakdown at sea?",
+  "options": [
+   "Fuel shortage or contamination, mechanical failure and battery failure.",
+   "Weed in the cooling water intake, a bent propeller and a jammed throttle.",
+   "Loose steering cables, blown fuses and a fouled anchor.",
+   "Spray in the electrics, a flooded bilge and a cracked hull."
+  ],
+  "explanation": "Most breakdowns come down to running short of fuel or carrying dirty fuel, a mechanical fault, or a flat battery. Checking fuel, engine and battery before every trip catches them, and a boat needs a charged marine battery with tight terminals, never a car battery.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: trip planning and preparation",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Breakdown at sea",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Breakdown at sea"
+   },
+   "vessels": [],
+   "id": "maintenance-breakdown-causes"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "maintenance-anode-replacement",
+  "topicId": "planning",
+  "question": "When should you replace a sacrificial anode on your boat?",
+  "options": [
+   "Once it is worn to less than 60 percent of its original size.",
+   "Only once it has corroded away completely.",
+   "Once it is worn to less than 25 percent of its original size.",
+   "Never, because anodes last the life of the engine."
+  ],
+  "explanation": "Sacrificial anodes are made to wear away, so checking them is part of routine maintenance, along with keeping the electrics corrosion free. Replace one once it is worn to less than 60 percent of its original size; do not wait until it has gone completely.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: trip planning and preparation",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Replacing a sacrificial anode",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Sacrificial anode"
+   },
+   "vessels": [],
+   "id": "maintenance-anode-replacement"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "maintenance-engine-care",
+  "topicId": "planning",
+  "question": "You run your boat in salt water. Which routine engine care is recommended?",
+  "options": [
+   "A full service at least yearly or every 100 hours, and a fresh water flush after every salt water use.",
+   "A service only when the engine starts running badly, and no flushing.",
+   "A fresh water flush once at the end of each season, and a service every few years.",
+   "A car battery kept aboard as a cheap spare, and a service when the engine runs badly."
+  ],
+  "explanation": "Give the engine a full service at least yearly or every 100 hours, and flush it with fresh water after every salt water use, not once a season. Waiting until it runs badly invites a breakdown, and car batteries should never be used in boats.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: trip planning and preparation",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Routine engine care",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Engine used in salt water"
+   },
+   "vessels": [],
+   "id": "maintenance-engine-care"
+  },
+  "correctIndex": 0
+ }
+]

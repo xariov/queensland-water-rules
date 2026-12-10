@@ -653,6 +653,10 @@ export const STUDY_PATH: readonly Lesson[] = [
         text: 'The main causes of breakdown are fuel problems, mechanical failure and flat batteries.',
         source: PRE_DEPARTURE,
       },
+      {
+        text: 'Service the engine at least yearly or every 100 hours, flush it with fresh water after salt water use, and replace anodes worn below 60 percent of their size.',
+        source: PRE_DEPARTURE,
+      },
     ],
   },
   {

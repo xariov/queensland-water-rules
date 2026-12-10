@@ -682,6 +682,41 @@ describe('question bank', () => {
     expect(lesson?.points.some((point) => /\bvinegar\b/i.test(point.text))).toBe(true);
   });
 
+  it('tests the main causes of breakdown, engine servicing and flushing, and replacing worn anodes', () => {
+    // Knowledge base section 11 "Boat and equipment checks": the major
+    // causes of breakdown at sea are fuel shortage or contamination,
+    // mechanical failure and battery failure; and routine maintenance:
+    // service the engine at least yearly or every 100 hours, flush it with
+    // fresh water after every salt water use, and replace sacrificial
+    // anodes worn to less than 60 percent of original size. Statewide
+    // workbook content the CAT may test, so only questions outside Local
+    // waters count.
+    const planning = allQuestions.filter(
+      (question) => question.topicId === 'planning' && !isLocalWatersQuestion(question),
+    );
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const breakdown = planning.filter(
+      (question) =>
+        /\bbreak ?downs?\b/i.test(question.question) &&
+        /\bfuel\b/i.test(correctOption(question)) &&
+        /\bmechanical\b/i.test(correctOption(question)) &&
+        /\bbatter(?:y|ies)\b/i.test(correctOption(question)),
+    );
+    expect(breakdown.length).toBeGreaterThanOrEqual(1);
+    const anode = planning.filter(
+      (question) =>
+        (/\banodes?\b/i.test(question.question) || /\banodes?\b/i.test(correctOption(question))) &&
+        /\b60 percent\b/.test(correctOption(question)),
+    );
+    expect(anode.length).toBeGreaterThanOrEqual(1);
+    const engineCare = planning.filter(
+      (question) => /\b100 hours\b/.test(correctOption(question)) || /\bfresh water\b/i.test(correctOption(question)),
+    );
+    expect(engineCare.length).toBeGreaterThanOrEqual(1);
+    const lesson = STUDY_PATH.find((candidate) => candidate.topicId === 'planning');
+    expect(lesson?.points.some((point) => /\banodes?\b/i.test(point.text))).toBe(true);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);
