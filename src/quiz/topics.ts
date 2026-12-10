@@ -216,7 +216,7 @@ const planningTopics: Topic[] = [
     id: 'planning',
     title: 'Trip planning and fuel',
     area: 'Planning and emergencies',
-    summary: 'Voyage plans, telling someone ashore, fuel reserves and pre-departure checks.',
+    summary: 'Voyage plans, telling someone ashore, fuel reserves, pre-departure checks and engine maintenance.',
     sourceRefs: ['MSQ trip planning guidance'],
   },
   {
