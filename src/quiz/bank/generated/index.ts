@@ -6,6 +6,7 @@
 import type { Question } from '../../model.ts';
 import environment from './environment.json' with { type: 'json' };
 import fireAfloat from './fire-afloat.json' with { type: 'json' };
+import firstAid from './first-aid.json' with { type: 'json' };
 import generalSafety from './general-safety.json' with { type: 'json' };
 import gw from './gw.json' with { type: 'json' };
 import handling from './handling.json' with { type: 'json' };
@@ -26,6 +27,7 @@ import weatherTides from './weather-tides.json' with { type: 'json' };
 export const generatedQuestions: Question[] = [
   ...(environment as Question[]),
   ...(fireAfloat as Question[]),
+  ...(firstAid as Question[]),
   ...(generalSafety as Question[]),
   ...(gw as Question[]),
   ...(handling as Question[]),

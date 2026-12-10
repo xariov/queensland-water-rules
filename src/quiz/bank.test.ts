@@ -624,6 +624,37 @@ describe('question bank', () => {
     expect(twentySeven.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests marine stings, blue-ringed octopus bites, righting a capsized dinghy and infant CPR', () => {
+    // Knowledge base section 13 "Cold water, survival and first aid": flood
+    // a box jellyfish or irukandji sting with vinegar; a firm pressure
+    // bandage over the whole limb for blue-ringed octopus or cone shell
+    // venom; infants under 1 get two fingers; and "Capsize": right a small
+    // dinghy by gripping the keel. Statewide workbook content the CAT may
+    // test, so only questions outside Local waters count.
+    const emergencies = allQuestions.filter(
+      (question) => question.topicId === 'emergencies' && !isLocalWatersQuestion(question),
+    );
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const vinegar = emergencies.filter((question) => /\bvinegar\b/i.test(correctOption(question)));
+    expect(vinegar.length).toBeGreaterThanOrEqual(1);
+    const venom = emergencies.filter(
+      (question) =>
+        /\b(?:blue-ringed octopus|cone shell)\b/i.test(question.question) &&
+        /\bpressure bandage\b/i.test(correctOption(question)),
+    );
+    expect(venom.length).toBeGreaterThanOrEqual(1);
+    const righting = emergencies.filter(
+      (question) => /\b(?:capsiz\w*|dinghy)\b/i.test(question.question) && /\bkeel\b/i.test(correctOption(question)),
+    );
+    expect(righting.length).toBeGreaterThanOrEqual(1);
+    const infantCpr = emergencies.filter(
+      (question) => /\b(?:infant|baby)\b/i.test(question.question) && /\bfingers\b/i.test(correctOption(question)),
+    );
+    expect(infantCpr.length).toBeGreaterThanOrEqual(1);
+    const lesson = STUDY_PATH.find((candidate) => candidate.topicId === 'emergencies');
+    expect(lesson?.points.some((point) => /\bvinegar\b/i.test(point.text))).toBe(true);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);
