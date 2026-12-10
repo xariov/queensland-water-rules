@@ -230,7 +230,7 @@ const planningTopics: Topic[] = [
     id: 'distress',
     title: 'Distress signals and radio',
     area: 'Planning and emergencies',
-    summary: 'Mayday and pan pan, VHF channel 16, flares, V sheets, EPIRB activation and other signals.',
+    summary: 'Mayday and pan pan, VHF channel 16, radio certificates, 27 MHz, phones, flares, V sheets, EPIRB activation and other signals.',
     sourceRefs: ['COLREGS Annex IV', 'MSQ radio guidance'],
   },
 ];

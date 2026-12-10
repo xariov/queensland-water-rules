@@ -594,6 +594,36 @@ describe('question bank', () => {
     expect(fireClass.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests the VHF operator certificate, why a phone is no substitute for marine radio, and who listens on 27 MHz', () => {
+    // Knowledge base section 14 "Radio equipment": VHF operators must hold
+    // an operating certificate; most volunteer marine rescue groups monitor
+    // 27 MHz channel 88 but larger ships do not listen on 27 MHz; and
+    // "Mobile phones": nearby boats cannot hear a phone call, rescuers
+    // cannot direction-find it and it gets no distress priority. Statewide
+    // workbook content the CAT may test, so only questions outside Local
+    // waters count.
+    const distress = allQuestions.filter(
+      (question) => question.topicId === 'distress' && !isLocalWatersQuestion(question),
+    );
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const certificate = distress.filter(
+      (question) => /\bVHF\b/.test(question.question) && /\bcertificate\b/i.test(correctOption(question)),
+    );
+    expect(certificate.length).toBeGreaterThanOrEqual(1);
+    const phone = distress.filter(
+      (question) =>
+        (/\b(?:mobile|phone)\b/i.test(question.question) || /\b(?:mobile|phone)\b/i.test(correctOption(question))) &&
+        /\b(?:hear|direction-find\w*|priority)\b/i.test(correctOption(question)),
+    );
+    expect(phone.length).toBeGreaterThanOrEqual(1);
+    const twentySeven = distress.filter(
+      (question) =>
+        (/\b27 MHz\b/.test(question.question) || /\b27 MHz\b/.test(correctOption(question))) &&
+        /\bships?\b/i.test(correctOption(question)),
+    );
+    expect(twentySeven.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);
