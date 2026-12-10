@@ -68,6 +68,14 @@ function finishMockTest(misses: number): string[] {
   return missed;
 }
 
+/** Click the button on the mock test result with this label. */
+function clickResultButton(label: string): void {
+  const button = [...element('#test-results').querySelectorAll('button')]
+    .find((candidate) => candidate.textContent === label);
+  if (button === undefined) throw new Error(`No "${label}" button on the result`);
+  button.click();
+}
+
 /** The text of each toast on screen. */
 const toastTexts = (): string[] =>
   [...element('#toasts').children].map((toast) => toast.textContent ?? '');
@@ -130,6 +138,8 @@ const settle = (): Promise<void> => new Promise((resolve) => { setTimeout(resolv
 // No mock test form draws Local waters questions, so these can never be
 // confused with a question dealt by the test.
 const localWatersIds = allQuestions.filter(isLocalWatersQuestion).map((question) => question.id);
+/** Every question a mock test form can deal from. */
+const statewideIds = allIds.filter((id) => !localWatersIds.includes(id));
 
 beforeEach(() => {
   localStorage.clear();
@@ -189,6 +199,111 @@ describe('practice and mock test handoffs', () => {
     await bootApp();
     expect(missed).toContain(shownQuestion().id);
     expect([...loadSession(localStorage, allIds)!.queue].sort()).toEqual([...missed].sort());
+  });
+});
+
+describe('practice after a mock test masters questions', () => {
+  /** Save progress with every question answered right once, so one more right answer masters it. */
+  function seedOneRightAnswerEach(): void {
+    let progress = emptyProgress();
+    for (const id of allIds) progress = recordAnswer(progress, id, true);
+    saveProgress(localStorage, progress);
+  }
+
+  /** The ids the stored mock test deals, in order. */
+  const storedTestIds = (): string[] => loadMockTestSession(localStorage, allIds)!.ids;
+
+  it('never deals a question again once a mock test has mastered it', async () => {
+    seedOneRightAnswerEach();
+    const practiceHead = localWatersIds[0];
+    await bootQueue([practiceHead, ...statewideIds]);
+
+    startMockTest();
+    const testIds = storedTestIds();
+    finishMockTest(0);
+    clickResultButton('Back to practice');
+    expect(shownQuestion().id).toBe(practiceHead);
+    answer(true);
+    element('#next').click();
+
+    expect(testIds).not.toContain(shownQuestion().id);
+    expect(loadSession(localStorage, allIds)!.queue.filter((id) => testIds.includes(id))).toEqual([]);
+
+    await bootApp();
+    expect(testIds).not.toContain(shownQuestion().id);
+  });
+
+  it('keeps the waiting questions a mock test did not master in their order, misses included', async () => {
+    seedOneRightAnswerEach();
+    const queue = [localWatersIds[0], ...statewideIds];
+    await bootQueue(queue);
+
+    startMockTest();
+    const testIds = storedTestIds();
+    const missed = finishMockTest(3);
+    const mastered = testIds.filter((id) => !missed.includes(id));
+    const waiting = queue.filter((id) => !mastered.includes(id));
+    expect(missed.every((id) => waiting.includes(id))).toBe(true);
+    expect(loadSession(localStorage, allIds)!.queue).toEqual(waiting);
+
+    clickResultButton('Back to practice');
+    expect(shownQuestion().id).toBe(waiting[0]);
+    expect(loadSession(localStorage, allIds)!.queue).toEqual(waiting);
+  });
+
+  it('keeps a question mastered before a reload mid-test out of practice once the test is exited', async () => {
+    seedOneRightAnswerEach();
+    await bootQueue(statewideIds);
+
+    startMockTest();
+    const mastered = storedTestIds().slice(0, 2);
+    answer(true);
+    answer(true);
+    await bootApp();
+    element('#mock-test').click();
+
+    expect(mastered).not.toContain(shownQuestion().id);
+    const queue = loadSession(localStorage, allIds)!.queue;
+    expect(queue.filter((id) => mastered.includes(id))).toEqual([]);
+    expect(queue).toEqual(statewideIds.filter((id) => !mastered.includes(id)));
+  });
+
+  /** How many bank questions carry this tag. */
+  const taggedCount = (tag: string): number =>
+    allQuestions.filter((question) => question.tags?.includes(tag)).length;
+
+  it.each([
+    {
+      selection: 'a lesson topic',
+      filterFor: (question: Question): QuestionFilter => ({ tags: [], search: '', topicId: question.topicId }),
+    },
+    {
+      selection: 'a Browse selection',
+      filterFor: (question: Question): QuestionFilter =>
+        ({ tags: [question.tags!.find((tag) => taggedCount(tag) >= 3)!], search: '' }),
+    },
+  ])('starts a fresh pass over $selection once a mock test masters every waiting question', async ({ filterFor }) => {
+    await bootApp();
+    startMockTest();
+    const question = storedTestIds()
+      .map((id) => allQuestions.find((candidate) => candidate.id === id)!)
+      .find((candidate) => (candidate.tags ?? []).some((tag) => taggedCount(tag) >= 3));
+    if (question === undefined) throw new Error('The test deals no question with a widely used tag');
+    const filter = filterFor(question);
+    saveProgress(localStorage, recordAnswer(emptyProgress(), question.id, true));
+    saveSession(localStorage, { queue: [question.id], pass: 1, filter });
+
+    // The reload resumes the test with only this question waiting in practice.
+    await bootApp();
+    finishMockTest(0);
+    clickResultButton('Back to practice');
+
+    const selection = filterQuestions(allQuestions, filter, topics).map((candidate) => candidate.id);
+    expect(selection).toContain(shownQuestion().id);
+    expect(shownQuestion().id).not.toBe(question.id);
+    expect(element('#stats').textContent).toBe(`Mastered 1 of ${selection.length} selected`);
+    expect(element('#clear-pool').hidden).toBe(false);
+    expect(loadSession(localStorage, allIds)!.filter).toEqual(filter);
   });
 });
 

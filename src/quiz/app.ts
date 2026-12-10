@@ -15,7 +15,7 @@ import { filterQuestions, isFilterEmpty, type QuestionFilter } from './filter.ts
 import { validateBank } from './validateQuestion.ts';
 import type { Citation, Question } from './model.ts';
 import {
-  applyAnswer, currentQuestionId, newPass, type QueueState, shuffled,
+  applyAnswer, currentQuestionId, newPass, type QueueState, removeQuestions, shuffled,
 } from './selection.ts';
 import {
   emptyProgress, isMastered, isMistake, loadProgress, loadSession, loadStudied, markStudied,
@@ -47,8 +47,10 @@ const selectionFor = (filter: QuestionFilter | null): Question[] =>
 
 /**
  * The practice pool: the selection minus mastered questions, which never
- * reappear regardless of filters. If everything selected is mastered, fall
- * back to the whole selection so there is always something to practise.
+ * reappear regardless of filters (one mastered in a mock test also leaves
+ * the waiting queue, see dropFromPractice). If everything selected is
+ * mastered, fall back to the whole selection so there is always something
+ * to practise.
  */
 const poolFor = (filter: QuestionFilter | null): string[] => {
   const selection = selectionFor(filter);
@@ -264,6 +266,22 @@ function showToast(message: string): void {
 
 function persistSession(state: QueueState): void {
   saveSession(localStorage, { ...state, filter: currentFilter });
+}
+
+/**
+ * Take a question a mock test answer has just mastered out of the waiting
+ * practice queue and save it, so practice after the test, or after a
+ * reload, never deals it. If that empties the queue, practice rolls over
+ * into a fresh pass over the current selection, as when a pass runs out.
+ */
+function dropFromPractice(questionId: string): void {
+  if (!queueState.queue.includes(questionId)) return;
+  queueState = removeQuestions(queueState, [questionId]);
+  if (queueState.queue.length === 0) {
+    poolIds = poolFor(currentFilter);
+    queueState = newPass(poolIds, Math.random, queueState.pass + 1, passPriority());
+  }
+  persistSession(queueState);
 }
 
 function renderStats(): void {
@@ -969,6 +987,7 @@ function answerChosen(question: Question, chosenIndex: number, chosenButton: HTM
     progress = recordAnswer(progress, question.id, correct);
     saveProgress(localStorage, progress);
     refreshMistakesButton();
+    if (isMastered(progress, question.id)) dropFromPractice(question.id);
     if (!correct) testState.wrongIds.push(question.id);
     testState.index += 1;
     saveMockTestSession(localStorage, testState);

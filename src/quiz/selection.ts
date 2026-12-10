@@ -90,3 +90,13 @@ export function applyAnswer(
   }
   return { queue, pass: state.pass };
 }
+
+/**
+ * Drop these questions from the queue, keeping the rest in order and the
+ * pass number as it is. Used when questions are mastered outside practice
+ * (in a mock test), so practice does not deal them again.
+ */
+export function removeQuestions(state: QueueState, ids: readonly string[]): QueueState {
+  const removed = new Set(ids);
+  return { queue: state.queue.filter((id) => !removed.has(id)), pass: state.pass };
+}
