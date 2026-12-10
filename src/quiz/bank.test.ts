@@ -162,6 +162,35 @@ describe('question bank', () => {
     expect(manly.filter((question) => !isLocalWatersQuestion(question)).map((question) => question.id)).toEqual([]);
   });
 
+  it('tests the Pine and Caboolture rivers and the Brisbane River creeks speed limits with Local waters questions', () => {
+    // Knowledge base section 21 "Gazetted speed limits in Brisbane and Moreton
+    // Bay waters": the Caboolture River and the North and South Pine rivers
+    // are 6 knots for vessels 8 m and over only, while every creek and
+    // waterway running into the Brisbane River, except the Bremer River, is
+    // 6 knots for every vessel, as is the river from Kookaburra Park up to
+    // Mount Crosby Weir.
+    const speedLimitQuestions = allQuestions.filter(
+      (question) =>
+        isLocalWatersQuestion(question) &&
+        question.topicId === 'local-moreton-bay-brisbane' &&
+        question.citations.some((citation) => /\bschedule of speed limits\b/.test(citation.reference)),
+    );
+    const pineOrCaboolture = speedLimitQuestions.filter(
+      (question) =>
+        /\b(?:Pine|Caboolture) River\b/.test(question.question) &&
+        /\b8 (?:m|metres)\b/.test(question.options[question.correctIndex]),
+    );
+    const brisbaneRiverCreeks = speedLimitQuestions.filter(
+      (question) =>
+        /\bBrisbane River\b/.test(question.question) &&
+        /\b(?:creeks?|Bremer River|Mount Crosby Weir|Kookaburra Park)\b/i.test(
+          `${question.question} ${question.options[question.correctIndex]}`,
+        ),
+    );
+    expect(pineOrCaboolture.length).toBeGreaterThanOrEqual(1);
+    expect(brisbaneRiverCreeks.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('tests the 10 knot cap in the southern bay go slow areas with a Local waters question', () => {
     // Knowledge base section 21 "Moreton Bay Marine Park go slow areas":
     // Weinam Creek, Garden Island, Karragarra Channel and Krummel Passage are
