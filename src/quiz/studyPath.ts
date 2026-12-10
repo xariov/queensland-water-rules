@@ -680,6 +680,10 @@ export const STUDY_PATH: readonly Lesson[] = [
         text: 'DRSABCD: Danger, Response, Send for help, Airway, Breathing, CPR, Defibrillation. CPR is 30 compressions then 2 breaths.',
         source: FIRST_AID,
       },
+      {
+        text: 'Box jellyfish or irukandji sting: flood it with vinegar and get urgent help. Blue-ringed octopus or cone shell: firm pressure bandage over the whole limb, and be ready to give CPR.',
+        source: EMERGENCIES,
+      },
     ],
   },
   {

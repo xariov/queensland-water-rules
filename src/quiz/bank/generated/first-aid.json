@@ -1,0 +1,118 @@
+[
+ {
+  "id": "first-aid-jellyfish-sting",
+  "topicId": "emergencies",
+  "question": "A swimmer is stung by a box jellyfish, or starts showing irukandji symptoms after a swim. What should you do?",
+  "options": [
+   "Flood the sting with vinegar, watch their breathing, and get urgent medical help.",
+   "Rinse the sting well with fresh water, then let them rest in the shade.",
+   "Rub sand over the sting to scrape off any tentacles left on the skin.",
+   "Wait and watch, because irukandji symptoms pass quickly once they start."
+  ],
+  "explanation": "Box jellyfish and irukandji stings can kill, so flood the sting with vinegar, watch their breathing in case you need to start CPR, and get urgent help by calling 000. Irukandji symptoms can be delayed 5 to 60 minutes after the sting, so a sting that seems minor at first still needs help.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook, DRSABCD factsheet",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "A box jellyfish or irukandji sting",
+   "layout": {
+    "kind": "card",
+    "icon": "firstAid",
+    "label": "Marine sting"
+   },
+   "vessels": [],
+   "id": "first-aid-jellyfish-sting"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "first-aid-blue-ringed-octopus",
+  "topicId": "emergencies",
+  "question": "A crew member is bitten on the arm by a blue-ringed octopus, or stung by a cone shell. What first aid do you give?",
+  "options": [
+   "A firm pressure bandage over the whole limb and a splint, and be ready to resuscitate.",
+   "Flood the bite with vinegar, as you would a box jellyfish sting.",
+   "A tight tourniquet just above the bite, with nothing over the rest of the limb.",
+   "Help them walk back to the car so you can drive them to hospital."
+  ],
+  "explanation": "Blue-ringed octopus and cone shell venom can stop a person breathing within minutes, so apply a firm pressure bandage over the whole limb, not just at the bite, splint it to keep it still, and be ready to give CPR while help comes. Vinegar is the first aid for box jellyfish and irukandji stings, not for these bites.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook, DRSABCD factsheet",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "A blue-ringed octopus bite or cone shell sting",
+   "layout": {
+    "kind": "card",
+    "icon": "firstAid",
+    "label": "Venomous bite or sting"
+   },
+   "vessels": [],
+   "id": "first-aid-blue-ringed-octopus"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "first-aid-righting-dinghy",
+  "topicId": "emergencies",
+  "question": "Your small dinghy capsizes and everyone is accounted for. How do you right it?",
+  "options": [
+   "Grip the keel and roll the boat toward you, then move your grip to the gunwale.",
+   "Push the hull up and over away from you, then swim around to climb in.",
+   "Climb up onto the gunwale and use your weight to pull it upright.",
+   "Stand on the upturned hull and rock it from side to side until it flips back."
+  ],
+  "explanation": "After a capsize, count heads, check for injuries and stay with the boat. Gripping the keel and rolling the hull toward you brings it upright beside you, and moving your grip to the gunwale lets you steady it; then bail it out, or paddle ashore if you are close.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: preparing for emergencies",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Righting a capsized dinghy",
+   "layout": {
+    "kind": "card",
+    "icon": "lifebuoy",
+    "label": "After a capsize"
+   },
+   "vessels": [],
+   "id": "first-aid-righting-dinghy"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "first-aid-infant-cpr",
+  "topicId": "emergencies",
+  "question": "You need to give CPR to an infant under 1 year old. How do you give the compressions and position the head?",
+  "options": [
+   "Compress with two fingers, and do not tilt the head back.",
+   "Compress with the heel of one hand, and do not tilt the head back.",
+   "Compress with two hands as for an adult, and do not tilt the head back.",
+   "Compress with two fingers, and tilt the head well back to open the airway."
+  ],
+  "explanation": "Adults get two hands, children aged 1 to 8 the heel of one hand, and infants under 1 just two fingers, and an infant's head is not tilted back. For everyone, press the centre of the chest down one third of its depth, 30 compressions then 2 breaths.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook, DRSABCD factsheet",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "CPR on an infant",
+   "layout": {
+    "kind": "card",
+    "icon": "firstAid",
+    "label": "Infant CPR"
+   },
+   "vessels": [],
+   "id": "first-aid-infant-cpr"
+  },
+  "correctIndex": 0
+ }
+]
