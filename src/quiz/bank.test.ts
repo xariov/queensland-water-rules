@@ -466,6 +466,38 @@ describe('question bank', () => {
     expect(cableFerry.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests picking up a mooring, berthing into the tide, wheel steering and streaming a drogue', () => {
+    // Knowledge base section 12 "Berthing, mooring, lines": approach a
+    // mooring slowly into the stronger of wind or tide; "Wind, tide and
+    // steering effects": berth heading into the stream; "Hulls and
+    // propulsion": wheel steer an outboard above about 25 horsepower; and
+    // section 9 "Anchor types": a drogue from the bow holds a disabled boat
+    // into the waves. Statewide workbook content the CAT may test, so only
+    // questions outside Local waters count.
+    const statewide = allQuestions.filter((question) => !isLocalWatersQuestion(question));
+    const handling = statewide.filter((question) => question.topicId === 'boat-handling');
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const mooring = handling.filter(
+      (question) => /\bmooring\b/i.test(question.question) && /\b(?:wind|tide)\b/i.test(correctOption(question)),
+    );
+    expect(mooring.length).toBeGreaterThanOrEqual(1);
+    const berthing = handling.filter(
+      (question) =>
+        !mooring.includes(question) &&
+        /\b(?:berth|alongside|jetty|pontoon|wharf)\b/i.test(question.question) &&
+        /\b(?:tide|stream|current)\b/i.test(correctOption(question)),
+    );
+    expect(berthing.length).toBeGreaterThanOrEqual(1);
+    const steering = handling.filter(
+      (question) =>
+        (/\btiller\b/i.test(question.question) || /\btiller\b/i.test(correctOption(question))) &&
+        /\bwheel\b/i.test(correctOption(question)),
+    );
+    expect(steering.length).toBeGreaterThanOrEqual(1);
+    const drogue = statewide.filter((question) => /\b(?:drogue|sea anchor)\b/i.test(correctOption(question)));
+    expect(drogue.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);

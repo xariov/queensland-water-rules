@@ -1,0 +1,118 @@
+[
+ {
+  "id": "handling-mooring-approach",
+  "topicId": "boat-handling",
+  "question": "You are about to pick up a mooring, with both a fresh wind and a tidal stream acting on the boat. How should you approach it?",
+  "options": [
+   "Slowly, heading into whichever of the wind or tide is stronger, so it acts as a brake.",
+   "With the wind or tide behind you, so it carries you up to the mooring.",
+   "At a good speed, then stop beside it with a burst of reverse.",
+   "From any direction, because wind and tide barely affect a boat at low speed."
+  ],
+  "explanation": "Read the wind and tide from boats already moored and from the pick-up buoy, then approach from downwind or down-tide so the stronger of the two slows the boat. Come up slowly without overrunning the buoy, because the mooring line can foul your propeller, and secure it to a bow cleat.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 3.3 and 3.4: berthing and mooring",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Picking up a mooring in wind and tide",
+   "layout": {
+    "kind": "card",
+    "icon": "weather",
+    "label": "Picking up a mooring"
+   },
+   "vessels": [],
+   "id": "handling-mooring-approach"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "handling-berth-into-stream",
+  "topicId": "boat-handling",
+  "question": "You are bringing your inboard cruiser alongside a jetty in a river where the tide is running strongly. Which way should the boat head as you come in?",
+  "options": [
+   "Into the tidal stream, so water keeps flowing past the rudder and you keep steerage at low speed.",
+   "With the stream behind you, so it carries you to the jetty without needing much power.",
+   "Either way, because a tidal stream only moves a boat whose engine is stopped.",
+   "Across the stream at speed, so the current has less time to push you off course."
+  ],
+  "explanation": "A tidal stream moves the whole boat. Heading into it, called stemming the tide, keeps water flowing past the rudder, so you keep steerage even while barely moving over the ground and can come in slowly. With the stream behind you, the boat must move faster than the water just to steer, so you reach the jetty too fast.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 3.1: factors influencing manoeuvring",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Coming alongside in a tidal river",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Berthing in a tidal river"
+   },
+   "vessels": [],
+   "id": "handling-berth-into-stream"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "handling-tiller-wheel-steering",
+  "topicId": "boat-handling",
+  "question": "You are fitting a 60 horsepower outboard to your small boat, which has tiller steering. What should you do about the steering?",
+  "options": [
+   "Fit wheel steering, because above about 25 horsepower the engine's torque makes tiller steering dangerous.",
+   "Keep the tiller, because it gives finer control than a wheel at any power.",
+   "Keep the tiller unless the engine is over 100 horsepower.",
+   "Keep the tiller but fit a kill switch, which makes tiller steering safe at any power."
+  ],
+  "explanation": "Above about 25 horsepower an outboard should be wheel steered, because its torque pulls hard on a tiller and makes the boat dangerous to control. A kill switch is still essential, but it only stops the motor once the driver has been thrown from the helm; it does not make a tiller safe.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 3.1: factors influencing manoeuvring",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Steering a powerful outboard",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Tiller steered boat, 60 hp outboard"
+   },
+   "vessels": [],
+   "id": "handling-tiller-wheel-steering"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "handling-drogue-from-bow",
+  "topicId": "anchoring",
+  "question": "Your engine fails well offshore in big seas, in water too deep to anchor. What should you do to keep the boat safe while you try to restart it?",
+  "options": [
+   "Stream a sea anchor or drogue from the bow, so it holds the bow into the waves.",
+   "Let the boat drift freely, because a boat without power turns its bow into the waves by itself.",
+   "Turn the boat side on to the waves, where it rolls less and is most stable.",
+   "Move everyone to the stern so the bow lifts over the waves."
+  ],
+  "explanation": "Without power a boat drifts side on, or beam-on, to the sea, and big waves striking it side on can roll it over. A sea anchor or drogue streamed from the bow holds the bow into the waves and slows your drift while you work on the engine or wait for help.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 3.5: anchoring",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Engine failure offshore in big seas",
+   "layout": {
+    "kind": "card",
+    "icon": "anchor",
+    "label": "Engine failure in big seas"
+   },
+   "vessels": [],
+   "id": "handling-drogue-from-bow"
+  },
+  "correctIndex": 0
+ }
+]
