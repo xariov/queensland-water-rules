@@ -28,7 +28,8 @@ Sibling project of
 and built on the same architecture: no framework, no backend, a pure
 SVG renderer, and a practice queue with mastery tracking (a question is
 mastered once its last two answers were correct; a wrong answer resets
-it). Browse can narrow practice to your mistakes (a mastered question
+it). A mastered question drops out of practice, including one mastered
+in a mock test. Browse can narrow practice to your mistakes (a mastered question
 never counts as one); once none is left, practice carries on over the
 whole bank. A Local waters area adds region-specific rules for Moreton Bay
 and Brisbane, the Gold Coast and the Sunshine Coast (Moreton Bay water

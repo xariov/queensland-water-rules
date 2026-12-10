@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  applyAnswer, currentQuestionId, newPass, REQUEUE_DISTANCE, shuffled,
+  applyAnswer, currentQuestionId, newPass, removeQuestions, REQUEUE_DISTANCE, shuffled,
 } from './selection.ts';
 
 /** Deterministic random source cycling through the given values. */
@@ -60,5 +60,24 @@ describe('the practice queue', () => {
     state = applyAnswer(state, IDS, fixedRandom([0.2]), false);
     expect(state.pass).toBe(1);
     expect(state.queue).toEqual(['q3']);
+  });
+});
+
+describe('removing questions from the queue', () => {
+  it('drops the given ids and keeps the rest in order, in the same pass', () => {
+    const state = { queue: ['q1', 'q2', 'q3', 'q4', 'q5'], pass: 3 };
+    expect(removeQuestions(state, ['q4', 'q2'])).toEqual({ queue: ['q1', 'q3', 'q5'], pass: 3 });
+  });
+
+  it('can drop the current question, so the next one becomes current', () => {
+    const state = { queue: ['q1', 'q2', 'q3'], pass: 1 };
+    expect(currentQuestionId(removeQuestions(state, ['q1']))).toBe('q2');
+  });
+
+  it('ignores ids that are not queued and leaves the input unchanged', () => {
+    const state = { queue: ['q1', 'q2'], pass: 1 };
+    expect(removeQuestions(state, ['q9'])).toEqual({ queue: ['q1', 'q2'], pass: 1 });
+    expect(removeQuestions(state, ['q1', 'q2']).queue).toEqual([]);
+    expect(state).toEqual({ queue: ['q1', 'q2'], pass: 1 });
   });
 });
