@@ -9,6 +9,8 @@ exactly.
 
 1. `docs/rule-corrections.md` - current law. ALWAYS wins.
 2. `docs/knowledge-base.md` - the digested BoatSafe corpus, organized by topic.
+   A fact marked **[superseded: ...]** must never be taught as current; teach
+   the rule its marker names instead.
 3. Exemplars in `src/quiz/bank/exemplars.ts` - the style to match.
 
 ## Indexed amounts are never the tested fact
