@@ -1,0 +1,119 @@
+[
+ {
+  "id": "fire-afloat-fighting-underway",
+  "topicId": "emergencies",
+  "question": "A fire breaks out on board while you are underway. What should you do?",
+  "options": [
+   "Turn so the wind carries the flames away from the boat, shut off the fuel and gas, and aim the extinguisher at the base of the fire.",
+   "Open the hatches and vents to clear the smoke, then aim the extinguisher at the base of the fire.",
+   "Shut off the fuel and gas, then aim the extinguisher at the top of the flames where they are highest.",
+   "Speed up so the wind rushing over the boat blows the fire out."
+  ],
+  "explanation": "Fire needs fuel, heat and oxygen, so manoeuvre until the wind carries the flames outboard, shut the fuel and gas lines early, and close hatches and vents rather than opening them, because fresh air feeds the fire just as more speed does. Aim the extinguisher into the heart of the fire at its base, not at the flames, and watch for it flaring up again afterwards.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook: fire on board",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Fighting a fire afloat",
+   "layout": {
+    "kind": "card",
+    "icon": "fireExtinguisher",
+    "label": "Fire on board underway"
+   },
+   "vessels": [],
+   "id": "fire-afloat-fighting-underway"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "fire-afloat-abandon-windward",
+  "topicId": "emergencies",
+  "question": "Your boat is burning and you must abandon it. Which side should you go over?",
+  "options": [
+   "The windward side, because the boat and burning fuel on the water can drift down onto anyone to leeward.",
+   "The leeward side, so the smoke blows away from you.",
+   "The side nearest the shore, so you have less distance to swim.",
+   "The side furthest from the fuel tank, whichever way the wind is blowing."
+  ],
+  "explanation": "The wind pushes a burning boat, its smoke and any burning fuel spreading on the water downwind, so anyone who goes over the leeward side can be overrun by them. For the same reason, if you go to help another boat on fire, approach it from windward and stay cautious.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook: fire on board",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Abandoning a burning boat",
+   "layout": {
+    "kind": "card",
+    "icon": "fireExtinguisher",
+    "label": "Abandoning a burning boat"
+   },
+   "vessels": [],
+   "id": "fire-afloat-abandon-windward"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "fire-afloat-lpg-leak",
+  "topicId": "fire-safety",
+  "question": "You smell gas from the LPG stove on board. What should you do?",
+  "options": [
+   "Stop the motors, close the cylinder valves, turn off appliances, ventilate, and touch no electrical switches until the gas has cleared.",
+   "Switch on the bilge blower straight away to clear the gas out of the bilge.",
+   "Turn on the cabin lights so you can find the leak quickly.",
+   "Keep motoring so the airflow blows the gas out of the cabin."
+  ],
+  "explanation": "LPG is heavier than air and sinks into the bilge, where a spark from a running motor or any electrical switch, including a light or the bilge blower, can ignite it. Shut off the gas at the cylinder, stop everything that could spark and ventilate until it clears; if flames threaten a cylinder, cool it with water, or evacuate the boat if they threaten to engulf it.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook: fire on board",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "A gas leak on board",
+   "layout": {
+    "kind": "card",
+    "icon": "fireExtinguisher",
+    "label": "Smell of gas from the LPG stove",
+    "badge": "LPG"
+   },
+   "vessels": [],
+   "id": "fire-afloat-lpg-leak"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "fire-afloat-gas-and-oil-classes",
+  "topicId": "fire-safety",
+  "question": "Which classes of fire are burning LPG and a pan of burning cooking oil?",
+  "options": [
+   "Burning LPG is class C and burning cooking oil is class F.",
+   "Burning LPG is class B and burning cooking oil is class C.",
+   "Burning LPG is class C and burning cooking oil is class B.",
+   "Burning LPG is class E and burning cooking oil is class F."
+  ],
+  "explanation": "Fire classes follow the fuel: A solids, B flammable liquids such as petrol, C combustible gases such as LPG, butane and propane, D metals and F cooking oils and fats, with E marking an electrical hazard. Cooking oil is not lumped in with petrol under class B; its own class F is what the wet chemical extinguisher, with an oatmeal band, is made for.",
+  "citations": [
+   {
+    "reference": "QFES fire extinguishers information sheet",
+    "url": "https://www.fire.qld.gov.au/sites/default/files/2021-04/Using-Fire-Outdoors-Fire-Extinguishers.pdf"
+   }
+  ],
+  "scene": {
+   "title": "Gas and cooking oil fire classes",
+   "layout": {
+    "kind": "card",
+    "icon": "fireExtinguisher",
+    "label": "LPG and cooking oil fires"
+   },
+   "vessels": [],
+   "id": "fire-afloat-gas-and-oil-classes"
+  },
+  "correctIndex": 0
+ }
+]
