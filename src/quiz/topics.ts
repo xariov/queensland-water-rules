@@ -28,7 +28,7 @@ const licensingTopics: Topic[] = [
     id: 'registration',
     title: 'Registration and identification',
     area: 'Licences and registration',
-    summary: 'Which ships must be registered, registration symbols, tenders and transfers.',
+    summary: 'Which ships must be registered, registration symbols, tenders, transfers, builders plates and flotation.',
     sourceRefs: ['TOMSR s26'],
   },
 ];
