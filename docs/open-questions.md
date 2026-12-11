@@ -65,7 +65,7 @@ The domain language agreed in that session lives in /CONTEXT.md.
    Point), smooth southern Moreton Bay south of the Cleveland Point to
    Amity Point line, smooth Pumicestone Passage, and how the northern
    entrance, South Passage, Jumpinpin and the Gold Coast Seaway are
-   treated. Moreton Bay and Brisbane now has 18 questions written from
+   treated. Moreton Bay and Brisbane now has 19 questions written from
    them, over the roughly 8-12 goal and led by water limit
    boundaries (see question 7). The existing Moreton Bay questions in
    generated/ops.json and the Broadwater buoyage question in
@@ -296,16 +296,20 @@ The domain language agreed in that session lives in /CONTEXT.md.
    Road, Ransome, like Cabbage Tree Creek's upstream of the line off
    Baxter's Jetty, against a limit binding only vessels 8 m and over
    as on Bald Hills Creek, the 40 knot smooth waters limit and the city
-   reach's 15 knots. The
+   reach's 15 knots. One more, added later in December 2026, brings
+   the region to 19: it tests the Brisbane River's 6 knot limit for
+   every vessel from the public boat ramp at Kookaburra Park up to
+   Mount Crosby Weir, against the 40 knot smooth waters limit with a
+   limit binding only vessels 8 m and over, the city reach's 15 knots
+   and a limit covering only the creeks running into the river. The
    Moreton Bay and Brisbane lesson now has eight key points,
    water limit boundaries first, with its two Lake Wivenhoe points
    merged into one; the statewide water limits lesson already teaches
    the 2 nm EPIRB belt around any land, so the region's lesson no
    longer repeats it. The Brisbane River rowing light stays in its
    statewide topic. Not yet tested by questions of their own: the
-   other speed limit entries (the Brisbane River's 6 knot reach from
-   Kookaburra Park up to Mount Crosby Weir, Bald Hills Creek and Lake
-   Somerset).
+   other speed limit entries (Bald Hills Creek, whose rule matches the
+   Pine River question's, and Lake Somerset).
    The Gold Coast water limits and designated coastal bars were
    sourced in December 2026 into knowledge-base.md section 19, from
    TOMSR Schedules 1, 7 and 8 and MSQ's Brisbane south water limits
