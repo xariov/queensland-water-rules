@@ -67,32 +67,47 @@ function personArt(color: string, scale = 1): string[] {
   ];
 }
 
+type NavigationLightColor = 'red' | 'green' | 'white';
+
+const NAVIGATION_LIGHT_FILL: Record<NavigationLightColor, string> = {
+  red: COLORS.lightRed,
+  green: COLORS.lightGreen,
+  white: COLORS.lightWhite,
+};
+
 /**
  * Navigation lights for night scenes, drawn as glowing dots: red port bow,
  * green starboard bow, white stern; power-driven vessels add a white
- * masthead light. An anchored vessel shows a single all-round white light.
+ * masthead light. An anchored or moored vessel shows a single all-round
+ * white light, and a paddlecraft underway shows a single white light, like
+ * a rowed boat's torch or lantern. Each light's innermost dot carries
+ * data-element="nav-light" and its data-color.
  */
 function navigationLights(vessel: Vessel, halfWidth: number, halfLength: number): string[] {
-  const glow = (x: number, y: number, color: string): string[] => [
-    element('circle', { cx: fmt(x), cy: fmt(y), r: 1.15, fill: color, opacity: 0.22 }),
-    element('circle', { cx: fmt(x), cy: fmt(y), r: 0.55, fill: color, opacity: 0.45 }),
-    element('circle', {
-      cx: fmt(x), cy: fmt(y), r: 0.28, fill: color,
-      stroke: '#ffffff', 'stroke-width': 0.06,
-    }),
-  ];
-  if (vessel.anchored || vessel.moored) {
-    return glow(0, 0, COLORS.lightWhite);
+  const glow = (x: number, y: number, color: NavigationLightColor): string[] => {
+    const fill = NAVIGATION_LIGHT_FILL[color];
+    return [
+      element('circle', { cx: fmt(x), cy: fmt(y), r: 1.15, fill, opacity: 0.22 }),
+      element('circle', { cx: fmt(x), cy: fmt(y), r: 0.55, fill, opacity: 0.45 }),
+      element('circle', {
+        cx: fmt(x), cy: fmt(y), r: 0.28, fill,
+        stroke: '#ffffff', 'stroke-width': 0.06,
+        'data-element': 'nav-light', 'data-color': color,
+      }),
+    ];
+  };
+  if (vessel.anchored || vessel.moored || vessel.vesselKind === 'paddlecraft') {
+    return glow(0, 0, 'white');
   }
   const bowY = -halfLength * 0.45;
   const lights = [
-    ...glow(-halfWidth * 0.8, bowY, COLORS.lightRed),
-    ...glow(halfWidth * 0.8, bowY, COLORS.lightGreen),
-    ...glow(0, halfLength - 0.35, COLORS.lightWhite),
+    ...glow(-halfWidth * 0.8, bowY, 'red'),
+    ...glow(halfWidth * 0.8, bowY, 'green'),
+    ...glow(0, halfLength - 0.35, 'white'),
   ];
   const isPowerDriven = vessel.vesselKind !== 'sailboat' || vessel.sails === 'down';
-  if (isPowerDriven && vessel.vesselKind !== 'paddlecraft') {
-    lights.push(...glow(0, -halfLength * 0.1, COLORS.lightWhite));
+  if (isPowerDriven) {
+    lights.push(...glow(0, -halfLength * 0.1, 'white'));
   }
   return lights;
 }
