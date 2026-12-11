@@ -1,0 +1,130 @@
+[
+ {
+  "id": "lesson-gaps-pwc-symbols",
+  "topicId": "registration",
+  "question": "How must the registration symbols be displayed on a registered PWC?",
+  "options": [
+   "On both sides, at least 100 millimetres high and legible from 30 metres.",
+   "On both sides, at least 150 millimetres high, like other boats that can plane.",
+   "On both sides or on the stern, at least 75 millimetres high.",
+   "On the port side only, at least 100 millimetres high, beside the label."
+  ],
+  "explanation": "A PWC carries its symbols on both sides, at least 100 mm high, in a contrasting colour and legible from 30 m so they can be read while it is under way. The 150 mm rule is for other boats that can plane and 75 mm for the rest; the port side is where the registration label goes, near the symbols.",
+  "citations": [
+   {
+    "reference": "Transport Operations (Marine Safety) Regulation 2016, section 37 (registration number)",
+    "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2016-0154#sec.37"
+   },
+   {
+    "reference": "Queensland Government: boat registration",
+    "url": "https://www.qld.gov.au/transport/boating/registration"
+   }
+  ],
+  "scene": {
+   "title": "Registration symbols on a PWC",
+   "layout": {
+    "kind": "card",
+    "icon": "pwc",
+    "label": "PWC registration symbols"
+   },
+   "vessels": [],
+   "id": "lesson-gaps-pwc-symbols"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "lesson-gaps-tender-marking",
+  "topicId": "registration",
+  "question": "Your tender is only used within 2 nautical miles of your registered boat, so it needs no registration of its own. How must it be marked?",
+  "options": [
+   "With the word \"tender\" and your boat's registration symbols, at least 75 millimetres high on its outside.",
+   "It needs no markings while it stays within 2 nautical miles of your boat.",
+   "With your boat's registration symbols only, at least 150 millimetres high on both sides.",
+   "With the word \"tender\" and its own registration label on the port side."
+  ],
+  "explanation": "The exemption comes with a marking duty: the word \"tender\" plus the primary boat's registration symbols, at least 75 mm high on the exterior. If the outside cannot take them, they go inside in the largest characters practicable. The tender has no registration of its own, so it has no label or symbols of its own to show.",
+  "citations": [
+   {
+    "reference": "Transport Operations (Marine Safety) Regulation 2016, section 39 (markings for particular tenders)",
+    "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2016-0154#sec.39"
+   }
+  ],
+  "scene": {
+   "title": "Marking a tender",
+   "layout": {
+    "kind": "card",
+    "icon": "registration",
+    "label": "Marking an unregistered tender"
+   },
+   "vessels": [],
+   "id": "lesson-gaps-tender-marking"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "lesson-gaps-medicines",
+  "topicId": "alcohol",
+  "question": "You took a seasickness tablet before heading out, and you will be driving the boat. How do the drug rules treat it?",
+  "options": [
+   "It counts as a drug: it can make you drowsy, and alcohol makes that worse.",
+   "It does not count, because only illegal drugs are covered.",
+   "It only matters on the road; on the water only alcohol is checked.",
+   "It only matters if its label says it contains alcohol."
+  ],
+  "explanation": "\"Drug\" includes prescription medicines. Seasickness, hayfever and allergy tablets can cause drowsiness, especially mixed with alcohol, so read the label and do not drive the boat if they leave you drowsy, even when you are under 0.05.",
+  "citations": [
+   {
+    "reference": "Transport Operations (Road Use Management) Act 1995, section 79 (drink driving provisions, applied to vessels)",
+    "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/act-1995-009#sec.79"
+   },
+   {
+    "reference": "Maritime Safety Queensland: alcohol and drugs on the water",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Medicines afloat",
+   "layout": {
+    "kind": "card",
+    "icon": "alcohol",
+    "label": "Medicines afloat"
+   },
+   "vessels": [],
+   "id": "lesson-gaps-medicines"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "lesson-gaps-judging-30-metres",
+  "topicId": "speed-distance",
+  "question": "Signs or not, you must keep under 6 knots within 30 metres of people in the water and moored boats. How can you judge 30 metres on the water?",
+  "options": [
+   "About ten lengths of a 3 metre boat, or five lengths of a 6 metre boat.",
+   "About five lengths of a 3 metre boat, or ten lengths of a 6 metre boat.",
+   "About twenty lengths of a 3 metre boat, or ten lengths of a 6 metre boat.",
+   "About ten lengths of any boat, whatever its size."
+  ],
+  "explanation": "30 metres is about ten lengths of a 3 metre boat, or five lengths of a 6 metre boat. Counting lengths of a boat you know helps you judge when you are inside a 6 knot zone; if in doubt, slow down early.",
+  "citations": [
+   {
+    "reference": "Transport Operations (Marine Safety) Regulation 2016, section 81 (speed near people and structures)",
+    "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2016-0154#sec.81"
+   },
+   {
+    "reference": "Maritime Safety Queensland: speed limits",
+    "url": "https://www.msq.qld.gov.au/waterways/speed-limits"
+   }
+  ],
+  "scene": {
+   "title": "Judging 30 metres by eye",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Judging 30 metres by eye"
+   },
+   "vessels": [],
+   "id": "lesson-gaps-judging-30-metres"
+  },
+  "correctIndex": 0
+ }
+]

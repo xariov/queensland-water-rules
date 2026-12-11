@@ -11,6 +11,7 @@ import generalSafety from './general-safety.json' with { type: 'json' };
 import gw from './gw.json' with { type: 'json' };
 import handling from './handling.json' with { type: 'json' };
 import leadsFlags from './leads-flags.json' with { type: 'json' };
+import lessonGaps from './lesson-gaps.json' with { type: 'json' };
 import lights from './lights.json' with { type: 'json' };
 import maintenance from './maintenance.json' with { type: 'json' };
 import marks from './marks.json' with { type: 'json' };
@@ -34,6 +35,7 @@ export const generatedQuestions: Question[] = [
   ...(gw as Question[]),
   ...(handling as Question[]),
   ...(leadsFlags as Question[]),
+  ...(lessonGaps as Question[]),
   ...(lights as Question[]),
   ...(maintenance as Question[]),
   ...(marks as Question[]),

@@ -792,6 +792,52 @@ describe('question bank', () => {
     expect(sailMeetsSail.length).toBeGreaterThanOrEqual(3);
   });
 
+  it('tests PWC registration symbols, marking a tender, medicines afloat and judging 30 m', () => {
+    // Four study path key points no other question checked. Knowledge base
+    // section 2 "Registration symbols and labels" (PWC: both sides, at
+    // least 100 mm, legible from 30 m) and "Tenders" (the word "tender" and
+    // the primary boat's symbols at least 75 mm high on the exterior; never
+    // the superseded signalling light); section 3 "Alcohol and drugs"
+    // (medicines such as seasickness tablets count as drugs and cause
+    // drowsiness, worse with alcohol) and "Speed and distance rules" (30 m
+    // is about ten lengths of a 3 m boat, or five of a 6 m boat).
+    const byId = new Map(allQuestions.map((question) => [question.id, question]));
+    const expectations: { id: string; topicId: string; facts: RegExp[] }[] = [
+      {
+        id: 'lesson-gaps-pwc-symbols',
+        topicId: 'registration',
+        facts: [/\bboth sides\b/i, /\b100 millimetres\b/, /\blegible from 30 metres\b/],
+      },
+      {
+        id: 'lesson-gaps-tender-marking',
+        topicId: 'registration',
+        facts: [/"tender"/, /\bregistration symbols\b/, /\b75 millimetres\b/, /\boutside\b/],
+      },
+      {
+        id: 'lesson-gaps-medicines',
+        topicId: 'alcohol',
+        facts: [/\bdrug\b/i, /\bdrowsy\b/i, /\balcohol makes that worse\b/i],
+      },
+      {
+        id: 'lesson-gaps-judging-30-metres',
+        topicId: 'speed-distance',
+        facts: [/\bten lengths of a 3 metre boat\b/, /\bfive lengths of a 6 metre boat\b/],
+      },
+    ];
+    for (const { id, topicId, facts } of expectations) {
+      const question = byId.get(id);
+      expect(question, id).toBeDefined();
+      expect(question!.topicId, id).toBe(topicId);
+      expect(isLocalWatersQuestion(question!), id).toBe(false);
+      const correctOption = question!.options[question!.correctIndex];
+      for (const fact of facts) expect(correctOption, `${id} states ${fact}`).toMatch(fact);
+    }
+    expect(byId.get('lesson-gaps-medicines')!.question).toMatch(/\bseasickness\b/i);
+    expect(byId.get('lesson-gaps-pwc-symbols')!.tags).toContain('pwc');
+    const tender = byId.get('lesson-gaps-tender-marking')!;
+    expect(tender.options[tender.correctIndex]).not.toMatch(/\blight\b/i);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);
