@@ -122,7 +122,7 @@ to 170). Vessels are ~6 m long; keep encounters 40 to 80 m apart.
 - Sailboat: add `"sails": "up"` (sailing) or `"down"` (motoring). Only sailboats.
 - `"trawling": true` only on fishingVessel. `"towing": "skier"|"tube"` only on powerboat or pwc.
 - `"anchored": true` or `"moored": true` never combine with `movement`.
-- Movements: `{"kind":"straight","distance":40}` | `{"kind":"turnTo","heading":45}` | `{"kind":"asternOf","vessel":"B"}` (the give-way maneuver).
+- Movements: `{"kind":"straight","distance":40}` | `{"kind":"turnTo","heading":45}` | `{"kind":"asternOf","vessel":"B"}` (the give-way maneuver). A test fails on an `asternOf` path that crosses the other vessel's track line (through its starting position along its heading) ahead of its stern; move the give-way vessel or adjust a heading until it clearly passes behind.
 - `"holding": true` shows the intent arrow without moving (use with `"animate": false` on the scene for static questions).
 - Night scenes: `"night": true` on the scene; vessels then show correct navigation lights automatically. A paddlecraft shows a single white light, like a rowed boat's torch.
 - Shores: `"shores": [{"side":"south","depth":26,"kind":"beach"}]` (kind: beach|rocks|built). Jetty/boatRamp features require a shore on their side.
