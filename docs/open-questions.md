@@ -52,8 +52,8 @@ The domain language agreed in that session lives in /CONTEXT.md.
    to 14, a little over the roughly 8-12 goal. For the
    Sunshine Coast, the facts were sourced in December 2026 into
    knowledge-base.md section 20 (see question 7), and the Sunshine
-   Coast now has 11 questions written from them, also within the
-   goal. For Moreton Bay and Brisbane, the facts were sourced in
+   Coast now has 13 questions written from them, a little over the
+   roughly 8-12 goal. For Moreton Bay and Brisbane, the facts were sourced in
    December 2026 into knowledge-base.md section 21 (see question 7),
    written against TOMSR Schedules 7 and 8 and MSQ's real Brisbane
    north and south water limits maps: the partially smooth limits of
@@ -193,7 +193,16 @@ The domain language agreed in that session lives in /CONTEXT.md.
    answer, key point, or topic summary or source reference names a
    waterways management plan, so a repealed plan cannot be taught as
    current again; explanations and distractors may still mention the
-   old plans.
+   old plans. Two more, added later in December 2026, bring the region
+   to 13: one tests the 6 knot limit for every vessel on the Mooloolah
+   River downstream of McKenzies Bridge, the Mooloolaba Boat Harbour
+   included, against the 40 knot smooth waters limit with the
+   statewide distance-off rules, a limit binding only vessels 8 m and
+   over and Pumicestone Passage's 20 knots; the other tests the 20 knot
+   limit for every vessel on the Maroochy River from 1,500 m below the
+   Coolum Creek junction to 1,050 m above the David Low Bridge, against
+   6 knots on the whole river, the 40 knot smooth waters limit and a
+   limit binding only vessels 8 m and over.
    Moreton Bay and Brisbane rules were sourced in December 2026 into
    knowledge-base.md section 21, from legislation.qld.gov.au and MSQ
    PDFs: the partially smooth limits of Moreton Bay (TOMSR Schedule

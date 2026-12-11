@@ -277,6 +277,33 @@ describe('question bank', () => {
     expect(sunshineCoast.filter((question) => !isLocalWatersQuestion(question)).map((question) => question.id)).toEqual([]);
   });
 
+  it('tests the Mooloolah River and Maroochy River speed limits with Local waters questions', () => {
+    // Knowledge base section 20 "Gazetted speed limits in Sunshine Coast
+    // waters": the Mooloolah River is 6 knots for every vessel downstream of
+    // McKenzies Bridge, the Mooloolaba Boat Harbour included, and the Maroochy
+    // River is 20 knots from 1,500 m below the Coolum Creek junction to
+    // 1,050 m above the David Low Bridge.
+    const speedLimitQuestions = allQuestions.filter(
+      (question) =>
+        isLocalWatersQuestion(question) &&
+        question.topicId === 'local-sunshine-coast' &&
+        question.citations.some((citation) => /\bschedule of speed limits\b/.test(citation.reference)),
+    );
+    const mooloolah = speedLimitQuestions.filter(
+      (question) =>
+        /\bMooloolah River\b/.test(question.question) &&
+        /\bMcKenzies Bridge\b/.test(`${question.question} ${question.options[question.correctIndex]}`) &&
+        /\b6 knots\b/.test(question.options[question.correctIndex]),
+    );
+    const maroochy = speedLimitQuestions.filter(
+      (question) =>
+        /\bMaroochy River\b/.test(question.question) &&
+        /\b20 knots\b/.test(question.options[question.correctIndex]),
+    );
+    expect(mooloolah.length).toBeGreaterThanOrEqual(1);
+    expect(maroochy.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('never teaches a repealed waterways management plan as current', () => {
     // Knowledge base sections 19 and 20: the Transport Infrastructure
     // (Waterways Management) Regulation 2012 repealed the Gold Coast and
