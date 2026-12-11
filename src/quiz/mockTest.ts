@@ -70,6 +70,9 @@ export function unavailableReason(form: MockTestForm, questions: readonly Questi
 /**
  * A stratified draw across subject areas, proportional to each area's share
  * of the pool, mirroring how the real assessment spreads its questions.
+ * Leftover slots are apportioned by systematic sampling from one random
+ * offset, so each area gets the floor or the ceiling of its exact share
+ * and exactly that share on average, whatever its place in topic order.
  */
 function stratifiedDraw(
   pool: readonly Question[],
@@ -85,20 +88,17 @@ function stratifiedDraw(
       .map((question) => question.id),
     random,
   ));
-  const total = pool.length;
-  const picked: string[] = [];
-  const leftovers: string[][] = [];
-  for (const ids of idsByArea) {
-    const share = Math.floor((count * ids.length) / total);
-    picked.push(...ids.slice(0, share));
-    leftovers.push(ids.slice(share));
-  }
-  let index = 0;
-  while (picked.length < count && leftovers.some((ids) => ids.length > 0)) {
-    const id = leftovers[index % leftovers.length].shift();
-    if (id !== undefined) picked.push(id);
-    index += 1;
-  }
+  const total = idsByArea.reduce((sum, ids) => sum + ids.length, 0);
+  const offset = random();
+  let cumulative = 0;
+  let previousBoundary = 0;
+  const picked = idsByArea.flatMap((ids) => {
+    cumulative += ids.length;
+    const boundary = Math.floor((count * cumulative) / total + offset);
+    const share = boundary - previousBoundary;
+    previousBoundary = boundary;
+    return ids.slice(0, share);
+  });
   return shuffled(picked, random);
 }
 
