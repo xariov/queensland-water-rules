@@ -107,6 +107,52 @@ describe('mock test forms', () => {
   });
 });
 
+describe('mock test stratification across subject areas', () => {
+  const areaByTopicId = new Map(topics.map((topic) => [topic.id, topic.area]));
+  const areaOf = (id: string): string => areaByTopicId.get(questionsById.get(id)!.topicId)!;
+  const rmdlPool = allQuestions.filter((question) => !isPwcQuestion(question) && !isLocalWatersQuestion(question));
+  const areas = [...new Set(topics.map((topic) => topic.area))];
+  /** Each area's exact share of the 50 RMDL slots, in topics.ts order. */
+  const exactShares = new Map(areas.map((area) => [
+    area,
+    (50 * rmdlPool.filter((question) => areaByTopicId.get(question.topicId) === area).length) / rmdlPool.length,
+  ]));
+  const areaCounts = (ids: readonly string[]): Map<string, number> => {
+    const counts = new Map(areas.map((area) => [area, 0]));
+    for (const id of ids) counts.set(areaOf(id), counts.get(areaOf(id))! + 1);
+    return counts;
+  };
+
+  it('gives every area the floor or the ceiling of its exact share of an RMDL form', () => {
+    for (let seed = 1; seed <= 300; seed += 1) {
+      const ids = composeForm(form('rmdl'), allQuestions, topics, seededRandom(seed));
+      expect(ids).toHaveLength(50);
+      expect(new Set(ids).size).toBe(50);
+      for (const [area, count] of areaCounts(ids)) {
+        const share = exactShares.get(area)!;
+        expect([Math.floor(share), Math.ceil(share)], `${area} seed ${seed}`).toContain(count);
+      }
+    }
+  });
+
+  it('gives every area its exact share on average, including the areas listed last', () => {
+    const draws = 2000;
+    const totals = new Map(areas.map((area) => [area, 0]));
+    for (let seed = 1; seed <= draws; seed += 1) {
+      const ids = composeForm(form('rmdl'), allQuestions, topics, seededRandom(seed));
+      for (const [area, count] of areaCounts(ids)) totals.set(area, totals.get(area)! + count);
+    }
+    // The last statewide areas used to be rounded down on every draw.
+    const statewideAreas = areas.filter((area) => area !== LOCAL_WATERS_AREA);
+    const lastAreas = statewideAreas.slice(-4);
+    expect(lastAreas.every((area) => exactShares.get(area)! > 0)).toBe(true);
+    for (const area of areas) {
+      const mean = totals.get(area)! / draws;
+      expect(Math.abs(mean - exactShares.get(area)!), `${area} mean ${mean}`).toBeLessThanOrEqual(0.05);
+    }
+  });
+});
+
 describe('mock test forms and Local waters', () => {
   /** Synthetic Local waters questions on the first region topic, pwc-tagged or not. */
   function localQuestionsFor(count: number, pwc: boolean): Question[] {

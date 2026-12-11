@@ -36,7 +36,11 @@ The mock test starts with a form picker (open question 1): RMDL draws
 50 questions stratified by subject area with pwc-tagged questions
 excluded; combined adds a 20-question PWC add-on section, also
 stratified, after those 50; PWC only draws 40 from the pwc-tagged
-pool, which the bank keeps above 40 so each sitting differs. No form
+pool, which the bank keeps above 40 so each sitting differs. Each
+section gives every subject area the floor or the ceiling of its
+exact share of the section's pool, with leftover slots apportioned by
+systematic sampling from one random offset so every area gets exactly
+its share on average, whatever its place in topic order. No form
 draws from the Local waters area, pwc-tagged or not, and its questions
 never count toward a section's pool. A form
 whose pool falls short of a section shows as unavailable with the
