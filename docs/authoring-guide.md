@@ -124,7 +124,7 @@ to 170). Vessels are ~6 m long; keep encounters 40 to 80 m apart.
 - `"anchored": true` or `"moored": true` never combine with `movement`.
 - Movements: `{"kind":"straight","distance":40}` | `{"kind":"turnTo","heading":45}` | `{"kind":"asternOf","vessel":"B"}` (the give-way maneuver).
 - `"holding": true` shows the intent arrow without moving (use with `"animate": false` on the scene for static questions).
-- Night scenes: `"night": true` on the scene; vessels then show correct navigation lights automatically.
+- Night scenes: `"night": true` on the scene; vessels then show correct navigation lights automatically. A paddlecraft shows a single white light, like a rowed boat's torch.
 - Shores: `"shores": [{"side":"south","depth":26,"kind":"beach"}]` (kind: beach|rocks|built). Jetty/boatRamp features require a shore on their side.
 - Features: marks `{"kind":"mark","id":"m1","markType":"lateralPort","x":-20,"y":0}` (markTypes: lateralPort, lateralStarboard, cardinalNorth/East/South/West, isolatedDanger, safeWater, special; add `"structure":"pile"` on laterals only); `{"kind":"shallows","id":"s","x":0,"y":0,"radius":15}`; `{"kind":"swimArea","id":"sa","x":-48,"y":36,"width":42,"height":22}`; `{"kind":"jetty","id":"j","side":"south","at":40,"length":22}`; `{"kind":"boatRamp","id":"r","side":"south","at":70}`; distance rings `{"kind":"distanceRing","id":"ring","around":"A","radius":30,"label":"30 m"}` (`around` = vessel id, feature id, or `{"x":..,"y":..}`).
 - Swimmers: `"swimmers": [{"x":22,"y":18}]` on the scene.

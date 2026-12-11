@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { renderScene } from './renderScene.ts';
 import { scenarios } from '../scene/scenarios.ts';
-import type { Scene } from '../scene/model.ts';
+import type { Scene, Vessel } from '../scene/model.ts';
 
 const openWater = (partial: Partial<Scene>): Scene => ({
   id: 'test',
@@ -10,6 +10,23 @@ const openWater = (partial: Partial<Scene>): Scene => ({
   vessels: [],
   ...partial,
 });
+
+/** The navigation light dots in a rendered scene, in vessel coordinates. */
+const navigationLights = (svg: string): { color: string; cx: number }[] =>
+  [...svg.matchAll(/<circle [^>]*data-element="nav-light"[^>]*>/g)].map(([tag]) => ({
+    color: /data-color="([^"]*)"/.exec(tag)?.[1] ?? '',
+    cx: Number(/ cx="([^"]*)"/.exec(tag)?.[1]),
+  }));
+
+const lightColors = (svg: string): string[] =>
+  navigationLights(svg).map((light) => light.color).sort();
+
+const nightScene = (vessel: Partial<Vessel>): string => renderScene(openWater({
+  night: true,
+  vessels: [{ id: 'A', x: 0, y: 0, heading: 0, ...vessel }],
+}));
+
+const underway = { movement: { kind: 'straight' as const, distance: 40 } };
 
 describe('renderScene', () => {
   it('renders every spike scenario to an svg string', () => {
@@ -74,14 +91,44 @@ describe('renderScene', () => {
   });
 
   it('an anchored vessel at night shows a single all-round light', () => {
+    expect(lightColors(nightScene({ anchored: true }))).toEqual(['white']);
+  });
+
+  it('a moored vessel at night shows a single all-round light', () => {
+    expect(lightColors(nightScene({ moored: true }))).toEqual(['white']);
+  });
+
+  it('a powerboat underway at night shows sidelights, stern and masthead lights', () => {
+    const svg = nightScene(underway);
+    expect(lightColors(svg)).toEqual(['green', 'red', 'white', 'white']);
+    // Bow toward negative y, so port is negative x and starboard positive.
+    const lights = navigationLights(svg);
+    const red = lights.find((light) => light.color === 'red');
+    const green = lights.find((light) => light.color === 'green');
+    expect(red?.cx).toBeLessThan(0);
+    expect(green?.cx).toBeGreaterThan(0);
+  });
+
+  it('a sailboat under sail at night shows sidelights and a stern light only', () => {
+    const svg = nightScene({ ...underway, vesselKind: 'sailboat', sails: 'up' });
+    expect(lightColors(svg)).toEqual(['green', 'red', 'white']);
+  });
+
+  it('a sailboat with sails down at night shows power vessel lights', () => {
+    const svg = nightScene({ ...underway, vesselKind: 'sailboat', sails: 'down' });
+    expect(lightColors(svg)).toEqual(['green', 'red', 'white', 'white']);
+  });
+
+  it('a paddlecraft underway at night shows a single white light', () => {
+    const svg = nightScene({ ...underway, vesselKind: 'paddlecraft' });
+    expect(lightColors(svg)).toEqual(['white']);
+  });
+
+  it('a day scene shows no navigation lights', () => {
     const svg = renderScene(openWater({
-      night: true,
-      vessels: [{ id: 'A', x: 0, y: 0, heading: 0, anchored: true }],
+      vessels: [{ id: 'A', x: 0, y: 0, heading: 0, ...underway }],
     }));
-    // One glow stack (three circles) rather than the underway set of three
-    // or four light positions.
-    const glows = svg.match(/stroke-width="0.06"/g) ?? [];
-    expect(glows.length).toBe(1);
+    expect(navigationLights(svg)).toEqual([]);
   });
 
   it('draws distance rings around vessels and fixed points', () => {
