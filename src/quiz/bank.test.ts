@@ -218,6 +218,22 @@ describe('question bank', () => {
     expect(tingalpaOrCabbageTree.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests the Brisbane River 6 knot reach from Kookaburra Park up to Mount Crosby Weir with a Local waters question', () => {
+    // Knowledge base section 21 "Gazetted speed limits in Brisbane and Moreton
+    // Bay waters": the Brisbane River is 6 knots for every vessel from the
+    // public boat ramp at Kookaburra Park up to Mount Crosby Weir, unlike the
+    // city reach's 15 knots for vessels 8 m and over.
+    const upperReach = allQuestions.filter(
+      (question) =>
+        isLocalWatersQuestion(question) &&
+        question.topicId === 'local-moreton-bay-brisbane' &&
+        question.citations.some((citation) => /\bschedule of speed limits\b/.test(citation.reference)) &&
+        /\b(?:Kookaburra Park|Mount Crosby Weir)\b/.test(question.question) &&
+        /\b6 knots\b/.test(question.options[question.correctIndex]),
+    );
+    expect(upperReach.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('tests the 10 knot cap in the southern bay go slow areas with a Local waters question', () => {
     // Knowledge base section 21 "Moreton Bay Marine Park go slow areas":
     // Weinam Creek, Garden Island, Karragarra Channel and Krummel Passage are
