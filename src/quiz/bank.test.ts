@@ -717,6 +717,27 @@ describe('question bank', () => {
     expect(lesson?.points.some((point) => /\banodes?\b/i.test(point.text))).toBe(true);
   });
 
+  it('tests two sailing boats meeting: wind on different sides, wind on the same side, and an unknown tack', () => {
+    // Knowledge base section 6 "Sailing boat rules": with the wind on
+    // different sides the boat with the wind on its port side gives way;
+    // with the wind on the same side the windward boat keeps clear of the
+    // leeward boat; and a port tack boat that cannot tell which tack a boat
+    // to windward is on keeps clear. Statewide content the CAT may test, so
+    // only questions outside Local waters count.
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const sailMeetsSail = allQuestions.filter(
+      (question) =>
+        question.topicId === 'give-way-sail' &&
+        !isLocalWatersQuestion(question) &&
+        question.citations.some((citation) => /^COLREGS, rule 12\b/.test(citation.reference)),
+    );
+    const mentions = (question: Question, pattern: RegExp): boolean =>
+      pattern.test(question.question) || pattern.test(correctOption(question));
+    expect(sailMeetsSail.filter((question) => mentions(question, /\bport\b/i)).length).toBeGreaterThanOrEqual(1);
+    expect(sailMeetsSail.filter((question) => mentions(question, /\bwindward\b/i)).length).toBeGreaterThanOrEqual(1);
+    expect(sailMeetsSail.length).toBeGreaterThanOrEqual(3);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);
