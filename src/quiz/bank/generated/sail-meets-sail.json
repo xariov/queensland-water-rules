@@ -1,0 +1,89 @@
+[
+ {
+  "id": "sail-meets-sail-wind-different-sides",
+  "topicId": "give-way-sail",
+  "question": "You are sailing with the wind on your port side, and another sailing boat with the wind on its starboard side is converging with you. Who must keep clear?",
+  "options": [
+   "You must, because you have the wind on your port side.",
+   "Whichever boat has the other on its own starboard side, as between power boats.",
+   "Whichever boat is smaller.",
+   "Whichever boat is to leeward."
+  ],
+  "explanation": "When two sailing boats have the wind on different sides, the boat with the wind on its port side keeps out of the way of the other. The power boat crossing rule does not decide it, and size makes no difference.",
+  "citations": [
+   {
+    "reference": "COLREGS, rule 12 (sailing vessels)",
+    "url": "https://www.amsa.gov.au/safety-navigation/navigating-coastal-waters/international-regulations-preventing-collisions-sea"
+   }
+  ],
+  "scene": {
+   "title": "Two sailing boats converging",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Wind on different sides"
+   },
+   "vessels": [],
+   "id": "sail-meets-sail-wind-different-sides"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "sail-meets-sail-wind-same-side",
+  "topicId": "give-way-sail",
+  "question": "You and another sailing boat both have the wind on the starboard side, and you are to windward of it. Who must keep clear?",
+  "options": [
+   "You must keep clear of the leeward boat.",
+   "The leeward boat must keep clear of you.",
+   "Whichever boat is faster.",
+   "Whichever boat sees the other on its own starboard side, as between power boats."
+  ],
+  "explanation": "When two sailing boats have the wind on the same side, the windward boat keeps clear of the leeward boat. The windward side is the side opposite the mainsail. Speed and the power boat crossing rule do not decide it.",
+  "citations": [
+   {
+    "reference": "COLREGS, rule 12 (sailing vessels)",
+    "url": "https://www.amsa.gov.au/safety-navigation/navigating-coastal-waters/international-regulations-preventing-collisions-sea"
+   }
+  ],
+  "scene": {
+   "title": "Two sailing boats with the wind on the same side",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Wind on the same side"
+   },
+   "vessels": [],
+   "id": "sail-meets-sail-wind-same-side"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "sail-meets-sail-unknown-tack",
+  "topicId": "give-way-sail",
+  "question": "You are sailing with the wind on your port side and see a sailing boat to windward, but you cannot tell which side it has the wind on. What must you do?",
+  "options": [
+   "Keep clear of it.",
+   "Hold your course and speed, since it may have the wind on its port side.",
+   "Sound five short blasts and stand on.",
+   "Nothing, because a boat to windward must keep clear of you."
+  ],
+  "explanation": "A boat with the wind on its port side that sees a boat to windward and cannot tell which side that boat has the wind on must keep clear of it. If the other boat has the wind on its starboard side you are the give-way boat anyway, so never assume you have right of way.",
+  "citations": [
+   {
+    "reference": "COLREGS, rule 12 (sailing vessels)",
+    "url": "https://www.amsa.gov.au/safety-navigation/navigating-coastal-waters/international-regulations-preventing-collisions-sea"
+   }
+  ],
+  "scene": {
+   "title": "A sailing boat to windward",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Its wind side is unclear"
+   },
+   "vessels": [],
+   "id": "sail-meets-sail-unknown-tack"
+  },
+  "correctIndex": 0
+ }
+]
