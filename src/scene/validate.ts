@@ -5,7 +5,7 @@
  */
 
 import type {
-  ChannelLayout, Layout, OpenWaterLayout, Scene, Vessel, WaterFeature,
+  ChannelLayout, Layout, LightsViewLayout, OpenWaterLayout, Scene, Vessel, WaterFeature,
 } from './model.ts';
 
 const MARK_TYPES = new Set([
@@ -126,6 +126,28 @@ function checkFeatures(
   }
 }
 
+/**
+ * Mirror rule (decision D7): a vessel seen bow-on shows its green
+ * (starboard) light on the viewer's left and its red (port) light on the
+ * viewer's right. A red and a green light within 1 unit of the same height
+ * are treated as a level pair of sidelights; stacked all-round lights sit
+ * at different heights and are left alone.
+ */
+function checkSidelights(layout: LightsViewLayout, problems: string[]): void {
+  const reds = layout.lights.filter((light) => light.color === 'red');
+  const greens = layout.lights.filter((light) => light.color === 'green');
+  for (const red of reds) {
+    for (const green of greens) {
+      if (Math.abs(red.y - green.y) <= 1 && green.x >= red.x) {
+        problems.push(
+          `sidelights break the mirror rule: green at (${green.x}, ${green.y}) must sit left of red at `
+          + `(${red.x}, ${red.y}), as a bow-on vessel shows green on the viewer's left and red on the right`,
+        );
+      }
+    }
+  }
+}
+
 function checkShores(layout: OpenWaterLayout, problems: string[]): void {
   const seen = new Set<string>();
   for (const shore of layout.shores ?? []) {
@@ -220,6 +242,7 @@ export function validateScene(scene: Scene): string[] {
           problems.push(`light at (${light.x}, ${light.y}) is outside the 100 x 60 panel`);
         }
       }
+      checkSidelights(layout, problems);
       if (scene.vessels.length > 0) problems.push('lightsView scenes must not declare vessels');
       if ((scene.swimmers ?? []).length > 0) problems.push('lightsView scenes must not declare swimmers');
       break;

@@ -142,6 +142,61 @@ describe('validateScene', () => {
     expect(problems.join(' ')).toContain('must not declare vessels');
   });
 
+  it('rejects bow-on sidelights drawn the wrong way round', () => {
+    const problems = validateScene({
+      ...base,
+      layout: {
+        kind: 'lightsView',
+        lights: [
+          { color: 'red', x: 44, y: 31 },
+          { color: 'green', x: 56, y: 31 },
+        ],
+      },
+    });
+    expect(problems.join(' ')).toContain('mirror rule');
+  });
+
+  it('accepts bow-on sidelights with green on the left and red on the right', () => {
+    const problems = validateScene({
+      ...base,
+      layout: {
+        kind: 'lightsView',
+        lights: [
+          { color: 'white', x: 50, y: 22, size: 'small' },
+          { color: 'green', x: 44, y: 31 },
+          { color: 'red', x: 56, y: 31 },
+        ],
+      },
+    });
+    expect(problems).toEqual([]);
+  });
+
+  it("accepts a trawler's green over white all-round lights above correct sidelights", () => {
+    const problems = validateScene({
+      ...base,
+      layout: {
+        kind: 'lightsView',
+        lights: [
+          { color: 'green', x: 50, y: 18 },
+          { color: 'white', x: 50, y: 22 },
+          { color: 'green', x: 44, y: 31 },
+          { color: 'red', x: 56, y: 31 },
+        ],
+      },
+    });
+    expect(problems).toEqual([]);
+  });
+
+  it('accepts a lone red or lone green sidelight', () => {
+    for (const color of ['red', 'green'] as const) {
+      const problems = validateScene({
+        ...base,
+        layout: { kind: 'lightsView', lights: [{ color, x: 50, y: 31 }] },
+      });
+      expect(problems, color).toEqual([]);
+    }
+  });
+
   it('rejects unknown card icons and night cards', () => {
     const problems = validateScene({
       ...base,
