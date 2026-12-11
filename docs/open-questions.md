@@ -49,7 +49,10 @@ The domain language agreed in that session lives in /CONTEXT.md.
    boundary and the Gold Coast Seaway Bar (see question 7), bringing
    the Gold Coast to 13. A fourteenth, added later in December 2026,
    tests the Currumbin Bar (see question 7), bringing the Gold Coast
-   to 14, a little over the roughly 8-12 goal. For the
+   to 14, a little over the roughly 8-12 goal. Two more, added later
+   in December 2026, test the Tallebudgera Bar and the Crab Island
+   morning 6 knot limit (see question 7), bringing the Gold Coast to
+   16, over the roughly 8-12 goal. For the
    Sunshine Coast, the facts were sourced in December 2026 into
    knowledge-base.md section 20 (see question 7), and the Sunshine
    Coast now has 13 questions written from them, a little over the
@@ -333,7 +336,15 @@ The domain language agreed in that session lives in /CONTEXT.md.
    where the Currumbin Bar, a designated coastal bar, is the only rule
    that makes either of them wear a lifejacket, against the Seaway
    being the only Gold Coast bar, no wear rule for two adults in
-   daylight, and only the skipper having to wear one. Not yet tested
-   by a question of its own: the Tallebudgera Bar, which the Currumbin
-   explanation and the Gold Coast lesson mention but no question asks
-   about.
+   daylight, and only the skipper having to wear one. Two more, added
+   later in December 2026, bring the Gold Coast to 16: one crosses the
+   Tallebudgera Bar near Burleigh Heads in a cabin cruiser with adults
+   on its open rear deck, where everyone aged 1 or more in an open area
+   must wear a lifejacket, against no one because the boat has a
+   cabin, only children under 12, and the Seaway being the only Gold
+   Coast bar; the other takes a 9 m cruiser between Crab Island's
+   western shore and the Runaway Bay foreshore at 10 am, where the
+   MSQ schedule of speed limits holds vessels 8 m and over to 6 knots
+   from 8 am to midday, against the 40 knot smooth waters limit
+   because the limit applies only in the afternoon or only to vessels
+   under 8 m, and 30 knots.

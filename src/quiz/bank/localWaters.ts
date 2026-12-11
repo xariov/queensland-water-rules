@@ -615,6 +615,38 @@ export const localWatersQuestions: Question[] = [
     scene: cardScene('local-gold-coast-currumbin-bar', 'Out through the Currumbin Creek mouth', 'bar', 'Currumbin Creek mouth'),
   },
   {
+    id: 'local-gold-coast-tallebudgera-bar',
+    topicId: 'local-gold-coast',
+    question: 'You head out to sea from Tallebudgera Creek, through the creek mouth near Burleigh Heads, in your cabin cruiser, with two adult friends standing on its open rear deck. Who on board must wear a lifejacket while crossing the mouth?',
+    options: [
+      'Everyone aged 1 or more in an open area of the boat, your friends included, because the Tallebudgera Bar is a designated coastal bar.',
+      'No one: the bar-crossing rule covers only open boats, and yours has a cabin.',
+      'Only children under 12, so no one aboard.',
+      'No one: on the Gold Coast only the Seaway is a designated coastal bar.',
+    ],
+    correctIndex: 0,
+    explanation: 'Schedule 1 of the 2016 Regulation names the Tallebudgera Bar, near Burleigh Heads where Tallebudgera Creek meets the sea, as a designated coastal bar, as well as the Currumbin Bar and the Gold Coast Seaway Bar. Crossing any of them, everyone aged 1 year or more on an open boat of any length must wear a lifejacket, and on other boats, such as a cabin cruiser, everyone aged 1 year or more in an open area must, so your friends on the rear deck must wear one. Away from a bar, a boat with a cabin needs only children under 12 in an open area to wear one.',
+    citations: [coastalBarsSchedule, lifejacketWear, msqLifejackets],
+    // Set by hand: derived tags would miss the bar crossing, which the stem calls only the creek mouth.
+    tags: ['gold coast', 'lifejackets', 'bar crossings'],
+    scene: cardScene('local-gold-coast-tallebudgera-bar', 'Out through the Tallebudgera Creek mouth', 'bar', 'Tallebudgera Creek mouth'),
+  },
+  {
+    id: 'local-gold-coast-crab-island-speed',
+    topicId: 'local-gold-coast',
+    question: 'At 10 am you take your 9 metre cruiser through the Broadwater between Crab Island\'s western shore and the Runaway Bay foreshore, well clear of people in the water, moored boats and jetties. What speed limit applies to you there?',
+    options: [
+      '6 knots, because from 8 am to midday the limit there binds vessels 8 metres and over.',
+      'Up to 40 knots, the smooth waters limit, because the 6 knot limit there applies only in the afternoon.',
+      'Up to 40 knots, the smooth waters limit, because the 6 knot limit there binds only vessels under 8 metres.',
+      '30 knots, as for vessels under 6.5 metres near Coomera Island.',
+    ],
+    correctIndex: 0,
+    explanation: 'The MSQ schedule of speed limits makes the waters between Crab Island\'s western shore and the Hollywell and Runaway Bay foreshore 6 knots for vessels 8 metres and over, from 8 am to midday only, so at 10 am it binds your 9 metre cruiser. Outside those hours, or in a vessel under 8 metres, that limit does not apply. The 30 knot limit belongs to vessels under 6.5 metres in the waters near Coomera Island, and the 40 knot smooth waters limit applies only where an area sets no limit of its own.',
+    citations: [msqSpeedLimitSchedule],
+    scene: cardScene('local-gold-coast-crab-island-speed', 'A cruiser off Crab Island', 'chart', 'Crab Island, the Broadwater'),
+  },
+  {
     id: 'local-noosa-river-zone',
     topicId: 'local-sunshine-coast',
     question: 'Which activities does the Noosa River Marine Zone restrict?',

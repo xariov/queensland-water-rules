@@ -268,6 +268,33 @@ describe('question bank', () => {
     expect(currumbin.filter((question) => !isLocalWatersQuestion(question)).map((question) => question.id)).toEqual([]);
   });
 
+  it('tests the Tallebudgera Bar on a cabin boat and the Crab Island morning 6 knot limit with Local waters questions', () => {
+    // Knowledge base section 19 "Designated coastal bars": TOMSR schedule 1
+    // names the Tallebudgera Bar near Burleigh Heads, and on a boat that is
+    // not an open boat everyone aged 1 or more in an open area must wear a
+    // lifejacket while crossing. "Gazetted speed limits in Gold Coast
+    // waters": between Crab Island's western shore and the Hollywell and
+    // Runaway Bay foreshore, vessels 8 m and over are held to 6 knots from
+    // 8 am to midday only.
+    const goldCoast = allQuestions.filter(
+      (question) => isLocalWatersQuestion(question) && question.topicId === 'local-gold-coast',
+    );
+    const tallebudgeraBar = goldCoast.filter(
+      (question) =>
+        /\bTallebudgera\b/.test(question.question) &&
+        citesTomsrSchedule(question, 1) &&
+        /\bopen areas?\b/i.test(question.options[question.correctIndex]),
+    );
+    const crabIsland = goldCoast.filter(
+      (question) =>
+        /\bCrab Island\b/.test(question.question) &&
+        question.citations.some((citation) => /\bschedule of speed limits\b/.test(citation.reference)) &&
+        /\b6 knots\b/.test(question.options[question.correctIndex]),
+    );
+    expect(tallebudgeraBar.length).toBeGreaterThanOrEqual(1);
+    expect(crabIsland.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('covers the Sunshine Coast with Local waters questions no mock test form can deal', () => {
     // Knowledge base section 20 "Local waters: Sunshine Coast": region-specific
     // rules the CAT does not test, so every one must sit in Local waters,
