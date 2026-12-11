@@ -1,0 +1,93 @@
+[
+ {
+  "id": "plate-flotation-which-boats",
+  "topicId": "registration",
+  "question": "Which recreational boats must display an Australian Builders Plate?",
+  "options": [
+   "New recreational boats made in or imported into Queensland since September 2006, with some exceptions such as sailing ships.",
+   "Every boat that must be registered, whatever year it was built.",
+   "Only boats 6 metres or longer, whenever they were built.",
+   "Only boats built for hire or commercial use."
+  ],
+  "explanation": "The plate is required on new recreational craft made in or imported into Queensland since September 2006, not on older boats, and it does not depend on registration or length. It must be permanently fixed and readily visible to the operator near the steering position, and it shows limits such as maximum persons, load and engine power.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: Australian Builders Plate and capacity",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Which boats carry a builders plate",
+   "layout": {
+    "kind": "card",
+    "icon": "registration",
+    "label": "Australian Builders Plate"
+   },
+   "vessels": [],
+   "id": "plate-flotation-which-boats"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "plate-flotation-basic",
+  "topicId": "registration",
+  "question": "Your boat's Australian Builders Plate says it has basic flotation. If the boat swamps or capsizes, what does basic flotation let the people aboard do?",
+  "options": [
+   "Cling to the hull, because the swamped or capsized boat still floats.",
+   "Stay aboard and bail, because the boat floats level and resists capsize.",
+   "Nothing, because only level flotation keeps a swamped boat afloat.",
+   "Leave the lifejackets ashore, because the hull will keep everyone afloat."
+  ],
+  "explanation": "Basic flotation means a swamped or capsized boat still floats in some form, so everyone can hold on to the hull while they wait for help. Staying aboard and bailing is what level flotation allows. A boat with no inbuilt buoyancy can sink within seconds, which is why every boat made after 1 July 2006 must have basic or level flotation.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: Australian Builders Plate and capacity",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Basic flotation",
+   "layout": {
+    "kind": "card",
+    "icon": "registration",
+    "label": "Basic flotation on the builders plate"
+   },
+   "vessels": [],
+   "id": "plate-flotation-basic"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "plate-flotation-level",
+  "topicId": "registration",
+  "question": "Your boat's Australian Builders Plate says it has level flotation, and the boat swamps in calm water. What does level flotation let the people aboard do?",
+  "options": [
+   "Stay aboard and bail, because the swamped boat floats level and resists capsize.",
+   "Only cling to the hull, because the boat floats but will roll over.",
+   "Leave the lifejackets ashore in rivers and creeks, because level flotation replaces them.",
+   "Carry more people than the plate allows, because the boat cannot sink."
+  ],
+  "explanation": "Level flotation keeps a swamped boat floating level and resisting capsize in calm water, so everyone can stay aboard and bail it out. It no longer excuses a boat from carrying lifejackets: that exemption was removed on 1 June 2024, so lifejackets are carried for everyone aged 1 and over on all boats in all waters.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: Australian Builders Plate and capacity",
+    "url": "https://www.msq.qld.gov.au/safety"
+   },
+   {
+    "reference": "Maritime Safety Queensland: lifejacket laws",
+    "url": "https://www.msq.qld.gov.au/safety/lifejackets"
+   }
+  ],
+  "scene": {
+   "title": "Level flotation",
+   "layout": {
+    "kind": "card",
+    "icon": "registration",
+    "label": "Level flotation on the builders plate"
+   },
+   "vessels": [],
+   "id": "plate-flotation-level"
+  },
+  "correctIndex": 0
+ }
+]

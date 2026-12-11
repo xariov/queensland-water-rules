@@ -838,6 +838,45 @@ describe('question bank', () => {
     expect(tender.options[tender.correctIndex]).not.toMatch(/\blight\b/i);
   });
 
+  it('tests which boats carry an Australian Builders Plate and basic versus level flotation', () => {
+    // Knowledge base section 2 "Australian Builders Plate (ABP) and
+    // flotation": new recreational craft made in or imported into
+    // Queensland since September 2006 display the plate; basic flotation
+    // lets the people aboard cling to the floating hull, and level flotation
+    // lets them stay aboard and bail. Rule corrections "Level flotation
+    // exemption removed (1 June 2024)": level flotation never excuses
+    // carrying lifejackets, so that may only be a wrong option.
+    const byId = new Map(allQuestions.map((question) => [question.id, question]));
+    const expectations: { id: string; facts: RegExp[] }[] = [
+      {
+        id: 'plate-flotation-which-boats',
+        facts: [/\bmade in or imported into Queensland\b/, /\bsince September 2006\b/],
+      },
+      { id: 'plate-flotation-basic', facts: [/\bcling to the hull\b/i, /\bstill floats\b/] },
+      { id: 'plate-flotation-level', facts: [/\bstay aboard and bail\b/i, /\bfloats level\b/, /\bresists capsize\b/] },
+    ];
+    for (const { id, facts } of expectations) {
+      const question = byId.get(id);
+      expect(question, id).toBeDefined();
+      expect(question!.topicId, id).toBe('registration');
+      expect(isLocalWatersQuestion(question!), id).toBe(false);
+      const correctOption = question!.options[question!.correctIndex];
+      for (const fact of facts) expect(correctOption, `${id} states ${fact}`).toMatch(fact);
+      expect(correctOption, `${id} never excuses lifejackets`).not.toMatch(/\blife ?jackets?\b/i);
+    }
+    expect(byId.get('plate-flotation-which-boats')!.question).toMatch(/\bAustralian Builders Plate\b/);
+    expect(byId.get('plate-flotation-basic')!.question).toMatch(/\bbasic flotation\b/);
+    const level = byId.get('plate-flotation-level')!;
+    expect(level.question).toMatch(/\blevel flotation\b/);
+    const oldExemption = level.options.findIndex((option) => /\blifejackets\b/.test(option));
+    expect(oldExemption).toBeGreaterThanOrEqual(0);
+    expect(oldExemption).not.toBe(level.correctIndex);
+    const lesson = STUDY_PATH.find((candidate) => candidate.topicId === 'registration');
+    expect(lesson?.points.some((point) => /\bbuilders plate\b/i.test(point.text) && /\bflotation\b/i.test(point.text))).toBe(
+      true,
+    );
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);

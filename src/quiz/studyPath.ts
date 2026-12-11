@@ -29,6 +29,7 @@ const LICENSING = 'Workbook Introduction';
 const PWC_LICENSING = 'Workbook Introduction and s7.1';
 const REGISTRATION = 'Workbook s1.9';
 const PWC_REGISTRATION = 'Workbook s7.2';
+const BUOYANCY = 'Workbook s1.7';
 const CAPACITY = 'Workbook s1.10';
 const WATER_LIMITS = 'Workbook s2.7';
 const WATER_LIMITS_MAPS = 'Water Limits Maps';
@@ -121,6 +122,10 @@ export const STUDY_PATH: readonly Lesson[] = [
       {
         text: 'A tender used within 2 nm of its registered boat needs no registration of its own, but is marked "tender" with the parent boat\'s symbols.',
         source: REGISTRATION,
+      },
+      {
+        text: 'Boats built since 2006 carry a builders plate near the helm and have flotation: basic keeps a swamped boat afloat to cling to; level floats it level so you can stay aboard and bail.',
+        source: BUOYANCY,
       },
     ],
   },
