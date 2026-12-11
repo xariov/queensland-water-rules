@@ -178,7 +178,10 @@ ship | none.
 
 Light geometry cheat sheet (you are the viewer, the other vessel is
 ahead). Mirror effect: a vessel bow-on to you shows its port (red) light
-on YOUR RIGHT and its starboard (green) light on YOUR LEFT.
+on YOUR RIGHT and its starboard (green) light on YOUR LEFT. The scene
+validator enforces this: a red and a green light within 1 unit of the
+same y are read as a pair of sidelights, and the scene is rejected unless
+the green one has the smaller x.
 - Head-on power vessel: green at x 44, red at x 56, white masthead above
   center (add a second, higher white light for a large vessel).
 - Crossing from your left to your right: GREEN only (you see its
