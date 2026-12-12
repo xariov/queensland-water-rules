@@ -919,6 +919,54 @@ describe('question bank', () => {
     expect(byId.get('equipment-scale-bilge-pump-8m')!.question).toMatch(/\b9 metre\b/);
   });
 
+  it('tests symbol height on boats that cannot plane, the safe water light, the reach of Queensland pollution law, and the chart and compass recommendation', () => {
+    // Knowledge base: boats other than PWC that cannot plane show symbols
+    // at least 75 mm high on both sides or on the stern (section 2); a safe
+    // water mark shows a white light with one long flash every 10 seconds
+    // (buoyage); MSQ manages ship-sourced pollution out to 3 nautical miles
+    // from the territorial sea baseline, Commonwealth law beyond (section 3);
+    // a chart and a liquid damped compass suited to the area, or other
+    // direction finding or positioning equipment, are recommended in
+    // partially smooth and open waters (section 4).
+    const byId = new Map(allQuestions.map((question) => [question.id, question]));
+    const expectations: { id: string; topicId: string; facts: RegExp[] }[] = [
+      {
+        id: 'statewide-gaps-symbols-cannot-plane',
+        topicId: 'registration',
+        facts: [/\bat least 75 millimetres\b/i, /\bon both sides or on the stern\b/],
+      },
+      {
+        id: 'statewide-gaps-safe-water-light',
+        topicId: 'cardinal-marks',
+        facts: [/\bwhite\b/i, /\bone long flash every 10 seconds\b/],
+      },
+      {
+        id: 'statewide-gaps-pollution-reach',
+        topicId: 'environment',
+        facts: [/\b3 nautical miles\b/, /\bterritorial sea baseline\b/, /\bCommonwealth law\b/],
+      },
+      {
+        id: 'statewide-gaps-chart-compass',
+        topicId: 'equipment-scales',
+        facts: [/\bchart\b/i, /\bliquid damped compass\b/, /\bsuited to the area\b/, /\bother direction finding or positioning equipment\b/],
+      },
+    ];
+    for (const { id, topicId, facts } of expectations) {
+      const question = byId.get(id);
+      expect(question, id).toBeDefined();
+      expect(question!.topicId, id).toBe(topicId);
+      expect(isLocalWatersQuestion(question!), id).toBe(false);
+      const correctOption = question!.options[question!.correctIndex];
+      for (const fact of facts) expect(correctOption, `${id} states ${fact}`).toMatch(fact);
+    }
+    expect(byId.get('statewide-gaps-symbols-cannot-plane')!.question).toMatch(/\bcannot plane\b/);
+    expect(byId.get('statewide-gaps-safe-water-light')!.question).toMatch(/\bsafe water mark\b/);
+    expect(byId.get('statewide-gaps-pollution-reach')!.citations.map((citation) => citation.reference)).toContain(
+      'Transport Operations (Marine Pollution) Act 1995',
+    );
+    expect(byId.get('statewide-gaps-chart-compass')!.question).toMatch(/\bpartially smooth waters\b/);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);
