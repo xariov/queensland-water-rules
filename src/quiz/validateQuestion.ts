@@ -28,8 +28,20 @@ export function validateQuestion(question: Question, topics: Topic[]): string[] 
   if (!topics.some((topic) => topic.id === question.topicId)) {
     report(`unknown topic '${question.topicId}'`);
   }
-  if (question.options.length < 2) {
-    report('needs at least 2 options');
+  // The app answers from the keyboard with keys 1 to 4, and the CAT is
+  // multiple choice, so every question offers 3 or 4 options.
+  if (question.options.length < 3 || question.options.length > 4) {
+    report('needs 3 or 4 options');
+  }
+  // A repeated option lets the learner pick the correct text and still be
+  // marked wrong.
+  const seenOptions = new Set<string>();
+  for (const option of question.options) {
+    const normalized = option.trim().toLowerCase();
+    if (seenOptions.has(normalized)) {
+      report(`option repeats another option: '${option.trim().slice(0, 40)}'`);
+    }
+    seenOptions.add(normalized);
   }
   if (question.correctIndex < 0 || question.correctIndex >= question.options.length) {
     report(`correctIndex ${question.correctIndex} out of range`);

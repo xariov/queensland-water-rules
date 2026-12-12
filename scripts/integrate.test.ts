@@ -74,11 +74,20 @@ describe('normalizeQuestion', () => {
   it('lists every problem with an invalid question', () => {
     const { problems } = normalizeQuestion(rawQuestion({
       topicId: 'no-such-topic',
-      options: ['Levels 100, 150 and 275.', 'Levels 50 and 50S'],
+      options: ['Levels 100, 150 and 275.', 'Levels 50 and 50S', 'Only level 275.'],
     }));
     expect(problems).toEqual([
       "test-collared-levels: unknown topic 'no-such-topic'",
       "test-collared-levels: option must end with a full stop: 'Levels 50 and 50S'",
+    ]);
+  });
+
+  it('drops a question that repeats an option', () => {
+    const { problems } = normalizeQuestion(rawQuestion({
+      options: ['Levels 100, 150 and 275.', 'Levels 50 and 50S.', 'levels 100, 150 and 275.'],
+    }));
+    expect(problems).toEqual([
+      "test-collared-levels: option repeats another option: 'levels 100, 150 and 275.'",
     ]);
   });
 });
