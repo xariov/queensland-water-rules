@@ -1,0 +1,151 @@
+[
+ {
+  "id": "sail-lights-motor-sailing",
+  "topicId": "nav-lights",
+  "question": "At night you motor your yacht with its sails still up. What lights must it show?",
+  "options": [
+   "The lights of a power-driven vessel, such as a masthead light with sidelights and a stern light, because using the motor makes it a power boat.",
+   "Its sailing lights only, because the sails are up.",
+   "Its sailing lights plus all-round red over green lights at the masthead.",
+   "Only a torch kept ready to show, as for a rowed boat."
+  ],
+  "explanation": "Once its engine is driving it, a sailing boat is a power-driven vessel under the rules, even with its sails up, so it shows power boat lights, including a white masthead light. Leaving only the sailing lights on tells other skippers you are under sail and misleads them about who must give way.",
+  "citations": [
+   {
+    "reference": "COLREGS, rule 25 (sailing vessels underway)",
+    "url": "https://www.amsa.gov.au/safety-navigation/navigating-coastal-waters/international-regulations-preventing-collisions-sea"
+   },
+   {
+    "reference": "COLREGS, rule 23 (power-driven vessels underway)",
+    "url": "https://www.amsa.gov.au/safety-navigation/navigating-coastal-waters/international-regulations-preventing-collisions-sea"
+   }
+  ],
+  "scene": {
+   "title": "Motoring a yacht with its sails up at night",
+   "layout": {
+    "kind": "card",
+    "icon": "torch",
+    "label": "Motoring with the sails still up at night"
+   },
+   "vessels": [],
+   "id": "sail-lights-motor-sailing"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "sail-lights-red-over-green",
+  "topicId": "nav-lights",
+  "question": "At night, from your powerboat, you see an all-round red light directly above an all-round green light high up, with a green light on your left and a red light on your right lower down. What are you seeing, and what should you do?",
+  "options": [
+   "A sailing vessel under sail showing its red over green masthead lights: keep your powerboat out of its way.",
+   "A vessel trawling: keep out of its way and well clear of its nets.",
+   "A vessel not under command: it cannot get out of your way, so keep clear.",
+   "A power-driven vessel towing: never pass between it and its tow."
+  ],
+  "explanation": "All-round red over green lights at the masthead mark a sailing vessel, and any sailing boat with separate sidelights and a stern light may show them. Memory aid: red over green, sailing machine. A power-driven vessel must keep out of the way of a sailing vessel under sail.",
+  "citations": [
+   {
+    "reference": "COLREGS, rule 25 (sailing vessels underway)",
+    "url": "https://www.amsa.gov.au/safety-navigation/navigating-coastal-waters/international-regulations-preventing-collisions-sea"
+   },
+   {
+    "reference": "COLREGS, rule 18 (responsibilities between vessels)",
+    "url": "https://www.amsa.gov.au/safety-navigation/navigating-coastal-waters/international-regulations-preventing-collisions-sea"
+   }
+  ],
+  "scene": {
+   "title": "Red over green above both sidelights, dead ahead",
+   "layout": {
+    "kind": "lightsView",
+    "silhouette": "none",
+    "lights": [
+     {
+      "color": "red",
+      "x": 50,
+      "y": 18,
+      "size": "small"
+     },
+     {
+      "color": "green",
+      "x": 50,
+      "y": 24,
+      "size": "small"
+     },
+     {
+      "color": "green",
+      "x": 44,
+      "y": 31
+     },
+     {
+      "color": "red",
+      "x": 56,
+      "y": 31
+     }
+    ]
+   },
+   "vessels": [],
+   "id": "sail-lights-red-over-green"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "sail-lights-combined-lantern",
+  "topicId": "nav-lights",
+  "question": "Your sailing boat is 9 m long. Under sail at night, how may it show its sidelights and stern light?",
+  "options": [
+   "In a combined lantern at or near the masthead, or as separate sidelights and a stern light.",
+   "Only as separate sidelights and a stern light, because a combined lantern is only for boats over 20 m.",
+   "As a single all-round white light, with no sidelights.",
+   "With a torch kept ready to show, instead of fixed lights."
+  ],
+  "explanation": "A sailing boat from 7 m to 20 m may carry its sidelights and stern light in one combined lantern at or near the top of the mast, where it can best be seen, or show them as separate lights. The size limit runs the other way to what many expect: over 20 m a combined lantern is not allowed, and the torch is only for sailing boats under 7 m.",
+  "citations": [
+   {
+    "reference": "COLREGS, rule 25 (sailing vessels underway)",
+    "url": "https://www.amsa.gov.au/safety-navigation/navigating-coastal-waters/international-regulations-preventing-collisions-sea"
+   }
+  ],
+  "scene": {
+   "title": "A 9 m sailing boat under sail at night",
+   "layout": {
+    "kind": "card",
+    "icon": "torch",
+    "label": "Your sailing boat under sail at night",
+    "badge": "9 m"
+   },
+   "vessels": [],
+   "id": "sail-lights-combined-lantern"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "sail-lights-dinghy-torch",
+  "topicId": "nav-lights",
+  "question": "Your 5 m sailing dinghy is out after sunset and cannot practicably carry fixed navigation lights. What must it have?",
+  "options": [
+   "A torch or lantern showing a white light, ready to show in time to prevent a collision.",
+   "Nothing, because sailing dinghies are exempt from navigation lights.",
+   "All-round red over green lights at the masthead.",
+   "Sidelights without a stern light."
+  ],
+  "explanation": "A sailing boat under 7 m shows the same lights as larger sailing boats where practicable. If it cannot, it must have a torch or lantern showing a white light ready at hand, and show it in time to prevent a collision: being small does not make it exempt.",
+  "citations": [
+   {
+    "reference": "COLREGS, rule 25 (sailing vessels underway)",
+    "url": "https://www.amsa.gov.au/safety-navigation/navigating-coastal-waters/international-regulations-preventing-collisions-sea"
+   }
+  ],
+  "scene": {
+   "title": "A small sailing dinghy out after sunset",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Sailing dinghy out after sunset",
+    "badge": "5 m"
+   },
+   "vessels": [],
+   "id": "sail-lights-dinghy-torch"
+  },
+  "correctIndex": 0
+ }
+]
