@@ -1,0 +1,120 @@
+[
+ {
+  "id": "equipment-scale-lifejacket-sign",
+  "topicId": "lifejacket-types",
+  "question": "Your boat's lifejackets are kept in an easy to reach locker where your passengers cannot see them. How must that locker be marked?",
+  "options": [
+   "With a sign saying \"lifejackets\" in red letters on a white background, or white letters on red.",
+   "With a sign saying \"lifejackets\" in white letters on a green background, like an exit sign.",
+   "With a sign saying \"lifejackets\" in black letters on a yellow background.",
+   "It needs no sign, as long as you tell your passengers where the lifejackets are."
+  ],
+  "explanation": "Lifejackets must be either clearly visible to passengers or readily accessible and marked with a sign saying \"lifejackets\" in red on white or white on red. In an emergency nobody should have to hunt for them or rely on the skipper to point them out.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: safety equipment for recreational ships",
+    "url": "https://www.msq.qld.gov.au/safety/safety-equipment-recreational-ships"
+   }
+  ],
+  "scene": {
+   "title": "Marking stowed lifejackets",
+   "layout": {
+    "kind": "card",
+    "icon": "lifejacket",
+    "label": "Lifejackets stowed out of sight"
+   },
+   "vessels": [],
+   "id": "equipment-scale-lifejacket-sign"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "equipment-scale-epirb-48-hours",
+  "topicId": "signalling-equipment",
+  "question": "Your boat is disabled offshore and you activate your 406 MHz EPIRB. Once activated, how long is it built to keep transmitting?",
+  "options": [
+   "Continuously for at least 48 hours.",
+   "Continuously for at least 24 hours.",
+   "Continuously for at least 6 hours.",
+   "For about 90 minutes, until a satellite has picked up its signal."
+  ],
+  "explanation": "An approved EPIRB transmits continuously for at least 48 hours once activated. Satellites can alert search authorities within minutes, but reaching you can take far longer, so the beacon keeps guiding searchers in for two days or more.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: safety equipment for recreational ships",
+    "url": "https://www.msq.qld.gov.au/safety/safety-equipment-recreational-ships"
+   }
+  ],
+  "scene": {
+   "title": "How long an EPIRB transmits",
+   "layout": {
+    "kind": "card",
+    "icon": "epirb",
+    "label": "EPIRB activated offshore"
+   },
+   "vessels": [],
+   "id": "equipment-scale-epirb-48-hours"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "equipment-scale-anchors-8m",
+  "topicId": "equipment-scales",
+  "question": "You are fitting out your 8.5 metre cruiser for trips in both smooth and open waters. What anchoring gear does the equipment scale recommend?",
+  "options": [
+   "Two anchors, each with at least 37 metres of cable.",
+   "One anchor with at least 37 metres of cable.",
+   "One anchor with at least 27 metres of cable.",
+   "Two anchors, each with at least 18 metres of cable."
+  ],
+  "explanation": "Boats 8 metres and over should carry two anchors with at least 37 metres of cable each, in all waters, and like any boat over 5 metres they need at least 2 metres of chain between the anchor and the rope. One anchor with 27 metres of cable is the scale for boats from 5 to under 8 metres.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: safety equipment for recreational ships",
+    "url": "https://www.msq.qld.gov.au/safety/safety-equipment-recreational-ships"
+   }
+  ],
+  "scene": {
+   "title": "Anchoring gear for boats 8 m and over",
+   "layout": {
+    "kind": "card",
+    "icon": "anchor",
+    "label": "Fitting out an 8.5 m cruiser",
+    "badge": "8.5 m"
+   },
+   "vessels": [],
+   "id": "equipment-scale-anchors-8m"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "equipment-scale-bilge-pump-8m",
+  "topicId": "equipment-scales",
+  "question": "You are choosing a bilge pump for your 9 metre cruiser. What capacity does the equipment scale recommend?",
+  "options": [
+   "A bilge pump of at least 70 litres per minute.",
+   "A bilge pump of at least 45 litres per minute.",
+   "A bilge pump of at least 25 litres per minute.",
+   "No pump, because a bucket and bailer are enough at any size."
+  ],
+  "explanation": "Boats 8 metres and over should have a bilge pump of 70 litres per minute. The 45 litre per minute pump is the scale for boats from 5 to under 8 metres, and a bailer alone is only recommended for boats under 5 metres.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: safety equipment for recreational ships",
+    "url": "https://www.msq.qld.gov.au/safety/safety-equipment-recreational-ships"
+   }
+  ],
+  "scene": {
+   "title": "Bilge pump for boats 8 m and over",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Bilge pump for a 9 m cruiser",
+    "badge": "9 m"
+   },
+   "vessels": [],
+   "id": "equipment-scale-bilge-pump-8m"
+  },
+  "correctIndex": 0
+ }
+]
