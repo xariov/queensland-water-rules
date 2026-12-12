@@ -39,6 +39,44 @@ describe('deriveTags', () => {
   it('tags every towing topic question from its topic', () => {
     expect(deriveTags(questionWith('Who must be aboard?', 'towing'))).toContain('towing and skiing');
   });
+
+  it.each([
+    'Which beacon satisfies the EPIRB carriage requirement?',
+    'Can a PWC rider use a personal locator beacon (PLB) instead of carrying an EPIRB?',
+    'You have activated your EPIRB after your boat started sinking. How do you manage the beacon while you wait?',
+    'You steer for a prominent landmark on the headland. What should you check first?',
+  ])('does not read an EPIRB, locator beacon or landmark as a mark: %s', (stem) => {
+    expect(deriveTags(questionWith(stem))).not.toContain('buoys and marks');
+  });
+
+  it.each([
+    'The fish always seem to bite beside a beacon in the shipping fairway. May you anchor there?',
+    'A pile beacon stands at the edge of the river. Which side do you pass it on?',
+    'At a port entrance you see a pair of leads, two beacons standing one behind the other. What does it mean when you line them up?',
+    'You see a buoy ahead with a green conical top. Which side do you pass it on?',
+    'You see a cardinal mark ahead. Where is the safe water?',
+  ])('tags buoys and marks wording: %s', (stem) => {
+    expect(deriveTags(questionWith(stem))).toContain('buoys and marks');
+  });
+});
+
+describe('buoys and marks tag in the bank', () => {
+  it('leaves off EPIRB and personal locator beacon questions', () => {
+    for (const id of ['safety-epirb-406', 'safety-plb-on-pwc', 'prep-epirb-leave-on']) {
+      const question = allQuestions.find((candidate) => candidate.id === id);
+      expect(question, id).toBeDefined();
+      expect(question!.tags, id).not.toContain('buoys and marks');
+      expect(question!.tags, id).toContain('epirb');
+    }
+  });
+
+  it('keeps every lateral and cardinal marks question', () => {
+    const marks = allQuestions.filter((question) => ['lateral-marks', 'cardinal-marks'].includes(question.topicId));
+    expect(marks.length).toBeGreaterThan(0);
+    for (const question of marks) {
+      expect(question.tags, question.id).toContain('buoys and marks');
+    }
+  });
 });
 
 describe('towing and skiing tag in the bank', () => {
