@@ -967,6 +967,48 @@ describe('question bank', () => {
     expect(byId.get('statewide-gaps-chart-compass')!.question).toMatch(/\bpartially smooth waters\b/);
   });
 
+  it('tests how far out coastal waters forecasts reach, how fast seas build, sea versus swell and the Beaufort scale', () => {
+    // Knowledge base section 10: Bureau of Meteorology coastal waters
+    // forecasts cover waters within 60 nm of the coast; seas roughly double
+    // in size over 12 hours of steady wind; swell comes from distant weather
+    // systems and is long and smooth with a period over 8 seconds; force 6
+    // on the Beaufort scale is a strong breeze of 22 to 27 knots.
+    const byId = new Map(allQuestions.map((question) => [question.id, question]));
+    const expectations: { id: string; facts: RegExp[] }[] = [
+      {
+        id: 'sea-state-forecast-reach',
+        facts: [/\b60 (?:nautical miles|nm)\b/],
+      },
+      {
+        id: 'sea-state-seas-build',
+        facts: [/\b12 hours\b/, /\bdouble\b/],
+      },
+      {
+        id: 'sea-state-swell',
+        facts: [/\bdistant weather systems\b/, /\bperiod over 8 seconds\b/],
+      },
+      {
+        id: 'sea-state-beaufort-force-6',
+        facts: [/\b22 to 27 knots\b/],
+      },
+    ];
+    for (const { id, facts } of expectations) {
+      const question = byId.get(id);
+      expect(question, id).toBeDefined();
+      expect(question!.topicId, id).toBe('weather');
+      expect(isLocalWatersQuestion(question!), id).toBe(false);
+      const correctOption = question!.options[question!.correctIndex];
+      for (const fact of facts) expect(correctOption, `${id} states ${fact}`).toMatch(fact);
+    }
+    expect(byId.get('sea-state-forecast-reach')!.question).toMatch(/\bcoastal waters forecast\b/);
+    expect(byId.get('sea-state-forecast-reach')!.citations.map((citation) => citation.reference)).toContain(
+      'Bureau of Meteorology: marine forecasts and warnings',
+    );
+    expect(byId.get('sea-state-seas-build')!.question).toMatch(/\bsteady wind\b/);
+    expect(byId.get('sea-state-swell')!.question).toMatch(/\bswell\b/);
+    expect(byId.get('sea-state-beaufort-force-6')!.question).toMatch(/\bforce 6 on the Beaufort scale\b/);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);
