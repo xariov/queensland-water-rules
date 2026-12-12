@@ -1047,6 +1047,56 @@ describe('question bank', () => {
     expect(byId.get('distress-calls-hf-mayday')!.question).toMatch(/\bMF\/HF\b/);
   });
 
+  it('tests motor-sailing lights, red over green masthead lights, the combined lantern and small sailing boats', () => {
+    // Knowledge base section 8, sailing boats under way: a sailing boat
+    // using its motor shows power boat lights; all-round red over green at
+    // the masthead marks a sailing vessel; from 7 m to 20 m the sidelights
+    // and stern light may be one combined lantern at or near the masthead;
+    // under 7 m a torch or lantern showing a white light is kept ready.
+    const byId = new Map(allQuestions.map((question) => [question.id, question]));
+    const expectations: { id: string; facts: RegExp[] }[] = [
+      {
+        id: 'sail-lights-motor-sailing',
+        facts: [/\b(?:power-driven|power boat)\b/],
+      },
+      {
+        id: 'sail-lights-red-over-green',
+        facts: [/\bsailing vessel\b/, /\bred over green\b/],
+      },
+      {
+        id: 'sail-lights-combined-lantern',
+        facts: [/\bcombined lantern\b/],
+      },
+      {
+        id: 'sail-lights-dinghy-torch',
+        facts: [/\btorch or lantern\b/],
+      },
+    ];
+    for (const { id, facts } of expectations) {
+      const question = byId.get(id);
+      expect(question, id).toBeDefined();
+      expect(question!.topicId, id).toBe('nav-lights');
+      const correctOption = question!.options[question!.correctIndex];
+      for (const fact of facts) expect(correctOption, `${id} states ${fact}`).toMatch(fact);
+    }
+    expect(byId.get('sail-lights-motor-sailing')!.question).toMatch(/\bsails still up\b/);
+    expect(byId.get('sail-lights-combined-lantern')!.question).toMatch(/\b9 m\b/);
+    expect(byId.get('sail-lights-dinghy-torch')!.question).toMatch(/\b5 m sailing dinghy\b/);
+
+    // The identify question shows red directly above green, with no
+    // silhouette to give the answer away.
+    const { layout } = byId.get('sail-lights-red-over-green')!.scene;
+    expect(layout.kind).toBe('lightsView');
+    if (layout.kind !== 'lightsView') return;
+    expect(layout.silhouette).toBe('none');
+    const redOverGreen = layout.lights.some(
+      (red) =>
+        red.color === 'red'
+        && layout.lights.some((green) => green.color === 'green' && green.x === red.x && green.y > red.y + 1),
+    );
+    expect(redOverGreen, 'a red light directly above a green light').toBe(true);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);
