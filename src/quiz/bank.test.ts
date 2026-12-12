@@ -1097,6 +1097,51 @@ describe('question bank', () => {
     expect(redOverGreen, 'a red light directly above a green light').toBe(true);
   });
 
+  it('tests planing versus displacement hulls, why petrol inboards are avoided, what a fire needs and launching at a ramp', () => {
+    // Knowledge base sections 11 to 13: a planing hull lifts and skims and
+    // is less stable at slow speed; petrol inboards carry a much higher fire
+    // and explosion risk than diesel; fire needs fuel, heat, oxygen and a
+    // chemical chain reaction; at a ramp a bow line goes on before the winch
+    // is released.
+    const byId = new Map(allQuestions.map((question) => [question.id, question]));
+    const expectations: { id: string; topicId: string; facts: RegExp[] }[] = [
+      {
+        id: 'hull-fire-ramp-planing-hull',
+        topicId: 'boat-handling',
+        facts: [/\blifts and skims\b/, /\bless stable at slow speed\b/],
+      },
+      {
+        id: 'hull-fire-ramp-petrol-inboard',
+        topicId: 'boat-handling',
+        facts: [/\bpetrol\b/, /\bfire and explosion\b/],
+      },
+      {
+        id: 'hull-fire-ramp-fire-needs',
+        topicId: 'emergencies',
+        facts: [/\bfuel\b/i, /\bheat\b/, /\boxygen\b/, /\bchain reaction\b/],
+      },
+      {
+        id: 'hull-fire-ramp-launching',
+        topicId: 'planning',
+        facts: [/\bbow line before releasing the winch\b/],
+      },
+    ];
+    for (const { id, topicId, facts } of expectations) {
+      const question = byId.get(id);
+      expect(question, id).toBeDefined();
+      expect(question!.topicId, id).toBe(topicId);
+      // No wording such as "at speed" or "trailer lights" adds an unrelated tag.
+      for (const tag of ['speed limits', 'navigation lights', 'towing and skiing'] as const) {
+        expect(question!.tags, id).not.toContain(tag);
+      }
+      const correctOption = question!.options[question!.correctIndex];
+      for (const fact of facts) expect(correctOption, `${id} states ${fact}`).toMatch(fact);
+    }
+    expect(byId.get('hull-fire-ramp-planing-hull')!.question).toMatch(/\bplaning hull\b.*\bdisplacement hull\b/);
+    expect(byId.get('hull-fire-ramp-petrol-inboard')!.question).toMatch(/\bpetrol inboard\b.*\bdiesel\b/);
+    expect(byId.get('hull-fire-ramp-launching')!.question).toMatch(/\bboat ramp\b/);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);

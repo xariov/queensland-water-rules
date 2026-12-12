@@ -1,0 +1,118 @@
+[
+ {
+  "id": "hull-fire-ramp-planing-hull",
+  "topicId": "boat-handling",
+  "question": "How does a planing hull differ from a displacement hull?",
+  "options": [
+   "A planing hull lifts and skims on top of the water, so it is faster and lighter, but it is less stable at slow speed and sensitive to how it is loaded.",
+   "A planing hull ploughs through the water and carries heavy loads well on modest power.",
+   "A displacement hull goes as fast as a planing hull once you fit a bigger engine.",
+   "There is no real difference once both hulls are under way."
+  ],
+  "explanation": "A planing hull rises and skims across the top of the water, which makes it faster and lighter, but it is less efficient and less stable at slow speed, so how you load it is critical. A displacement hull ploughs through the water and carries loads well on modest power, but it cannot go faster than its displacement speed without massive extra power, so a bigger engine will not make it as fast as a planing hull.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 3.1: factors influencing manoeuvring",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Two kinds of hull",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Planing or displacement hull"
+   },
+   "vessels": [],
+   "id": "hull-fire-ramp-planing-hull"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "hull-fire-ramp-petrol-inboard",
+  "topicId": "boat-handling",
+  "question": "Why are petrol inboard engines generally avoided in favour of diesel?",
+  "options": [
+   "A petrol inboard carries a much higher risk of fire and explosion, suffers more from water in its ignition electrics, and gives off more toxic exhaust.",
+   "Petrol inboard engines are not allowed on registered boats in Queensland.",
+   "Diesel engines never need servicing.",
+   "Petrol inboard engines cannot be run in salt water."
+  ],
+  "explanation": "Petrol vapour can pool in the bilge of an inboard boat, where a single spark can set off a fire or explosion, so a petrol inboard is far riskier than a diesel. Petrol engines also suffer more from water getting into the ignition electrics and give off more toxic exhaust. They are not banned, and a diesel still needs regular servicing like any other engine.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 3.1: factors influencing manoeuvring",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Choosing an inboard engine",
+   "layout": {
+    "kind": "card",
+    "icon": "fuel",
+    "label": "Petrol or diesel inboard"
+   },
+   "vessels": [],
+   "id": "hull-fire-ramp-petrol-inboard"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "hull-fire-ramp-fire-needs",
+  "topicId": "emergencies",
+  "question": "What does a fire need to keep burning, and how do you put it out?",
+  "options": [
+   "Fuel, heat, oxygen and a chemical chain reaction, so removing any one of them puts it out by starving, cooling or smothering it.",
+   "Only fuel and heat, so cooling it is the only way to put it out.",
+   "Fuel, heat and oxygen, and all three must be removed together to put it out.",
+   "Only fuel, so shutting off the fuel line always puts it out."
+  ],
+  "explanation": "A fire needs four things at once: fuel, heat, oxygen and a chemical chain reaction. Take away any one of them and it dies, so you can starve it of fuel, cool it, or smother it to cut off the oxygen, and you never need to remove them all together. Shutting off the fuel line helps, but it will not put out a fire that is already burning other materials on board.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook: fire on board",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "What a fire needs",
+   "layout": {
+    "kind": "card",
+    "icon": "fireExtinguisher",
+    "label": "Fire on board"
+   },
+   "vessels": [],
+   "id": "hull-fire-ramp-fire-needs"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "hull-fire-ramp-launching",
+  "topicId": "planning",
+  "question": "You are launching your boat from its trailer at a boat ramp. Which sequence is right?",
+  "options": [
+   "Prepare the boat away from the ramp, back down keeping the tow vehicle's wheels out of the water, attach a bow line before releasing the winch, then move clear of the ramp to load passengers.",
+   "Prepare the boat away from the ramp, back down, release the winch, then attach a line once the boat floats free.",
+   "Prepare the boat away from the ramp, then back down until the tow vehicle's wheels are in the water so the boat floats off the trailer.",
+   "Back down to the water, load passengers and gear at the foot of the ramp, then release the winch so the boat is ready the moment it floats."
+  ],
+  "explanation": "Fit the bung and load your gear away from the ramp so you do not hold others up, and remove the tie-downs and trailer lights before backing down. Keep the tow vehicle's wheels out of the water, and attach a bow line before releasing the winch so the boat cannot drift off once it floats. Then move the boat clear of the ramp to load passengers.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 3.2: launching and retrieving",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Launching from a trailer",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Boat ramp launch"
+   },
+   "vessels": [],
+   "id": "hull-fire-ramp-launching"
+  },
+  "correctIndex": 0
+ }
+]
