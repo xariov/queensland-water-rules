@@ -80,7 +80,9 @@ const TOPIC_TAGS: Record<string, Tag[]> = {
 /** Extra tags derived from the question and scene wording. */
 const KEYWORD_TAGS: [RegExp, Tag][] = [
   [/\bgive way|stand.on|keep clear\b/i, 'give way'],
-  [/\bbuoy|beacon|mark\b/i, 'buoys and marks'],
+  // Whole words only, so 'landmark' is not read as a mark. A beacon does not
+  // count when the text is about an EPIRB or personal locator beacon.
+  [/\b(?:buoys?|marks?)\b|^(?![\s\S]*\b(?:epirb|plb|locator beacon))[\s\S]*\bbeacons?\b/i, 'buoys and marks'],
   [/\blight|sidelight|masthead|all.round\b/i, 'navigation lights'],
   [/\bblast|horn|whistle|fog signal\b/i, 'sound signals'],
   [/\blifejacket|life jacket|pfd\b/i, 'lifejackets'],
