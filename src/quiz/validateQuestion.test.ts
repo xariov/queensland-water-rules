@@ -10,6 +10,37 @@ function citing(...citations: Citation[]): Question {
   return { ...question, citations };
 }
 
+/** A valid bank question offering `options`, the first one correct. */
+function offering(...options: string[]): Question {
+  const question = allQuestions[0];
+  return { ...question, options, correctIndex: 0 };
+}
+
+describe('validateQuestion options', () => {
+  it('rejects a question with 2 options', () => {
+    const errors = validateQuestion(offering('Keep right.', 'Keep left.'), topics);
+    expect(errors).toContain(`${allQuestions[0].id}: needs 3 or 4 options`);
+  });
+
+  it('rejects a question with 5 options', () => {
+    const question = offering('Keep right.', 'Keep left.', 'Stop.', 'Speed up.', 'Sound five short blasts.');
+    expect(validateQuestion(question, topics)).toContain(`${allQuestions[0].id}: needs 3 or 4 options`);
+  });
+
+  it('rejects options that repeat each other, ignoring case and surrounding spaces', () => {
+    const errors = validateQuestion(offering('Keep right.', '  keep RIGHT. ', 'Keep left.'), topics);
+    expect(errors).toEqual([`${allQuestions[0].id}: option repeats another option: 'keep RIGHT.'`]);
+  });
+
+  it('accepts a question with 3 distinct options', () => {
+    expect(validateQuestion(offering('Keep right.', 'Keep left.', 'Stop.'), topics)).toEqual([]);
+  });
+
+  it('accepts a question with 4 distinct options', () => {
+    expect(validateQuestion(offering('Keep right.', 'Keep left.', 'Stop.', 'Speed up.'), topics)).toEqual([]);
+  });
+});
+
 describe('validateQuestion citations', () => {
   it('reports a citation that links to a site home page', () => {
     for (const url of ['https://www.legislation.qld.gov.au/', 'https://beacons.amsa.gov.au']) {

@@ -52,7 +52,7 @@ scene.
 
 Rules:
 - The CORRECT answer is always FIRST in `options` (the app shuffles display order). Do not set `correctIndex`.
-- 3 or 4 options. Every option ends with `.`, `?` or `!`. Options must not start with a bare vessel label like "Vessel A - ...".
+- 3 or 4 options, all different. The script drops any question that does not have 3 or 4 options, or that repeats an option (ignoring case and surrounding spaces). Every option ends with `.`, `?` or `!`. Options must not start with a bare vessel label like "Vessel A - ...".
 - Distractors must be plausible: common misconceptions, the number from a neighbouring rule (30 m vs 60 m, 6 kn vs 10 kn), the old pre-2024 rule.
 - `id`: `<slice>-<kebab-slug>`, unique across the whole bank (exemplars, Local waters and every generated slice). The script drops any question whose id is already taken; see "Integrating your batch".
 - `question`: one clear scenario or fact question, second person where natural.
