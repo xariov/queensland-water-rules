@@ -1009,6 +1009,44 @@ describe('question bank', () => {
     expect(byId.get('sea-state-beaufort-force-6')!.question).toMatch(/\bforce 6 on the Beaufort scale\b/);
   });
 
+  it('tests SOS, a horn sounding continuously, and the 27 MHz and HF mayday frequencies', () => {
+    // Knowledge base section 14: SOS by any method (three short, three long,
+    // three short) and continuous sounding of a fog signal are recognised
+    // distress signals; a mayday goes out on 27.88 MHz on a 27 MHz set and
+    // on 4125, 6215 or 8291 kHz on MF/HF.
+    const byId = new Map(allQuestions.map((question) => [question.id, question]));
+    const expectations: { id: string; facts: RegExp[] }[] = [
+      {
+        id: 'distress-calls-sos-torch',
+        facts: [/\bSOS\b/, /\bthree short, three long, three short\b/],
+      },
+      {
+        id: 'distress-calls-continuous-horn',
+        facts: [/\bdistress\b/],
+      },
+      {
+        id: 'distress-calls-27mhz-mayday',
+        facts: [/\b27\.88 MHz\b/],
+      },
+      {
+        id: 'distress-calls-hf-mayday',
+        facts: [/\b4125\b/, /\b6215\b/, /\b8291 kHz\b/],
+      },
+    ];
+    for (const { id, facts } of expectations) {
+      const question = byId.get(id);
+      expect(question, id).toBeDefined();
+      expect(question!.topicId, id).toBe('distress');
+      expect(question!.tags, id).not.toContain('channels');
+      const correctOption = question!.options[question!.correctIndex];
+      for (const fact of facts) expect(correctOption, `${id} states ${fact}`).toMatch(fact);
+    }
+    expect(byId.get('distress-calls-sos-torch')!.question).toMatch(/\btorch\b/);
+    expect(byId.get('distress-calls-continuous-horn')!.question).toMatch(/\bhorn continuously\b/);
+    expect(byId.get('distress-calls-27mhz-mayday')!.question).toMatch(/\bonly a 27 MHz\b/);
+    expect(byId.get('distress-calls-hf-mayday')!.question).toMatch(/\bMF\/HF\b/);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);
