@@ -64,6 +64,16 @@ describe('study path content', () => {
     expect(lessonIndex('water-limits')).toBeLessThan(lessonIndex('lifejacket-types'));
   });
 
+  it('teaches the rules of the road before marks and lights', () => {
+    const lessonIndexesIn = (...areas: string[]): number[] =>
+      topics.filter((topic) => areas.includes(topic.area)).map((topic) => lessonIndex(topic.id));
+    const giveWay = lessonIndexesIn('Give way');
+    const marksAndLights = lessonIndexesIn('Marks and buoys', 'Lights, shapes and sounds');
+    expect(giveWay.length).toBeGreaterThan(0);
+    expect(marksAndLights.length).toBeGreaterThan(0);
+    expect(Math.max(...giveWay)).toBeLessThan(Math.min(...marksAndLights));
+  });
+
   it('puts the Local waters lessons after every statewide lesson', () => {
     const localTopicIds = new Set(topics.filter((topic) => topic.area === LOCAL_WATERS_AREA).map((topic) => topic.id));
     const firstLocal = STUDY_PATH.findIndex((lesson) => localTopicIds.has(lesson.topicId));
