@@ -4,6 +4,7 @@
  */
 
 import type { Question } from '../../model.ts';
+import distressCalls from './distress-calls.json' with { type: 'json' };
 import environment from './environment.json' with { type: 'json' };
 import equipmentScale from './equipment-scale.json' with { type: 'json' };
 import fireAfloat from './fire-afloat.json' with { type: 'json' };
@@ -32,6 +33,7 @@ import towingExtra from './towing-extra.json' with { type: 'json' };
 import weatherTides from './weather-tides.json' with { type: 'json' };
 
 export const generatedQuestions: Question[] = [
+  ...(distressCalls as Question[]),
   ...(environment as Question[]),
   ...(equipmentScale as Question[]),
   ...(fireAfloat as Question[]),

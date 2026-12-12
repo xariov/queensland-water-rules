@@ -1,0 +1,118 @@
+[
+ {
+  "id": "distress-calls-sos-torch",
+  "topicId": "distress",
+  "question": "Your boat is disabled after dark, your radio is dead and your other distress signals are used up, but you still have a torch. How do you signal that you are in distress?",
+  "options": [
+   "Flash SOS with the torch: three short, three long, three short.",
+   "Flash five or more short flashes with the torch.",
+   "Flash one long flash every 10 seconds with the torch.",
+   "Shine the beam straight into the eyes of the nearest skipper."
+  ],
+  "explanation": "SOS sent by any method, three short, three long, three short, is a recognised distress signal, so a torch can still call for help when nothing else works. Five or more short flashes is the signal of doubt about another vessel's intentions, one long flash every 10 seconds is the light of a safe water mark, and you must never shine a light into another skipper's eyes.",
+  "citations": [
+   {
+    "reference": "COLREGS, rule Annex IV (distress signals)",
+    "url": "https://www.amsa.gov.au/safety-navigation/navigating-coastal-waters/international-regulations-preventing-collisions-sea"
+   }
+  ],
+  "scene": {
+   "title": "Signalling distress with a torch",
+   "layout": {
+    "kind": "card",
+    "icon": "torch",
+    "label": "Radio dead, distress signals used up"
+   },
+   "vessels": [],
+   "id": "distress-calls-sos-torch"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "distress-calls-continuous-horn",
+  "topicId": "distress",
+  "question": "In good visibility, a nearby boat sounds its horn continuously, with no break between blasts. What is it telling you?",
+  "options": [
+   "It is in distress and needs help.",
+   "It is a power boat under way and making way, sounding its fog signal.",
+   "It is unsure of your intentions.",
+   "It is altering course to starboard."
+  ],
+  "explanation": "Continuous sounding of a fog signal, such as a horn, is a recognised distress signal. A power boat making way in fog sounds one long blast at intervals of no more than 2 minutes, not a continuous one, while five or more short blasts mean the other skipper is unsure of your intentions and one short blast means altering course to starboard.",
+  "citations": [
+   {
+    "reference": "COLREGS, rule Annex IV (distress signals)",
+    "url": "https://www.amsa.gov.au/safety-navigation/navigating-coastal-waters/international-regulations-preventing-collisions-sea"
+   }
+  ],
+  "scene": {
+   "title": "A horn sounding without a break",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Horn sounding nearby"
+   },
+   "vessels": [],
+   "id": "distress-calls-continuous-horn"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "distress-calls-27mhz-mayday",
+  "topicId": "distress",
+  "question": "Your boat has only a 27 MHz marine radio and it is sinking. Where do you send your mayday call?",
+  "options": [
+   "On 27.88 MHz, the 27 MHz distress frequency.",
+   "On VHF channel 16.",
+   "On 8291 kHz, the HF distress frequency.",
+   "On VHF channel 67."
+  ],
+  "explanation": "A mayday goes out on a distress frequency your set can reach: 27.88 MHz on a 27 MHz radio, VHF channel 16 on a VHF set, or 4125, 6215 or 8291 kHz on an MF/HF set. A 27 MHz set cannot reach VHF channel 16 or the MF/HF distress frequencies, and channel 67 carries weather in many areas rather than distress calls.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: marine radio and emergency calls",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "A mayday on a 27 MHz radio",
+   "layout": {
+    "kind": "card",
+    "icon": "radio",
+    "label": "Sinking with a 27 MHz radio only"
+   },
+   "vessels": [],
+   "id": "distress-calls-27mhz-mayday"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "distress-calls-hf-mayday",
+  "topicId": "distress",
+  "question": "Your offshore boat carries an MF/HF marine radio. Which frequencies do you use for a mayday call on it?",
+  "options": [
+   "4125, 6215 or 8291 kHz.",
+   "8176 kHz.",
+   "27.88 MHz.",
+   "VHF channel 67."
+  ],
+  "explanation": "The MF/HF distress frequencies are 4125, 6215 and 8291 kHz, monitored around the clock nationally. 8176 kHz carries HF weather broadcasts, 27.88 MHz is the distress frequency for a 27 MHz set, and VHF channel 67 carries weather in many areas.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: marine radio and emergency calls",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "A mayday on an MF/HF radio",
+   "layout": {
+    "kind": "card",
+    "icon": "radio",
+    "label": "Offshore with an MF/HF radio"
+   },
+   "vessels": [],
+   "id": "distress-calls-hf-mayday"
+  },
+  "correctIndex": 0
+ }
+]
