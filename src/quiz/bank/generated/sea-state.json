@@ -1,0 +1,122 @@
+[
+ {
+  "id": "sea-state-forecast-reach",
+  "topicId": "weather",
+  "question": "How far offshore does a Bureau of Meteorology coastal waters forecast reach?",
+  "options": [
+   "Waters within 60 nautical miles of the coast.",
+   "Only waters within 2 nautical miles of the coast.",
+   "Only smooth and partially smooth waters.",
+   "Waters out to 200 nautical miles from the coast."
+  ],
+  "explanation": "Coastal waters forecasts cover the waters within 60 nautical miles of the coast and are updated several times a day, with warnings issued whenever strong winds or worse are expected. The 2 nautical mile line is where an EPIRB becomes required beyond smooth and partially smooth waters, not the edge of the forecast.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 2.9: weather",
+    "url": "https://www.msq.qld.gov.au/safety"
+   },
+   {
+    "reference": "Bureau of Meteorology: marine forecasts and warnings",
+    "url": "https://www.bom.gov.au/marine/"
+   }
+  ],
+  "scene": {
+   "title": "How far the coastal waters forecast reaches",
+   "layout": {
+    "kind": "card",
+    "icon": "weather",
+    "label": "Bureau of Meteorology forecast"
+   },
+   "vessels": [],
+   "id": "sea-state-forecast-reach"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "sea-state-seas-build",
+  "topicId": "weather",
+  "question": "A steady wind has blown all morning and is forecast to keep blowing at the same strength all day. What happens to the sea?",
+  "options": [
+   "It keeps building, and seas roughly double in size over 12 hours of steady wind.",
+   "It stays the same size once the wind holds steady.",
+   "It builds only if the wind strengthens.",
+   "It eases when the tide turns."
+  ],
+  "explanation": "Wave height depends on the wind's strength, how long it has blown and the fetch, the stretch of open water it blows across. Even at a steady strength the seas keep growing, roughly doubling over 12 hours, so water that was comfortable when you launched can be much rougher by the afternoon.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 2.9: weather",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "A steady wind all day",
+   "layout": {
+    "kind": "card",
+    "icon": "weather",
+    "label": "Steady wind since morning"
+   },
+   "vessels": [],
+   "id": "sea-state-seas-build"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "sea-state-swell",
+  "topicId": "weather",
+  "question": "What sets swell apart from sea waves?",
+  "options": [
+   "It comes from distant weather systems, is long and smooth with a period over 8 seconds, and breaks heavily as the water shallows.",
+   "It is raised by the local wind, so it is short and steep.",
+   "It is caused by the wind blowing against the tide.",
+   "It dies away as soon as the local wind drops."
+  ],
+  "explanation": "Sea waves are raised by the local wind and are short and steep, while swell has travelled from distant weather systems, so it keeps running long after the local wind drops. A growing swell can signal an approaching storm, and sea on top of swell can throw up unpredictably large waves.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 2.9: weather",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Sea and swell",
+   "layout": {
+    "kind": "card",
+    "icon": "weather",
+    "label": "Sea waves and swell"
+   },
+   "vessels": [],
+   "id": "sea-state-swell"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "sea-state-beaufort-force-6",
+  "topicId": "weather",
+  "question": "The forecast is for wind of force 6 on the Beaufort scale. What does that mean?",
+  "options": [
+   "A strong breeze of 22 to 27 knots, with rough seas around 3 to 4 metres.",
+   "A moderate breeze of 10 to 16 knots, with waves around 1 to 1.5 metres.",
+   "A fresh breeze of 17 to 21 knots.",
+   "A gale of 34 to 40 knots."
+  ],
+  "explanation": "Force 6 is a strong breeze of 22 to 27 knots, and the seas it raises are rough, around 3 to 4 metres. The neighbouring anchors worth knowing are force 4, a moderate breeze of 10 to 16 knots, force 5, a fresh breeze of 17 to 21 knots, and force 8, a gale of 34 to 40 knots.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 2.9: weather",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "A Beaufort scale forecast",
+   "layout": {
+    "kind": "card",
+    "icon": "weather",
+    "label": "Forecast: force 6"
+   },
+   "vessels": [],
+   "id": "sea-state-beaufort-force-6"
+  },
+  "correctIndex": 0
+ }
+]
