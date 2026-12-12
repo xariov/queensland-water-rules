@@ -1,0 +1,146 @@
+[
+ {
+  "id": "statewide-gaps-symbols-cannot-plane",
+  "topicId": "registration",
+  "question": "Your registered cruiser has a heavy displacement hull and cannot plane. How must its registration symbols be displayed?",
+  "options": [
+   "At least 75 millimetres high, on both sides or on the stern.",
+   "At least 150 millimetres high, on both sides.",
+   "At least 100 millimetres high on both sides, legible from 30 metres.",
+   "At least 75 millimetres high, on the port side only."
+  ],
+  "explanation": "Boats that cannot plane, other than PWC, carry symbols at least 75 mm high on both sides or on the stern, clearly visible and in a colour contrasting with the hull. The 150 mm on both sides rule is for boats capable of planing, and 100 mm legible from 30 m is the PWC rule.",
+  "citations": [
+   {
+    "reference": "Transport Operations (Marine Safety) Regulation 2016, section 37 (registration number)",
+    "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2016-0154#sec.37"
+   },
+   {
+    "reference": "Queensland Government: boat registration",
+    "url": "https://www.qld.gov.au/transport/boating/registration"
+   }
+  ],
+  "scene": {
+   "title": "Symbols on a boat that cannot plane",
+   "layout": {
+    "kind": "card",
+    "icon": "registration",
+    "label": "Displacement hull cruiser"
+   },
+   "vessels": [],
+   "id": "statewide-gaps-symbols-cannot-plane"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "statewide-gaps-safe-water-light",
+  "topicId": "cardinal-marks",
+  "question": "The red and white striped buoy ahead is a safe water mark at the seaward start of the fairway into port. If you come back this way after dark, what light will identify it?",
+  "options": [
+   "A white light showing one long flash every 10 seconds.",
+   "A white light flashing in groups of two.",
+   "A white light flashing quickly and continuously.",
+   "A red light, matching the red stripes."
+  ],
+  "explanation": "A safe water mark shows a white light with one long flash every 10 seconds, telling you there is navigable water all around it. Groups of two flashes belong to an isolated danger mark (two flashes, two spheres), and continuous quick flashing to a north cardinal mark.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: beacons, buoys and marks",
+    "url": "https://www.msq.qld.gov.au/waterways/beacons-buoys-and-marks"
+   }
+  ],
+  "scene": {
+   "title": "Safe water mark at the start of a fairway",
+   "layout": {
+    "kind": "openWater",
+    "width": 140,
+    "height": 120,
+    "features": [
+     {
+      "kind": "mark",
+      "id": "safe-water-mark",
+      "markType": "safeWater",
+      "x": 4,
+      "y": -10
+     }
+    ]
+   },
+   "vessels": [
+    {
+     "id": "A",
+     "x": -20,
+     "y": 38,
+     "heading": 10,
+     "movement": {
+      "kind": "straight",
+      "distance": 40
+     }
+    }
+   ],
+   "id": "statewide-gaps-safe-water-light"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "statewide-gaps-pollution-reach",
+  "topicId": "environment",
+  "question": "Maritime Safety Queensland manages pollution from ships and boats under the Transport Operations (Marine Pollution) Act 1995. How far out to sea does that Queensland law reach?",
+  "options": [
+   "To 3 nautical miles from the territorial sea baseline, with Commonwealth law applying beyond that.",
+   "To 2 nautical miles from the territorial sea baseline, with Commonwealth law applying beyond that.",
+   "To 0.5 nautical miles from the shore, with no pollution law applying beyond that.",
+   "Only within smooth waters, such as rivers, bays and harbours."
+  ],
+  "explanation": "Maritime Safety Queensland manages ship-sourced pollution out to 3 nautical miles from the territorial sea baseline, and Commonwealth law takes over beyond that. Heading further offshore never frees you from pollution rules, so garbage, plastics and oil still stay on board.",
+  "citations": [
+   {
+    "reference": "Transport Operations (Marine Pollution) Act 1995",
+    "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/act-1995-002"
+   },
+   {
+    "reference": "BoatSafe workbook section 4.14: pollution",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "How far Queensland pollution law reaches",
+   "layout": {
+    "kind": "card",
+    "icon": "chart",
+    "label": "Pollution law offshore"
+   },
+   "vessels": [],
+   "id": "statewide-gaps-pollution-reach"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "statewide-gaps-chart-compass",
+  "topicId": "equipment-scales",
+  "question": "You are fitting out your boat for trips in partially smooth waters. What navigation equipment does the safety equipment scale recommend?",
+  "options": [
+   "A chart and a liquid damped compass suited to the area, or other direction finding or positioning equipment.",
+   "None, because a chart and compass are recommended only beyond partially smooth waters.",
+   "None, unless you go more than 2 nautical miles out to sea in open waters.",
+   "A chart only, because a compass is recommended only in open waters."
+  ],
+  "explanation": "In partially smooth and open waters the scale recommends a chart and a liquid damped compass appropriate to the area, or other direction finding or positioning equipment. A PWC that carries no chart or compass should carry an electronic navigation device instead.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: safety equipment for recreational ships",
+    "url": "https://www.msq.qld.gov.au/safety/safety-equipment-recreational-ships"
+   }
+  ],
+  "scene": {
+   "title": "Navigation gear for partially smooth waters",
+   "layout": {
+    "kind": "card",
+    "icon": "chart",
+    "label": "Heading into partially smooth waters"
+   },
+   "vessels": [],
+   "id": "statewide-gaps-chart-compass"
+  },
+  "correctIndex": 0
+ }
+]
