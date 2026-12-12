@@ -87,7 +87,10 @@ const KEYWORD_TAGS: [RegExp, Tag][] = [
   [/\bblast|horn|whistle|fog signal\b/i, 'sound signals'],
   [/\blifejacket|life jacket|pfd\b/i, 'lifejackets'],
   [/\bknots?\b.*\bwithin\b|\bwithin\b.*\bmetres\b/i, 'distance rules'],
-  [/\bspeed\b/i, 'speed limits'],
+  // "Speed" that only says how fast a boat is going does not count: "at
+  // speed", "full speed", "low speed", "top speed", "speed boat" and "course
+  // and speed". A speed limit, maximum speed or safe speed still does.
+  [/(?<!\b(?:at|full|low|top|course and) )\bspeed\b(?! boats?\b)/i, 'speed limits'],
   [/\bpwc|personal watercraft|jet ?ski\b/i, 'pwc'],
   [/\bsail/i, 'sailing vessels'],
   [/\bnight|sunset|sunrise|dark\b/i, 'night'],
@@ -96,7 +99,13 @@ const KEYWORD_TAGS: [RegExp, Tag][] = [
   [/\bvhf|radio|channel 16|mayday|pan pan\b/i, 'marine radio'],
   [/\bflare|smoke signal|v sheet\b/i, 'flares'],
   [/\bepirb|beacon.*406|plb\b/i, 'epirb'],
-  [/\bweather|forecast|wind|warning\b/i, 'weather'],
+  // A sailing boat's wind side ("the wind on your port side", "has the wind
+  // on") does not count, and whole words only, so "windward" and "leeward" are
+  // not read as weather. Forecasts, warnings and wind strength still do.
+  [
+    /\bweather|forecast|(?<!\bhas the )\bwinds?\b(?! on (?:your|its|the) (?:port|starboard|same) side)|warning\b/i,
+    'weather',
+  ],
   [/\btide|high water|low water|chart datum\b/i, 'tides'],
   [/\bbar crossing|coastal bar\b/i, 'bar crossings'],
   [/\bfuel|refuel|petrol\b/i, 'fuel'],
@@ -106,7 +115,10 @@ const KEYWORD_TAGS: [RegExp, Tag][] = [
   [/\bchild|children|under 12\b/i, 'children'],
   // Whole words only, so 'skipper' and 'Skirmish Point' are not read as skiing.
   [/\b(?:(?:water[ -]?)?ski(?:s|er|ers|ing)?|towing|tow ropes?|tubes?)\b/i, 'towing and skiing'],
-  [/\bchannel(?! 16)|fairway\b/i, 'channels'],
+  // A radio channel does not count: "channel" right after "VHF" (or one word
+  // later, as in "VHF distress channel") or followed by a number. Marked,
+  // dredged, narrow and shipping channels still do.
+  [/(?<!\bvhf (?:\w+ )?)\bchannels?\b(?! \d)|fairway\b/i, 'channels'],
   [/\bship\b/i, 'ships'],
 ];
 
