@@ -77,8 +77,12 @@ const TOPIC_TAGS: Record<string, Tag[]> = {
   'local-sunshine-coast': ['sunshine coast'],
 };
 
-/** Extra tags derived from the question and scene wording. */
-const KEYWORD_TAGS: [RegExp, Tag][] = [
+/**
+ * Extra tags derived from the question and scene wording. An entry's optional
+ * third pattern lists phrases removed from the text before its pattern is
+ * tested. Patterns avoid lookbehind, which Safari before 16.4 cannot parse.
+ */
+const KEYWORD_TAGS: [pattern: RegExp, tag: Tag, ignore?: RegExp][] = [
   [/\bgive way|stand.on|keep clear\b/i, 'give way'],
   // Whole words only, so 'landmark' is not read as a mark. A beacon does not
   // count when the text is about an EPIRB or personal locator beacon.
@@ -90,7 +94,7 @@ const KEYWORD_TAGS: [RegExp, Tag][] = [
   // "Speed" that only says how fast a boat is going does not count: "at
   // speed", "full speed", "low speed", "top speed", "speed boat" and "course
   // and speed". A speed limit, maximum speed or safe speed still does.
-  [/(?<!\b(?:at|full|low|top|course and) )\bspeed\b(?! boats?\b)/i, 'speed limits'],
+  [/\bspeed\b/i, 'speed limits', /\b(?:at|full|low|top|course and) speed\b|\bspeed boats?\b/gi],
   [/\bpwc|personal watercraft|jet ?ski\b/i, 'pwc'],
   [/\bsail/i, 'sailing vessels'],
   [/\bnight|sunset|sunrise|dark\b/i, 'night'],
@@ -100,11 +104,12 @@ const KEYWORD_TAGS: [RegExp, Tag][] = [
   [/\bflare|smoke signal|v sheet\b/i, 'flares'],
   [/\bepirb|beacon.*406|plb\b/i, 'epirb'],
   // A sailing boat's wind side ("the wind on your port side", "has the wind
-  // on") does not count, and whole words only, so "windward" and "leeward" are
-  // not read as weather. Forecasts, warnings and wind strength still do.
+  // on") and "windward" do not count ("leeward" never matches). Forecasts,
+  // warnings and wind strength still do, as do "windy" and "crosswind".
   [
-    /\bweather|forecast|(?<!\bhas the )\bwinds?\b(?! on (?:your|its|the) (?:port|starboard|same) side)|warning\b/i,
+    /\bweather|forecast|wind|warning\b/i,
     'weather',
+    /\bwindward\b|\bhas the wind on\b|\bwind on (?:your|its|the) (?:port|starboard|same) side\b/gi,
   ],
   [/\btide|high water|low water|chart datum\b/i, 'tides'],
   [/\bbar crossing|coastal bar\b/i, 'bar crossings'],
@@ -118,15 +123,16 @@ const KEYWORD_TAGS: [RegExp, Tag][] = [
   // A radio channel does not count: "channel" right after "VHF" (or one word
   // later, as in "VHF distress channel") or followed by a number. Marked,
   // dredged, narrow and shipping channels still do.
-  [/(?<!\bvhf (?:\w+ )?)\bchannels?\b(?! \d)|fairway\b/i, 'channels'],
+  [/\bchannel|fairway\b/i, 'channels', /\bvhf (?:\w+ )?channels?\b|\bchannels? \d+/gi],
   [/\bship\b/i, 'ships'],
 ];
 
 export function deriveTags(question: Question): Tag[] {
   const tags = new Set<Tag>(TOPIC_TAGS[question.topicId] ?? []);
   const haystack = `${question.question} ${question.scene.title}`;
-  for (const [pattern, tag] of KEYWORD_TAGS) {
-    if (pattern.test(haystack)) tags.add(tag);
+  for (const [pattern, tag, ignore] of KEYWORD_TAGS) {
+    const text = ignore ? haystack.replace(ignore, ' ') : haystack;
+    if (pattern.test(text)) tags.add(tag);
   }
   if (tags.size === 0) tags.add('general knowledge');
   return [...tags];

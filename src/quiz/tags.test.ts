@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { allQuestions } from './bank/index.ts';
 import { cardScene } from './bank/scenes.ts';
@@ -93,6 +94,8 @@ describe('deriveTags', () => {
     'A strong wind warning is current for your area. What should you do?',
     'You are anchored and the wind is now rising sharply. What should you do?',
     'You are picking up a mooring in a fresh wind. Which way do you approach it?',
+    'It is too windy to cross the bay. What should you do?',
+    'A strong crosswind pushes you off the ramp. What should you do?',
   ])('tags weather wording: %s', (stem) => {
     expect(deriveTags(questionWith(stem))).toContain('weather');
   });
@@ -112,6 +115,11 @@ describe('deriveTags', () => {
     'You ride a PWC through Paradise Point Channel. What limit applies?',
   ])('tags channels wording: %s', (stem) => {
     expect(deriveTags(questionWith(stem))).toContain('channels');
+  });
+
+  it('uses no regex lookbehind, which Safari before 16.4 cannot parse', () => {
+    const source = readFileSync(new URL('./tags.ts', import.meta.url), 'utf8');
+    expect(source).not.toMatch(/\(\?<[=!]/);
   });
 });
 
