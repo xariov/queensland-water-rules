@@ -877,6 +877,48 @@ describe('question bank', () => {
     );
   });
 
+  it('tests the lifejacket stowage sign, how long an EPIRB transmits, and the anchor and bilge pump scale for boats 8 m and over', () => {
+    // Knowledge base section 4: lifejackets out of sight are marked by a
+    // sign with the word "lifejackets" in red on white or white on red;
+    // an EPIRB transmits continuously for at least 48 hours once
+    // activated; boats 8 m and over should carry two anchors with at
+    // least 37 m of cable each and a 70 L per minute bilge pump.
+    const byId = new Map(allQuestions.map((question) => [question.id, question]));
+    const expectations: { id: string; topicId: string; facts: RegExp[] }[] = [
+      {
+        id: 'equipment-scale-lifejacket-sign',
+        topicId: 'lifejacket-types',
+        facts: [/\bsign\b/, /"lifejackets"/, /\bred letters on a white background\b/, /\bwhite letters on red\b/],
+      },
+      {
+        id: 'equipment-scale-epirb-48-hours',
+        topicId: 'signalling-equipment',
+        facts: [/\bcontinuously\b/i, /\bat least 48 hours\b/],
+      },
+      {
+        id: 'equipment-scale-anchors-8m',
+        topicId: 'equipment-scales',
+        facts: [/\btwo anchors\b/i, /\beach\b/, /\bat least 37 metres\b/],
+      },
+      {
+        id: 'equipment-scale-bilge-pump-8m',
+        topicId: 'equipment-scales',
+        facts: [/\bbilge pump\b/i, /\b70 litres per minute\b/],
+      },
+    ];
+    for (const { id, topicId, facts } of expectations) {
+      const question = byId.get(id);
+      expect(question, id).toBeDefined();
+      expect(question!.topicId, id).toBe(topicId);
+      expect(isLocalWatersQuestion(question!), id).toBe(false);
+      const correctOption = question!.options[question!.correctIndex];
+      for (const fact of facts) expect(correctOption, `${id} states ${fact}`).toMatch(fact);
+    }
+    expect(byId.get('equipment-scale-epirb-48-hours')!.question).toMatch(/\bEPIRB\b/);
+    expect(byId.get('equipment-scale-anchors-8m')!.question).toMatch(/\b8\.5 metre\b/);
+    expect(byId.get('equipment-scale-bilge-pump-8m')!.question).toMatch(/\b9 metre\b/);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);
