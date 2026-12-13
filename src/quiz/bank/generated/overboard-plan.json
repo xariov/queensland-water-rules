@@ -1,0 +1,89 @@
+[
+ {
+  "id": "overboard-plan-voyage-plan-contents",
+  "topicId": "planning",
+  "question": "You are heading out for a short fishing trip in smooth waters. What should your voyage plan record?",
+  "options": [
+   "Where you are going, your expected time of return, the names and phone numbers of everyone aboard, and a description of the boat.",
+   "Just where you are going, so searchers know where to look.",
+   "Just the weather forecast you checked before leaving.",
+   "Nothing, because trips in smooth waters do not need a voyage plan."
+  ],
+  "explanation": "Searchers need more than a destination: a voyage plan records where you are going and when you expect to return, who is aboard and how to reach them, the fuel and safety equipment carried, where you launched, a description of the boat, and the boat, car and trailer registration numbers. Prepare one for every trip, however short, and leave it with a reliable contact.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 2.1 to 2.5: the voyage plan",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Planning a fishing trip",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Voyage plan"
+   },
+   "vessels": [],
+   "id": "overboard-plan-voyage-plan-contents"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "overboard-plan-never-jump-in",
+  "topicId": "emergencies",
+  "question": "A passenger falls overboard and is struggling in the water a few metres from your boat. Should you or another passenger jump in after them?",
+  "options": [
+   "No. Stay aboard, keep them in sight and throw them something that floats.",
+   "Yes. The strongest swimmer should go in straight away to hold them up.",
+   "Yes, if the water is calm and you are close to shore.",
+   "Yes, if the person in the water is not wearing a lifejacket."
+  ],
+  "explanation": "Most boating deaths involve people falling overboard, even in calm water near shore, and jumping in after them immediately doubles the potential drownings. Keep them in sight, throw flotation straight away and bring the boat back to them. If someone really must go in to help, they wear a lifejacket and stay attached to the boat by a line.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 5.3 to 5.8: person overboard",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "A passenger falls overboard",
+   "layout": {
+    "kind": "card",
+    "icon": "lifebuoy",
+    "label": "Person overboard"
+   },
+   "vessels": [],
+   "id": "overboard-plan-never-jump-in"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "overboard-plan-reboard-stern",
+  "topicId": "emergencies",
+  "question": "You have stopped your runabout and switched off the engine, and a passenger who went for a swim wants to climb back aboard. Where should they climb in?",
+  "options": [
+   "Over the stern, where freeboard is lowest and the boat is most stable.",
+   "Over the side, at the lowest point of the gunwale.",
+   "Over the bow, well away from the outboard.",
+   "Over whichever side is closest, with everyone else leaning the other way."
+  ],
+  "explanation": "Reboard any boat over the stern, whether after a swim or a capsize, because freeboard is lowest there and the boat is most stable. Climbing in over the side tips the boat toward the swimmer and can capsize it. Make sure the engine is stopped first, so the propeller cannot turn.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 5.3 to 5.8: capsize and person overboard",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Climbing back aboard",
+   "layout": {
+    "kind": "card",
+    "icon": "lifebuoy",
+    "label": "Back aboard from the water"
+   },
+   "vessels": [],
+   "id": "overboard-plan-reboard-stern"
+  },
+  "correctIndex": 0
+ }
+]

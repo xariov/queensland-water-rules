@@ -1142,6 +1142,41 @@ describe('question bank', () => {
     expect(byId.get('hull-fire-ramp-launching')!.question).toMatch(/\bboat ramp\b/);
   });
 
+  it('tests what a voyage plan records, never jumping in after a person overboard, and reboarding any boat over the stern', () => {
+    // Knowledge base section 11 "The voyage plan": it records where you are
+    // going, your expected time of return, everyone aboard and the boat; and
+    // section 13 "Person overboard": never jump in after them, and
+    // "Capsize": reboard any boat over the stern. Statewide workbook content
+    // the CAT may test, so only questions outside Local waters count.
+    const statewide = allQuestions.filter((question) => !isLocalWatersQuestion(question));
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const voyagePlan = statewide.filter(
+      (question) =>
+        question.topicId === 'planning' &&
+        /\bvoyage plan\b/i.test(question.question) &&
+        /\breturn\b/i.test(correctOption(question)),
+    );
+    expect(voyagePlan.length).toBeGreaterThanOrEqual(1);
+    const emergencies = statewide.filter((question) => question.topicId === 'emergencies');
+    const neverJumpIn = emergencies.filter(
+      (question) =>
+        /\boverboard\b/i.test(question.question) &&
+        /\bjump\b/i.test(question.question) &&
+        /^No\b/.test(correctOption(question)),
+    );
+    expect(neverJumpIn.length).toBeGreaterThanOrEqual(1);
+    // The skier and PWC cases are tested elsewhere, and a stern in the
+    // correct option alone also matches turning the stern away from a person
+    // overboard, so the question must be about climbing back aboard.
+    const overTheStern = emergencies.filter(
+      (question) =>
+        !/\bski|\bPWC\b/i.test(question.question) &&
+        /\b(?:climb|reboard)\w*\b/i.test(question.question) &&
+        /\bstern\b/i.test(correctOption(question)),
+    );
+    expect(overTheStern.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);
