@@ -24,6 +24,19 @@ const VESSEL_KINDS = new Set([
   'powerboat', 'sailboat', 'pwc', 'ship', 'fishingVessel', 'paddlecraft',
 ]);
 
+/**
+ * Night scenes draw only sidelights, a stern light and a masthead light (or
+ * a single all-round white light), so a vessel whose extra lights would
+ * matter cannot appear in one. Returns what to call such a vessel, or
+ * undefined when the top-down view draws its lights correctly.
+ */
+function undrawableNightLights(vessel: Vessel): string | undefined {
+  if (vessel.vesselKind === 'fishingVessel') return 'a fishing vessel';
+  if (vessel.vesselKind === 'ship') return 'a ship';
+  if (vessel.towing) return 'a towing vessel';
+  return undefined;
+}
+
 interface Frame {
   minX: number;
   maxX: number;
@@ -186,6 +199,13 @@ function checkVessels(scene: Scene, layout: Layout, problems: string[]): void {
     if (vessel.towing && (vessel.vesselKind === 'paddlecraft' || vessel.vesselKind === 'ship'
       || vessel.vesselKind === 'sailboat')) {
       problems.push(`${label} of kind '${vessel.vesselKind}' cannot tow a skier or tube`);
+    }
+    const undrawable = scene.night ? undrawableNightLights(vessel) : undefined;
+    if (undrawable) {
+      problems.push(
+        `${label} is ${undrawable}, whose night lights the top-down view cannot draw; `
+        + 'ask about its lights with a lightsView scene instead',
+      );
     }
     if ((vessel.anchored || vessel.moored) && vessel.movement) {
       problems.push(`${label} is anchored or moored and cannot also move`);
