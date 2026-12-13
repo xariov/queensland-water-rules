@@ -12,6 +12,7 @@ import fireAfloat from './fire-afloat.json' with { type: 'json' };
 import firstAid from './first-aid.json' with { type: 'json' };
 import firstAidExtra from './first-aid-extra.json' with { type: 'json' };
 import generalSafety from './general-safety.json' with { type: 'json' };
+import grounding from './grounding.json' with { type: 'json' };
 import gw from './gw.json' with { type: 'json' };
 import handling from './handling.json' with { type: 'json' };
 import hullFireRamp from './hull-fire-ramp.json' with { type: 'json' };
@@ -49,6 +50,7 @@ export const generatedQuestions: Question[] = [
   ...(firstAid as Question[]),
   ...(firstAidExtra as Question[]),
   ...(generalSafety as Question[]),
+  ...(grounding as Question[]),
   ...(gw as Question[]),
   ...(handling as Question[]),
   ...(hullFireRamp as Question[]),

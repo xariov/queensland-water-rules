@@ -1362,6 +1362,38 @@ describe('question bank', () => {
     expect(epirbWithGps.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests avoiding running aground, a displacement boat left aground by a falling tide, and wind against tide', () => {
+    // Knowledge base section 13 "Grounding": avoid it by watching for
+    // ripples and colour changes, wearing polarised sunglasses and using the
+    // chart and echo sounder; a grounded displacement boat or yacht can fall
+    // over as the tide leaves; and section 10 "Tides": wind against tide,
+    // and tidal races in narrow channels, create hazardous seas. The coastal
+    // bar questions test an ebb against swell, so the wind against tide
+    // question must not be about a bar. Statewide workbook content, so only
+    // questions outside Local waters count.
+    const statewide = allQuestions.filter((question) => !isLocalWatersQuestion(question));
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const emergencies = statewide.filter((question) => question.topicId === 'emergencies');
+    const polarised = emergencies.filter((question) => /\bpolari[sz]ed\b/i.test(correctOption(question)));
+    expect(polarised.length).toBeGreaterThanOrEqual(1);
+    const fallsOverOnFallingTide = emergencies.filter(
+      (question) =>
+        /\b(?:aground|grounded)\b/i.test(question.question) &&
+        /\btide\b/i.test(question.question) &&
+        /\bfall\b/i.test(correctOption(question)),
+    );
+    expect(fallsOverOnFallingTide.length).toBeGreaterThanOrEqual(1);
+    const windAgainstTide = statewide.filter(
+      (question) =>
+        (question.topicId === 'tides-bars' || question.topicId === 'weather') &&
+        !/\bbar\b/i.test(question.question) &&
+        /\bwind\b/i.test(correctOption(question)) &&
+        /\bagainst\b/i.test(correctOption(question)) &&
+        /\btid(?:e|al)\b/i.test(correctOption(question)),
+    );
+    expect(windAgainstTide.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);
