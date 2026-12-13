@@ -1266,6 +1266,34 @@ describe('question bank', () => {
     expect(ownerReportsAbandonment.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests secondary places in the tide tables, where the tidal range is greatest, and the heavy swell height', () => {
+    // Knowledge base section 10 "Tides": the Queensland Tide Tables give
+    // secondary place tides by applying a time correction and a height ratio
+    // plus correction to the nearest standard port, and the tidal range is
+    // about 6 m around Mackay; and "Wind and waves": a heavy swell is over
+    // 4 m. Statewide workbook content the CAT may test, so only questions
+    // outside Local waters count.
+    const statewide = allQuestions.filter((question) => !isLocalWatersQuestion(question));
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const tidesBars = statewide.filter((question) => question.topicId === 'tides-bars');
+    const secondaryPlace = tidesBars.filter(
+      (question) =>
+        /\bsecondary (?:place|port)s?\b/i.test(question.question) &&
+        /\bstandard port\b/i.test(correctOption(question)) &&
+        /\bcorrection\b/i.test(correctOption(question)),
+    );
+    expect(secondaryPlace.length).toBeGreaterThanOrEqual(1);
+    const greatestRange = tidesBars.filter((question) => /\bMackay\b/.test(correctOption(question)));
+    expect(greatestRange.length).toBeGreaterThanOrEqual(1);
+    const heavySwell = statewide.filter(
+      (question) =>
+        question.topicId === 'weather' &&
+        /\bheavy swell\b/i.test(question.question) &&
+        /\b4 m(?:etres)?\b/.test(correctOption(question)),
+    );
+    expect(heavySwell.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);
