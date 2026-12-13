@@ -193,6 +193,8 @@ the green one has the smaller x.
 - Anchored under 50 m: a single all-round white light.
 - Trawling: green over white above the sidelights; fishing (not
   trawling): red over white.
+- Restricted in ability to manoeuvre, such as a night diving boat: red,
+  white, red all-round lights in a vertical line.
 
 ## Integrating your batch
 

@@ -460,6 +460,10 @@ export const STUDY_PATH: readonly Lesson[] = [
         source: LIGHTS,
       },
       {
+        text: 'Red, white, red all-round lights in a vertical line mean a vessel restricted in its ability to manoeuvre, such as a boat diving at night: keep well clear.',
+        source: LIGHTS,
+      },
+      {
         text: 'A rowing boat keeps a white torch or lantern ready. Rowing crews training or racing on the Brisbane River at night carry an all-round white flashing light.',
         source: LIGHTS,
       },
