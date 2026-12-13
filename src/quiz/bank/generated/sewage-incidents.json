@@ -1,0 +1,130 @@
+[
+ {
+  "id": "sewage-incidents-untreated-16-aboard",
+  "topicId": "environment",
+  "question": "Your boat has 16 people aboard and is in open waters, well away from any marina, canal or marine park zone. May you discharge untreated sewage?",
+  "options": [
+   "No, not anywhere in open waters.",
+   "Yes, if you are more than 1 nautical mile from a reef, an island or the mainland.",
+   "Yes, once it has passed through a macerator.",
+   "Yes, if nobody is swimming nearby."
+  ],
+  "explanation": "In open waters no boat may discharge untreated sewage within 1 nautical mile of aquaculture resources, and a boat with 7 to 15 people aboard must also stay 1 nautical mile from a reef, an island or the mainland low water mark. With 16 or more aboard, untreated sewage may not be discharged in open waters at all, and a macerator only breaks sewage up where discharge is already allowed.",
+  "citations": [
+   {
+    "reference": "Transport Operations (Marine Pollution) Act 1995",
+    "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/act-1995-002"
+   },
+   {
+    "reference": "BoatSafe workbook section 4.14: pollution",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Untreated sewage in open waters",
+   "layout": {
+    "kind": "card",
+    "icon": "chart",
+    "label": "16 people aboard in open waters"
+   },
+   "vessels": [],
+   "id": "sewage-incidents-untreated-16-aboard"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "sewage-incidents-grade-b-distance",
+  "topicId": "environment",
+  "question": "Your boat's treatment system produces grade B treated sewage. How close to a reef, aquaculture resources or a person in the water may you discharge it?",
+  "options": [
+   "No closer than 700 m.",
+   "No closer than 0.5 nautical miles (926 m).",
+   "No closer than 1 nautical mile.",
+   "As close as you like; treated sewage is unrestricted outside prohibited waters."
+  ],
+  "explanation": "The distance depends on the grade of treatment. Grade C may not be discharged within 0.5 nautical miles (926 m) of a person in the water, aquaculture resources or a reef, grade B not within 700 m of the same, and only grade A is unrestricted outside the waters where no sewage may go at all, such as marinas, canals and boat harbours.",
+  "citations": [
+   {
+    "reference": "Transport Operations (Marine Pollution) Act 1995",
+    "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/act-1995-002"
+   },
+   {
+    "reference": "BoatSafe workbook section 4.14: pollution",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Grade B treated sewage",
+   "layout": {
+    "kind": "card",
+    "icon": "chart",
+    "label": "Grade B treated sewage"
+   },
+   "vessels": [],
+   "id": "sewage-incidents-grade-b-distance"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "sewage-incidents-stranding",
+  "topicId": "incidents",
+  "question": "Your boat runs aground on a sandbank and is stranded for several hours. Nobody is hurt and you hit no other boat. Must you report it?",
+  "options": [
+   "Yes, a stranding is a marine incident, reported to a shipping inspector within 48 hours.",
+   "No, only collisions and injuries have to be reported.",
+   "No, unless the hull was damaged.",
+   "Only if another boat had to pull you off."
+  ],
+  "explanation": "Stranding is on the list of marine incidents, alongside collision, the loss of a person from a boat, the loss or abandonment of a boat, material damage, and danger to a person or of serious damage to a boat or structure. It must be reported to a shipping inspector within 48 hours on the approved form, even when nobody is hurt and nothing is damaged.",
+  "citations": [
+   {
+    "reference": "Transport Operations (Marine Safety) Act 1994, section 123 (meaning of marine incident)",
+    "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/act-1994-014#sec.123"
+   },
+   {
+    "reference": "Transport Operations (Marine Safety) Act 1994, sections 125 and 126 (reporting marine incidents)",
+    "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/act-1994-014#sec.125"
+   }
+  ],
+  "scene": {
+   "title": "Stranded on a sandbank",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Stranded on a sandbank"
+   },
+   "vessels": [],
+   "id": "sewage-incidents-stranding"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "sewage-incidents-abandoned-owner",
+  "topicId": "incidents",
+  "question": "A boat is abandoned at sea and left drifting after its crew are taken off. Who must report the abandonment as a marine incident?",
+  "options": [
+   "The owner of the boat.",
+   "The master, as for other marine incidents.",
+   "The skipper of the boat that took the crew off.",
+   "Nobody, once everyone aboard is safe."
+  ],
+  "explanation": "For the loss, presumed loss or abandonment of a boat, the owner makes the report, even if they were not aboard. For every other marine incident the master reports, within 48 hours on the approved form.",
+  "citations": [
+   {
+    "reference": "Transport Operations (Marine Safety) Act 1994, sections 125 and 126 (reporting marine incidents)",
+    "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/act-1994-014#sec.125"
+   }
+  ],
+  "scene": {
+   "title": "Who reports an abandoned boat",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Abandoned boat adrift"
+   },
+   "vessels": [],
+   "id": "sewage-incidents-abandoned-owner"
+  },
+  "correctIndex": 0
+ }
+]
