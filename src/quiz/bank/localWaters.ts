@@ -401,6 +401,21 @@ export const localWatersQuestions: Question[] = [
     scene: cardScene('local-moreton-bay-go-slow-10-knots', 'A cruiser in Krummel Passage', 'chart', 'Krummel Passage, southern Moreton Bay'),
   },
   {
+    id: 'local-moreton-bay-go-slow-natural-values',
+    topicId: 'local-moreton-bay-brisbane',
+    question: 'You drive your 5 metre runabout through the Moreton Bay Marine Park go slow area at Tripcony Bight-Long Island in Pumicestone Passage, outside the marked navigation channel. What applies?',
+    options: [
+      'You must stay off the plane, because the go slow rules bind the whole area except the marked navigation channel.',
+      'Nothing limits you here, because the go slow rules bind boats only in the areas set for turtles and dugongs.',
+      'You may plane, because a go slow area limits only vessels over 8 metres, and only to 10 knots.',
+      'You may plane anywhere in the area, up to the 40 knot limit for smooth waters such as Pumicestone Passage.',
+    ],
+    correctIndex: 0,
+    explanation: 'The Marine Parks (Moreton Bay) Zoning Plan 2019 sets two kinds of go slow area: go slow areas for turtles and dugongs, and go slow areas for natural values, which protect the natural values of relatively undisturbed places. Tripcony Bight-Long Island is a go slow area for natural values, like Westaways Creek, Hays Inlet, Willes Island and Swan Bay-Never Never Creek. In every go slow area no one may drive a vessel of any length in planing or non-displacement mode or use it for a motorised water sport, so your runabout must stay off the plane; at Tripcony Bight-Long Island these rules do not apply in the marked navigation channel. The 40 knot smooth waters limit gives way to them, and the 10 knot cap for vessels more than 8 metres long belongs to four southern bay areas for turtles and dugongs, such as Krummel Passage.',
+    citations: [moretonBayZoningPlan],
+    scene: cardScene('local-moreton-bay-go-slow-natural-values', 'A runabout at Tripcony Bight-Long Island', 'chart', 'Tripcony Bight-Long Island go slow area'),
+  },
+  {
     id: 'local-tallebudgera-pwc',
     topicId: 'local-gold-coast',
     question: 'You plan to launch your PWC for a ride up Tallebudgera Creek on the Gold Coast. What applies?',

@@ -234,6 +234,22 @@ describe('question bank', () => {
     expect(goSlowCap.filter((question) => !isLocalWatersQuestion(question)).map((question) => question.id)).toEqual([]);
   });
 
+  it('tests the go slow areas for natural values with a Local waters question', () => {
+    // Knowledge base section 21 "Moreton Bay Marine Park go slow areas": the
+    // go slow areas for natural values, such as Tripcony Bight-Long Island in
+    // Pumicestone Passage, ban planing like every go slow area, and at
+    // Tripcony Bight-Long Island the rules do not apply in the marked
+    // navigation channel.
+    const naturalValues = allQuestions.filter(
+      (question) =>
+        isLocalWatersQuestion(question) &&
+        question.topicId === 'local-moreton-bay-brisbane' &&
+        /\b(?:natural values|Tripcony Bight)\b/i.test(question.question) &&
+        /\bplan(?:e|ing)\b/i.test(question.options[question.correctIndex]),
+    );
+    expect(naturalValues.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('covers the Gold Coast with Local waters questions no mock test form can deal', () => {
     // Knowledge base section 19 "Local waters: Gold Coast": region-specific
     // rules the CAT does not test, so every one must sit in Local waters,
