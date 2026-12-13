@@ -769,6 +769,38 @@ describe('question bank', () => {
     expect(lesson?.points.some((point) => /\bvinegar\b/i.test(point.text))).toBe(true);
   });
 
+  it('tests first aid for burns, shock, severe bleeding and heat exhaustion', () => {
+    // Knowledge base section 13 "Cold water, survival and first aid": cool a
+    // burn with clean fresh water for up to 20 minutes; lay a person in
+    // shock down, keep them warm and raise the feet about 30 cm; direct
+    // pressure and elevation for bleeding; and shade, cool sponging,
+    // fanning, frequent water and 000 for heat exhaustion. Statewide
+    // workbook content, so only questions outside Local waters count.
+    const emergencies = allQuestions.filter(
+      (question) => question.topicId === 'emergencies' && !isLocalWatersQuestion(question),
+    );
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const burn = emergencies.filter(
+      (question) =>
+        /\bburn(?:s|ed|t)?\b/i.test(question.question) &&
+        /\bfresh water\b/i.test(correctOption(question)) &&
+        /\b20 minutes\b/.test(correctOption(question)),
+    );
+    expect(burn.length).toBeGreaterThanOrEqual(1);
+    const shock = emergencies.filter(
+      (question) => /\bshock\b/i.test(question.question) && /\b(?:feet|legs)\b/i.test(correctOption(question)),
+    );
+    expect(shock.length).toBeGreaterThanOrEqual(1);
+    const bleeding = emergencies.filter(
+      (question) => /\bbleed/i.test(question.question) && /\bpress/i.test(correctOption(question)),
+    );
+    expect(bleeding.length).toBeGreaterThanOrEqual(1);
+    const heatExhaustion = emergencies.filter(
+      (question) => /\bheat exhaustion\b/i.test(question.question) && /\bshade\b/i.test(correctOption(question)),
+    );
+    expect(heatExhaustion.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('tests the main causes of breakdown, engine servicing and flushing, and replacing worn anodes', () => {
     // Knowledge base section 11 "Boat and equipment checks": the major
     // causes of breakdown at sea are fuel shortage or contamination,

@@ -1,0 +1,118 @@
+[
+ {
+  "id": "first-aid-extra-burn",
+  "topicId": "emergencies",
+  "question": "A passenger burns a hand on a hot engine while you are under way. What first aid do you give?",
+  "options": [
+   "Cool the burn under clean fresh water for up to 20 minutes.",
+   "Plunge the hand into an ice bath to cool it as fast as possible.",
+   "Cool it in the sea over the side, because that is the nearest water.",
+   "Spread on a lotion or butter, then break the blisters so they drain."
+  ],
+  "explanation": "Running clean fresh water over a burn for up to 20 minutes draws the heat out and eases the pain. Ice can damage burnt skin further, sea water is not clean, and lotions, butter or broken blisters all invite infection.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook, DRSABCD factsheet",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "A burnt hand",
+   "layout": {
+    "kind": "card",
+    "icon": "firstAid",
+    "label": "A burnt hand"
+   },
+   "vessels": [],
+   "id": "first-aid-extra-burn"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "first-aid-extra-shock",
+  "topicId": "emergencies",
+  "question": "A crew member has been injured and is now in shock while you wait for help to arrive. What do you do?",
+  "options": [
+   "Lay them down, keep them warm and raise their feet about 30 cm, giving nothing to eat or drink.",
+   "Sit them up and give them a hot sweet drink to build their strength back up.",
+   "Give them a small nip of alcohol to calm their nerves while you wait.",
+   "Keep them walking about the deck so they stay alert and do not pass out."
+  ],
+  "explanation": "Lying down with the feet raised about 30 cm helps blood return to the vital organs, and keeping them warm stops them losing more strength to the cold. Give nothing to eat or drink, since they may vomit or need an operation; a warm sweet drink is for a conscious hypothermia casualty, not someone in shock.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook, DRSABCD factsheet",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Shock after an injury",
+   "layout": {
+    "kind": "card",
+    "icon": "firstAid",
+    "label": "Shock after an injury"
+   },
+   "vessels": [],
+   "id": "first-aid-extra-shock"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "first-aid-extra-bleeding",
+  "topicId": "emergencies",
+  "question": "A propeller has cut a swimmer's leg and it is bleeding heavily. What first aid do you give?",
+  "options": [
+   "Press firmly on the wound and raise the leg.",
+   "Rinse it in sea water and let it clot on its own.",
+   "Pack the wound with ice from the esky.",
+   "Do not touch it until help arrives."
+  ],
+  "explanation": "Direct pressure on the wound and raising the limb slow the bleeding and help it clot, so start straight away and call 000. For life threatening bleeding from a limb, use an uncovered constrictive bandage at least 5 cm wide, and check the limb's circulation every 30 minutes under any firm dressing.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook, DRSABCD factsheet",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "A propeller cut",
+   "layout": {
+    "kind": "card",
+    "icon": "firstAid",
+    "label": "A propeller cut"
+   },
+   "vessels": [],
+   "id": "first-aid-extra-bleeding"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "first-aid-extra-heat-exhaustion",
+  "topicId": "emergencies",
+  "question": "On a hot day out on the water, a passenger has heat exhaustion. What should you do?",
+  "options": [
+   "Move them into shade, sponge them with cool water, fan them, give frequent sips of water and call 000.",
+   "Give them a cold beer, since a cold drink will bring their temperature down quickly.",
+   "Wrap them in a blanket so they do not catch a chill while their body cools.",
+   "Keep them busy with jobs on deck so they can sweat it out and recover."
+  ],
+  "explanation": "Getting them out of the sun, sponging and fanning cool the body, and frequent sips of water replace the fluid lost through sweating. Call 000, because heat exhaustion can worsen into life threatening heatstroke; alcohol dries them out further and a blanket traps the heat.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook, DRSABCD factsheet",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Heat exhaustion on a hot day",
+   "layout": {
+    "kind": "card",
+    "icon": "firstAid",
+    "label": "Heat exhaustion"
+   },
+   "vessels": [],
+   "id": "first-aid-extra-heat-exhaustion"
+  },
+  "correctIndex": 0
+ }
+]
