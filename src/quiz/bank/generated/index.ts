@@ -20,6 +20,7 @@ import maintenance from './maintenance.json' with { type: 'json' };
 import marks from './marks.json' with { type: 'json' };
 import navigation from './navigation.json' with { type: 'json' };
 import ops from './ops.json' with { type: 'json' };
+import overboardPlan from './overboard-plan.json' with { type: 'json' };
 import plateFlotation from './plate-flotation.json' with { type: 'json' };
 import prep from './prep.json' with { type: 'json' };
 import pwcExtra from './pwc-extra.json' with { type: 'json' };
@@ -51,6 +52,7 @@ export const generatedQuestions: Question[] = [
   ...(marks as Question[]),
   ...(navigation as Question[]),
   ...(ops as Question[]),
+  ...(overboardPlan as Question[]),
   ...(plateFlotation as Question[]),
   ...(prep as Question[]),
   ...(pwcExtra as Question[]),
