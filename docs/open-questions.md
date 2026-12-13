@@ -52,7 +52,9 @@ The domain language agreed in that session lives in /CONTEXT.md.
    to 14, a little over the roughly 8-12 goal. Two more, added later
    in December 2026, test the Tallebudgera Bar and the Crab Island
    morning 6 knot limit (see question 7), bringing the Gold Coast to
-   16, over the roughly 8-12 goal. For the
+   16, over the roughly 8-12 goal. Another, added later in December
+   2026, tests the Coomera Island speed limit, which splits at 6.5 m
+   (see question 7), bringing the Gold Coast to 17. For the
    Sunshine Coast, the facts were sourced in December 2026 into
    knowledge-base.md section 20 (see question 7), and the Sunshine
    Coast now has 13 questions written from them, a little over the
@@ -353,4 +355,11 @@ The domain language agreed in that session lives in /CONTEXT.md.
    MSQ schedule of speed limits holds vessels 8 m and over to 6 knots
    from 8 am to midday, against the 40 knot smooth waters limit
    because the limit applies only in the afternoon or only to vessels
-   under 8 m, and 30 knots.
+   under 8 m, and 30 knots. Another, added later in December 2026,
+   brings the Gold Coast to 17: it takes a 7 m cruiser through the
+   waters near Coomera Island bounded by the Sovereign Islands, Rat
+   Island, Coomera Island and Paradise Point, where the MSQ schedule
+   of speed limits holds vessels 6.5 m and over to 6 knots, against 30
+   knots for every vessel, the 40 knot smooth waters limit because the
+   6 knot limit binds only vessels 8 m and over, and 6 knots only from
+   8 am to midday, as at Crab Island.
