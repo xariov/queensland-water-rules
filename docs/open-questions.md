@@ -65,7 +65,7 @@ The domain language agreed in that session lives in /CONTEXT.md.
    Point), smooth southern Moreton Bay south of the Cleveland Point to
    Amity Point line, smooth Pumicestone Passage, and how the northern
    entrance, South Passage, Jumpinpin and the Gold Coast Seaway are
-   treated. Moreton Bay and Brisbane now has 18 questions written from
+   treated. Moreton Bay and Brisbane now has 19 questions written from
    them, over the roughly 8-12 goal and led by water limit
    boundaries (see question 7). The existing Moreton Bay questions in
    generated/ops.json and the Broadwater buoyage question in
@@ -296,7 +296,13 @@ The domain language agreed in that session lives in /CONTEXT.md.
    Road, Ransome, like Cabbage Tree Creek's upstream of the line off
    Baxter's Jetty, against a limit binding only vessels 8 m and over
    as on Bald Hills Creek, the 40 knot smooth waters limit and the city
-   reach's 15 knots. The
+   reach's 15 knots. A nineteenth, added later in December 2026, brings
+   the region to 19: it tests the go slow areas for natural values,
+   where a 5 m runabout in the Tripcony Bight-Long Island area in
+   Pumicestone Passage must stay off the plane outside the marked
+   navigation channel, against go slow rules binding only in areas for
+   turtles and dugongs, a 10 knot cap binding only vessels over 8 m and
+   the 40 knot smooth waters limit. The
    Moreton Bay and Brisbane lesson now has eight key points,
    water limit boundaries first, with its two Lake Wivenhoe points
    merged into one; the statewide water limits lesson already teaches
