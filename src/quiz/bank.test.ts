@@ -1205,6 +1205,34 @@ describe('question bank', () => {
     expect(pivotAftInReverse.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests untreated sewage with 16 or more aboard, grade B treated sewage, stranding and the owner reporting an abandoned boat', () => {
+    // Knowledge base section 3 "Pollution": a boat with 16 or more people
+    // aboard may not discharge untreated sewage anywhere in open waters, and
+    // grade B treated sewage stays 700 m from a reef, aquaculture resources
+    // or a person in the water; and "Marine incidents and reporting":
+    // stranding is a reportable incident, and the owner reports the loss,
+    // presumed loss or abandonment of a boat. Statewide workbook content the
+    // CAT may test, so only questions outside Local waters count.
+    const statewide = allQuestions.filter((question) => !isLocalWatersQuestion(question));
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const environment = statewide.filter((question) => question.topicId === 'environment');
+    const untreatedSixteenAboard = environment.filter(
+      (question) => /\buntreated\b/i.test(question.question) && /\b16\b/.test(question.question),
+    );
+    expect(untreatedSixteenAboard.length).toBeGreaterThanOrEqual(1);
+    const gradeB = environment.filter(
+      (question) => /\bgrade B\b/i.test(question.question) && /\b700 m(?:etres)?\b/i.test(correctOption(question)),
+    );
+    expect(gradeB.length).toBeGreaterThanOrEqual(1);
+    const incidents = statewide.filter((question) => question.topicId === 'incidents');
+    const stranding = incidents.filter((question) => /\bstrand|aground\b/i.test(question.question));
+    expect(stranding.length).toBeGreaterThanOrEqual(1);
+    const ownerReportsAbandonment = incidents.filter(
+      (question) => /\babandon/i.test(question.question) && /\bowner\b/i.test(correctOption(question)),
+    );
+    expect(ownerReportsAbandonment.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);
