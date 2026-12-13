@@ -1,0 +1,101 @@
+[
+ {
+  "id": "tide-tables-secondary-place",
+  "topicId": "tides-bars",
+  "question": "You are heading to a place the Queensland Tide Tables list as a secondary place, not a standard port. How do you get its tide times and heights?",
+  "options": [
+   "Apply the time correction, height ratio and height correction listed for it to the nearest standard port's predictions.",
+   "Use the nearest standard port's times and heights unchanged.",
+   "Add about an hour to the nearest standard port's times.",
+   "Secondary places have no predictions, so use the chart soundings alone."
+  ],
+  "explanation": "The Queensland Tide Tables give daily predictions for 28 standard ports and conversion data for about 250 secondary places, whose tides can differ from the nearest standard port in both time and height. Apply the secondary place's time correction, then its height ratio and correction, to the standard port's figures. Tides falling almost an hour later each day is a different thing, not a conversion between places.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 2.10: tides",
+    "url": "https://www.msq.qld.gov.au/safety"
+   },
+   {
+    "reference": "Queensland Tide Tables, Maritime Safety Queensland",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Tides at a secondary place",
+   "layout": {
+    "kind": "card",
+    "icon": "chart",
+    "label": "Secondary place in the tide tables"
+   },
+   "vessels": [],
+   "id": "tide-tables-secondary-place"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "tide-tables-greatest-range",
+  "topicId": "tides-bars",
+  "question": "Where on the Queensland coast is the tidal range greatest?",
+  "options": [
+   "Around Mackay, where it reaches about 6 m.",
+   "Along the south coast, near the Gold Coast.",
+   "Around Cairns, in the far north.",
+   "Nowhere in particular, as the range is about the same all along the coast."
+  ],
+  "explanation": "Tidal range varies hugely along the Queensland coast: about 6 m around Mackay, under 2 m at Cairns and only about 1 m along the south coast. Depth and anchoring habits learned in the south can leave you aground further north, so always check the tide tables for the waters you are in.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 2.10: tides",
+    "url": "https://www.msq.qld.gov.au/safety"
+   },
+   {
+    "reference": "Queensland Tide Tables, Maritime Safety Queensland",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Tidal range on the Queensland coast",
+   "layout": {
+    "kind": "card",
+    "icon": "chart",
+    "label": "Tidal range along the coast"
+   },
+   "vessels": [],
+   "id": "tide-tables-greatest-range"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "tide-tables-heavy-swell",
+  "topicId": "weather",
+  "question": "A marine forecast warns of a heavy swell. Roughly how high is that swell?",
+  "options": [
+   "Over 4 m.",
+   "From 2 to 4 m.",
+   "Up to 2 m.",
+   "Over 8 m."
+  ],
+  "explanation": "Swell height is described as low (0 to 2 m), moderate (2 to 4 m) or heavy (over 4 m), and swell length as short (under 100 m), average (100 to 200 m) or long (over 200 m). A heavy swell breaks hard in shallowing water such as over a bar, and a growing swell can signal an approaching storm.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 2.9: weather",
+    "url": "https://www.msq.qld.gov.au/safety"
+   },
+   {
+    "reference": "Bureau of Meteorology: marine forecasts and warnings",
+    "url": "https://www.bom.gov.au/marine/"
+   }
+  ],
+  "scene": {
+   "title": "Swell height in forecasts",
+   "layout": {
+    "kind": "card",
+    "icon": "weather",
+    "label": "Heavy swell warning"
+   },
+   "vessels": [],
+   "id": "tide-tables-heavy-swell"
+  },
+  "correctIndex": 0
+ }
+]
