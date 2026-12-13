@@ -23,6 +23,7 @@ import ops from './ops.json' with { type: 'json' };
 import overboardPlan from './overboard-plan.json' with { type: 'json' };
 import plateFlotation from './plate-flotation.json' with { type: 'json' };
 import prep from './prep.json' with { type: 'json' };
+import propWalk from './prop-walk.json' with { type: 'json' };
 import pwcExtra from './pwc-extra.json' with { type: 'json' };
 import pwctow from './pwctow.json' with { type: 'json' };
 import radio from './radio.json' with { type: 'json' };
@@ -55,6 +56,7 @@ export const generatedQuestions: Question[] = [
   ...(overboardPlan as Question[]),
   ...(plateFlotation as Question[]),
   ...(prep as Question[]),
+  ...(propWalk as Question[]),
   ...(pwcExtra as Question[]),
   ...(pwctow as Question[]),
   ...(radio as Question[]),

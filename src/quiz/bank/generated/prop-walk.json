@@ -1,0 +1,118 @@
+[
+ {
+  "id": "prop-walk-turning-circle",
+  "topicId": "boat-handling",
+  "question": "Your boat has a single right-handed propeller. To which side is its turning circle tighter?",
+  "options": [
+   "To port, because going ahead the propeller walks the stern to starboard and helps the bow round.",
+   "To starboard, because going ahead the propeller walks the stern to port and helps the bow round.",
+   "To starboard, because a propeller turning clockwise pulls the bow the same way.",
+   "Neither, because a single propeller turns the boat equally well both ways."
+  ],
+  "explanation": "A right-handed propeller walks the stern to starboard when going ahead, which swings the bow to port, so turns to port are tighter than turns to starboard. It is also why a three point turn begins with the first leg to starboard, so reverse then swings the stern the helpful way.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 3.1: factors influencing manoeuvring",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Turning a single screw boat",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Single right-handed propeller"
+   },
+   "vessels": [],
+   "id": "prop-walk-turning-circle"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "prop-walk-coming-alongside",
+  "topicId": "boat-handling",
+  "question": "You are bringing a boat with a single right-handed propeller alongside a jetty. Which side is usually easier to put against the jetty, and why?",
+  "options": [
+   "Port side to, because engaging reverse to stop walks the stern in toward the jetty.",
+   "Starboard side to, because engaging reverse to stop walks the stern in toward the jetty.",
+   "Port side to, because engaging reverse to stop swings the bow in toward the jetty.",
+   "Either side, because transverse thrust only acts when the boat is going ahead."
+  ],
+  "explanation": "Going astern, a right-handed propeller walks the stern to port. Come in port side to at a fine angle, and the burst of reverse that stops the boat also pulls the stern in against the jetty. Starboard side to, the same burst kicks the stern away.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 3.1: factors influencing manoeuvring",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Coming alongside a jetty",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Single right-handed propeller"
+   },
+   "vessels": [],
+   "id": "prop-walk-coming-alongside"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "prop-walk-mooring-approach",
+  "topicId": "boat-handling",
+  "question": "You are coming up slowly to pick up a mooring in a boat with a single right-handed propeller. Where should you keep the mooring as you make your final approach?",
+  "options": [
+   "Slightly on the starboard bow, because the bow swings to starboard when you engage reverse to stop.",
+   "Slightly on the port bow, because the bow swings to port when you engage reverse to stop.",
+   "Slightly on the port bow, because the stern walks to starboard when you engage reverse to stop.",
+   "Dead ahead, so you can run straight up to it and stop right over the top of it."
+  ],
+  "explanation": "Reverse walks the stern of a right-handed boat to port, so the bow swings to starboard as you stop. With the buoy slightly on the starboard bow, that swing brings the bow onto it instead of away. Never run over the top of a mooring, because its lines can foul the propeller.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 3.1: factors influencing manoeuvring",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Picking up a mooring",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Single right-handed propeller"
+   },
+   "vessels": [],
+   "id": "prop-walk-mooring-approach"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "prop-walk-reverse-pivot-point",
+  "topicId": "boat-handling",
+  "question": "Why is reversing a boat into a tight berth often easier than going in ahead?",
+  "options": [
+   "In reverse the pivot point moves aft of amidships, so the bow follows obediently.",
+   "In reverse the pivot point moves further forward, so the stern swings wide of the berth.",
+   "In reverse the boat turns about its centre, so neither end swings at all.",
+   "In reverse transverse thrust disappears, so the boat tracks perfectly straight."
+  ],
+  "explanation": "Going ahead, a boat pivots well forward and steers from the rear, so the stern swings wide and needs room. In reverse the pivot point moves aft of amidships and the bow simply follows, which makes backing into tight spots easier. Transverse thrust still dominates steering when reversing slowly, so allow for the stern walking.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 3.1: factors influencing manoeuvring",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Reversing into a tight berth",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Reversing into a tight berth"
+   },
+   "vessels": [],
+   "id": "prop-walk-reverse-pivot-point"
+  },
+  "correctIndex": 0
+ }
+]

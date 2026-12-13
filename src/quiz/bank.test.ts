@@ -1177,6 +1177,34 @@ describe('question bank', () => {
     expect(overTheStern.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests what a right-handed propeller means for turns, coming alongside and picking up a mooring, and the pivot point in reverse', () => {
+    // Knowledge base section 12 "Wind, tide and steering effects": with a
+    // right-handed propeller turning circles are tighter to port, coming
+    // alongside is easier port side to, and a mooring buoy is kept slightly
+    // on the starboard bow; in reverse the pivot point moves aft and the bow
+    // follows obediently. The stern walking to port astern and the pivot
+    // point well forward going ahead are tested elsewhere.
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const boatHandling = allQuestions.filter((question) => question.topicId === 'boat-handling');
+    const rightHanded = boatHandling.filter((question) => /\bright.handed\b/i.test(question.question));
+    const tighterToPort = rightHanded.filter(
+      (question) => /\bturning circle\b/i.test(question.question) && /^To port\b/.test(correctOption(question)),
+    );
+    expect(tighterToPort.length).toBeGreaterThanOrEqual(1);
+    const portSideTo = rightHanded.filter((question) =>
+      /\bport side to\b|\bport\b.*\balongside\b/i.test(correctOption(question)),
+    );
+    expect(portSideTo.length).toBeGreaterThanOrEqual(1);
+    const mooringOnStarboardBow = rightHanded.filter(
+      (question) => /\bmooring\b/i.test(question.question) && /\bstarboard bow\b/i.test(correctOption(question)),
+    );
+    expect(mooringOnStarboardBow.length).toBeGreaterThanOrEqual(1);
+    const pivotAftInReverse = boatHandling.filter(
+      (question) => /\bpivot point\b/i.test(correctOption(question)) && /\baft\b/i.test(correctOption(question)),
+    );
+    expect(pivotAftInReverse.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);
