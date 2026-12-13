@@ -1,0 +1,109 @@
+[
+ {
+  "id": "dive-lights-red-white-red",
+  "topicId": "nav-lights",
+  "question": "At night you see three all-round lights in a vertical line ahead: red at the top, white in the middle and red at the bottom. What are they, and what should you do?",
+  "options": [
+   "A vessel restricted in its ability to manoeuvre, such as a boat supporting divers: keep well clear and slow down.",
+   "A vessel at anchor: pass close on either side at normal speed.",
+   "A fishing vessel that is not trawling: pass close astern of it.",
+   "A power boat seen head on: alter course to starboard."
+  ],
+  "explanation": "Red, white, red all-round lights in a vertical line mark a vessel restricted in its ability to manoeuvre, and a boat diving at night shows them. Divers may be in the water around it, so keep well clear and slow down. Do not confuse them with red over white, which marks a vessel fishing other than trawling.",
+  "citations": [
+   {
+    "reference": "COLREGS, rule 27 (vessels not under command or restricted in their ability to manoeuvre)",
+    "url": "https://www.amsa.gov.au/safety-navigation/navigating-coastal-waters/international-regulations-preventing-collisions-sea"
+   },
+   {
+    "reference": "BoatSafe workbook section 4.5: navigation lights",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Three lights in a vertical line",
+   "layout": {
+    "kind": "lightsView",
+    "silhouette": "none",
+    "lights": [
+     {
+      "color": "red",
+      "x": 50,
+      "y": 20
+     },
+     {
+      "color": "white",
+      "x": 50,
+      "y": 26
+     },
+     {
+      "color": "red",
+      "x": 50,
+      "y": 32
+     }
+    ]
+   },
+   "vessels": [],
+   "id": "dive-lights-red-white-red"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "dive-lights-code-flag-w",
+  "topicId": "shapes-sounds",
+  "question": "A boat nearby is flying code flag W (Whiskey). What is it telling you?",
+  "options": [
+   "It requires medical assistance.",
+   "It requires assistance.",
+   "Man overboard: someone has fallen from the boat.",
+   "It has a diver down, so keep well clear at slow speed."
+  ],
+  "explanation": "Code flag W (Whiskey) means I require medical assistance, so someone aboard needs medical help. Do not confuse it with flag V (Victor), which asks for assistance in general, flag O (Oscar), which means man overboard, or flag A (Alpha), which means a diver is down.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 4.1: international code of signals",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "A boat flying code flag W",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Code flag W"
+   },
+   "vessels": [],
+   "id": "dive-lights-code-flag-w"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "dive-lights-epirb-gps-accuracy",
+  "topicId": "signalling-equipment",
+  "question": "How closely can rescuers locate an activated 406 MHz EPIRB that has built-in GPS, compared with one that does not?",
+  "options": [
+   "To about 120 m with GPS, against roughly 5 km without it.",
+   "To about 5 km either way, because GPS only speeds up the alert.",
+   "To within a few metres either way.",
+   "To about 120 m either way, because the satellites fix its position precisely."
+  ],
+  "explanation": "Satellites can fix an activated 406 MHz EPIRB's position to roughly 5 km. Built-in GPS narrows that to about 120 m, which shrinks the area searchers must cover and gets help to you sooner.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: safety equipment for recreational ships",
+    "url": "https://www.msq.qld.gov.au/safety/safety-equipment-recreational-ships"
+   }
+  ],
+  "scene": {
+   "title": "How precisely an EPIRB is located",
+   "layout": {
+    "kind": "card",
+    "icon": "epirb",
+    "label": "EPIRB with or without GPS"
+   },
+   "vessels": [],
+   "id": "dive-lights-epirb-gps-accuracy"
+  },
+  "correctIndex": 0
+ }
+]

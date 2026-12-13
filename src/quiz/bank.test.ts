@@ -1294,6 +1294,42 @@ describe('question bank', () => {
     expect(heavySwell.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests a night diving boat\'s red, white, red lights, code flag W, and how closely an EPIRB with GPS is located', () => {
+    // Knowledge base section 6 "Channels and shipping" and section 8
+    // "Lights and shapes that mean keep clear": a boat diving at night shows
+    // red, white, red all-round lights in a vertical line, the lights of a
+    // vessel restricted in its ability to manoeuvre; section 8
+    // "International code of signals": code flag W means I require medical
+    // assistance; and section 4 "EPIRBs": position accuracy is roughly 5 km,
+    // improving to about 120 m with built-in GPS. Statewide workbook content
+    // the CAT may test, so only questions outside Local waters count.
+    const statewide = allQuestions.filter((question) => !isLocalWatersQuestion(question));
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const redWhiteRed = statewide.filter((question) => {
+      const { layout } = question.scene;
+      if (question.topicId !== 'nav-lights' || layout.kind !== 'lightsView') return false;
+      if (layout.lights.length !== 3 || new Set(layout.lights.map((light) => light.x)).size !== 1) return false;
+      const topToBottom = [...layout.lights].sort((above, below) => above.y - below.y).map((light) => light.color);
+      return topToBottom.join(',') === 'red,white,red' && /\brestricted\b/i.test(correctOption(question));
+    });
+    expect(redWhiteRed.length).toBeGreaterThanOrEqual(1);
+    const flagW = statewide.filter(
+      (question) =>
+        question.topicId === 'shapes-sounds' &&
+        /\bflag W\b/.test(question.question) &&
+        /\bmedical\b/i.test(correctOption(question)),
+    );
+    expect(flagW.length).toBeGreaterThanOrEqual(1);
+    const epirbWithGps = statewide.filter(
+      (question) =>
+        question.topicId === 'signalling-equipment' &&
+        /\bGPS\b/.test(question.question) &&
+        /\b120 m(?:etres)?\b/.test(correctOption(question)) &&
+        /\b5 km\b/.test(correctOption(question)),
+    );
+    expect(epirbWithGps.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);
