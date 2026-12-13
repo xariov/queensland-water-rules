@@ -20,7 +20,11 @@ export interface Scene {
    * illustrate a static arrangement can opt out.
    */
   animate?: boolean;
-  /** Night-time scene: darkened water, vessels show navigation lights. */
+  /**
+   * Night-time scene: darkened water, vessels show navigation lights.
+   * Fishing vessels, ships and towing vessels are rejected at night, as
+   * their extra lights are not drawn; use a lightsView scene for those.
+   */
   night?: boolean;
   layout: Layout;
   /** Empty for lightsView and card layouts. */

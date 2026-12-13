@@ -81,7 +81,9 @@ const NAVIGATION_LIGHT_FILL: Record<NavigationLightColor, string> = {
  * masthead light. An anchored or moored vessel shows a single all-round
  * white light, and a paddlecraft underway shows a single white light, like
  * a rowed boat's torch or lantern. Each light's innermost dot carries
- * data-element="nav-light" and its data-color.
+ * data-element="nav-light" and its data-color. Fishing vessels, ships and
+ * towing vessels show extra lights this does not draw, so the validator
+ * keeps them out of night scenes; a lightsView scene asks about those.
  */
 function navigationLights(vessel: Vessel, halfWidth: number, halfLength: number): string[] {
   const glow = (x: number, y: number, color: NavigationLightColor): string[] => {

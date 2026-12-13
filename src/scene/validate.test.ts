@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { validateScene } from './validate.ts';
 import { scenarios } from './scenarios.ts';
-import type { Scene } from './model.ts';
+import type { Scene, Vessel } from './model.ts';
 
 const base: Scene = {
   id: 'test',
@@ -205,6 +205,70 @@ describe('validateScene', () => {
     });
     expect(problems.join(' ')).toContain("unknown icon 'sextant'");
     expect(problems.join(' ')).toContain('do not support night');
+  });
+
+  it('rejects night scenes with a fishing vessel, ship or towing vessel', () => {
+    const cases: [string, Vessel, string][] = [
+      ['trawler', { id: 'A', vesselKind: 'fishingVessel', trawling: true, x: 0, y: 0, heading: 0 }, 'a fishing vessel'],
+      ['fishing vessel', { id: 'A', vesselKind: 'fishingVessel', x: 0, y: 0, heading: 0 }, 'a fishing vessel'],
+      ['ship', { id: 'A', vesselKind: 'ship', x: 0, y: 0, heading: 0 }, 'a ship'],
+      ['ski tow', { id: 'A', x: 0, y: 0, heading: 0, towing: 'skier' }, 'a towing vessel'],
+    ];
+    for (const [name, vessel, kind] of cases) {
+      const problems = validateScene({ ...base, night: true, vessels: [vessel] }).join(' ');
+      expect(problems, name).toContain(`vessel 'A' is ${kind}`);
+      expect(problems, name).toContain('lightsView');
+    }
+  });
+
+  it('rejects a night channel scene with a ship', () => {
+    const problems = validateScene({
+      ...base,
+      night: true,
+      layout: { kind: 'channel', length: 160, channelWidth: 40, upstream: 'north' },
+      vessels: [{ id: 'S', vesselKind: 'ship', x: 0, y: 0, heading: 0 }],
+    });
+    expect(problems.join(' ')).toContain("vessel 'S' is a ship");
+  });
+
+  it('rejects a fishing vessel or ship at night even when anchored or moored', () => {
+    const problems = validateScene({
+      ...base,
+      night: true,
+      vessels: [
+        { id: 'A', vesselKind: 'fishingVessel', x: 0, y: 0, heading: 0, anchored: true },
+        { id: 'B', vesselKind: 'ship', x: 20, y: 20, heading: 0, moored: true },
+      ],
+    });
+    expect(problems.join(' ')).toContain("vessel 'A' is a fishing vessel");
+    expect(problems.join(' ')).toContain("vessel 'B' is a ship");
+  });
+
+  it('accepts a fishing vessel, ship and towing vessel by day', () => {
+    const problems = validateScene({
+      ...base,
+      vessels: [
+        { id: 'A', vesselKind: 'fishingVessel', trawling: true, x: -30, y: -30, heading: 0 },
+        { id: 'B', vesselKind: 'fishingVessel', x: 30, y: -30, heading: 0 },
+        { id: 'C', vesselKind: 'ship', x: -30, y: 30, heading: 0 },
+        { id: 'D', x: 30, y: 30, heading: 0, towing: 'skier' },
+      ],
+    });
+    expect(problems).toEqual([]);
+  });
+
+  it('accepts a night scene whose lights the top-down view can draw', () => {
+    const problems = validateScene({
+      ...base,
+      night: true,
+      vessels: [
+        { id: 'A', x: -30, y: -30, heading: 0, movement: { kind: 'straight', distance: 20 } },
+        { id: 'B', vesselKind: 'sailboat', sails: 'up', x: 30, y: -30, heading: 180 },
+        { id: 'C', vesselKind: 'paddlecraft', x: -30, y: 30, heading: 90 },
+        { id: 'D', x: 30, y: 30, heading: 0, anchored: true },
+      ],
+    });
+    expect(problems).toEqual([]);
   });
 
   it('rejects a swimmer outside the frame', () => {
