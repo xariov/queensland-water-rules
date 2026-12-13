@@ -311,6 +311,23 @@ describe('question bank', () => {
     expect(crabIsland.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests the Coomera Island speed limit, which splits at 6.5 m, with a Local waters question', () => {
+    // Knowledge base section 19 "Gazetted speed limits in Gold Coast
+    // waters": near Coomera Island and the Coomera River south branch, in
+    // the waters bounded by the Sovereign Islands, Rat Island, Coomera
+    // Island and Paradise Point, the limit is 6 knots for vessels 6.5 m and
+    // over and 30 knots for vessels under 6.5 m.
+    const coomeraIsland = allQuestions.filter(
+      (question) =>
+        isLocalWatersQuestion(question) &&
+        question.topicId === 'local-gold-coast' &&
+        question.citations.some((citation) => /\bschedule of speed limits\b/i.test(citation.reference)) &&
+        /\bCoomera Island\b/.test(question.question) &&
+        /\b6 knots\b/.test(question.options[question.correctIndex]),
+    );
+    expect(coomeraIsland.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('covers the Sunshine Coast with Local waters questions no mock test form can deal', () => {
     // Knowledge base section 20 "Local waters: Sunshine Coast": region-specific
     // rules the CAT does not test, so every one must sit in Local waters,

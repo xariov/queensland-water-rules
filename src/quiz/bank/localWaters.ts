@@ -662,6 +662,21 @@ export const localWatersQuestions: Question[] = [
     scene: cardScene('local-gold-coast-crab-island-speed', 'A cruiser off Crab Island', 'chart', 'Crab Island, the Broadwater'),
   },
   {
+    id: 'local-gold-coast-coomera-island-speed',
+    topicId: 'local-gold-coast',
+    question: 'You take your 7 metre cruiser through the Broadwater waters near Coomera Island bounded by the Sovereign Islands, Rat Island, Coomera Island and Paradise Point, well clear of people in the water, moored boats and jetties. What speed limit applies to you there?',
+    options: [
+      '6 knots, because the limit there binds vessels 6.5 metres and over.',
+      '30 knots, because that limit there applies to every vessel.',
+      'Up to 40 knots, the smooth waters limit, because the 6 knot limit there binds only vessels 8 metres and over.',
+      '6 knots, but only from 8 am to midday, as at Crab Island.',
+    ],
+    correctIndex: 0,
+    explanation: 'The MSQ schedule of speed limits makes the waters near Coomera Island and the Coomera River south branch, bounded by the Sovereign Islands, Rat Island, Coomera Island and Paradise Point, 6 knots for vessels 6.5 metres and over and 30 knots for vessels under 6.5 metres, so your 7 metre cruiser is held to 6 knots. The schedule gives this limit no time window, unlike the 8 am to midday limit at Crab Island, and the other Gold Coast limits it sets by size, Crab Island included, bind vessels 8 metres and over, so do not carry that threshold here. The 40 knot smooth waters limit applies only where an area sets no limit of its own.',
+    citations: [msqSpeedLimitSchedule],
+    scene: cardScene('local-gold-coast-coomera-island-speed', 'A cruiser near Coomera Island', 'chart', 'Coomera Island, the Broadwater'),
+  },
+  {
     id: 'local-noosa-river-zone',
     topicId: 'local-sunshine-coast',
     question: 'Which activities does the Noosa River Marine Zone restrict?',
