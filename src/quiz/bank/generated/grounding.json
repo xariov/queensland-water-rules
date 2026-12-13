@@ -1,0 +1,97 @@
+[
+ {
+  "id": "grounding-avoid-running-aground",
+  "topicId": "emergencies",
+  "question": "You are exploring unfamiliar shallow water in a runabout. Which habit best helps you avoid running aground?",
+  "options": [
+   "Watch for ripples and colour changes, wear polarised sunglasses, check the chart and echo sounder, and slow down where the depth is doubtful.",
+   "Keep your speed up so the hull rides higher over the shallows.",
+   "Follow your GPS track and nothing else.",
+   "Stay close to any beacon you see."
+  ],
+  "explanation": "Shallow water shows up as ripples and colour changes, and polarised sunglasses cut the glare so you can see them. Read the beacons, check the chart and echo sounder, and test a doubtful depth at slow speed; learning the area at low tide shows you where the banks lie. Speed only makes a grounding harder and more damaging, and many beacons stand on or beside the very shallows they mark.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 5.3 to 5.8: grounding",
+    "url": "https://www.msq.qld.gov.au/safety"
+   },
+   {
+    "reference": "Maritime Safety Queensland: preparing for emergencies",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Exploring shallow water",
+   "layout": {
+    "kind": "card",
+    "icon": "chart",
+    "label": "Unfamiliar shallow water"
+   },
+   "vessels": [],
+   "id": "grounding-avoid-running-aground"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "grounding-falling-tide",
+  "topicId": "emergencies",
+  "question": "Your displacement cruiser or yacht has gone aground on a falling tide. What should you prepare for?",
+  "options": [
+   "It can fall over as the tide leaves, so prop hardwood planks under the gunwales, and watch for water coming aboard as the tide returns.",
+   "Nothing, because it will sit level until the tide floats it off.",
+   "Drive hard astern until it comes free.",
+   "Everyone should swim ashore at once."
+  ],
+  "explanation": "A displacement hull or keel yacht rests on its keel, so as the water drains away it can heel right over onto its side; hardwood planks propped under the gunwales hold it upright. If freeboard is low, water can flood in over the low side as the tide returns, before the hull lifts. Full power astern can dig you in deeper, and leaving the boat puts people in more danger than waiting for the tide.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 5.3 to 5.8: grounding",
+    "url": "https://www.msq.qld.gov.au/safety"
+   },
+   {
+    "reference": "Maritime Safety Queensland: preparing for emergencies",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Aground on a falling tide",
+   "layout": {
+    "kind": "card",
+    "icon": "chart",
+    "label": "Aground on a falling tide"
+   },
+   "vessels": [],
+   "id": "grounding-falling-tide"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "grounding-wind-against-tide",
+  "topicId": "tides-bars",
+  "question": "You are boating in a large bay, well inside its entrance. Where are you most likely to meet short, steep, dangerous seas?",
+  "options": [
+   "Where a strong wind blows against the tidal stream, or in a tidal race through a narrow channel.",
+   "Where the wind and the tidal stream run the same way.",
+   "At slack water, at the turn of the tide.",
+   "Only offshore, beyond partially smooth waters."
+  ],
+  "explanation": "A strong wind blowing against the tidal stream heaps the waves up shorter and steeper, and a strong stream squeezed through a narrow channel can form a tidal race of confused, breaking water. These seas build where wind and stream oppose each other, not where they run together or at slack water when the stream stops. Pushing against a foul tide also burns extra fuel, so plan your passage around the streams.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 2.10: tides",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Seas inside a bay",
+   "layout": {
+    "kind": "card",
+    "icon": "weather",
+    "label": "Inside a large bay"
+   },
+   "vessels": [],
+   "id": "grounding-wind-against-tide"
+  },
+  "correctIndex": 0
+ }
+]
