@@ -324,6 +324,21 @@ export const localWatersQuestions: Question[] = [
     scene: cardScene('local-moreton-bay-pine-river-speed', 'A runabout on the North Pine River', 'chart', 'North Pine River, in a runabout'),
   },
   {
+    id: 'local-bald-hills-creek-8m',
+    topicId: 'local-moreton-bay-brisbane',
+    question: 'You take your 9 metre cruiser up Bald Hills Creek, north of Brisbane, well clear of people in the water, moored boats and jetties. What speed limit applies to you there?',
+    options: [
+      '6 knots, because the creek\'s 6 knot limit binds vessels 8 metres and over.',
+      'Up to 40 knots, the smooth waters limit, because the creek has no limit of its own.',
+      '15 knots, the same limit as on the Brisbane River between the Story Bridge and the William Jolly Bridge.',
+      '6 knots only within 30 metres of people in the water, moored boats and jetties, as the statewide rule sets.',
+    ],
+    correctIndex: 0,
+    explanation: 'The MSQ schedule of speed limits makes Bald Hills Creek 6 knots for vessels 8 metres and over, as on the Caboolture River and the North and South Pine rivers, so your cruiser must keep to 6 knots on the creek even well clear of people and boats. A smaller boat there is held only to the 40 knot smooth waters limit and the statewide rules such as 6 knots within 30 metres of people in the water, moored boats, jetties and pontoons. The 15 knot limit belongs to the Brisbane River between the Story Bridge and the William Jolly Bridge.',
+    citations: [msqSpeedLimitSchedule, speedNearPeopleAndStructures],
+    scene: cardScene('local-bald-hills-creek-8m', 'A cruiser on Bald Hills Creek', 'chart', 'Bald Hills Creek'),
+  },
+  {
     id: 'local-brisbane-river-creeks-speed',
     topicId: 'local-moreton-bay-brisbane',
     question: 'You are motoring your 5 metre runabout up the Brisbane River and turn off into one of the creeks running into it. What speed limit applies to you in the creek?',

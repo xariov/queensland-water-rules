@@ -67,7 +67,7 @@ The domain language agreed in that session lives in /CONTEXT.md.
    Point), smooth southern Moreton Bay south of the Cleveland Point to
    Amity Point line, smooth Pumicestone Passage, and how the northern
    entrance, South Passage, Jumpinpin and the Gold Coast Seaway are
-   treated. Moreton Bay and Brisbane now has 19 questions written from
+   treated. Moreton Bay and Brisbane now has 20 questions written from
    them, over the roughly 8-12 goal and led by water limit
    boundaries (see question 7). The existing Moreton Bay questions in
    generated/ops.json and the Broadwater buoyage question in
@@ -304,7 +304,12 @@ The domain language agreed in that session lives in /CONTEXT.md.
    Pumicestone Passage must stay off the plane outside the marked
    navigation channel, against go slow rules binding only in areas for
    turtles and dugongs, a 10 knot cap binding only vessels over 8 m and
-   the 40 knot smooth waters limit. The
+   the 40 knot smooth waters limit. A twentieth, added later in
+   December 2026, brings the region to 20: it tests that Bald Hills
+   Creek's 6 knot limit binds vessels 8 m and over, so a 9 m cruiser is
+   held to 6 knots there even well clear of people and boats, against
+   the 40 knot smooth waters limit, the city reach's 15 knots and the
+   statewide 6 knot rule within 30 m. The
    Moreton Bay and Brisbane lesson now has eight key points,
    water limit boundaries first, with its two Lake Wivenhoe points
    merged into one; the statewide water limits lesson already teaches
@@ -312,8 +317,7 @@ The domain language agreed in that session lives in /CONTEXT.md.
    longer repeats it. The Brisbane River rowing light stays in its
    statewide topic. Not yet tested by questions of their own: the
    other speed limit entries (the Brisbane River's 6 knot reach from
-   Kookaburra Park up to Mount Crosby Weir, Bald Hills Creek and Lake
-   Somerset).
+   Kookaburra Park up to Mount Crosby Weir and Lake Somerset).
    The Gold Coast water limits and designated coastal bars were
    sourced in December 2026 into knowledge-base.md section 19, from
    TOMSR Schedules 1, 7 and 8 and MSQ's Brisbane south water limits
