@@ -1,0 +1,89 @@
+[
+ {
+  "id": "extinguishers-water-suits",
+  "topicId": "fire-safety",
+  "question": "Which fires is an all red water extinguisher suited to?",
+  "options": [
+   "Only class A fires in solids such as wood, paper, cloth and plastics.",
+   "Class B fires in flammable liquids such as petrol.",
+   "Electrical fires, such as burning wiring or a switchboard.",
+   "Class F fires in cooking oils and fats."
+  ],
+  "explanation": "A water extinguisher, with an all red body, is for class A solids only, so never turn one on burning petrol, cooking oil or electrics. For petrol or electrical fires, reach for a dry chemical powder extinguisher, with a white band, which covers class B liquids and electrical fires and is the general purpose choice on a boat.",
+  "citations": [
+   {
+    "reference": "QFES fire extinguishers information sheet",
+    "url": "https://www.fire.qld.gov.au/sites/default/files/2021-04/Using-Fire-Outdoors-Fire-Extinguishers.pdf"
+   }
+  ],
+  "scene": {
+   "title": "An all red water extinguisher",
+   "layout": {
+    "kind": "card",
+    "icon": "fireExtinguisher",
+    "label": "All red water extinguisher"
+   },
+   "vessels": [],
+   "id": "extinguishers-water-suits"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "extinguishers-cooking-oil-fire",
+  "topicId": "fire-safety",
+  "question": "A pan of cooking oil catches fire in your cabin cruiser's galley. Which extinguisher is made for this fire?",
+  "options": [
+   "A wet chemical extinguisher, with an oatmeal band.",
+   "A water extinguisher, with an all red body.",
+   "A carbon dioxide extinguisher, with a black band.",
+   "A foam extinguisher, with a blue band."
+  ],
+  "explanation": "Burning cooking oils and fats are their own class of fire, class F, and the wet chemical extinguisher, with an oatmeal band, is made for them and for class A solids. Water suits class A solids only, foam suits classes B and A, and carbon dioxide suits electrical and class B fires, so none of them is made for a pan of burning oil.",
+  "citations": [
+   {
+    "reference": "QFES fire extinguishers information sheet",
+    "url": "https://www.fire.qld.gov.au/sites/default/files/2021-04/Using-Fire-Outdoors-Fire-Extinguishers.pdf"
+   }
+  ],
+  "scene": {
+   "title": "Cooking oil fire in the galley",
+   "layout": {
+    "kind": "card",
+    "icon": "fireExtinguisher",
+    "label": "Pan of cooking oil alight in the galley"
+   },
+   "vessels": [],
+   "id": "extinguishers-cooking-oil-fire"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "extinguishers-fire-blanket-stove",
+  "topicId": "fire-safety",
+  "question": "Your cabin cruiser has a gas stove installed. What extra fire gear should you carry because of it, and where?",
+  "options": [
+   "A fire blanket, stored away from the stove.",
+   "A fire blanket, stored right beside the stove.",
+   "A second dry powder extinguisher, mounted above the stove.",
+   "Nothing extra, because a stove needs no fire gear of its own."
+  ],
+  "explanation": "Where a cooking device is installed, carry a fire blanket and store it away from the stove, so a fire at the stove cannot cut you off from it. Extinguishers follow the same logic: mount them in an accessible dry position away from likely fire sources, never above the stove.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: safety equipment for recreational ships",
+    "url": "https://www.msq.qld.gov.au/safety/safety-equipment-recreational-ships"
+   }
+  ],
+  "scene": {
+   "title": "Gas stove on board",
+   "layout": {
+    "kind": "card",
+    "icon": "fireExtinguisher",
+    "label": "Cabin cruiser with a gas stove"
+   },
+   "vessels": [],
+   "id": "extinguishers-fire-blanket-stove"
+  },
+  "correctIndex": 0
+ }
+]
