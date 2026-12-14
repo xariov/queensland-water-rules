@@ -47,15 +47,31 @@ const oldLifejacketStandard = /\bPFDs?\b|\bAS ?(?:1512|1499|2260)\b/i;
 const noLongerCounts = /\bno longer\b|\bnot acceptable\b|\bunacceptable\b|\bnot accepted\b|\boutdated\b/i;
 const flotationOrGrabHolds = /\blevel flotation\b|\bgrab (?:rails?|lines?)\b/i;
 const lifejacket = /\blife ?jackets?\b/i;
-const lifejacketsNotCarried =
-  /\bno life ?jackets?\b|\bwithout (?:any )?life ?jackets?\b|\bexempt|\bneeds? (?:not|no)\b|\b(?:do|does)(?:n't| not) (?:need|have to|require)\b|\b(?:not|never) (?:required|needed|necessary)\b|\boptional\b|\bskip/i;
+const lifejacketsNotCarried = new RegExp(
+  [
+    String.raw`\bno life ?jackets?\b`,
+    String.raw`\bwithout (?:any )?life ?jackets?\b`,
+    String.raw`\bexempt`,
+    String.raw`\bneeds? (?:not|no)\b`,
+    String.raw`\b(?:do|does)(?:n't| not) (?:need|have to|require)\b`,
+    String.raw`\b(?:not|never) (?:required|needed|necessary)\b`,
+    String.raw`\boptional\b`,
+    String.raw`\bskip`,
+    String.raw`\bleave\b[^.!?]*\b(?:ashore|behind|at home)\b`,
+    String.raw`\breplac(?:e|es|ed|ing)\b`,
+    String.raw`\binstead of\b`,
+    String.raw`\bin place of\b`,
+    String.raw`\bdo without\b`,
+  ].join('|'),
+  'i',
+);
 const exemptionGone = /\bno longer\b|\b(?:removed|deleted)\b/i;
 const childWearer = /\bchild(?:ren)?\b|\bunder 12\b/i;
-const underFourPointEight = /\b4\.8\b/;
+const underFourPointEight = /\b(?:under|below|less than|shorter than) 4\.8(?!\d)|\b4\.8 ?(?:m|metres?)? or (?:less|under|shorter)\b/i;
 const barCrossing = /\bbars?\b/i;
 const anyLength = /\bany length\b/i;
 const boatingAloneRule = /\balone\b|\bonly one person\b/i;
-const nightRule = /\bnight\b|\bsunset\b/i;
+const nightRule = /\bat night\b|\bsunset\b|\bafter dark\b/i;
 
 /**
  * The lifejacket rules current law replaced that a text teaches as
@@ -64,13 +80,16 @@ const nightRule = /\bnight\b|\bsunset\b/i;
  * - an old PFD type or standard, unless the sentence says it no longer
  *   counts ("Lifejacket standards (from 1 September 2025)");
  * - a level flotation statement or grab rails or lines excusing a boat
- *   from carrying lifejackets ("Level flotation exemption removed (1 June
- *   2024)");
+ *   from carrying lifejackets, replacing them or letting them stay ashore
+ *   ("Level flotation exemption removed (1 June 2024)");
  * - the children's wear rule limited to open boats under 4.8 m
  *   ("Lifejacket wear rules", items 3 and 4). The boating alone and night
  *   rules (items 1 and 2) really are limited to them, so a sentence
- *   stating one of those passes even when it names children;
+ *   stating one of those passes even when it names children; "day or
+ *   night" states neither;
  * - the bar crossing wear rule limited to open boats under 4.8 m (item 5).
+ * Only wording such as "under 4.8 m" or "4.8m or less" names that limit;
+ * a boat over 4.8 m does not.
  */
 function replacedLifejacketRules(text: string): string[] {
   const problems = new Set<string>();
@@ -460,9 +479,15 @@ describe('question bank', () => {
     expect(replacedLifejacketRules('A boat with a level flotation statement and grab rails needs no lifejackets in a river.')).toEqual([
       'level flotation or grab rails excuse carrying lifejackets',
     ]);
+    expect(
+      replacedLifejacketRules('Leave the lifejackets ashore in rivers and creeks, because level flotation replaces them.'),
+    ).toEqual(['level flotation or grab rails excuse carrying lifejackets']);
     expect(replacedLifejacketRules('Children under 12 must wear a lifejacket in an open boat under 4.8 m.')).toEqual([
       "children's wear rule limited to open boats under 4.8 m",
     ]);
+    expect(
+      replacedLifejacketRules('Children under 12 must wear a lifejacket on an open boat under 4.8m, day or night.'),
+    ).toEqual(["children's wear rule limited to open boats under 4.8 m"]);
     expect(
       replacedLifejacketRules('Everyone in an open boat under 4.8 m must wear a lifejacket when crossing a coastal bar.'),
     ).toEqual(['bar crossing wear rule limited to open boats under 4.8 m']);
@@ -473,6 +498,7 @@ describe('question bank', () => {
       'Open boat under 4.8 m by day with only one person aged 12 or older aboard: that person wears one, and so does every child aged 1 to under 12.',
       'Open boat under 4.8 m at night: everyone aged 1 or older, children included, wears one.',
       'Crossing a designated coastal bar: everyone aged 1 or older on an open boat of any length.',
+      'Only the children, because the boat is over 4.8 metres.',
     ];
     for (const text of currentLaw) expect(replacedLifejacketRules(text), text).toEqual([]);
     // What the app teaches as true. Explanations and distractors are not
