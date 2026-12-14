@@ -1411,6 +1411,40 @@ describe('question bank', () => {
     expect(windAgainstTide.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests a dye marker as a daytime distress signal, code flag U and code flag B', () => {
+    // Knowledge base section 14 "Recognised distress signals": a dye marker
+    // by day is a distress signal; section 4 "Flares, V sheet and other
+    // signalling gear": its yellow stain shows by day only and disperses
+    // after about 20 minutes; and section 8 "International code of signals":
+    // code flag U means you are running into danger, and code flag B means
+    // carrying, loading or discharging dangerous goods. Statewide workbook
+    // content, so only questions outside Local waters count.
+    const statewide = allQuestions.filter((question) => !isLocalWatersQuestion(question));
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const dyeMarker = statewide.filter(
+      (question) =>
+        question.topicId === 'distress' &&
+        (/\bdye marker\b/i.test(question.question) || /\bdye marker\b/i.test(correctOption(question))) &&
+        /\bday(?:time|light)?\b/i.test(correctOption(question)) &&
+        /\b20 minutes\b/.test(correctOption(question)),
+    );
+    expect(dyeMarker.length).toBeGreaterThanOrEqual(1);
+    const flagU = statewide.filter(
+      (question) =>
+        question.topicId === 'shapes-sounds' &&
+        /\bflag U\b/.test(question.question) &&
+        /\brunning into danger\b/i.test(correctOption(question)),
+    );
+    expect(flagU.length).toBeGreaterThanOrEqual(1);
+    const flagB = statewide.filter(
+      (question) =>
+        question.topicId === 'shapes-sounds' &&
+        /\bflag B\b/.test(question.question) &&
+        /\bdangerous goods\b/i.test(correctOption(question)),
+    );
+    expect(flagB.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);
