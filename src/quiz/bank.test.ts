@@ -191,6 +191,23 @@ describe('question bank', () => {
     expect(brisbaneRiverCreeks.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests the Bald Hills Creek 6 knot limit for vessels 8 m and over with a Local waters question', () => {
+    // Knowledge base section 21 "Gazetted speed limits in Brisbane and Moreton
+    // Bay waters": Bald Hills Creek, like the Caboolture River and the North
+    // and South Pine rivers, is 6 knots for vessels 8 m and over, so a
+    // vessel of 8 m or more is held to 6 knots there.
+    const baldHillsCreek = allQuestions.filter(
+      (question) =>
+        question.topicId === 'local-moreton-bay-brisbane' &&
+        /\bBald Hills Creek\b/i.test(question.question) &&
+        /\b(?:[89]|[1-9]\d+)(?: |-)?(?:m|metres?)\b/i.test(question.question) &&
+        /\b6 knots\b/i.test(question.options[question.correctIndex]) &&
+        /\b8 m(?:etres)?\b/i.test(question.options[question.correctIndex]),
+    );
+    expect(baldHillsCreek.length).toBeGreaterThanOrEqual(1);
+    expect(baldHillsCreek.filter((question) => !isLocalWatersQuestion(question)).map((question) => question.id)).toEqual([]);
+  });
+
   it('tests the Logan and Albert rivers and the Tingalpa and Cabbage Tree creeks speed limits with Local waters questions', () => {
     // Knowledge base section 21 "Gazetted speed limits in Brisbane and Moreton
     // Bay waters": the Logan River upstream of the overhead road bridge at
