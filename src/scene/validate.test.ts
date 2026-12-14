@@ -58,6 +58,28 @@ describe('validateScene', () => {
     expect(problems.join(' ')).toContain('declares trawling');
   });
 
+  it('rejects towing on any vessel but a powerboat or PWC', () => {
+    const kinds = ['sailboat', 'paddlecraft', 'ship', 'fishingVessel'] as const;
+    for (const vesselKind of kinds) {
+      const problems = validateScene({
+        ...base,
+        vessels: [{ id: 'A', vesselKind, x: 0, y: 0, heading: 0, towing: 'skier' }],
+      });
+      expect(problems, vesselKind).toContain(`vessel 'A' of kind '${vesselKind}' cannot tow a skier or tube`);
+    }
+  });
+
+  it('accepts towing in a day scene on a vessel with no kind, a powerboat and a PWC', () => {
+    const vessels: Vessel[] = [
+      { id: 'A', x: -30, y: 0, heading: 0, towing: 'skier' },
+      { id: 'B', vesselKind: 'powerboat', x: 0, y: 0, heading: 0, towing: 'tube' },
+      { id: 'C', vesselKind: 'pwc', x: 30, y: 0, heading: 0, towing: 'skier' },
+    ];
+    for (const vessel of vessels) {
+      expect(validateScene({ ...base, vessels: [vessel] }), vessel.vesselKind ?? 'no kind').toEqual([]);
+    }
+  });
+
   it('rejects an anchored vessel with a movement', () => {
     const problems = validateScene({
       ...base,
