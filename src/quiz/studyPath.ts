@@ -483,7 +483,7 @@ export const STUDY_PATH: readonly Lesson[] = [
       },
       { text: 'One long and two short blasts in poor visibility: a sailing, fishing or working vessel.', source: SOUND_SIGNALS },
       {
-        text: 'Code flags: A means diver down, O man overboard, V I need help, W I need medical help.',
+        text: 'Code flags: A means diver down, O man overboard, V I need help, W I need medical help, U you are running into danger, B dangerous goods.',
         source: CODE_FLAGS,
       },
       {
@@ -720,7 +720,7 @@ export const STUDY_PATH: readonly Lesson[] = [
         source: RADIO,
       },
       {
-        text: 'Distress signals include a mayday call, red flares, orange smoke, an EPIRB, a V sheet, SOS, and slowly raising and lowering outstretched arms.',
+        text: 'Distress signals include a mayday call, red flares, orange smoke, an EPIRB, a V sheet, a dye marker by day, SOS, and slowly raising and lowering outstretched arms.',
         source: DISTRESS_SIGNALS,
       },
       { text: 'Using a distress signal when you are not in distress is illegal.', source: DISTRESS_SIGNALS },

@@ -1,0 +1,93 @@
+[
+ {
+  "id": "dye-flags-dye-marker",
+  "topicId": "distress",
+  "question": "Your boat is disabled offshore on a calm morning and your grab bag holds a dye marker. What should you know about it as a distress signal?",
+  "options": [
+   "It is a daytime signal: its yellow stain shows by day only and disperses after about 20 minutes.",
+   "It works day or night like a red hand flare, so save it for after dark.",
+   "Its stain lasts for several hours, so set it off as soon as you break down.",
+   "It is not a recognised distress signal, only a fishing aid."
+  ],
+  "explanation": "A dye marker by day is a recognised distress signal. It spreads a yellow stain that searchers can spot from the air, but it cannot be seen at night and disperses after about 20 minutes, so release it when a boat or aircraft is close enough to see it.",
+  "citations": [
+   {
+    "reference": "COLREGS, rule Annex IV (distress signals)",
+    "url": "https://www.amsa.gov.au/safety-navigation/navigating-coastal-waters/international-regulations-preventing-collisions-sea"
+   },
+   {
+    "reference": "BoatSafe workbook section 2.8: signalling equipment",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "A dye marker in the grab bag",
+   "layout": {
+    "kind": "card",
+    "icon": "signalMirror",
+    "label": "Dye marker"
+   },
+   "vessels": [],
+   "id": "dye-flags-dye-marker"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "dye-flags-code-flag-u",
+  "topicId": "shapes-sounds",
+  "question": "A vessel ahead hoists code flag U (Uniform). What is it telling you?",
+  "options": [
+   "You are running into danger.",
+   "It requires assistance.",
+   "It has a diver down, so keep well clear at slow speed.",
+   "It requires medical assistance."
+  ],
+  "explanation": "Code flag U (Uniform) is a warning to you: you are running into danger, so slow down and check your position and the water ahead. Do not confuse it with flag V (Victor), which asks for assistance, flag A (Alpha), which means a diver is down, or flag W (Whiskey), which asks for medical help.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 4.1: international code of signals",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "A vessel flying code flag U",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Code flag U"
+   },
+   "vessels": [],
+   "id": "dye-flags-code-flag-u"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "dye-flags-code-flag-b",
+  "topicId": "shapes-sounds",
+  "question": "A ship at a wharf flies code flag B (Bravo). What does it mean?",
+  "options": [
+   "It is carrying, loading or discharging dangerous goods.",
+   "It requires assistance.",
+   "Man overboard: someone has fallen from the ship.",
+   "It requires medical assistance."
+  ],
+  "explanation": "Code flag B (Bravo) means the vessel is carrying, loading or discharging dangerous goods, such as fuel or explosives, so keep well clear and never go near it with a naked flame. Do not confuse it with flag V (Victor), which asks for assistance, flag O (Oscar), which means man overboard, or flag W (Whiskey), which asks for medical help.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 4.1: international code of signals",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "A ship at a wharf flying code flag B",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Code flag B"
+   },
+   "vessels": [],
+   "id": "dye-flags-code-flag-b"
+  },
+  "correctIndex": 0
+ }
+]
