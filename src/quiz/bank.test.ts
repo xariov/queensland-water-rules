@@ -1445,6 +1445,35 @@ describe('question bank', () => {
     expect(flagB.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests which fires a water and a wet chemical extinguisher suit, and a fire blanket for a boat with a stove', () => {
+    // Knowledge base section 4 "Fire fighting equipment": a water
+    // extinguisher (all red) is for class A only, a wet chemical
+    // extinguisher (oatmeal band) is for class F cooking oils and fats and
+    // class A, and a fire blanket should be carried where a cooking device
+    // is installed, stored away from the stove. Statewide workbook content,
+    // so only questions outside Local waters count.
+    const statewide = allQuestions.filter((question) => !isLocalWatersQuestion(question));
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const fireSafety = statewide.filter((question) => question.topicId === 'fire-safety');
+    const waterExtinguisher = fireSafety.filter(
+      (question) =>
+        /\bwater extinguisher\b/i.test(question.question) &&
+        /\bclass A\b/.test(correctOption(question)) &&
+        /\bonly\b/i.test(correctOption(question)),
+    );
+    expect(waterExtinguisher.length).toBeGreaterThanOrEqual(1);
+    const wetChemical = fireSafety.filter(
+      (question) =>
+        /\bcooking oil\b/i.test(question.question) && /\bwet chemical\b/i.test(correctOption(question)),
+    );
+    expect(wetChemical.length).toBeGreaterThanOrEqual(1);
+    const fireBlanket = fireSafety.filter(
+      (question) =>
+        /\bfire blanket\b/i.test(correctOption(question)) && /\baway from the stove\b/i.test(correctOption(question)),
+    );
+    expect(fireBlanket.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);

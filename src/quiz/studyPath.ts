@@ -279,6 +279,10 @@ export const STUDY_PATH: readonly Lesson[] = [
       },
       { text: 'A 1 kg dry powder extinguisher empties in only about 10 to 12 seconds.', source: FIRE_SHEET },
       {
+        text: 'Match the extinguisher to the fire: water (all red) suits class A solids only, and wet chemical (oatmeal band) suits cooking oil fires.',
+        source: FIRE_SHEET,
+      },
+      {
         text: 'LPG is heavier than air and pools in the bilge. Check gas joints with soapy water, never a flame.',
         source: PRE_DEPARTURE,
       },
