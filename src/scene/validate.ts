@@ -271,6 +271,9 @@ export function validateScene(scene: Scene): string[] {
       if (layout.label !== undefined && layout.label.length > 44) {
         problems.push('card label is longer than 44 characters');
       }
+      if (layout.badge !== undefined && layout.badge.length > 5) {
+        problems.push('card badge is longer than 5 characters');
+      }
       if (scene.night) problems.push('card scenes do not support night');
       if (scene.vessels.length > 0) problems.push('card scenes must not declare vessels');
       if ((scene.swimmers ?? []).length > 0) problems.push('card scenes must not declare swimmers');
