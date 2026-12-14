@@ -4,7 +4,8 @@
  * area of region-specific content the test does not cover. Source
  * references point at the Transport Operations (Marine Safety) Regulation
  * 2016 (TOMSR), the International Regulations for Preventing Collisions
- * at Sea (COLREGS), and MSQ guidance.
+ * at Sea (COLREGS), MSQ guidance, and the BoatSafe workbook sections the
+ * knowledge base cites for the topic's facts.
  */
 
 import type { Topic } from './model.ts';
@@ -108,7 +109,7 @@ const waterwaysTopics: Topic[] = [
     title: 'Smooth and partially smooth waters',
     area: 'Waterways',
     summary: 'What the water limit categories mean, where their boundaries run, and why they matter.',
-    sourceRefs: ['TOMSR Sch 2', 'MSQ water limits maps'],
+    sourceRefs: ['TOMSR Sch 7', 'TOMSR Sch 8', 'TOMSR Sch 9', 'MSQ water limits maps'],
   },
 ];
 
@@ -183,7 +184,10 @@ const seamanshipTopics: Topic[] = [
     title: 'Boat handling and loading',
     area: 'Seamanship',
     summary: 'Loading and trim, capacity, wash, ropes and knots, and low-speed maneuvering.',
-    sourceRefs: ['MSQ guidance', 'BoatSafe workbook'],
+    sourceRefs: [
+      'MSQ guidance', 'BoatSafe workbook s1.2 to s1.6', 'BoatSafe workbook s1.10', 'BoatSafe workbook s3.1',
+      'BoatSafe workbook s3.3', 'BoatSafe workbook s3.4',
+    ],
   },
   {
     id: 'navigation',
@@ -200,14 +204,14 @@ const weatherTopics: Topic[] = [
     title: 'Weather',
     area: 'Weather and tides',
     summary: 'Forecasts, warnings, wind and sea state, and deciding not to go out.',
-    sourceRefs: ['BoatSafe workbook s5'],
+    sourceRefs: ['BoatSafe workbook s2.9'],
   },
   {
     id: 'tides-bars',
     title: 'Tides and coastal bars',
     area: 'Weather and tides',
     summary: 'Tide behavior, chart datum, and the timing and lifejacket rules for crossing coastal bars.',
-    sourceRefs: ['TOMSR s24', 'BoatSafe workbook s5'],
+    sourceRefs: ['TOMSR s24', 'BoatSafe workbook s2.10', 'BoatSafe workbook s4.8'],
   },
 ];
 
@@ -224,7 +228,9 @@ const planningTopics: Topic[] = [
     title: 'Capsize, overboard and first aid',
     area: 'Planning and emergencies',
     summary: 'Person overboard, capsize, staying with the boat, fire afloat, hypothermia, marine stings and DRSABCD.',
-    sourceRefs: ['BoatSafe workbook s6', 'DRSABCD factsheet'],
+    sourceRefs: [
+      'BoatSafe workbook s5.0', 'BoatSafe workbook s5.2', 'BoatSafe workbook s5.3 to s5.8', 'DRSABCD factsheet',
+    ],
   },
   {
     id: 'distress',
