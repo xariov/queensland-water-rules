@@ -242,3 +242,11 @@ points follow the same sources of truth as questions: one short fact
 each (200 characters at most), in our own words, with the source
 reference the knowledge base or rule corrections give for it, and no
 indexed amounts.
+
+A topic's own source references (`sourceRefs` in `src/quiz/topics.ts`)
+come from the same place. Name each BoatSafe workbook section the
+knowledge base cites for the topic's facts, as `BoatSafe workbook s3.1`
+or a range such as `BoatSafe workbook s5.3 to s5.8`, never a bare
+chapter or the workbook alone; a test fails otherwise. TOMSR schedules
+follow the knowledge base too: water limits come from Schedules 7, 8
+and 9, written `TOMSR Sch 7`, `TOMSR Sch 8` and `TOMSR Sch 9`.
