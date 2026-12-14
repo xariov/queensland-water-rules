@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { allQuestions } from './bank/index.ts';
 import { repositoryUrl } from './config.ts';
 import { filterQuestions, type QuestionFilter } from './filter.ts';
-import { isLocalWatersQuestion } from './mockTest.ts';
+import { formSize, isLocalWatersQuestion, MOCK_TEST_FORMS, type MockTestForm } from './mockTest.ts';
 import {
   emptyProgress, loadProgress, loadSession, masteredCount, PROGRESS_KEY, recordAnswer, saveProgress, saveSession,
   saveStudied, SESSION_KEY, STUDY_KEY,
@@ -57,10 +57,14 @@ function startMockTest(): void {
   element('.form-option:not([disabled])').click();
 }
 
+/** The most answers any form takes, so a test that never ends fails instead of hanging. */
+const longestFormSize = Math.max(...MOCK_TEST_FORMS.map(formSize));
+
 /** Answer test questions until the result shows, missing the first `misses` of them. */
 function finishMockTest(misses: number): string[] {
   const missed: string[] = [];
-  while (element('#test-results').hidden) {
+  for (let answered = 0; element('#test-results').hidden; answered += 1) {
+    if (answered === longestFormSize) throw new Error(`No mock test result after ${answered} answers`);
     const correct = missed.length >= misses;
     if (!correct) missed.push(shownQuestion().id);
     answer(correct);
@@ -394,6 +398,114 @@ describe('a mock test across reloads', () => {
     expect(shownQuestion().id).toBe(shared);
     expect(element('#mock-test').textContent).toBe('Mock test');
     expect(localStorage.getItem(MOCK_TEST_KEY)).toBeNull();
+  });
+});
+
+describe('sitting a mock test', () => {
+  const rmdl = MOCK_TEST_FORMS.find((form) => form.id === 'rmdl')!;
+  const rmdlSize = formSize(rmdl);
+
+  /** The options in the mock test form picker, in page order. */
+  const formOptions = (): HTMLButtonElement[] =>
+    [...element('#mock-picker').querySelectorAll<HTMLButtonElement>('.form-option')];
+
+  /** Open the form picker and start this form by clicking its option. */
+  function startForm(form: MockTestForm): void {
+    element('#mock-test').click();
+    const option = formOptions().find((button) => texts('.form-name', button).join('') === form.name);
+    if (option === undefined) throw new Error(`No "${form.name}" option in the picker`);
+    option.click();
+  }
+
+  function bankQuestion(id: string): Question {
+    const question = allQuestions.find((candidate) => candidate.id === id);
+    if (question === undefined) throw new Error(`No question ${id} in the bank`);
+    return question;
+  }
+
+  it('offers every form in the picker with its size, none of them unavailable', async () => {
+    await bootApp();
+    element('#mock-test').click();
+
+    expect(element('#mock-picker').hidden).toBe(false);
+    const shown = formOptions().map((option) => ({
+      name: texts('.form-name', option),
+      detail: texts('.form-detail', option),
+      disabled: option.disabled,
+      reasons: texts('.form-reason', option),
+    }));
+    // The real bank fills every form, so none is shown as unavailable.
+    expect(shown).toEqual(MOCK_TEST_FORMS.map((form) => ({
+      name: [form.name],
+      detail: [`${formSize(form)} questions`],
+      disabled: false,
+      reasons: [],
+    })));
+  });
+
+  it('gives no feedback after an answer, right or wrong, until the test is over', async () => {
+    // Every question already answered right once, so a right answer in the
+    // test masters it: in practice that would toast the "First steps" award.
+    let progress = emptyProgress();
+    for (const id of allIds) progress = recordAnswer(progress, id, true);
+    saveProgress(localStorage, progress);
+    await bootApp();
+    startForm(rmdl);
+
+    const shown: Question[] = [];
+    [true, false, false, true, true, false, true, false].forEach((correct, index) => {
+      answer(correct);
+
+      shown.push(shownQuestion());
+      expect(element('#feedback').hidden).toBe(true);
+      expect(document.querySelectorAll('.option.correct, .option.wrong')).toHaveLength(0);
+      expect(element('#tags').childNodes).toHaveLength(0);
+      expect(element('#toasts').children).toHaveLength(0);
+      expect(element('#share').hidden).toBe(true);
+      expect(element('#topic').textContent).toBe(`Mock test - ${rmdl.name}`);
+      expect(element('#stats').textContent).toBe(`Question ${index + 2} of ${rmdlSize}`);
+    });
+    // Practice would show tag chips for these, so the empty #tags above counts.
+    expect(shown.some((question) => (question.tags ?? []).length > 0)).toBe(true);
+  });
+
+  it('reviews each miss in the order missed, with its answer, explanation and linked citations', async () => {
+    await bootApp();
+    startForm(rmdl);
+    const missed = finishMockTest(3);
+
+    expect(element('#question').textContent).toBe(`${rmdlSize - 3} of ${rmdlSize} correct.`);
+    expect(element('.test-note').textContent).toContain('The real BoatSafe assessment requires every answer correct');
+    const reviewed = [...element('.test-misses').children].map((item) => ({
+      question: texts('.test-miss-question', item),
+      answer: texts('.test-miss-answer', item),
+      explanation: texts('.test-miss-explanation', item),
+      citations: [...item.querySelectorAll('.citations a')].map((link) => ({
+        reference: link.textContent,
+        url: link.getAttribute('href'),
+        target: link.getAttribute('target'),
+      })),
+    }));
+    expect(reviewed).toEqual(missed.map(bankQuestion).map((question) => ({
+      question: [question.question],
+      answer: [`Correct answer: ${question.options[question.correctIndex]}`],
+      explanation: [question.explanation],
+      citations: question.citations.map((citation) =>
+        ({ reference: citation.reference, url: citation.url, target: '_blank' })),
+    })));
+  });
+
+  it('says a perfect score would have passed, with no misses to review or practise', async () => {
+    await bootApp();
+    startForm(rmdl);
+    finishMockTest(0);
+
+    expect(element('#question').textContent)
+      .toBe(`${rmdlSize} of ${rmdlSize} correct. You would have passed this one.`);
+    expect(document.querySelector('.test-misses')).toBeNull();
+    const buttons = texts('button', element('#test-results'));
+    expect(buttons.filter((label) => label.startsWith('Practice these'))).toEqual([]);
+    expect(buttons).toContain('Back to practice');
   });
 });
 
