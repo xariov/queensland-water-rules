@@ -10,7 +10,14 @@ exactly.
 1. `docs/rule-corrections.md` - current law. ALWAYS wins.
 2. `docs/knowledge-base.md` - the digested BoatSafe corpus, organized by topic.
    A fact marked **[superseded: ...]** must never be taught as current; teach
-   the rule its marker names instead.
+   the rule its marker names instead. A bank test fails on a correct option,
+   study path key point, practical day item or topic summary that teaches a
+   replaced lifejacket rule as current: old PFD types or standards (PFD Type
+   1, 2 or 3; AS 1512, AS 1499 or AS 2260) without saying they no longer
+   count, a level flotation statement or grab rails or lines excusing a boat
+   from carrying lifejackets, or the children's or bar crossing wear rule
+   limited to open boats under 4.8 m. Explanations and wrong options may
+   still name the old rules to warn against them.
 3. Exemplars in `src/quiz/bank/exemplars.ts` - the style to match.
 
 ## Indexed amounts are never the tested fact
