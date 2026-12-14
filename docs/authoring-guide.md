@@ -81,7 +81,9 @@ the whole question.
 Icons: lifejacket, epirb, flare, vSheet, fireExtinguisher, anchor, radio,
 fuel, firstAid, torch, chart, divingFlag, skiFlag, checklist, weather,
 bar, licence, registration, alcohol, pwc, killSwitch, lifebuoy, mayday,
-signalMirror. `label` max 44 chars; `badge` max ~5 chars. Both optional.
+signalMirror. `label` max 44 chars; `badge` max 5 chars. Both optional.
+The validator rejects a longer label or badge, as a badge over 5
+characters spills out of its small circle.
 
 NO GIVEAWAYS: nothing visible in the scene may reveal facts that appear
 only in the answer. Labels and badges may restate facts the QUESTION

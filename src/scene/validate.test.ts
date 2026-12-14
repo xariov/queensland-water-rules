@@ -207,6 +207,22 @@ describe('validateScene', () => {
     expect(problems.join(' ')).toContain('do not support night');
   });
 
+  it('rejects a card badge longer than 5 characters', () => {
+    const problems = validateScene({
+      ...base,
+      layout: { kind: 'card', icon: 'lifejacket', badge: '4.8 m+' },
+    });
+    expect(problems.join(' ')).toContain('card badge is longer than 5 characters');
+  });
+
+  it('accepts a card badge of exactly 5 characters', () => {
+    const problems = validateScene({
+      ...base,
+      layout: { kind: 'card', icon: 'lifejacket', badge: '4.8 m' },
+    });
+    expect(problems).toEqual([]);
+  });
+
   it('rejects night scenes with a fishing vessel, ship or towing vessel', () => {
     const cases: [string, Vessel, string][] = [
       ['trawler', { id: 'A', vesselKind: 'fishingVessel', trawling: true, x: 0, y: 0, heading: 0 }, 'a fishing vessel'],
