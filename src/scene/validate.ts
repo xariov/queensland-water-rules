@@ -196,8 +196,8 @@ function checkVessels(scene: Scene, layout: Layout, problems: string[]): void {
     if (vessel.trawling && vessel.vesselKind !== 'fishingVessel') {
       problems.push(`${label} declares trawling but is not a fishingVessel`);
     }
-    if (vessel.towing && (vessel.vesselKind === 'paddlecraft' || vessel.vesselKind === 'ship'
-      || vessel.vesselKind === 'sailboat')) {
+    if (vessel.towing && vessel.vesselKind !== undefined && vessel.vesselKind !== 'powerboat'
+      && vessel.vesselKind !== 'pwc') {
       problems.push(`${label} of kind '${vessel.vesselKind}' cannot tow a skier or tube`);
     }
     const undrawable = scene.night ? undrawableNightLights(vessel) : undefined;

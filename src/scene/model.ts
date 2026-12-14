@@ -233,7 +233,7 @@ export interface Vessel {
   anchored?: boolean;
   /** Tied up at a jetty or bank. */
   moored?: boolean;
-  /** Towing a skier or tube behind (affects lookout and PWC questions). */
+  /** Powerboats and PWC only: towing a skier or tube behind (affects lookout and PWC questions). */
   towing?: 'skier' | 'tube';
   /** A fishing vessel actively trawling (gear symbol; give-way priority). */
   trawling?: boolean;

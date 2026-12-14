@@ -129,7 +129,7 @@ to 170). Vessels are ~6 m long; keep encounters 40 to 80 m apart.
 - Vessel ids: single capital letters.
 - `vesselKind`: powerboat (default) | sailboat | pwc | ship | fishingVessel | paddlecraft.
 - Sailboat: add `"sails": "up"` (sailing) or `"down"` (motoring). Only sailboats.
-- `"trawling": true` only on fishingVessel. `"towing": "skier"|"tube"` only on powerboat or pwc.
+- `"trawling": true` only on fishingVessel. `"towing": "skier"|"tube"` only on powerboat or pwc (or a vessel with no `vesselKind`, which is a powerboat); the validator rejects `towing` on any other kind.
 - `"anchored": true` or `"moored": true` never combine with `movement`.
 - Movements: `{"kind":"straight","distance":40}` | `{"kind":"turnTo","heading":45}` | `{"kind":"asternOf","vessel":"B"}` (the give-way maneuver). A test fails on an `asternOf` path that crosses the other vessel's track line (through its starting position along its heading) ahead of its stern; move the give-way vessel or adjust a heading until it clearly passes behind.
 - `"holding": true` shows the intent arrow without moving (use with `"animate": false` on the scene for static questions).
