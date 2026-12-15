@@ -1,0 +1,129 @@
+[
+ {
+  "id": "anchor-lights-over-50-m-anchored",
+  "topicId": "nav-lights",
+  "question": "At night you see two steady white lights about a ship's length apart, the left one higher than the right, as shown. No red or green light is showing. What are you most likely seeing?",
+  "options": [
+   "A vessel over 50 m at anchor, its higher anchor light forward.",
+   "A power vessel under way seen from astern, its higher light being the masthead light.",
+   "Two small boats at anchor, one further away than the other.",
+   "A vessel towing, showing two masthead lights for the tow."
+  ],
+  "explanation": "A vessel over 50 m at anchor shows two all-round white lights, the higher one forward and the lower one at or near the stern, while a vessel under 50 m shows just one. A power vessel under way carries its higher masthead light aft, the reverse, and from astern you would see only its stern light. A towing vessel's masthead lights sit one above the other in a vertical line, not a ship's length apart.",
+  "citations": [
+   {
+    "reference": "COLREGS, rule 30 (anchored vessels)",
+    "url": "https://www.amsa.gov.au/safety-navigation/navigating-coastal-waters/international-regulations-preventing-collisions-sea"
+   }
+  ],
+  "scene": {
+   "title": "Two white lights, one higher than the other",
+   "layout": {
+    "kind": "lightsView",
+    "silhouette": "none",
+    "lights": [
+     {
+      "color": "white",
+      "x": 38,
+      "y": 22
+     },
+     {
+      "color": "white",
+      "x": 62,
+      "y": 29
+     }
+    ]
+   },
+   "vessels": [],
+   "id": "anchor-lights-over-50-m-anchored"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "anchor-lights-rowed-boat-torch",
+  "topicId": "nav-lights",
+  "question": "You are rowing your dinghy home across a bay after sunset. What light must it have?",
+  "options": [
+   "A torch or lantern showing a white light, kept ready to show in time to prevent a collision.",
+   "Fixed red and green sidelights, as a torch is not enough for a boat under way.",
+   "Nothing, because a boat with no engine is exempt from the light rules.",
+   "A flashing yellow light, so other boats know it is unpowered."
+  ],
+  "explanation": "A boat under oars may show the lights of a sailing boat, but at the least it must have a torch or lantern showing a white light ready at hand, and show it in time to prevent a collision. Having no engine does not make it exempt. Rowing crews training or racing on the Brisbane River at night have a stricter rule: an all-round white flashing light.",
+  "citations": [
+   {
+    "reference": "COLREGS, rule 25 (sailing vessels and vessels under oars)",
+    "url": "https://www.amsa.gov.au/safety-navigation/navigating-coastal-waters/international-regulations-preventing-collisions-sea"
+   }
+  ],
+  "scene": {
+   "title": "Rowing a dinghy after sunset",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Rowing a dinghy after sunset"
+   },
+   "vessels": [],
+   "id": "anchor-lights-rowed-boat-torch"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "anchor-lights-cable-snag",
+  "topicId": "anchoring",
+  "question": "You anchored for lunch and then notice a sign on the bank marking a submarine cable crossing nearby. When you go to leave, the anchor is snagged on the bottom. What should you do?",
+  "options": [
+   "Cut the anchor line and leave the anchor behind, rather than haul it up.",
+   "Motor hard over the anchor to break it free.",
+   "Haul it up to check what it has caught.",
+   "Tie the line off and wait for the tide to lift it free."
+  ],
+  "explanation": "Anchoring is prohibited within 200 metres of a submarine cable crossing, and an anchor snagged near one may be hooked on the cable itself. Hauling it up or driving over it can damage the cable and put your boat at risk, so cut the line: an anchor is replaceable.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 4.2: advisory signs and submarine cables",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "An anchor snagged near a cable sign",
+   "layout": {
+    "kind": "card",
+    "icon": "anchor",
+    "label": "Snagged anchor near a cable sign"
+   },
+   "vessels": [],
+   "id": "anchor-lights-cable-snag"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "anchor-lights-reef-anchor",
+  "topicId": "anchoring",
+  "question": "What is a reef or grapnel anchor designed for?",
+  "options": [
+   "Coral and rock, where its prongs straighten under a heavy load so it can be pulled free.",
+   "Holding in soft mud, where its prongs dig in deep.",
+   "Deep sand offshore, where it holds better than a Danforth.",
+   "Streaming from the bow as a sea anchor in heavy weather."
+  ],
+  "explanation": "Reef or grapnel anchors are made for coral and rock: their prongs bend straight under a heavy pull so a snagged anchor can be recovered, and they do less damage to coral. Even so, in coral areas anchor on sand where you can, and on coral only in an emergency. A Danforth suits sand and mud, and a sea anchor is a drogue for slowing drift, not ground tackle.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 2.8 and 3.5: anchor and anchoring",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Choosing a reef or grapnel anchor",
+   "layout": {
+    "kind": "card",
+    "icon": "anchor",
+    "label": "Reef or grapnel anchor"
+   },
+   "vessels": [],
+   "id": "anchor-lights-reef-anchor"
+  },
+  "correctIndex": 0
+ }
+]
