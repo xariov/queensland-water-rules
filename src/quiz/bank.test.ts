@@ -1737,6 +1737,33 @@ describe('question bank', () => {
     expect(whenNotToFight.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests a PWC needing its own licence, losing a person or a near miss as reportable incidents, and equipping for waters you pass through', () => {
+    // Knowledge base section 1 "PWCL": every PWC operator must hold a
+    // separate personal watercraft licence, so an RMDL alone does not let
+    // you ride one. Section 3 "Marine incidents and reporting": the loss of
+    // a person from a boat and danger to a person are marine incidents
+    // (TOMSA s123) even with no damage. Section 4 "Framework": equip for the
+    // entire trip, including waters you only pass through. Statewide
+    // workbook content the CAT may test, so only questions outside Local
+    // waters count.
+    const statewide = allQuestions.filter((question) => !isLocalWatersQuestion(question));
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const pwcLicence = statewide.filter(
+      (question) => question.topicId === 'licences' && /\bPWCL\b/.test(correctOption(question)),
+    );
+    expect(pwcLicence.length).toBeGreaterThanOrEqual(1);
+    const personLostOrEndangered = statewide.filter(
+      (question) =>
+        question.topicId === 'incidents' &&
+        /\b(?:loss of a person|danger to a person)\b/i.test(correctOption(question)),
+    );
+    expect(personLostOrEndangered.length).toBeGreaterThanOrEqual(1);
+    const passThrough = statewide.filter(
+      (question) => question.topicId === 'equipment-scales' && /\bpass(?:es)? through\b/i.test(correctOption(question)),
+    );
+    expect(passThrough.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);

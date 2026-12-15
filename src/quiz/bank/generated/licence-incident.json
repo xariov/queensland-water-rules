@@ -1,0 +1,101 @@
+[
+ {
+  "id": "licence-incident-pwc-needs-pwcl",
+  "topicId": "licences",
+  "question": "You hold an RMDL. A friend offers you their jet ski to ride on your own for the afternoon. May you drive it?",
+  "options": [
+   "No, you need a PWCL as well, as an RMDL alone does not let you drive a PWC.",
+   "Yes, an RMDL covers every recreational craft, jet skis included.",
+   "Yes, as long as you stay in smooth waters.",
+   "Yes, once you have held your RMDL for at least 12 months."
+  ],
+  "explanation": "Every PWC operator needs a separate personal watercraft licence (PWCL) on top of the RMDL, because PWC are involved in the highest share of marine incidents of any registered boat type. Without one you may only ride with a licensed operator aboard who can take immediate control, or on a hired PWC under the hirer's restrictions.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: personal watercraft",
+    "url": "https://www.msq.qld.gov.au/safety/personal-watercraft"
+   },
+   {
+    "reference": "Queensland Government: recreational marine licences",
+    "url": "https://www.qld.gov.au/transport/boating/licences"
+   }
+  ],
+  "scene": {
+   "title": "Borrowing a friend's jet ski",
+   "layout": {
+    "kind": "card",
+    "icon": "licence",
+    "label": "RMDL holder offered a jet ski"
+   },
+   "vessels": [],
+   "id": "licence-incident-pwc-needs-pwcl"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "licence-incident-person-lost-or-endangered",
+  "topicId": "incidents",
+  "question": "On one trip a passenger falls overboard from your boat and is never found. On another, a near miss by your boat puts a swimmer in danger. No boat is damaged either time. Which must you report as a marine incident?",
+  "options": [
+   "Both, as the loss of a person from a boat and danger to a person are each marine incidents.",
+   "Neither, as only damage to a boat or property has to be reported.",
+   "Only the lost passenger, as a near miss with nobody hurt is not an incident.",
+   "Only the near miss, as the police deal with a missing person instead."
+  ],
+  "explanation": "Marine incidents are not limited to collisions, strandings and damage: the loss of a person from a boat and danger to a person caused by a boat's operations also count, even when nothing is damaged. The master reports each one to a shipping inspector within 48 hours on the approved form.",
+  "citations": [
+   {
+    "reference": "Transport Operations (Marine Safety) Act 1994, section 123 (meaning of marine incident)",
+    "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/act-1994-014#sec.123"
+   },
+   {
+    "reference": "Transport Operations (Marine Safety) Act 1994, sections 125 and 126 (reporting marine incidents)",
+    "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/act-1994-014#sec.125"
+   }
+  ],
+  "scene": {
+   "title": "A lost passenger and a near miss",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "What counts as a marine incident"
+   },
+   "vessels": [],
+   "id": "licence-incident-person-lost-or-endangered"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "licence-incident-equip-pass-through",
+  "topicId": "equipment-scales",
+  "question": "You launch your registered boat in smooth waters to fish a spot that is also in smooth waters, but the only route there crosses a stretch of partially smooth waters. Which equipment must you carry?",
+  "options": [
+   "The equipment required for the partially smooth waters you pass through.",
+   "Smooth waters equipment, as you launch in smooth waters.",
+   "Smooth waters equipment, as you spend most of the trip in smooth waters.",
+   "Partially smooth waters equipment only if you stop or anchor there."
+  ],
+  "explanation": "Required equipment depends on the waters, and you must equip for the entire trip, including waters you only pass through. Crossing partially smooth waters means carrying its extra equipment, such as the V sheet and flares, even though you launch and fish in smooth waters.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: safety equipment for recreational ships",
+    "url": "https://www.msq.qld.gov.au/safety/safety-equipment-recreational-ships"
+   },
+   {
+    "reference": "Maritime Safety Queensland: water limits maps",
+    "url": "https://www.msq.qld.gov.au/waterways/water-limit-maps"
+   }
+  ],
+  "scene": {
+   "title": "A route that crosses partially smooth waters",
+   "layout": {
+    "kind": "card",
+    "icon": "chart",
+    "label": "Route to the fishing spot"
+   },
+   "vessels": [],
+   "id": "licence-incident-equip-pass-through"
+  },
+  "correctIndex": 0
+ }
+]
