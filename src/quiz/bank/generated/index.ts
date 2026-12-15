@@ -5,6 +5,7 @@
 
 import type { Question } from '../../model.ts';
 import berthAnchor from './berth-anchor.json' with { type: 'json' };
+import coldCallFog from './cold-call-fog.json' with { type: 'json' };
 import distressCalls from './distress-calls.json' with { type: 'json' };
 import diveLights from './dive-lights.json' with { type: 'json' };
 import dyeFlags from './dye-flags.json' with { type: 'json' };
@@ -47,6 +48,7 @@ import weatherTides from './weather-tides.json' with { type: 'json' };
 
 export const generatedQuestions: Question[] = [
   ...(berthAnchor as Question[]),
+  ...(coldCallFog as Question[]),
   ...(distressCalls as Question[]),
   ...(diveLights as Question[]),
   ...(dyeFlags as Question[]),

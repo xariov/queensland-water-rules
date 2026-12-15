@@ -1664,6 +1664,35 @@ describe('question bank', () => {
     expect(someonesMooring.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests the signs of severe hypothermia, making a routine radio call and what to do when visibility drops', () => {
+    // Knowledge base section 13 "Cold water, survival and first aid":
+    // shivering stops when hypothermia is severe, with slurred speech,
+    // confusion and drowsiness; section 14 "Emergency calls": a routine
+    // call names the station called, then "this is" and your boat name,
+    // ends with "over", and you always listen before transmitting; section
+    // 6 "Channels and shipping" and the channels-traffic lesson: in
+    // restricted visibility slow down or stop and be ready to act at once.
+    // Statewide workbook content the CAT may test, so only questions
+    // outside Local waters count.
+    const statewide = allQuestions.filter((question) => !isLocalWatersQuestion(question));
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const severeHypothermia = statewide.filter(
+      (question) => question.topicId === 'emergencies' && /\bsevere hypothermia\b/i.test(correctOption(question)),
+    );
+    expect(severeHypothermia.length).toBeGreaterThanOrEqual(1);
+    const routineCall = statewide.filter(
+      (question) =>
+        question.topicId === 'distress' &&
+        /\blisten\b/i.test(correctOption(question)) &&
+        /\bthis is\b/i.test(correctOption(question)),
+    );
+    expect(routineCall.length).toBeGreaterThanOrEqual(1);
+    const poorVisibility = statewide.filter(
+      (question) => question.topicId === 'channels-traffic' && /\bslow down or stop\b/i.test(correctOption(question)),
+    );
+    expect(poorVisibility.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);
