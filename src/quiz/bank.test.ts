@@ -1620,6 +1620,50 @@ describe('question bank', () => {
     expect(collisionRisk.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests berthing lines, leaving a berth, twin screw turns, setting an anchor, the plough anchor and using someone\'s mooring', () => {
+    // Knowledge base section 12 "Berthing, mooring, lines": a bigger boat
+    // adds bow and stern springs to its bow and stern lines, a non-floating
+    // berth needs slack for the tide, and you leave a berth stern out first
+    // or by reversing away; "Wind, tide and steering effects": a twin screw
+    // boat spins in place with one engine ahead and one astern; section 9
+    // "Technique": motor gently astern to dig the anchor in, and moorings
+    // belong to someone; "Anchor types": a CQR or plough anchor is not for
+    // reef. Statewide workbook content the CAT may test, so only questions
+    // outside Local waters count.
+    const statewide = allQuestions.filter((question) => !isLocalWatersQuestion(question));
+    const handling = statewide.filter((question) => question.topicId === 'boat-handling');
+    const anchoring = statewide.filter((question) => question.topicId === 'anchoring');
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const fixedBerth = handling.filter((question) => /\bslack\b/i.test(correctOption(question)));
+    expect(fixedBerth.length).toBeGreaterThanOrEqual(1);
+    const springs = handling.filter((question) => /\bsprings?\b/i.test(correctOption(question)));
+    expect(springs.length).toBeGreaterThanOrEqual(1);
+    const leavingBerth = handling.filter(
+      (question) =>
+        /\bleav(?:e|ing)\b/i.test(question.question) &&
+        /\bstern out\b/i.test(correctOption(question)) &&
+        /\breverse\b/i.test(correctOption(question)),
+    );
+    expect(leavingBerth.length).toBeGreaterThanOrEqual(1);
+    const twinScrew = handling.filter(
+      (question) =>
+        /\btwin\b/i.test(question.question) &&
+        /\bahead\b/i.test(correctOption(question)) &&
+        /\bastern\b/i.test(correctOption(question)),
+    );
+    expect(twinScrew.length).toBeGreaterThanOrEqual(1);
+    const settingAnchor = anchoring.filter((question) => /\bdig\b/i.test(correctOption(question)));
+    expect(settingAnchor.length).toBeGreaterThanOrEqual(1);
+    const ploughOnReef = anchoring.filter(
+      (question) => /\b(CQR|plough)\b/i.test(question.question) && /\breef\b/i.test(correctOption(question)),
+    );
+    expect(ploughOnReef.length).toBeGreaterThanOrEqual(1);
+    const someonesMooring = anchoring.filter(
+      (question) => /\bmooring\b/i.test(question.question) && /\bpermission\b/i.test(correctOption(question)),
+    );
+    expect(someonesMooring.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);

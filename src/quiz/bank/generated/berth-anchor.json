@@ -1,0 +1,203 @@
+[
+ {
+  "id": "berth-anchor-fixed-berth-slack",
+  "topicId": "boat-handling",
+  "question": "You tie your boat up alongside a fixed, non-floating jetty as the tide is falling. How should you leave the lines?",
+  "options": [
+   "With slack for the tide, so the boat can drop as the water falls.",
+   "Pulled tight, so the boat cannot move against the jetty.",
+   "Tight on the bow line and slack on the stern line.",
+   "With only a bow line, so the boat can swing with the tide."
+  ],
+  "explanation": "A fixed jetty stays put while your boat rises and falls with the tide, so lines left tight on a falling tide end up hanging the boat from its cleats, which can damage or tip it. Leave slack for the tide on a non-floating berth; a floating pontoon rises and falls with the boat.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 3.3 and 3.4: berthing and mooring",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Tied up to a fixed jetty on a falling tide",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Fixed jetty, falling tide"
+   },
+   "vessels": [],
+   "id": "berth-anchor-fixed-berth-slack"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "berth-anchor-springs",
+  "topicId": "boat-handling",
+  "question": "A small boat can be held alongside a berth with just a bow line and a stern line. What does a bigger boat add to stop it surging forward and back along the berth?",
+  "options": [
+   "A bow spring and a stern spring.",
+   "Breast lines run straight across to the berth.",
+   "Extra fenders between the hull and the berth.",
+   "A heavier bow line and stern line."
+  ],
+  "explanation": "Springs run at a shallow angle along the berth, one from near the bow and one from near the stern, leading in opposite directions, so together they check the boat surging forward and back. Breast lines only hold the boat in to the berth, fenders only protect the hull, and heavier lines still leave it free to surge.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 3.3 and 3.4: berthing and mooring",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Holding a bigger boat alongside",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Bigger boat alongside a berth"
+   },
+   "vessels": [],
+   "id": "berth-anchor-springs"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "berth-anchor-leaving-berth",
+  "topicId": "boat-handling",
+  "question": "Your outboard boat is lying alongside a jetty. How should you leave the berth?",
+  "options": [
+   "Get the stern out first, or reverse away from the jetty.",
+   "Steer the bow away from the jetty and motor ahead.",
+   "Motor ahead at speed so the boat clears the jetty quickly."
+  ],
+  "explanation": "Going ahead, a boat pivots well forward, so steering the bow away from the jetty swings the stern into it. Get the stern out first, or reverse away, which is easy with an outboard; an inboard boat can use doubled-up spring lines recovered from on board.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 3.3 and 3.4: berthing and mooring",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Leaving a jetty",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Leaving a jetty"
+   },
+   "vessels": [],
+   "id": "berth-anchor-leaving-berth"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "berth-anchor-twin-screw-turn",
+  "topicId": "boat-handling",
+  "question": "You need to turn your twin screw cruiser around in a tight marina. How can you turn it in its own length?",
+  "options": [
+   "Put one engine ahead and the other astern.",
+   "Put both engines astern with the wheel hard over.",
+   "Put both engines ahead with the wheel hard over.",
+   "Stop one engine and motor slowly ahead on the other."
+  ],
+  "explanation": "Twin screw boats usually have outward-turning, counter-rotating propellers. Splitting the engines, one ahead and one astern, drives one side of the boat forward and the other back, so it spins in place; running both the same way, or one engine alone, only turns it in a wider arc.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 3.1: factors influencing manoeuvring",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Turning in a tight marina",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Twin screw cruiser in a tight marina"
+   },
+   "vessels": [],
+   "id": "berth-anchor-twin-screw-turn"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "berth-anchor-setting-steps",
+  "topicId": "anchoring",
+  "question": "You have chosen a sheltered spot with swinging room. In what order should you set the anchor?",
+  "options": [
+   "Head slowly into the wind or tide, wait until the boat drifts back, lower the anchor, pay out the scope, then motor gently astern to dig it in.",
+   "Head slowly into the wind or tide, throw the anchor well ahead, pay out the scope while motoring ahead, then stop the engine.",
+   "Head slowly downwind, lower the anchor while still moving ahead, pay out the scope, then stop the engine and let it settle.",
+   "Stop directly over the spot, lower the anchor and pay out all the line at once, then motor ahead over it to set it."
+  ],
+  "explanation": "Heading into the wind or tide lets you stop under control, and waiting until the boat drifts back lays the line out away from the anchor instead of piling it on top. Lower the anchor rather than throwing it, which can tangle the line, and finish by motoring gently astern so the flukes dig in.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 3.5: anchoring",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Setting the anchor",
+   "layout": {
+    "kind": "card",
+    "icon": "anchor",
+    "label": "Setting the anchor"
+   },
+   "vessels": [],
+   "id": "berth-anchor-setting-steps"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "berth-anchor-plough-reef",
+  "topicId": "anchoring",
+  "question": "Your larger, heavier boat carries a CQR or plough anchor. On which bottom is it the wrong anchor to use?",
+  "options": [
+   "On reef.",
+   "On sand.",
+   "On mud."
+  ],
+  "explanation": "A CQR or plough anchor suits larger, heavier boats and holds well in sand and mud, but it is not made for reef. On coral or rock a reef anchor, whose prongs straighten under load so it can be recovered, is the one to use, and where you can, anchor on sand rather than coral.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 2.8 and 3.5: anchor and anchoring",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Choosing where to use a plough anchor",
+   "layout": {
+    "kind": "card",
+    "icon": "anchor",
+    "label": "CQR or plough anchor"
+   },
+   "vessels": [],
+   "id": "berth-anchor-plough-reef"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "berth-anchor-private-mooring",
+  "topicId": "anchoring",
+  "question": "You come across a vacant private mooring and want to tie up to it for lunch without asking anyone. Can you?",
+  "options": [
+   "No. It belongs to someone, and penalties apply for using it without permission.",
+   "Yes, as long as you stay aboard and leave before the owner returns.",
+   "Yes, as long as you leave before dark.",
+   "Yes, as long as your boat is smaller than the one it was laid for."
+  ],
+  "explanation": "A private mooring is laid for its owner's boat, so tying up to it without the owner's permission is unauthorised use and penalties apply, however short your stay. Ask the owner first, or anchor clear of the moored boats instead.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 3.5: anchoring",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "A vacant private mooring",
+   "layout": {
+    "kind": "card",
+    "icon": "anchor",
+    "label": "Vacant private mooring"
+   },
+   "vessels": [],
+   "id": "berth-anchor-private-mooring"
+  },
+  "correctIndex": 0
+ }
+]
