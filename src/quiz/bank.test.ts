@@ -1719,6 +1719,24 @@ describe('question bank', () => {
     expect(disposal.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests how long a small dry powder extinguisher sprays, the 5 year pressure test and when not to fight a fire', () => {
+    // Knowledge base section 4 "Fire fighting equipment": a 1 kg dry
+    // chemical extinguisher discharges for only about 10 to 12 seconds,
+    // extinguishers should be pressure tested professionally every 5 years,
+    // and you only fight a fire if the agent suits the fuel, you can put it
+    // out quickly and your escape is not at risk. Statewide content from the
+    // QFES fire sheet, so only questions outside Local waters count.
+    const statewide = allQuestions.filter((question) => !isLocalWatersQuestion(question));
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const fireSafety = statewide.filter((question) => question.topicId === 'fire-safety');
+    const dischargeTime = fireSafety.filter((question) => /\b10 to 12 seconds\b/i.test(correctOption(question)));
+    expect(dischargeTime.length).toBeGreaterThanOrEqual(1);
+    const pressureTest = fireSafety.filter((question) => /\b5 years\b/i.test(correctOption(question)));
+    expect(pressureTest.length).toBeGreaterThanOrEqual(1);
+    const whenNotToFight = fireSafety.filter((question) => /\bescape\b/i.test(correctOption(question)));
+    expect(whenNotToFight.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);

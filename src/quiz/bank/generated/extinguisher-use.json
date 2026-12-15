@@ -1,0 +1,90 @@
+[
+ {
+  "id": "extinguisher-use-powder-duration",
+  "topicId": "fire-safety",
+  "question": "Your boat carries a 1 kg dry powder extinguisher. Once you squeeze the handle, about how long will it spray?",
+  "options": [
+   "Only about 10 to 12 seconds, so aim at the base of the fire from the start.",
+   "About 1 minute, enough time to adjust your aim as you go.",
+   "About 3 minutes, as long as you keep the handle squeezed.",
+   "Until the fire is out, however long that takes."
+  ],
+  "explanation": "A small extinguisher empties fast: a 1 kg dry chemical unit discharges for only about 10 to 12 seconds. Aim at the base of the fire before you squeeze and sweep side to side, as there is no powder to spare for finding your aim on the flames.",
+  "citations": [
+   {
+    "reference": "QFES fire extinguishers information sheet",
+    "url": "https://www.fire.qld.gov.au/sites/default/files/2021-04/Using-Fire-Outdoors-Fire-Extinguishers.pdf"
+   }
+  ],
+  "scene": {
+   "title": "How long a small extinguisher sprays",
+   "layout": {
+    "kind": "card",
+    "icon": "fireExtinguisher",
+    "label": "1 kg dry powder extinguisher",
+    "badge": "1 kg"
+   },
+   "vessels": [],
+   "id": "extinguisher-use-powder-duration"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "extinguisher-use-pressure-test",
+  "topicId": "fire-safety",
+  "question": "How often should the fire extinguisher on your boat be pressure tested by a professional?",
+  "options": [
+   "Every 5 years.",
+   "Every year.",
+   "Every 10 years.",
+   "Never, as long as the gauge reads full."
+  ],
+  "explanation": "Extinguishers should be pressure tested professionally every 5 years. A full gauge does not replace the test; between tests, keep checking the gauge and shake dry powder units so the powder does not compact.",
+  "citations": [
+   {
+    "reference": "QFES fire extinguishers information sheet",
+    "url": "https://www.fire.qld.gov.au/sites/default/files/2021-04/Using-Fire-Outdoors-Fire-Extinguishers.pdf"
+   }
+  ],
+  "scene": {
+   "title": "Servicing a fire extinguisher",
+   "layout": {
+    "kind": "card",
+    "icon": "fireExtinguisher",
+    "label": "Extinguisher servicing"
+   },
+   "vessels": [],
+   "id": "extinguisher-use-pressure-test"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "extinguisher-use-when-not-to-fight",
+  "topicId": "fire-safety",
+  "question": "A fire breaks out on your boat. When should you not try to fight it with your extinguisher?",
+  "options": [
+   "When the extinguisher does not suit what is burning, you cannot put the fire out quickly, or your escape is at risk.",
+   "Never, as you must keep fighting a fire on board until it is out.",
+   "When you are underway, as you must stop the boat before fighting a fire.",
+   "When the fire is small, as small fires on a boat soon burn themselves out."
+  ],
+  "explanation": "Only fight a fire if the extinguisher suits the fuel, electricity has been considered, you can put it out quickly, your escape is not at risk and everyone else has been evacuated. Otherwise raise the alarm and call for help, and if you must abandon the boat, go over the windward side.",
+  "citations": [
+   {
+    "reference": "QFES fire extinguishers information sheet",
+    "url": "https://www.fire.qld.gov.au/sites/default/files/2021-04/Using-Fire-Outdoors-Fire-Extinguishers.pdf"
+   }
+  ],
+  "scene": {
+   "title": "Deciding whether to fight a fire",
+   "layout": {
+    "kind": "card",
+    "icon": "fireExtinguisher",
+    "label": "Fire on board"
+   },
+   "vessels": [],
+   "id": "extinguisher-use-when-not-to-fight"
+  },
+  "correctIndex": 0
+ }
+]

@@ -12,6 +12,7 @@ import dyeFlags from './dye-flags.json' with { type: 'json' };
 import environment from './environment.json' with { type: 'json' };
 import epirbHandling from './epirb-handling.json' with { type: 'json' };
 import equipmentScale from './equipment-scale.json' with { type: 'json' };
+import extinguisherUse from './extinguisher-use.json' with { type: 'json' };
 import extinguishers from './extinguishers.json' with { type: 'json' };
 import fireAfloat from './fire-afloat.json' with { type: 'json' };
 import firstAid from './first-aid.json' with { type: 'json' };
@@ -56,6 +57,7 @@ export const generatedQuestions: Question[] = [
   ...(environment as Question[]),
   ...(epirbHandling as Question[]),
   ...(equipmentScale as Question[]),
+  ...(extinguisherUse as Question[]),
   ...(extinguishers as Question[]),
   ...(fireAfloat as Question[]),
   ...(firstAid as Question[]),
