@@ -46,7 +46,9 @@ never count toward a section's pool. A form
 whose pool falls short of a section shows as unavailable with the
 reason rather than dealing a short test. Every form gives no feedback
 until the end, then reviews every miss with citations, and states
-plainly that the real test requires every answer correct.
+plainly that the real test requires every answer correct. The result
+also shows how long the test took against the real test's 45 minute
+limit, with no clock or cut-off during the test.
 
 ## D5: Generation pipeline with a hard validation gate
 

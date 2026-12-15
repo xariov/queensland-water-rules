@@ -27,7 +27,7 @@ import { sharedQuestionId, shareUrl } from './shareLink.ts';
 import { PRACTICAL_DAY } from './practicalDay.ts';
 import { nextLesson, STUDY_PATH } from './studyPath.ts';
 import {
-  composeForm, formSize, MOCK_TEST_FORMS, type MockTestForm, reviewEntry, unavailableReason,
+  composeForm, formSize, MOCK_TEST_FORMS, type MockTestForm, REAL_TEST_MINUTES, reviewEntry, unavailableReason,
 } from './mockTest.ts';
 import {
   clearMockTestSession, loadMockTestSession, type MockTestSession, saveMockTestSession,
@@ -766,7 +766,9 @@ function startTest(form: MockTestForm): void {
   // A practice question answered but not yet moved past counts as done, so
   // practice resumes at the next question once the test is over.
   if (pendingNextState !== null) queueState = pendingNextState;
-  testState = { form, ids: composeForm(form, questions, topics, Math.random), index: 0, wrongIds: [] };
+  testState = {
+    form, ids: composeForm(form, questions, topics, Math.random), index: 0, wrongIds: [], startedAt: Date.now(),
+  };
   saveMockTestSession(localStorage, testState);
   elements.studyPanel.hidden = true;
   elements.browse.hidden = true;
@@ -808,6 +810,17 @@ function renderTestResults(finished: MockTestSession): void {
   note.textContent = 'The real BoatSafe assessment requires every answer correct: anything you miss is retrained and retested on the day.';
   elements.testResults.innerHTML = '';
   elements.testResults.append(note);
+
+  // Wall-clock time from start to last answer, so it includes any time the
+  // app was closed mid-test. A test saved before times were recorded has none.
+  const { startedAt, finishedAt } = finished;
+  if (startedAt !== undefined && finishedAt !== undefined) {
+    const minutes = Math.max(1, Math.ceil((finishedAt - startedAt) / 60000));
+    const time = document.createElement('p');
+    time.className = 'test-time';
+    time.textContent = `Took ${minutes} minute${minutes === 1 ? '' : 's'}. The real test allows ${REAL_TEST_MINUTES} minutes.`;
+    elements.testResults.append(time);
+  }
 
   if (wrong.length > 0) {
     const list = document.createElement('ul');
@@ -990,6 +1003,7 @@ function answerChosen(question: Question, chosenIndex: number, chosenButton: HTM
     if (isMastered(progress, question.id)) dropFromPractice(question.id);
     if (!correct) testState.wrongIds.push(question.id);
     testState.index += 1;
+    if (testState.index >= testState.ids.length) testState.finishedAt = Date.now();
     saveMockTestSession(localStorage, testState);
     if (testState.index >= testState.ids.length) {
       const finished = testState;

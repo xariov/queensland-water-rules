@@ -15,6 +15,13 @@ import { LOCAL_WATERS_AREA, topics as allTopics } from './topics.ts';
 
 const PWC_TAG: Tag = 'pwc';
 
+/**
+ * The real CAT's time limit, as recorded under "Assessment facts (as run
+ * in 2026)" in docs/rule-corrections.md. The mock test does not enforce it;
+ * the result shows the time taken against it.
+ */
+export const REAL_TEST_MINUTES = 45;
+
 export const isPwcQuestion = (question: Question): boolean =>
   question.tags?.includes(PWC_TAG) ?? false;
 
