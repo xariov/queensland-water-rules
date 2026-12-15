@@ -1,0 +1,89 @@
+[
+ {
+  "id": "cold-call-fog-severe-hypothermia",
+  "topicId": "emergencies",
+  "question": "You pull a friend from cold water. They were shivering hard, but now the shivering has stopped and they are slurring their words and drifting off. What does this mean?",
+  "options": [
+   "They have severe hypothermia, so they need urgent help and gentle rewarming.",
+   "They are warming up and recovering, so the danger has passed.",
+   "It is normal tiredness after a swim, so let them sleep it off.",
+   "It is mild hypothermia only, since the shivering has settled."
+  ],
+  "explanation": "Intense shivering is the sign of mild hypothermia. When the shivering stops and slurred speech, confusion and drowsiness set in, the person is getting colder, not better: that is severe hypothermia. Call for help at once and rewarm them gently and gradually, never rubbing their limbs, giving alcohol or using a hot bath.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 5.3 to 5.8: hypothermia",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Friend pulled from cold water",
+   "layout": {
+    "kind": "card",
+    "icon": "firstAid",
+    "label": "After a cold water rescue"
+   },
+   "vessels": [],
+   "id": "cold-call-fog-severe-hypothermia"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "cold-call-fog-routine-call",
+  "topicId": "distress",
+  "question": "You want to make a routine VHF call to a friend's boat. How should you make the call?",
+  "options": [
+   "Listen first, then call their boat by name, say \"this is\" and your boat name, and end with \"over\".",
+   "Start with \"Mayday\" so they answer quickly, then give your boat name and end with \"over\".",
+   "Transmit straight away, giving your boat name before theirs, and end with \"over and out\".",
+   "Call \"hello all stations\" three times, then give your message and end with \"out\"."
+  ],
+  "explanation": "Always listen before transmitting, so you do not talk over another call, which could be a distress call. Name the station you are calling up to three times, say \"this is\" and your boat name up to three times, wait for a reply, and end each transmission with \"over\". Mayday is only for grave and imminent danger, and \"hello all stations\" belongs to the pan pan urgency call.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 6.2 and 6.3: marine radio and emergency calls",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Calling a friend's boat",
+   "layout": {
+    "kind": "card",
+    "icon": "radio",
+    "label": "Routine VHF call"
+   },
+   "vessels": [],
+   "id": "cold-call-fog-routine-call"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "cold-call-fog-visibility-drops",
+  "topicId": "channels-traffic",
+  "question": "Fog closes in while you are crossing a busy channel. What should you do?",
+  "options": [
+   "Slow down or stop, and be ready to act at once.",
+   "Speed up to clear the channel as soon as you can.",
+   "Carry on at the same speed and hold your course.",
+   "Anchor in the channel until the fog lifts."
+  ],
+  "explanation": "In restricted visibility you see other boats, and they see you, much later than usual, so slow down or stop and be ready to act immediately. Speeding up leaves even less time to react, and you never anchor in a channel, where big ships cannot leave the fairway to avoid you.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 4.3: rules of the road",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Fog closing in mid-channel",
+   "layout": {
+    "kind": "card",
+    "icon": "weather",
+    "label": "Fog in a busy channel"
+   },
+   "vessels": [],
+   "id": "cold-call-fog-visibility-drops"
+  },
+  "correctIndex": 0
+ }
+]
