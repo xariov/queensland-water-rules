@@ -49,7 +49,9 @@ form ever includes a Local waters question, because the real test
 covers statewide rules only.
 Every form gives no feedback until the end, then a full review of
 anything missed: each miss shows the correct answer, the explanation and
-links to the rules it tests. A test in progress, and its review, survive
+links to the rules it tests. The result also shows how long the test
+took against the real test's 45 minute limit, with no clock running
+during the test. A test in progress, and its review, survive
 a reload or a phone closing the background tab: the test resumes at the
 same question, or the result shows again, until you exit the test or go
 back to practice. A read-only practical day page lists what

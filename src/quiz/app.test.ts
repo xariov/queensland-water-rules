@@ -509,6 +509,75 @@ describe('sitting a mock test', () => {
   });
 });
 
+describe('the time a mock test took', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  /** Start a mock test with the clock at `started`, then finish it `elapsed` milliseconds later. */
+  function sitMockTest(started: number, elapsed: number): void {
+    const clock = vi.spyOn(Date, 'now').mockReturnValue(started);
+    startMockTest();
+    clock.mockReturnValue(started + elapsed);
+    finishMockTest(0);
+  }
+
+  it('shows the minutes taken, rounded up, against the real limit, right after the note', async () => {
+    await bootApp();
+    sitMockTest(Date.now(), 12.5 * 60_000);
+
+    expect(element('.test-time').textContent).toBe('Took 13 minutes. The real test allows 45 minutes.');
+    expect(element('.test-note').nextElementSibling).toBe(element('.test-time'));
+  });
+
+  it('says 1 minute for a test finished in under a minute', async () => {
+    await bootApp();
+    sitMockTest(Date.now(), 20_000);
+
+    expect(element('.test-time').textContent).toBe('Took 1 minute. The real test allows 45 minutes.');
+  });
+
+  it('shows the same time after a reload on the result screen', async () => {
+    await bootApp();
+    sitMockTest(Date.now(), 12.5 * 60_000);
+    vi.restoreAllMocks();
+
+    await bootApp();
+    expect(element('#test-results').hidden).toBe(false);
+    expect(element('.test-time').textContent).toBe('Took 13 minutes. The real test allows 45 minutes.');
+  });
+
+  it('shows no time for a finished test stored without times', async () => {
+    await bootApp();
+    startMockTest();
+    finishMockTest(0);
+    const stored = JSON.parse(localStorage.getItem(MOCK_TEST_KEY)!) as Record<string, unknown>;
+    delete stored.startedAt;
+    delete stored.finishedAt;
+    localStorage.setItem(MOCK_TEST_KEY, JSON.stringify(stored));
+
+    await bootApp();
+    expect(element('#test-results').hidden).toBe(false);
+    expect(element('.test-note').textContent).toContain('The real BoatSafe assessment requires every answer correct');
+    expect(document.querySelector('.test-time')).toBeNull();
+  });
+
+  it('shows no time while the test is being sat', async () => {
+    const started = Date.now();
+    const clock = vi.spyOn(Date, 'now').mockReturnValue(started);
+    await bootApp();
+    startMockTest();
+    const total = loadMockTestSession(localStorage, allIds)!.ids.length;
+
+    clock.mockReturnValue(started + 10 * 60_000);
+    answer(true);
+    answer(false);
+    answer(true);
+    expect(element('#stats').textContent).toBe(`Question 4 of ${total}`);
+    expect(document.querySelector('.test-time')).toBeNull();
+  });
+});
+
 describe('keyboard shortcuts', () => {
   // Questions with four options, so each of the keys 1-4 has one to choose.
   const fourOptionIds = allQuestions

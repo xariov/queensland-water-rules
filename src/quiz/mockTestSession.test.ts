@@ -45,6 +45,39 @@ describe('mock test session store', () => {
     }
   });
 
+  it('round-trips the start and finish times of a finished test, and the start of one in progress', () => {
+    const started = Date.now();
+    const finished: MockTestSession = {
+      form: rmdl, ids: ['q1', 'q2'], index: 2, wrongIds: ['q2'], startedAt: started, finishedAt: started + 750_000,
+    };
+    const inProgress: MockTestSession = { form: rmdl, ids: ['q1', 'q2'], index: 1, wrongIds: [], startedAt: started };
+    for (const session of [finished, inProgress]) {
+      const storage = memoryStorage();
+      saveMockTestSession(storage, session);
+      expect(loadMockTestSession(storage, bankIds)).toEqual(session);
+    }
+    const storage = memoryStorage();
+    saveMockTestSession(storage, inProgress);
+    expect(loadMockTestSession(storage, bankIds)).not.toHaveProperty('finishedAt');
+  });
+
+  it('loads a test stored without times, with both absent', () => {
+    const loaded = loadMockTestSession(storedWith({}), bankIds);
+    expect(loaded).not.toBeNull();
+    expect(loaded).not.toHaveProperty('startedAt');
+    expect(loaded).not.toHaveProperty('finishedAt');
+  });
+
+  it('loads nothing when a time is not a number of 0 or more, or the finish is before the start', () => {
+    const started = Date.now();
+    expect(loadMockTestSession(storedWith({ startedAt: String(started) }), bankIds)).toBeNull();
+    expect(loadMockTestSession(storedWith({ startedAt: -1 }), bankIds)).toBeNull();
+    expect(loadMockTestSession(storedWith({ startedAt: null }), bankIds)).toBeNull();
+    expect(loadMockTestSession(storedWith({ finishedAt: 'later' }), bankIds)).toBeNull();
+    expect(loadMockTestSession(storedWith({ startedAt: started, finishedAt: started - 1 }), bankIds)).toBeNull();
+    expect(loadMockTestSession(storedWith({ startedAt: started, finishedAt: started }), bankIds)).not.toBeNull();
+  });
+
   it('stores the form by its id', () => {
     const storage = memoryStorage();
     saveMockTestSession(storage, { form: rmdl, ids: ['q1'], index: 0, wrongIds: [] });
