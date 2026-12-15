@@ -1796,6 +1796,31 @@ describe('question bank', () => {
     expect(reefAnchor.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests wearing a pouch style inflatable when wearing is compulsory and the level a person towed in partially smooth waters needs', () => {
+    // Knowledge base section 4 "Lifejackets": a pouch style "bum bag"
+    // inflatable must be unpacked and worn around the neck, ready to
+    // inflate, whenever wearing is compulsory, such as a bar crossing; and
+    // a skier or other towed person needs at least a level 50 in partially
+    // smooth waters, as a level 50S or buoyancy wetsuit is enough only in
+    // smooth waters. Statewide workbook content the CAT may test, so only
+    // questions outside Local waters count. The towing check also needs the
+    // stem to name partially smooth waters, as the smooth waters towing
+    // question already names a level 50 in its correct option.
+    const statewide = allQuestions.filter((question) => !isLocalWatersQuestion(question));
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const pouchAroundNeck = statewide.filter(
+      (question) => question.topicId === 'lifejacket-wearing' && /\bneck\b/i.test(correctOption(question)),
+    );
+    expect(pouchAroundNeck.length).toBeGreaterThanOrEqual(1);
+    const towedPartiallySmooth = statewide.filter(
+      (question) =>
+        question.topicId === 'towing' &&
+        /\bpartially smooth\b/i.test(question.question) &&
+        /\blevel 50\b/i.test(correctOption(question)),
+    );
+    expect(towedPartiallySmooth.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);
