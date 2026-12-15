@@ -1764,6 +1764,38 @@ describe('question bank', () => {
     expect(passThrough.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests the anchor lights of a vessel over 50 m, a rowed boat\'s white light, cutting an anchor snagged near a cable sign and what reef anchors are for', () => {
+    // Knowledge base section 8 "Non-powered and anchored boats": over 50 m
+    // at anchor shows two anchor lights, the higher one forward, and a
+    // rowed boat has a torch or lantern showing a white light ready to
+    // display. Section 7 "Leads, sector lights and signs": if your anchor
+    // snags near a cable sign, cut the line rather than haul it up. Section
+    // 9 "Anchor types": reef or grapnel anchors are designed for coral and
+    // rock. Statewide workbook content the CAT may test, so only questions
+    // outside Local waters count. The rowed boat and cable checks also need
+    // the stem to name the situation, as the sailing dinghy torch question
+    // and the general fouled anchor question already match their options.
+    const statewide = allQuestions.filter((question) => !isLocalWatersQuestion(question));
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const navLights = statewide.filter((question) => question.topicId === 'nav-lights');
+    const anchoring = statewide.filter((question) => question.topicId === 'anchoring');
+    const over50Anchored = navLights.filter(
+      (question) => /\b50 m\b/.test(correctOption(question)) && /\bforward\b/i.test(correctOption(question)),
+    );
+    expect(over50Anchored.length).toBeGreaterThanOrEqual(1);
+    const rowedBoat = navLights.filter(
+      (question) =>
+        /\brow(?:ed|ing)\b/i.test(question.question) && /\b(?:torch|lantern)\b/i.test(correctOption(question)),
+    );
+    expect(rowedBoat.length).toBeGreaterThanOrEqual(1);
+    const cableSnag = anchoring.filter(
+      (question) => /\bcable\b/i.test(question.question) && /\bcut\b/i.test(correctOption(question)),
+    );
+    expect(cableSnag.length).toBeGreaterThanOrEqual(1);
+    const reefAnchor = anchoring.filter((question) => /\b(?:coral|rock)\b/i.test(correctOption(question)));
+    expect(reefAnchor.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);
