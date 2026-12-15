@@ -1,0 +1,68 @@
+[
+ {
+  "id": "towed-inflatable-pouch-bar-crossing",
+  "topicId": "lifejacket-wearing",
+  "question": "You are wearing a pouch style inflatable lifejacket packed in its pouch around your waist, and you are about to cross a designated coastal bar in an open boat. What must you do before crossing?",
+  "options": [
+   "Unpack it and wear it around your neck, ready to inflate, before you cross.",
+   "Nothing, as wearing it in its pouch at your waist already counts as wearing it.",
+   "Inflate it fully before you cross so it is already working if you go in.",
+   "Take it off and stow it within reach so it cannot snag during the crossing."
+  ],
+  "explanation": "A pouch style inflatable only counts as worn when it is unpacked and around your neck, ready to inflate, so do that before any crossing where wearing is compulsory. Everyone aged 1 or older on an open boat of any length must wear a lifejacket across a designated coastal bar. The rule asks for it worn ready for inflation, not already inflated, and a jacket taken off protects no one.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: lifejacket laws",
+    "url": "https://www.msq.qld.gov.au/safety/lifejackets"
+   },
+   {
+    "reference": "Transport Operations (Marine Safety) Regulation 2016, section 24 (wearing lifejackets)",
+    "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2016-0154#sec.24"
+   }
+  ],
+  "scene": {
+   "title": "Pouch style inflatable before a bar crossing",
+   "layout": {
+    "kind": "card",
+    "icon": "bar",
+    "label": "Crossing a coastal bar"
+   },
+   "vessels": [],
+   "id": "towed-inflatable-pouch-bar-crossing"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "towed-inflatable-wetsuit-partially-smooth",
+  "topicId": "towing",
+  "question": "A waterskier you are about to tow in partially smooth waters is wearing an approved buoyancy wetsuit and no lifejacket. Is that enough?",
+  "options": [
+   "No, they need at least a level 50 lifejacket, as a wetsuit or level 50S only counts in smooth waters.",
+   "Yes, an approved buoyancy wetsuit counts as a lifejacket for a skier in any waters.",
+   "No, they need a level 50S lifejacket, which counts for a towed person in any waters.",
+   "Yes, as a person being towed does not need to wear a lifejacket at all."
+  ],
+  "explanation": "In smooth waters a towed person may wear a level 50, level 50S or level 100 lifejacket, or an approved buoyancy wetsuit. In partially smooth waters the low visibility level 50S and the wetsuit no longer count, so the skier needs at least a level 50, such as a level 50 or level 100. Do not start the tow until they are wearing one.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: lifejacket laws",
+    "url": "https://www.msq.qld.gov.au/safety/lifejackets"
+   },
+   {
+    "reference": "BoatSafe workbook section 4.10: waterskiing rules",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Buoyancy wetsuit on a skier in partially smooth waters",
+   "layout": {
+    "kind": "card",
+    "icon": "skiFlag",
+    "label": "Towing in partially smooth waters"
+   },
+   "vessels": [],
+   "id": "towed-inflatable-wetsuit-partially-smooth"
+  },
+  "correctIndex": 0
+ }
+]
