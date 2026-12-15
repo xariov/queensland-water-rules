@@ -1,0 +1,121 @@
+[
+ {
+  "id": "pwc-regimes-sub-planing",
+  "topicId": "pwc",
+  "question": "Your PWC is running with its bow up, its stern sitting deep in the water and a big wake spreading behind it. Which regime is it in?",
+  "options": [
+   "Sub-planing.",
+   "Trolling.",
+   "Planing.",
+   "Idle."
+  ],
+  "explanation": "A PWC has three regimes. Trolling is idle speed with the bow down and no wake, sub-planing lifts the bow and buries the stern to throw a big wake, and planing runs level and skims the surface with minimal wake.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 7.0: personal watercraft",
+    "url": "https://www.msq.qld.gov.au/safety/personal-watercraft"
+   }
+  ],
+  "scene": {
+   "title": "Bow up, stern deep, big wake",
+   "layout": {
+    "kind": "card",
+    "icon": "pwc",
+    "label": "Bow up, stern deep, big wake"
+   },
+   "vessels": [],
+   "id": "pwc-regimes-sub-planing"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "pwc-regimes-planing-least-wake",
+  "topicId": "pwc",
+  "question": "You want to cover distance quickly on your PWC while throwing as little wake as you can. Which regime should it be running in?",
+  "options": [
+   "Planing.",
+   "Sub-planing.",
+   "Trolling."
+  ],
+  "explanation": "When planing, the PWC runs level and skims the surface with minimal wake. Trolling throws no wake but is only idle speed, and sub-planing, with the bow up and the stern deep, throws the biggest wake of the three.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 7.0: personal watercraft",
+    "url": "https://www.msq.qld.gov.au/safety/personal-watercraft"
+   }
+  ],
+  "scene": {
+   "title": "Travelling fast with little wake",
+   "layout": {
+    "kind": "card",
+    "icon": "pwc",
+    "label": "Travelling fast with little wake"
+   },
+   "vessels": [],
+   "id": "pwc-regimes-planing-least-wake"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "pwc-regimes-judging-60-metres",
+  "topicId": "pwc",
+  "question": "On a PWC you must keep to 6 knots within 60 metres of people in the water and of the shore. How can you judge 60 metres by eye?",
+  "options": [
+   "It is about 10 metres longer than an Olympic swimming pool.",
+   "It is about 10 metres shorter than an Olympic swimming pool.",
+   "It is about the length of a cricket pitch.",
+   "It is about two Olympic swimming pools end to end."
+  ],
+  "explanation": "An Olympic swimming pool is 50 metres long, so 60 metres is one pool length and another 10 metres. A cricket pitch is nearer 20 metres, and the 60 metre PWC distances are double the 30 metres other boats keep.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 7.0: personal watercraft",
+    "url": "https://www.msq.qld.gov.au/safety/personal-watercraft"
+   }
+  ],
+  "scene": {
+   "title": "Judging distance from a PWC",
+   "layout": {
+    "kind": "card",
+    "icon": "pwc",
+    "label": "Judging distance by eye"
+   },
+   "vessels": [],
+   "id": "pwc-regimes-judging-60-metres"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "pwc-regimes-collision-risk",
+  "topicId": "pwc",
+  "question": "Why does a PWC rider need an especially sharp lookout compared with the skipper of a slower boat?",
+  "options": [
+   "The extra speed leaves less time to assess a risk of collision and act on it.",
+   "The collision rules set a stricter lookout duty for PWC than for other vessels.",
+   "A PWC must give way to every other vessel it meets.",
+   "Other skippers do not have to keep a lookout for PWC."
+  ],
+  "explanation": "A PWC closes on other vessels far faster than a slower boat, which shrinks the time you have to judge whether a risk of collision exists and to act on it; the PWCL assessment expects you to explain why. The lookout duty itself is no stricter for PWC, as the collision rules apply equally to every boat afloat.",
+  "citations": [
+   {
+    "reference": "PWCL Standard Units 1 to 3; BoatSafe workbook section 7.3",
+    "url": "https://www.msq.qld.gov.au/safety/personal-watercraft"
+   },
+   {
+    "reference": "COLREGS, rule 5 (lookout)",
+    "url": "https://www.amsa.gov.au/safety-navigation/navigating-coastal-waters/international-regulations-preventing-collisions-sea"
+   }
+  ],
+  "scene": {
+   "title": "Keeping a lookout on a fast PWC",
+   "layout": {
+    "kind": "card",
+    "icon": "pwc",
+    "label": "Keeping a lookout on a fast PWC"
+   },
+   "vessels": [],
+   "id": "pwc-regimes-collision-risk"
+  },
+  "correctIndex": 0
+ }
+]
