@@ -30,6 +30,7 @@ import plateFlotation from './plate-flotation.json' with { type: 'json' };
 import prep from './prep.json' with { type: 'json' };
 import propWalk from './prop-walk.json' with { type: 'json' };
 import pwcExtra from './pwc-extra.json' with { type: 'json' };
+import pwcRegimes from './pwc-regimes.json' with { type: 'json' };
 import pwctow from './pwctow.json' with { type: 'json' };
 import radio from './radio.json' with { type: 'json' };
 import safety from './safety.json' with { type: 'json' };
@@ -70,6 +71,7 @@ export const generatedQuestions: Question[] = [
   ...(prep as Question[]),
   ...(propWalk as Question[]),
   ...(pwcExtra as Question[]),
+  ...(pwcRegimes as Question[]),
   ...(pwctow as Question[]),
   ...(radio as Question[]),
   ...(safety as Question[]),

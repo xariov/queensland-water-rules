@@ -6,7 +6,7 @@ import { topics } from './topics.ts';
 import { validateBank } from './validateQuestion.ts';
 import { renderScene } from '../render/renderScene.ts';
 import { TAG_VOCABULARY } from './tags.ts';
-import { isLocalWatersQuestion } from './mockTest.ts';
+import { isLocalWatersQuestion, isPwcQuestion } from './mockTest.ts';
 import { STUDY_PATH } from './studyPath.ts';
 import { PRACTICAL_DAY } from './practicalDay.ts';
 import type { Layout, Scene } from '../scene/model.ts';
@@ -1592,6 +1592,32 @@ describe('question bank', () => {
         /\bfire blanket\b/i.test(correctOption(question)) && /\baway from the stove\b/i.test(correctOption(question)),
     );
     expect(fireBlanket.length).toBeGreaterThanOrEqual(1);
+  });
+
+  it('tests the PWC sub-planing regime, judging 60 m and how speed cuts the time to assess a collision risk', () => {
+    // Knowledge base section 16 "How a PWC works": the speed regimes are
+    // trolling (idle, bow down, no wake), sub-planing (bow up, stern deep,
+    // big wake) and planing (level, minimal wake); "PWC distance and speed
+    // laws": 60 m is 10 m longer than an Olympic swimming pool; and "PWC
+    // pre-departure and assessment points": a PWC's extra speed shrinks the
+    // time available to assess collision risk. PWCL content, so only
+    // pwc-tagged questions outside Local waters count, as the PWC mock
+    // test forms can deal only those.
+    const pwc = allQuestions.filter(
+      (question) => question.topicId === 'pwc' && isPwcQuestion(question) && !isLocalWatersQuestion(question),
+    );
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const subPlaning = pwc.filter((question) => /\bsub-planing\b/i.test(correctOption(question)));
+    expect(subPlaning.length).toBeGreaterThanOrEqual(1);
+    const sixtyMetres = /\b60 m(etres)?\b/i;
+    const judgingSixtyMetres = pwc.filter(
+      (question) =>
+        (sixtyMetres.test(question.question) || sixtyMetres.test(correctOption(question))) &&
+        /\bOlympic\b/i.test(correctOption(question)),
+    );
+    expect(judgingSixtyMetres.length).toBeGreaterThanOrEqual(1);
+    const collisionRisk = pwc.filter((question) => /\b(less|shorter) time\b/i.test(correctOption(question)));
+    expect(collisionRisk.length).toBeGreaterThanOrEqual(1);
   });
 
   it('renders every scene, including all its vessels', () => {
