@@ -1693,6 +1693,32 @@ describe('question bank', () => {
     expect(poorVisibility.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests servicing an EPIRB by its expiry date, an accidental EPIRB activation and disposing of an old EPIRB', () => {
+    // Knowledge base section 4 "EPIRBs": an EPIRB must show a printed expiry
+    // date and be serviced or replaced by the manufacturer or agent by that
+    // date; after an accidental activation, switch it off and tell the
+    // Rescue Coordination Centre, police or local volunteer marine rescue
+    // group, as every activation triggers a response; and to dispose of an
+    // old beacon, remove the battery and disable it, as a beacon in landfill
+    // can set itself off. Statewide workbook content the CAT may test, so
+    // only questions outside Local waters count.
+    const statewide = allQuestions.filter((question) => !isLocalWatersQuestion(question));
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const signalling = statewide.filter((question) => question.topicId === 'signalling-equipment');
+    const expiry = signalling.filter(
+      (question) =>
+        /\bexpiry\b/i.test(question.question) && /\b(?:serviced|replaced)\b/i.test(correctOption(question)),
+    );
+    expect(expiry.length).toBeGreaterThanOrEqual(1);
+    const accidentalActivation = signalling.filter(
+      (question) =>
+        /\bswitch\b/i.test(correctOption(question)) && /\b(?:rescue|police)\b/i.test(correctOption(question)),
+    );
+    expect(accidentalActivation.length).toBeGreaterThanOrEqual(1);
+    const disposal = signalling.filter((question) => /\bbattery\b/i.test(correctOption(question)));
+    expect(disposal.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);

@@ -1,0 +1,93 @@
+[
+ {
+  "id": "epirb-handling-past-expiry",
+  "topicId": "signalling-equipment",
+  "question": "The expiry date printed on your boat's EPIRB has passed. What must you do before relying on it as your required EPIRB?",
+  "options": [
+   "Have it serviced or replaced by the manufacturer or its agent.",
+   "Nothing, as long as the test light still works.",
+   "Fit a new battery yourself and keep using it.",
+   "Nothing, as the expiry date only matters on commercial boats."
+  ],
+  "explanation": "An EPIRB must show a printed expiry date and be serviced or replaced by the manufacturer or its agent by that date. Once the date passes it no longer counts as your required EPIRB, even if the self-test light still comes on, and a battery you fit yourself does not meet the requirement.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: safety equipment for recreational ships",
+    "url": "https://www.msq.qld.gov.au/safety/safety-equipment-recreational-ships"
+   },
+   {
+    "reference": "Transport Operations (Marine Safety) Regulation 2016, section 10 (EPIRBs)",
+    "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2016-0154#sec.10"
+   }
+  ],
+  "scene": {
+   "title": "An EPIRB past its expiry date",
+   "layout": {
+    "kind": "card",
+    "icon": "epirb",
+    "label": "EPIRB past its expiry date"
+   },
+   "vessels": [],
+   "id": "epirb-handling-past-expiry"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "epirb-handling-accidental-activation",
+  "topicId": "signalling-equipment",
+  "question": "Your EPIRB goes off by accident while you are cleaning the boat. What should you do?",
+  "options": [
+   "Switch it off and tell the rescue authorities, such as the police or the Rescue Coordination Centre.",
+   "Switch it off and tell no one, as rescuers ignore an alert that stops quickly.",
+   "Leave it on until the rescue authorities phone you to check it.",
+   "Throw it overboard so its signal drifts away from your boat."
+  ],
+  "explanation": "Rescue authorities respond to about 7000 activations a year, and every one triggers a response. Switching it off is not enough: tell the Rescue Coordination Centre, the police or your local volunteer marine rescue group, so the search can be stood down before resources are sent.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: safety equipment for recreational ships",
+    "url": "https://www.msq.qld.gov.au/safety/safety-equipment-recreational-ships"
+   }
+  ],
+  "scene": {
+   "title": "An EPIRB set off by accident",
+   "layout": {
+    "kind": "card",
+    "icon": "epirb",
+    "label": "Accidental EPIRB activation"
+   },
+   "vessels": [],
+   "id": "epirb-handling-accidental-activation"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "epirb-handling-disposal",
+  "topicId": "signalling-equipment",
+  "question": "You have bought a new EPIRB. How should you get rid of the old one?",
+  "options": [
+   "Remove the battery and disable it before disposing of it.",
+   "Put it in the household rubbish as it is.",
+   "Drop it in the sea well offshore.",
+   "Keep it aboard as a spare beacon."
+  ],
+  "explanation": "An old beacon thrown out whole can set itself off in landfill and send rescue resources looking for a distress that does not exist. Remove the battery and disable it first; old beacons can be dropped at a battery recycler such as a Battery World store.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: safety equipment for recreational ships",
+    "url": "https://www.msq.qld.gov.au/safety/safety-equipment-recreational-ships"
+   }
+  ],
+  "scene": {
+   "title": "Getting rid of an old EPIRB",
+   "layout": {
+    "kind": "card",
+    "icon": "epirb",
+    "label": "Replacing an old EPIRB"
+   },
+   "vessels": [],
+   "id": "epirb-handling-disposal"
+  },
+  "correctIndex": 0
+ }
+]
