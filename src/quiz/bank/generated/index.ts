@@ -28,6 +28,7 @@ import hullFireRamp from './hull-fire-ramp.json' with { type: 'json' };
 import leadsFlags from './leads-flags.json' with { type: 'json' };
 import lessonGaps from './lesson-gaps.json' with { type: 'json' };
 import licenceIncident from './licence-incident.json' with { type: 'json' };
+import licenceTides from './licence-tides.json' with { type: 'json' };
 import lights from './lights.json' with { type: 'json' };
 import maintenance from './maintenance.json' with { type: 'json' };
 import marks from './marks.json' with { type: 'json' };
@@ -79,6 +80,7 @@ export const generatedQuestions: Question[] = [
   ...(leadsFlags as Question[]),
   ...(lessonGaps as Question[]),
   ...(licenceIncident as Question[]),
+  ...(licenceTides as Question[]),
   ...(lights as Question[]),
   ...(maintenance as Question[]),
   ...(marks as Question[]),

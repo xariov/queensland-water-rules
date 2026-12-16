@@ -1974,6 +1974,49 @@ describe('question bank', () => {
     expect(oilyBilge.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests marine licences being virtual, what a drink driving conviction afloat can cost, actual depth from a chart and neap tides', () => {
+    // Knowledge base section 1 "RMDL": Queensland marine licences are
+    // virtual, with no requirement to carry physical evidence of the
+    // licence. Section 3 "Alcohol and drugs": penalties range up to
+    // imprisonment, and the marine licence can be suspended or cancelled.
+    // Section 10 "Tides": actual depth is the charted sounding plus the
+    // height of tide, a minus sign meaning below chart datum; neap tides
+    // come at the first and third quarter moon, and tide times are almost
+    // an hour later each day. Statewide content the CAT may test, so only
+    // questions outside Local waters count, matched on the stem or correct
+    // option. Each check needs its topic, and the depth and neap checks need
+    // both terms, as the chart datum and spring tide questions name
+    // soundings or the quarters while testing something else.
+    const statewide = allQuestions.filter((question) => !isLocalWatersQuestion(question));
+    const stemAndAnswer = (question: Question): string =>
+      `${question.question} ${question.options[question.correctIndex]}`;
+    const virtualLicence = statewide.filter(
+      (question) =>
+        question.topicId === 'licences' &&
+        /\b(?:carry|physical)\b/i.test(stemAndAnswer(question)) &&
+        /\blicen[cs]e\b/i.test(stemAndAnswer(question)),
+    );
+    expect(virtualLicence.length).toBeGreaterThanOrEqual(1);
+    const conviction = statewide.filter(
+      (question) => question.topicId === 'alcohol' && /\b(?:suspend|cancel)/i.test(stemAndAnswer(question)),
+    );
+    expect(conviction.length).toBeGreaterThanOrEqual(1);
+    const actualDepth = statewide.filter(
+      (question) =>
+        question.topicId === 'tides-bars' &&
+        /\bchart(?:ed)? (?:depth|sounding)\b/i.test(stemAndAnswer(question)) &&
+        /\bplus\b|\badd/i.test(stemAndAnswer(question)),
+    );
+    expect(actualDepth.length).toBeGreaterThanOrEqual(1);
+    const neaps = statewide.filter(
+      (question) =>
+        question.topicId === 'tides-bars' &&
+        /\bneap\b/i.test(stemAndAnswer(question)) &&
+        /\bquarter\b/i.test(stemAndAnswer(question)),
+    );
+    expect(neaps.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);
