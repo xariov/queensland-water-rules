@@ -1934,6 +1934,46 @@ describe('question bank', () => {
     expect(stoppedInFog.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests falling overboard from a moving boat, freeboard and overloading, false distress signals being illegal, and oily bilge water', () => {
+    // Knowledge base section 11 "Boat and equipment checks", repeated in
+    // section 17 "Loading and trim": most injuries happen when people fall
+    // overboard from a moving boat, so nobody rides the bow or side decks.
+    // Sections 2 "Capacity" and 17: freeboard is the height from the water
+    // to the gunwale, and overloading cuts it. Section 14 "Recognised
+    // distress signals": using any of them except in genuine distress is
+    // illegal. Sections 3 "Pollution" and 11: soak up oily bilge water with
+    // absorbent pads, never pump it overboard. Statewide content the CAT
+    // may test, so only questions outside Local waters count, matched on
+    // the stem or correct option. The overboard and freeboard checks also
+    // need the topic, as person overboard and reboarding questions in other
+    // topics already name the bow or freeboard while testing something else.
+    const statewide = allQuestions.filter((question) => !isLocalWatersQuestion(question));
+    const stemAndAnswer = (question: Question): string =>
+      `${question.question} ${question.options[question.correctIndex]}`;
+    const overboardFromBow = statewide.filter(
+      (question) =>
+        question.topicId === 'boat-handling' &&
+        /\b(?:bow|side deck)/i.test(stemAndAnswer(question)) &&
+        /\boverboard\b/i.test(stemAndAnswer(question)),
+    );
+    expect(overboardFromBow.length).toBeGreaterThanOrEqual(1);
+    const freeboard = statewide.filter(
+      (question) => question.topicId === 'boat-handling' && /\bfreeboard\b/i.test(stemAndAnswer(question)),
+    );
+    expect(freeboard.length).toBeGreaterThanOrEqual(1);
+    const falseDistress = statewide.filter(
+      (question) =>
+        question.topicId === 'distress' &&
+        /\billegal\b|\boffence\b/i.test(stemAndAnswer(question)) &&
+        /\bdistress\b/i.test(stemAndAnswer(question)),
+    );
+    expect(falseDistress.length).toBeGreaterThanOrEqual(1);
+    const oilyBilge = statewide.filter(
+      (question) => question.topicId === 'environment' && /\babsorbent\b/i.test(stemAndAnswer(question)),
+    );
+    expect(oilyBilge.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);
