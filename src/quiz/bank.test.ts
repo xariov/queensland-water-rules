@@ -2167,6 +2167,52 @@ describe('question bank', () => {
     expect(attractAttention.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests what causes tides, the sheltered shore in an offshore breeze, bringing a displacement boat in over a bar and the greatest cause of trailer trouble', () => {
+    // Knowledge base section 10 "Tides": tides are caused by the
+    // gravitational pull of the sun and moon on the oceans. Section 10
+    // "Wind and waves": an offshore breeze gives smaller waves near the
+    // windward shore. Section 10 "Coastal bars": a displacement boat comes in
+    // very slowly to avoid broaching. Section 11 "Boat and equipment checks":
+    // trailer wheel bearings are the greatest cause of trailer trouble.
+    // Statewide content the CAT may test, so only questions outside Local
+    // waters count, matched on the stem and the correct option, as the bank
+    // already names the moon, the windward side and the displacement boat
+    // only in other contexts or in explanations.
+    const statewide = allQuestions.filter((question) => !isLocalWatersQuestion(question));
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const tideCause = statewide.filter(
+      (question) =>
+        question.topicId === 'tides-bars' &&
+        /\bcaus(?:e|es|ed)\b[^.?]*\btides?\b/i.test(question.question) &&
+        /\bsun\b.*\bmoon\b|\bmoon\b.*\bsun\b/i.test(correctOption(question)),
+    );
+    expect(tideCause.length).toBeGreaterThanOrEqual(1);
+    const shelteredShore = statewide.filter(
+      (question) =>
+        question.topicId === 'weather' &&
+        /\boffshore breeze\b/i.test(question.question) &&
+        /\bsmallest waves\b/i.test(question.question) &&
+        /\bwindward shore\b/i.test(correctOption(question)),
+    );
+    expect(shelteredShore.length).toBeGreaterThanOrEqual(1);
+    const displacementBar = statewide.filter(
+      (question) =>
+        question.topicId === 'tides-bars' &&
+        /\bdisplacement\b/i.test(question.question) &&
+        /\bbar\b/i.test(question.question) &&
+        /\bslowly\b/i.test(correctOption(question)) &&
+        /\bbroach(?:ing)?\b/i.test(correctOption(question)),
+    );
+    expect(displacementBar.length).toBeGreaterThanOrEqual(1);
+    const trailerTrouble = statewide.filter(
+      (question) =>
+        question.topicId === 'planning' &&
+        /\btrailer trouble\b/i.test(question.question) &&
+        /\bwheel bearings\b/i.test(correctOption(question)),
+    );
+    expect(trailerTrouble.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);
