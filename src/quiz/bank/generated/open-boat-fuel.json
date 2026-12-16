@@ -1,0 +1,97 @@
+[
+ {
+  "id": "open-boat-fuel-what-is-open-boat",
+  "topicId": "lifejacket-wearing",
+  "question": "Several lifejacket wear rules apply only on an open boat. What makes a boat an open boat?",
+  "options": [
+   "It has no permanent rigid deckhouse, cabin or enclosed space people can occupy.",
+   "It is under 4.8 metres long, whatever its layout.",
+   "It has no bimini, canopy or other cover over the people aboard.",
+   "It has no motor, so it is rowed, paddled or sailed."
+  ],
+  "explanation": "An open boat is one with no permanent rigid deckhouse, cabin or enclosed occupiable space, whatever its length or how it is driven. A canvas bimini or canopy is not a rigid deckhouse, so a boat with one is still an open boat. It matters because the wear rules turn on it: on an open boat of any length every child aged 1 to under 12 must wear a lifejacket underway, while on a boat with a cabin that applies only in an open area.",
+  "citations": [
+   {
+    "reference": "Transport Operations (Marine Safety) Regulation 2016, section 24 (wearing lifejackets)",
+    "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2016-0154#sec.24"
+   },
+   {
+    "reference": "Maritime Safety Queensland: lifejacket laws",
+    "url": "https://www.msq.qld.gov.au/safety/lifejackets"
+   }
+  ],
+  "scene": {
+   "title": "What counts as an open boat",
+   "layout": {
+    "kind": "card",
+    "icon": "lifejacket",
+    "label": "Lifejacket wear rules"
+   },
+   "vessels": [],
+   "id": "open-boat-fuel-what-is-open-boat"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "open-boat-fuel-epirb-unregistered",
+  "topicId": "signalling-equipment",
+  "question": "Your small boat's outboard is under 3 kW, so the boat does not need to be registered. You plan to fish beyond partially smooth waters, more than 2 nautical miles from land. Must you carry an EPIRB?",
+  "options": [
+   "Yes, the EPIRB rule binds every boat beyond smooth and partially smooth waters and more than 2 nautical miles from land, registered or not.",
+   "No, only boats that must be registered have to carry an EPIRB.",
+   "No, an EPIRB is required only more than 5 nautical miles from land.",
+   "No, an EPIRB is required only on open waters trips lasting more than a day."
+  ],
+  "explanation": "An EPIRB is required on every boat, including PWC and boats that do not have to be registered, once it is beyond smooth and partially smooth waters and more than 2 nautical miles from land. Whether the boat itself is registered makes no difference. The beacon must be a 406 MHz model registered with AMSA in the name of the owner or master.",
+  "citations": [
+   {
+    "reference": "Transport Operations (Marine Safety) Regulation 2016, section 9 (EPIRBs)",
+    "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2016-0154#sec.9"
+   },
+   {
+    "reference": "Maritime Safety Queensland: safety equipment for recreational ships",
+    "url": "https://www.msq.qld.gov.au/safety/safety-equipment-recreational-ships"
+   }
+  ],
+  "scene": {
+   "title": "An EPIRB on a boat that needs no registration",
+   "layout": {
+    "kind": "card",
+    "icon": "epirb",
+    "label": "Boat that needs no registration"
+   },
+   "vessels": [],
+   "id": "open-boat-fuel-epirb-unregistered"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "open-boat-fuel-portable-tank-ashore",
+  "topicId": "fire-safety",
+  "question": "Your outboard runs from a portable fuel tank that needs refilling before your next run. Where should you refill it?",
+  "options": [
+   "Ashore, with the tank taken out of the boat.",
+   "On the water, with the engine off and the boat drifting clear of others.",
+   "In the boat at the ramp, once the engine is off.",
+   "In the boat, as long as the hatches are open to let the fumes clear."
+  ],
+  "explanation": "Never refill a portable tank in the boat: spilt fuel and fuel vapours pool in the hull and bilge, where a spark can set them alight. Take the tank ashore to fill it, keep the nozzle in contact with the filler to prevent static sparks, and check for any fuel smell before you start the engine.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 2.1 to 2.5: fuel planning",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Refilling a portable fuel tank",
+   "layout": {
+    "kind": "card",
+    "icon": "fuel",
+    "label": "Portable fuel tank"
+   },
+   "vessels": [],
+   "id": "open-boat-fuel-portable-tank-ashore"
+  },
+  "correctIndex": 0
+ }
+]
