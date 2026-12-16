@@ -1,0 +1,121 @@
+[
+ {
+  "id": "licence-tides-virtual-licence",
+  "topicId": "licences",
+  "question": "You hold a Queensland recreational marine driver licence and are taking your boat out for the day. Must you carry physical evidence of your licence?",
+  "options": [
+   "No; Queensland marine licences are virtual, so you need not carry physical evidence of one.",
+   "Yes, you must carry a plastic licence card whenever you drive the boat.",
+   "Only when you head beyond smooth and partially smooth waters into open waters.",
+   "Yes, the licence card must be kept stowed aboard the boat whenever it is used."
+  ],
+  "explanation": "Queensland marine licences are virtual: there is no requirement to carry physical evidence of the licence, whatever waters you drive in. Licences are delivered through the Queensland Digital Licence app, Queensland driver licences issued since July 2006 carry a marine licence indicator, and a verification certificate can be requested online if you ever need to prove you hold one.",
+  "citations": [
+   {
+    "reference": "Queensland Government: recreational marine licences",
+    "url": "https://www.qld.gov.au/transport/boating/licences"
+   },
+   {
+    "reference": "BoatSafe workbook introduction: licensing requirements",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Proving you hold a marine licence",
+   "layout": {
+    "kind": "card",
+    "icon": "licence",
+    "label": "Your marine licence on the water"
+   },
+   "vessels": [],
+   "id": "licence-tides-virtual-licence"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "licence-tides-drink-driving-conviction",
+  "topicId": "alcohol",
+  "question": "If you are convicted of driving your boat while over the 0.05 limit, what can the conviction cost you?",
+  "options": [
+   "Anything from a fine up to imprisonment, and your marine licence can be suspended or cancelled.",
+   "Only a fine, with no effect on any licence you hold.",
+   "Only the loss of your car licence, never your marine licence.",
+   "Nothing more than a warning, as the penalties apply only to commercial operators."
+  ],
+  "explanation": "Drink driving penalties afloat range from fines up to imprisonment, and your marine licence can be suspended or cancelled as well. They bind every boat driver, recreational or commercial, as sun, wind, waves and motion make alcohol's effects worse on the water than ashore.",
+  "citations": [
+   {
+    "reference": "Transport Operations (Road Use Management) Act 1995, section 79 (drink driving provisions, applied to vessels)",
+    "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/act-1995-009#sec.79"
+   }
+  ],
+  "scene": {
+   "title": "The cost of drink driving afloat",
+   "layout": {
+    "kind": "card",
+    "icon": "alcohol",
+    "label": "Drink driving convictions afloat"
+   },
+   "vessels": [],
+   "id": "licence-tides-drink-driving-conviction"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "licence-tides-actual-depth",
+  "topicId": "tides-bars",
+  "question": "Your chart shows a sounding of 1.5 m over a sandbank, and the tide table gives today's low water as -0.2 m. About how much water will be over the bank at that low tide?",
+  "options": [
+   "About 1.3 m, the charted sounding plus a height of tide 0.2 m below chart datum.",
+   "About 1.7 m, the charted depth minus the height of tide.",
+   "1.5 m, the charted depth alone, as soundings show the least water there can ever be."
+  ],
+  "explanation": "Soundings and tide heights are both measured from chart datum, usually the lowest astronomical tide, so the actual depth is the charted sounding plus the height of tide. A minus sign means the tide falls below chart datum, leaving less water than the chart shows: 1.5 m less 0.2 m leaves about 1.3 m.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 2.10: tides",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Working out the actual depth",
+   "layout": {
+    "kind": "card",
+    "icon": "chart",
+    "label": "Charted depth and height of tide"
+   },
+   "vessels": [],
+   "id": "licence-tides-actual-depth"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "licence-tides-neap-tides",
+  "topicId": "tides-bars",
+  "question": "You are planning a week of trips around the tides. Which is true of neap tides, with the smallest range between high and low water, and of the daily tide times?",
+  "options": [
+   "Neap tides come near the first and third quarter moon, and tide times are almost an hour later each day.",
+   "Neap tides come near full and new moon, and tide times are almost an hour later each day.",
+   "Neap tides come near the first and third quarter moon, and tide times stay the same every day.",
+   "Neap tides come near full and new moon, and tide times stay the same every day."
+  ],
+  "explanation": "Neap tides, with the smallest range, come near the first and third quarter moon, while spring tides, with the biggest range, come at full and new moon. Tide times are also almost an hour later each day, so check the tide table for every day of a trip instead of reusing yesterday's times.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 2.10: tides",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Neap tides and daily tide times",
+   "layout": {
+    "kind": "card",
+    "icon": "weather",
+    "label": "Neap tides and tide times"
+   },
+   "vessels": [],
+   "id": "licence-tides-neap-tides"
+  },
+  "correctIndex": 0
+ }
+]
