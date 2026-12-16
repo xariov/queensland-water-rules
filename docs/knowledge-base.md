@@ -112,7 +112,7 @@ Related rules:
 
 - The blood alcohol limit on the water is the same as on the road: under 0.05. **[likely tested]**
 - Queensland Water Police may breath test operators on the water, at boat ramps and in marinas.
-- The master is responsible for the safe operation of the boat even when someone else is driving, so the master must stay under 0.05 at all times and ensure any person driving is also under the limit. A master can be convicted while a sober person drives. **[likely tested]**
+- The master is responsible for the safe operation of the boat even when someone else is driving, so the master must stay under 0.05 whenever the boat is being used, or is about to be used, in navigation, underway or at anchor during a trip, and ensure any person driving is also under the limit. A master can be convicted while a sober person drives. The limit does not bind people aboard a boat tied up at its berth that nobody is about to take out (rule-corrections.md, when the 0.05 limit binds on a boat). **[likely tested]**
 - "Drug" includes prescription medications. Seasickness, hayfever and allergy medicines can cause drowsiness, especially mixed with alcohol.
 - Alcohol effects are amplified on the water by sun, wind, waves and motion. Penalties range from fines to imprisonment, and the marine licence can be suspended or cancelled.
 (Workbook s4.11, Alcohol and drug obligations)

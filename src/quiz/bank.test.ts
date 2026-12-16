@@ -683,6 +683,43 @@ describe('question bank', () => {
     expect(problems).toEqual([]);
   });
 
+  it('teaches that the 0.05 limit binds a boat in navigation, not one tied up at its berth', () => {
+    // TORUM Act s79(11)(e) (rule-corrections.md "When the 0.05 limit binds
+    // on a boat"): the drink driving offences apply to a person in charge
+    // of a vessel that is being used, or is apparently about to be used, in
+    // navigation. A boat anchored partway through a trip still is; a boat
+    // tied up at its berth that nobody is about to take out is not. So the
+    // berth question answers no, the anchor question answers yes, and
+    // nothing taught as true says the limit applies at all times.
+    // Distractors are not checked: they may hold the misconception.
+    const byId = new Map(allQuestions.map((question) => [question.id, question]));
+    const berth = byId.get('ops-al-marina-berth')!;
+    expect(berth.options[berth.correctIndex]).toMatch(/^No\b.*\bberth\b.*\bnobody is about to take it out\./);
+    expect(berth.explanation).toMatch(/\bbeing used, or is apparently about to be used, in navigation\b/);
+    const anchor = byId.get('ops-al-at-anchor')!;
+    expect(anchor.options[anchor.correctIndex]).toMatch(/^Yes\b/);
+    expect(anchor.explanation).toMatch(/\bin navigation\b/);
+
+    const alcohol = /\b0\.05\b|\balcohol\b|\bdrink/i;
+    const atAllTimes = /\bat all times\b|\bapplies (?:always|everywhere)\b/i;
+    const taught = [
+      ...allQuestions.flatMap((question) => [
+        { from: question.id, text: question.options[question.correctIndex], aboutAlcohol: alcohol.test(question.question) },
+        { from: question.id, text: question.explanation, aboutAlcohol: false },
+      ]),
+      ...STUDY_PATH.flatMap((lesson) =>
+        lesson.points.map((point) => ({ from: lesson.topicId, text: point.text, aboutAlcohol: lesson.topicId === 'alcohol' })),
+      ),
+    ];
+    const problems = taught.flatMap(({ from, text, aboutAlcohol }) =>
+      text
+        .split(/(?<=[.!?])\s+/)
+        .filter((sentence) => (aboutAlcohol || alcohol.test(sentence)) && atAllTimes.test(sentence))
+        .map((sentence) => `${from} says the limit applies at all times: '${sentence}'`),
+    );
+    expect(problems).toEqual([]);
+  });
+
   it('never teaches an anchor scope below 5 to 1 as enough', () => {
     // Knowledge base section 9 "Scope": 5 to 1 in normal conditions and
     // up to 8 to 1 in extreme conditions. Distractors are not checked:

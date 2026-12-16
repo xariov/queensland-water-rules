@@ -1049,10 +1049,10 @@
    "No, the limit only applies while the boat is moving.",
    "Only if you plan to move again within an hour."
   ],
-  "explanation": "Anchoring does not hand over control: you are still in charge of a boat at anchor, and the 0.05 limit still applies. It stops applying only once the boat is secured, such as moored at a marina berth, and is no longer being operated.",
+  "explanation": "The 0.05 limit binds whoever is in charge of a boat that is being used, or is apparently about to be used, in navigation, and anchoring for a stop partway through a trip neither ends that use nor hands over control. The engine and the boat's movement do not decide it; the limit stops binding only once the boat is tied up at its berth and nobody is about to take it out.",
   "citations": [
    {
-    "reference": "Transport Operations (Road Use Management) Act 1995, section 79 (drink driving provisions, applied to vessels)",
+    "reference": "Transport Operations (Road Use Management) Act 1995, section 79(11) (drink driving provisions, applied to vessels in navigation)",
     "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/act-1995-009#sec.79"
    }
   ],
@@ -1074,15 +1074,15 @@
   "topicId": "alcohol",
   "question": "Your boat is tied up in its marina berth for the night and going nowhere. Does the 0.05 limit apply on board?",
   "options": [
-   "No, the limit does not apply while the boat is moored at its berth.",
+   "No, not while it is tied up at its berth and nobody is about to take it out.",
    "Yes, the limit applies at all times on any boat.",
    "Yes, unless every person on board is over 18.",
    "Only between sunset and sunrise."
   ],
-  "explanation": "The limit attaches to being in control of a boat that is being operated, which includes being underway or at anchor. Once the boat is moored at a marina berth and not being operated, the limit no longer applies, but you must be under 0.05 before you take the boat out again.",
+  "explanation": "The 0.05 limit binds whoever drives or is in charge of a boat that is being used, or is apparently about to be used, in navigation, which covers being underway or anchored during a trip. A boat tied up at its berth for the night is neither, so the limit does not apply on board, but it applies again as soon as someone is about to take the boat out.",
   "citations": [
    {
-    "reference": "Transport Operations (Road Use Management) Act 1995, section 79 (drink driving provisions, applied to vessels)",
+    "reference": "Transport Operations (Road Use Management) Act 1995, section 79(11) (drink driving provisions, applied to vessels in navigation)",
     "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/act-1995-009#sec.79"
    }
   ],
