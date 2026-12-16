@@ -1,0 +1,117 @@
+[
+ {
+  "id": "emergency-gaps-cold-water-heat-loss",
+  "topicId": "emergencies",
+  "question": "You end up in cold water after a capsize. How much faster than air can the water drain heat from your body?",
+  "options": [
+   "Up to 25 times faster.",
+   "Up to twice as fast.",
+   "Up to 5 times faster.",
+   "No faster, as long as you keep swimming to stay warm."
+  ],
+  "explanation": "Cold water drains body heat up to 25 times faster than air, so get as much of your body out of the water as you can, such as onto the upturned hull. Swimming pumps heat away faster still, so keep still in the HELP position or huddle with others and let your lifejacket hold you up.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 5.3 to 5.8: cold water and survival",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Heat loss in cold water",
+   "layout": {
+    "kind": "card",
+    "icon": "lifebuoy",
+    "label": "In cold water after a capsize"
+   },
+   "vessels": [],
+   "id": "emergency-gaps-cold-water-heat-loss"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "emergency-gaps-child-cpr",
+  "topicId": "emergencies",
+  "question": "A 5 year old child on your boat has stopped breathing and you start CPR. How do you give the chest compressions?",
+  "options": [
+   "With the heel of one hand on the centre of the chest.",
+   "With two fingers on the centre of the chest.",
+   "With two hands, one on top of the other, as for an adult."
+  ],
+  "explanation": "Children aged 1 to 8 get compressions with the heel of one hand, adults two hands and infants under 1 just two fingers. For everyone, press the centre of the chest down one third of its depth, 30 compressions then 2 breaths, and attach a defibrillator as soon as one is available.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook, DRSABCD factsheet",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "CPR on a child",
+   "layout": {
+    "kind": "card",
+    "icon": "firstAid",
+    "label": "CPR on a young child"
+   },
+   "vessels": [],
+   "id": "emergency-gaps-child-cpr"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "emergency-gaps-fire-causes",
+  "topicId": "emergencies",
+  "question": "Which of these are common causes of fire on small boats?",
+  "options": [
+   "Backfire into fuel vapour, fuel leaking onto a hot exhaust, oily rags igniting by themselves, and static sparks while refuelling.",
+   "Only cooking on board, as a boat without a stove or LPG has no real fire risk.",
+   "Only a running engine, as nothing on a boat can catch fire once the engine is switched off.",
+   "Mostly lightning strikes, as engines and fuel systems are built so they rarely start fires."
+  ],
+  "explanation": "Most small boat fires start with fuel: backfire into fuel vapour, fuel lines leaking onto hot exhausts, static while refuelling, and petrol vapour or leaking LPG sinking into the bilge, while oily rags can catch fire by themselves and electrical short circuits or overloads start others. Keep the fuel system tight, rags out of closed lockers and the bilge ventilated, so a fire has nothing to start from.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 5.3 to 5.8: fire on board",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "How boat fires start",
+   "layout": {
+    "kind": "card",
+    "icon": "fireExtinguisher",
+    "label": "Fire risks on a small boat"
+   },
+   "vessels": [],
+   "id": "emergency-gaps-fire-causes"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "emergency-gaps-mayday-priority",
+  "topicId": "distress",
+  "question": "Your boat is on fire offshore and you are about to send a mayday call on VHF channel 16. Which is true of the call?",
+  "options": [
+   "It has absolute priority over all other radio traffic, and is made only on the skipper's authority.",
+   "It has absolute priority over all other radio traffic, and any crew member may send it without the skipper's say.",
+   "It must wait until other calls on the channel have finished, and is made only on the skipper's authority.",
+   "It has priority only over routine calls, so urgency and safety calls already under way go first."
+  ],
+  "explanation": "A mayday is only for grave and imminent danger needing immediate help, such as sinking or fire, so it has absolute priority over all other radio traffic, urgency and safety calls included. It is made only on the skipper's authority, as the person responsible for the boat and everyone aboard; a problem that is urgent but not grave and imminent calls for a pan pan instead.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 6.2 and 6.3: emergency calls",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Sending a mayday call",
+   "layout": {
+    "kind": "card",
+    "icon": "radio",
+    "label": "Mayday from a burning boat"
+   },
+   "vessels": [],
+   "id": "emergency-gaps-mayday-priority"
+  },
+  "correctIndex": 0
+ }
+]
