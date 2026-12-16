@@ -2115,6 +2115,58 @@ describe('question bank', () => {
     expect(flareHandling.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests keeping clear of extra lights, a special mark\'s yellow light, a 12 to 20 m powerboat\'s lights and signals to attract attention', () => {
+    // Knowledge base section 6 "Power gives way to" and section 8 "Lights
+    // and shapes that mean keep clear": extra lights mean a vessel with
+    // special status, so a small boat keeps clear of any vessel showing
+    // them. Section 7 "Special marks": a special mark shows a yellow light
+    // with a rhythm unlike any white light mark. Section 8 "Power boats
+    // under way": from 12 m to under 20 m a powerboat shows a masthead
+    // light, sidelights and a stern light, with no all-round white light
+    // option. Section 8 "Sound signals": a white hand flare, a light beam
+    // directed at the danger, or any light or sound that cannot be mistaken
+    // for an authorised signal may attract attention. Statewide content the
+    // CAT may test, so only questions outside Local waters count, matched on
+    // the stem and the correct option, as the bank already names extra
+    // lights, a yellow light and white flares only in explanations or wrong
+    // options.
+    const statewide = allQuestions.filter((question) => !isLocalWatersQuestion(question));
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const extraLights = statewide.filter(
+      (question) =>
+        question.topicId === 'nav-lights' &&
+        /\bextra lights\b/i.test(question.question) &&
+        /\bkeep clear\b/i.test(correctOption(question)),
+    );
+    expect(extraLights.length).toBeGreaterThanOrEqual(1);
+    const specialMarkLight = statewide.filter(
+      (question) =>
+        question.topicId === 'cardinal-marks' &&
+        /\bspecial mark\b/i.test(question.question) &&
+        /\byellow\b/i.test(correctOption(question)),
+    );
+    expect(specialMarkLight.length).toBeGreaterThanOrEqual(1);
+    const powerTwelveToTwenty = statewide.filter(
+      (question) =>
+        question.topicId === 'nav-lights' &&
+        /\bpower ?boat\b/i.test(question.question) &&
+        /\b1[2-9] ?m\b/.test(question.question) &&
+        /\bmasthead light\b/i.test(correctOption(question)) &&
+        /\bsidelights\b/i.test(correctOption(question)) &&
+        /\bstern light\b/i.test(correctOption(question)) &&
+        !/\ball-round\b/i.test(correctOption(question)),
+    );
+    expect(powerTwelveToTwenty.length).toBeGreaterThanOrEqual(1);
+    const attractAttention = statewide.filter(
+      (question) =>
+        question.topicId === 'shapes-sounds' &&
+        /\battract\b[^.?]*\battention\b/i.test(question.question) &&
+        /\bwhite hand flare\b/i.test(correctOption(question)) &&
+        /\bcannot be mistaken for an authorised signal\b/i.test(correctOption(question)),
+    );
+    expect(attractAttention.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);
