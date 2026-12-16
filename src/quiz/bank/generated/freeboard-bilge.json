@@ -1,0 +1,126 @@
+[
+ {
+  "id": "freeboard-bilge-bow-riding",
+  "topicId": "boat-handling",
+  "question": "As you head out of the harbour, a passenger wants to sit up on the bow with their legs dangling over the side. What should you tell them?",
+  "options": [
+   "Come back inside the boat and sit down, as most injuries happen when people fall overboard from a moving boat.",
+   "They may sit there if they wear a lifejacket and keep hold of the bow rail.",
+   "They may sit there while you stay off the plane and keep the speed down.",
+   "They may sit there in smooth waters, where there are no waves to throw them off."
+  ],
+  "explanation": "Most boating injuries happen when people fall overboard while the boat is moving, so nobody rides on the bow or side decks or dangles their legs over the side. Keep passengers inside the boat, seated and centred, whenever it is moving, at any speed and in any water; a lifejacket helps after a fall but does not stop one.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 2.1 to 2.5: taking off",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "A passenger on the bow while under way",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Passengers while under way"
+   },
+   "vessels": [],
+   "id": "freeboard-bilge-bow-riding"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "freeboard-bilge-freeboard-overloading",
+  "topicId": "boat-handling",
+  "question": "What is a boat's freeboard, and what does overloading do to it?",
+  "options": [
+   "The height from the water up to the gunwale; overloading lowers it, so the boat swamps more easily.",
+   "The height from the water up to the gunwale; overloading raises it, so the boat sits more steadily.",
+   "The depth of the hull below the waterline; overloading has no effect on it.",
+   "The spare load allowed above the capacity plate's maximum; overloading uses it up."
+  ],
+  "explanation": "Freeboard is the height from the water surface to the gunwale, the boat's safety margin against water coming aboard. Overloading sits the boat deeper and cuts that margin, which makes it one of the easiest ways to swamp or capsize a boat. Never exceed the capacity on the Australian Builders Plate, and carry about a third fewer people in open waters or rough conditions.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 1.10: capacity specification",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "What freeboard means",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Freeboard and loading"
+   },
+   "vessels": [],
+   "id": "freeboard-bilge-freeboard-overloading"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "freeboard-bilge-false-distress",
+  "topicId": "distress",
+  "question": "When may you use a recognised distress signal, such as a red flare, a V sheet or a mayday call?",
+  "options": [
+   "Only when you are in genuine distress; using one at any other time is illegal.",
+   "Whenever you need any help, such as running out of fuel in calm weather.",
+   "At any time, as long as you cancel it by radio straight afterwards.",
+   "To test that it works before a trip, as long as it is daylight."
+  ],
+  "explanation": "Distress signals, including flares, orange smoke, a V sheet, an EPIRB and a mayday call, are only for genuine distress. Using any of them when you are not in distress is illegal and can endanger others, as it sends rescuers out for nothing. If you need help but distress is not justified, such as a breakdown in calm weather, make a pan pan call instead.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 6.1: distress signals",
+    "url": "https://www.msq.qld.gov.au/safety"
+   },
+   {
+    "reference": "COLREGS, Annex IV (distress signals)",
+    "url": "https://www.amsa.gov.au/safety-navigation/navigating-coastal-waters/international-regulations-preventing-collisions-sea"
+   }
+  ],
+  "scene": {
+   "title": "When distress signals may be used",
+   "layout": {
+    "kind": "card",
+    "icon": "flare",
+    "label": "Recognised distress signals"
+   },
+   "vessels": [],
+   "id": "freeboard-bilge-false-distress"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "freeboard-bilge-oily-bilge",
+  "topicId": "environment",
+  "question": "During your pre-trip checks you find oily water in the bilge. How should you deal with it?",
+  "options": [
+   "Soak it up with absorbent pads; never pump it overboard.",
+   "Pump it overboard once you are well out in open water.",
+   "Add a little detergent to break up the oil, then pump it out.",
+   "Leave it, as the bilge pump will clear it while you are under way."
+  ],
+  "explanation": "Oil and chemicals must not be discharged into the water, and pumping the bilge sends oily water straight over the side. Soak it up with absorbent pads, take them ashore for disposal, and keep watching what your bilge pump discharges. Breaking the oil up with detergent first does not change that: it still ends up in the water.",
+  "citations": [
+   {
+    "reference": "Transport Operations (Marine Pollution) Act 1995",
+    "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/act-1995-002"
+   },
+   {
+    "reference": "BoatSafe workbook section 4.14: pollution",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Oily water in the bilge",
+   "layout": {
+    "kind": "card",
+    "icon": "fuel",
+    "label": "Oily water in the bilge"
+   },
+   "vessels": [],
+   "id": "freeboard-bilge-oily-bilge"
+  },
+  "correctIndex": 0
+ }
+]
