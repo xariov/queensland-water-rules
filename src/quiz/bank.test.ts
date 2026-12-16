@@ -1860,6 +1860,43 @@ describe('question bank', () => {
     expect(portableTankAshore.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests the 6 knot limit in canals, the 30 knot limit for hire and drive PWC and two prolonged blasts in fog', () => {
+    // Knowledge base section 19 "Gazetted speed limits in Gold Coast
+    // waters", repeated in sections 20 and 21: the MSQ schedule of speed
+    // limits sets 6 knots in all canals and 30 knots for hire and drive PWC
+    // in all Queensland waters, statewide unless an area says otherwise.
+    // Section 8 "Sound signals": two long blasts in restricted visibility
+    // mean a power boat under way but stopped, not making way (COLREGS rule
+    // 35). Statewide content the CAT may test, so only questions outside
+    // Local waters count. The fog check needs the correct option to say the
+    // vessel is stopped, as the making way question names two prolonged
+    // blasts only as a wrong option.
+    const statewide = allQuestions.filter((question) => !isLocalWatersQuestion(question));
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const canals = statewide.filter(
+      (question) =>
+        question.topicId === 'speed-distance' &&
+        /\bcanals?\b/i.test(question.question) &&
+        /\b6 knots\b/.test(correctOption(question)),
+    );
+    expect(canals.length).toBeGreaterThanOrEqual(1);
+    const hirePwc = statewide.filter(
+      (question) =>
+        question.topicId === 'pwc' &&
+        /\bhire/i.test(question.question) &&
+        /\b(?:PWC|personal watercraft)\b/i.test(question.question) &&
+        /\b30 knots\b/.test(correctOption(question)),
+    );
+    expect(hirePwc.length).toBeGreaterThanOrEqual(1);
+    const stoppedInFog = statewide.filter(
+      (question) =>
+        question.topicId === 'shapes-sounds' &&
+        /\btwo (?:prolonged|long) blasts\b/i.test(`${question.question} ${correctOption(question)}`) &&
+        /\bstopped\b|\bno way\b/i.test(correctOption(question)),
+    );
+    expect(stoppedInFog.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);
