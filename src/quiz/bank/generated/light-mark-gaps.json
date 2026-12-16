@@ -1,0 +1,152 @@
+[
+ {
+  "id": "light-mark-gaps-extra-lights-keep-clear",
+  "topicId": "nav-lights",
+  "question": "At night a vessel ahead shows its sidelights with extra lights above them, and you are not sure what those extra lights mean. As the skipper of a small powerboat, what should you do?",
+  "options": [
+   "Keep clear of it, as extra lights mark a vessel with special status, such as one fishing, towing or not under command.",
+   "Hold your course and speed, as extra lights only show that it is a large vessel.",
+   "Go closer until you can work out what the lights mean, then decide who gives way.",
+   "Apply the usual power boat give way rules, as extra lights carry no special meaning."
+  ],
+  "explanation": "Lights above the basic set mark a vessel with special status: fishing or trawling, constrained by its draught, restricted in its ability to manoeuvre, not under command, or towing. You do not need to decode them before acting, because a small boat's rule of thumb is to keep clear of any vessel showing extra lights.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 4.3: rules of the road",
+    "url": "https://www.msq.qld.gov.au/safety"
+   },
+   {
+    "reference": "BoatSafe workbook section 4.5: navigation lights",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Extra lights above a pair of sidelights",
+   "layout": {
+    "kind": "lightsView",
+    "silhouette": "none",
+    "lights": [
+     {
+      "color": "red",
+      "x": 50,
+      "y": 20
+     },
+     {
+      "color": "red",
+      "x": 50,
+      "y": 25
+     },
+     {
+      "color": "green",
+      "x": 44,
+      "y": 31
+     },
+     {
+      "color": "red",
+      "x": 56,
+      "y": 31
+     }
+    ]
+   },
+   "vessels": [],
+   "id": "light-mark-gaps-extra-lights-keep-clear"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "light-mark-gaps-special-mark-light",
+  "topicId": "cardinal-marks",
+  "question": "Your chart shows a special mark over a spoil ground on your route home. If you come back after dark, what light will identify it?",
+  "options": [
+   "A yellow light, with a rhythm unlike any used by the white lights of cardinal, isolated danger and safe water marks.",
+   "A white light flashing in groups of two.",
+   "A white light showing one long flash every 10 seconds.",
+   "A red or green light, showing which side to pass it on."
+  ],
+  "explanation": "A special mark shows a yellow light, and its rhythm is chosen to differ from every white light mark so it cannot be mistaken for one. Groups of two white flashes mark an isolated danger and one long white flash every 10 seconds a safe water mark, while the chart, not the light, tells you which side to pass a special mark.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 4.2: IALA buoyage system",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Special mark light at night",
+   "layout": {
+    "kind": "card",
+    "icon": "chart",
+    "label": "Special mark at night"
+   },
+   "vessels": [],
+   "id": "light-mark-gaps-special-mark-light"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "light-mark-gaps-power-12-to-20-m",
+  "topicId": "nav-lights",
+  "question": "Your powerboat is 15 m long. Which lights must it show when underway at night?",
+  "options": [
+   "A masthead light, sidelights and a stern light.",
+   "Sidelights and an all-round white light, in place of a masthead light and stern light.",
+   "An all-round white light, with sidelights fitted if possible.",
+   "Sidelights and a stern light only, as a masthead light is only needed over 20 m."
+  ],
+  "explanation": "A powerboat from 12 m to under 20 m must show a masthead light, sidelights (separate or combined) and a stern light. Only a boat under 12 m may show an all-round white light with its sidelights instead of the masthead and stern lights, and an all-round white light alone is only for a boat under 7 m that cannot exceed 7 knots.",
+  "citations": [
+   {
+    "reference": "COLREGS, rule 23 (power-driven vessels underway)",
+    "url": "https://www.amsa.gov.au/safety-navigation/navigating-coastal-waters/international-regulations-preventing-collisions-sea"
+   },
+   {
+    "reference": "BoatSafe workbook section 4.5: navigation lights",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Lights for a 15 m powerboat",
+   "layout": {
+    "kind": "card",
+    "icon": "torch",
+    "label": "Your powerboat underway at night",
+    "badge": "15 m"
+   },
+   "vessels": [],
+   "id": "light-mark-gaps-power-12-to-20-m"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "light-mark-gaps-attract-attention",
+  "topicId": "shapes-sounds",
+  "question": "You are not in distress, but at night you need to attract another boat's attention, for example to warn it of a danger. Which signals may you use?",
+  "options": [
+   "A white hand flare, a light beam directed at the danger, or any light or sound that cannot be mistaken for an authorised signal.",
+   "A red hand flare, as it is the brightest light you carry.",
+   "A spotlight shone into the other skipper's eyes, so it cannot be missed.",
+   "None, as only a vessel in distress may signal to attract attention."
+  ],
+  "explanation": "To attract attention you may use a white hand flare, a light beam directed at the danger, or any light or sound signal that cannot be mistaken for an authorised signal. A red hand flare is a distress signal, so it must not be used when you are not in distress, and never shine a light into another skipper's eyes.",
+  "citations": [
+   {
+    "reference": "COLREGS, rule 36 (signals to attract attention)",
+    "url": "https://www.amsa.gov.au/safety-navigation/navigating-coastal-waters/international-regulations-preventing-collisions-sea"
+   },
+   {
+    "reference": "BoatSafe workbook section 4.4: sound signals",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Attracting another boat's attention at night",
+   "layout": {
+    "kind": "card",
+    "icon": "torch",
+    "label": "Attracting attention at night"
+   },
+   "vessels": [],
+   "id": "light-mark-gaps-attract-attention"
+  },
+  "correctIndex": 0
+ }
+]
