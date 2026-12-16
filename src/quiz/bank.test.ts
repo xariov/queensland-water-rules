@@ -2213,6 +2213,55 @@ describe('question bank', () => {
     expect(trailerTrouble.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests flotation on boats built after July 2006, what a builders plate shows and where, MSQ endorsement from 15 m, and untreated sewage with 7 to 15 aboard', () => {
+    // Knowledge base section 2 "Australian Builders Plate (ABP) and
+    // flotation": every boat built after 1 July 2006 must have basic or
+    // level flotation; the plate shows the maximum engine power and weight,
+    // persons and load, fixed near the steering position. Section 2 "Which
+    // boats must be registered": a boat 15 m or over needs MSQ endorsement
+    // before registration, a transfer or a change of particulars. Section 3
+    // "Pollution": with 7 to 15 people aboard, no untreated sewage within
+    // 1 nm of a reef, an island or the mainland. Statewide content the CAT
+    // may test, so only questions outside Local waters count, matched on
+    // the stem and the correct option, as the bank already names each fact
+    // only in explanations or wrong options.
+    const statewide = allQuestions.filter((question) => !isLocalWatersQuestion(question));
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const flotationAfter2006 = statewide.filter(
+      (question) =>
+        question.topicId === 'registration' &&
+        /\b2006\b/.test(question.question) &&
+        /\bflotation\b/i.test(question.question) &&
+        /\b(?:basic|level) flotation\b/i.test(correctOption(question)),
+    );
+    expect(flotationAfter2006.length).toBeGreaterThanOrEqual(1);
+    const plateContents = statewide.filter(
+      (question) =>
+        question.topicId === 'registration' &&
+        /\bbuilders plate\b/i.test(question.question) &&
+        /\bengine power\b/i.test(correctOption(question)) &&
+        /\bload\b/i.test(correctOption(question)) &&
+        /\bsteering position\b/i.test(correctOption(question)),
+    );
+    expect(plateContents.length).toBeGreaterThanOrEqual(1);
+    const endorsement = statewide.filter(
+      (question) =>
+        question.topicId === 'registration' &&
+        /\bMaritime Safety Queensland endorsement\b|\bMSQ endorsement\b/i.test(question.question) &&
+        /\b15 (?:m|metres)\b/i.test(correctOption(question)),
+    );
+    expect(endorsement.length).toBeGreaterThanOrEqual(1);
+    const untreatedNearReef = statewide.filter(
+      (question) =>
+        question.topicId === 'environment' &&
+        /\b(?:[7-9]|1[0-5]) people\b/i.test(question.question) &&
+        /\buntreated sewage\b/i.test(question.question) &&
+        /\breef\b/i.test(question.question) &&
+        /\b1 nautical mile\b/i.test(correctOption(question)),
+    );
+    expect(untreatedNearReef.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);
