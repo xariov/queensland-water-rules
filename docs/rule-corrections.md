@@ -61,6 +61,29 @@ restrictions (electric, 4-stroke, or direct-injection 2-stroke only),
 6-knot speed limit, no operation between sunset and sunrise, no towing,
 and a prohibited area near the dam wall.
 
+## When the 0.05 limit binds on a boat (verified December 2026)
+
+The knowledge base digest of Workbook s4.11 had the master staying under
+0.05 "at all times". The Act is narrower. TORUM Act s79(11)(e) applies the drink and drug
+offences in s79(1) to (2L), the 0.05 general alcohol limit among them,
+to a person "who drives or is in charge of or attempts to put in motion
+a vessel that is being used, or is apparently about to be used, in
+navigation". The test is use in navigation, not whether the engine is
+running or the boat is moving; the Act does not mention anchoring or
+mooring.
+
+- Underway, or anchored for a stop partway through a trip: the boat is
+  in use in navigation, so the person in charge (the master, even while
+  someone else drives) and the driver must both be under 0.05.
+- Tied up at its berth for the night with nobody about to take it out:
+  the boat is neither being used nor apparently about to be used in
+  navigation, so the limit does not bind people aboard. It binds again
+  as soon as someone is about to take the boat out.
+
+Source: Transport Operations (Road Use Management) Act 1995, section
+79(11),
+https://www.legislation.qld.gov.au/view/whole/html/inforce/current/act-1995-009#sec.79
+
 ## Assessment facts (as run in 2026)
 
 - The knowledge test is the Common Assessment Tool (CAT): closed-book
