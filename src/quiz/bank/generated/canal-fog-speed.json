@@ -1,0 +1,89 @@
+[
+ {
+  "id": "canal-fog-speed-canals",
+  "topicId": "speed-distance",
+  "question": "You are motoring your runabout along an empty stretch of a residential canal, with no boats, jetties or swimmers within 30 metres. How fast may you go?",
+  "options": [
+   "No more than 6 knots, the limit in all canals.",
+   "Up to 40 knots, the smooth waters limit.",
+   "Any safe speed, slowing to 6 knots only within 30 metres of moored boats.",
+   "No more than 10 knots."
+  ],
+  "explanation": "The MSQ schedule of speed limits sets 6 knots in all canals, and in all boat harbours and marinas, wherever you are in Queensland unless a local limit says otherwise. It covers the whole canal, not just the water within 30 metres of moored boats, jetties or people, and the 40 knot smooth waters limit never lifts it.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: schedule of speed limits",
+    "url": "https://www.msq.qld.gov.au/-/media/TMROnline/msqinternet/MSQFiles/Home/Waterways/Speed-limits/schedule-speed-limits-queensland.pdf"
+   }
+  ],
+  "scene": {
+   "title": "Speed in a residential canal",
+   "layout": {
+    "kind": "card",
+    "icon": "chart",
+    "label": "Motoring along a canal"
+   },
+   "vessels": [],
+   "id": "canal-fog-speed-canals"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "canal-fog-speed-hire-pwc",
+  "topicId": "pwc",
+  "question": "You hire a PWC from a hire and drive business and ride it on smooth waters, well clear of other vessels, people and the shore. What is the fastest you may go?",
+  "options": [
+   "30 knots, the limit for hire and drive PWC in all Queensland waters.",
+   "40 knots, the smooth waters limit for every vessel.",
+   "10 knots, the most any hired PWC may do.",
+   "Whatever a privately owned PWC may do there, as hired PWC have no limit of their own."
+  ],
+  "explanation": "The MSQ schedule of speed limits caps hire and drive PWC at 30 knots in all Queensland waters, below the 40 knot smooth waters limit that binds other vessels, privately owned PWC included. The PWC distance rules still apply on top, such as no more than 10 knots within 30 metres of another moving vessel.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: schedule of speed limits",
+    "url": "https://www.msq.qld.gov.au/-/media/TMROnline/msqinternet/MSQFiles/Home/Waterways/Speed-limits/schedule-speed-limits-queensland.pdf"
+   }
+  ],
+  "scene": {
+   "title": "Speed limit for a hired PWC",
+   "layout": {
+    "kind": "card",
+    "icon": "pwc",
+    "label": "A hired PWC on smooth waters"
+   },
+   "vessels": [],
+   "id": "canal-fog-speed-hire-pwc"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "canal-fog-speed-two-prolonged",
+  "topicId": "shapes-sounds",
+  "question": "In thick fog you hear two prolonged blasts, repeated about every two minutes. What is out there?",
+  "options": [
+   "A power-driven vessel underway but stopped, making no way through the water.",
+   "A power-driven vessel underway and making way through the water.",
+   "A vessel at anchor.",
+   "A sailing vessel making way."
+  ],
+  "explanation": "Two prolonged blasts, at intervals of no more than two minutes, mean a power-driven vessel is underway but stopped and making no way. One prolonged blast means it is making way, and a sailing, fishing or other hampered vessel sounds one prolonged followed by two short. Slow down and keep a sharp lookout, as a stopped vessel may be sitting in your path.",
+  "citations": [
+   {
+    "reference": "COLREGS, rule 35 (sound signals in restricted visibility)",
+    "url": "https://www.amsa.gov.au/safety-navigation/navigating-coastal-waters/international-regulations-preventing-collisions-sea"
+   }
+  ],
+  "scene": {
+   "title": "Two prolonged blasts in fog",
+   "layout": {
+    "kind": "card",
+    "icon": "weather",
+    "label": "Fog signals in restricted visibility"
+   },
+   "vessels": [],
+   "id": "canal-fog-speed-two-prolonged"
+  },
+  "correctIndex": 0
+ }
+]
