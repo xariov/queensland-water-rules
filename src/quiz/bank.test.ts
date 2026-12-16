@@ -2067,6 +2067,54 @@ describe('question bank', () => {
     expect(maydayPriority.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests extinguisher colour bands, how far orange smoke is seen, starting an EPIRB by hand and handling a lit flare', () => {
+    // Knowledge base section 4 "Fire extinguisher types": foam has a blue
+    // band, carbon dioxide a black band and dry chemical powder a white
+    // band. Section 4 "Flares, V sheet and other signalling gear": orange
+    // smoke is seen up to about 2 nm on a clear day, a lit flare is held
+    // downwind and a spent one is cooled in the sea. Section 4 "EPIRBs":
+    // started by hand, an EPIRB is held with its antenna vertical and a
+    // clear view of the sky, and a red flashing light after about 3 minutes
+    // shows it is transmitting. Statewide content the CAT may test, so only
+    // questions outside Local waters count, matched on the stem and the
+    // correct option, as the bank already names these bands and the 2 nm
+    // smoke range as wrong options or in explanations.
+    const statewide = allQuestions.filter((question) => !isLocalWatersQuestion(question));
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const extinguisherBand = statewide.filter(
+      (question) =>
+        question.topicId === 'fire-safety' &&
+        /\b(?:foam|carbon dioxide|CO2|dry (?:chemical )?powder)\b/i.test(question.question) &&
+        /\b(?:blue|black|white) band\b/i.test(correctOption(question)),
+    );
+    expect(extinguisherBand.length).toBeGreaterThanOrEqual(1);
+    const smokeRange = statewide.filter(
+      (question) =>
+        question.topicId === 'signalling-equipment' &&
+        /\borange smoke\b/i.test(question.question) &&
+        /\b2 (?:nm|nautical miles)\b/i.test(correctOption(question)),
+    );
+    expect(smokeRange.length).toBeGreaterThanOrEqual(1);
+    const epirbByHand = statewide.filter(
+      (question) =>
+        question.topicId === 'signalling-equipment' &&
+        /\bEPIRB\b/.test(question.question) &&
+        /\b(?:by hand|manually)\b/i.test(question.question) &&
+        /\bvertical\b/i.test(correctOption(question)) &&
+        /\bred flashing light\b/i.test(correctOption(question)),
+    );
+    expect(epirbByHand.length).toBeGreaterThanOrEqual(1);
+    const flareHandling = statewide.filter(
+      (question) =>
+        question.topicId === 'signalling-equipment' &&
+        /\bflare\b/i.test(question.question) &&
+        /\b(?:light|lit)\b/i.test(question.question) &&
+        /\bdownwind\b/i.test(correctOption(question)) &&
+        /\bcool\b[^.]*\bsea\b/i.test(correctOption(question)),
+    );
+    expect(flareHandling.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);
