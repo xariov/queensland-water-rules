@@ -2,12 +2,12 @@
  {
   "id": "boat-sewage-gaps-flotation-after-2006",
   "topicId": "registration",
-  "question": "Your boat was built after 1 July 2006. What flotation must it have?",
+  "question": "Your 5 m runabout was built after 1 July 2006. What flotation must it have?",
   "options": [
    "Basic or level flotation; its builders plate may no longer say inadequate flotation.",
    "None, as long as its builders plate states inadequate flotation.",
    "Level flotation only, as basic flotation is no longer allowed on new boats.",
-   "Flotation only if it is under 6 m long; longer boats need none."
+   "Flotation only if it will be used in open waters."
   ],
   "explanation": "Every boat built after 1 July 2006 must have some form of flotation, either basic, so a swamped or capsized boat still floats and people can cling to the hull, or level, so it floats level and they can stay aboard and bail. Since that date the term inadequate flotation is no longer permitted on a builders plate, because a boat with no inbuilt buoyancy can sink within seconds.",
   "citations": [
