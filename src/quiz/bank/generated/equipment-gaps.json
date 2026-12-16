@@ -1,0 +1,117 @@
+[
+ {
+  "id": "equipment-gaps-dry-powder-band",
+  "topicId": "fire-safety",
+  "question": "You are buying a dry chemical powder extinguisher, the general purpose type, for your boat. Which colour band identifies it?",
+  "options": [
+   "A white band.",
+   "A blue band.",
+   "A black band.",
+   "A yellow band."
+  ],
+  "explanation": "Extinguishers are identified by a coloured band, and dry chemical powder has a white band; it covers class B liquids such as petrol and electrical fires, which makes it the general purpose choice on a boat. A blue band marks foam, a black band carbon dioxide and a yellow band vaporising liquid, while a water extinguisher is all red.",
+  "citations": [
+   {
+    "reference": "QFES fire extinguishers information sheet",
+    "url": "https://www.fire.qld.gov.au/sites/default/files/2021-04/Using-Fire-Outdoors-Fire-Extinguishers.pdf"
+   }
+  ],
+  "scene": {
+   "title": "Choosing an extinguisher by its band",
+   "layout": {
+    "kind": "card",
+    "icon": "fireExtinguisher",
+    "label": "Dry chemical powder extinguisher"
+   },
+   "vessels": [],
+   "id": "equipment-gaps-dry-powder-band"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "equipment-gaps-orange-smoke-range",
+  "topicId": "signalling-equipment",
+  "question": "On a clear day, about how far away can a hand held orange smoke signal be seen?",
+  "options": [
+   "Up to about 2 nautical miles (4 kilometres).",
+   "Up to about 6 nautical miles (10 kilometres).",
+   "Up to about 12 nautical miles (22 kilometres).",
+   "Only about half a nautical mile (1 kilometre)."
+  ],
+  "explanation": "An orange smoke signal is a daytime only signal that can be seen up to about 2 nautical miles on a clear day, so light it when a boat or aircraft is close enough to see it. The 6 nautical mile figure belongs to the red hand flare, which also works at night.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 2.8: signalling equipment",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Orange smoke on a clear day",
+   "layout": {
+    "kind": "card",
+    "icon": "flare",
+    "label": "Orange smoke on a clear day"
+   },
+   "vessels": [],
+   "id": "equipment-gaps-orange-smoke-range"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "equipment-gaps-epirb-by-hand",
+  "topicId": "signalling-equipment",
+  "question": "As a last resort, you switch on your EPIRB by hand. How should you hold it, and how do you know it is transmitting?",
+  "options": [
+   "Antenna vertical with a clear view of the sky, and a red flashing light after about 3 minutes shows it is transmitting.",
+   "Antenna flat and sheltered under the console, and a steady beep within a few seconds shows it is transmitting.",
+   "Antenna pointed toward the nearest land, and a green light after about 90 minutes shows it is transmitting."
+  ],
+  "explanation": "Hold the antenna vertical with a clear view of the sky so nothing blocks its signal to the satellites, and a red flashing light after about 3 minutes confirms it is transmitting. A water activated EPIRB can be switched on by hand the same way, so start it before the boat sinks rather than waiting for the water to do it.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 2.8: signalling equipment",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Switching on an EPIRB by hand",
+   "layout": {
+    "kind": "card",
+    "icon": "epirb",
+    "label": "Switching on an EPIRB by hand"
+   },
+   "vessels": [],
+   "id": "equipment-gaps-epirb-by-hand"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "equipment-gaps-flare-handling",
+  "topicId": "signalling-equipment",
+  "question": "You light a red hand flare to attract a passing boat. How do you handle it while it burns, and once it is spent?",
+  "options": [
+   "Hold it downwind, and cool the spent flare in the sea.",
+   "Hold it upwind, and cool the spent flare in the sea.",
+   "Hold it downwind, and put the spent flare straight back in its container.",
+   "Hold it upwind, and put the spent flare straight back in its container."
+  ],
+  "explanation": "Hold a lit flare downwind so the wind carries its smoke and hot drips away from you and the boat, and cool the spent flare in the sea, as it is still hot enough to start a fire on board. Store your flares in a waterproof container away from heat.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 2.8: signalling equipment",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Handling a lit hand flare",
+   "layout": {
+    "kind": "card",
+    "icon": "flare",
+    "label": "Lighting a red hand flare"
+   },
+   "vessels": [],
+   "id": "equipment-gaps-flare-handling"
+  },
+  "correctIndex": 0
+ }
+]
