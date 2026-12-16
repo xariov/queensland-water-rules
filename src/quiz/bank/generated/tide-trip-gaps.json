@@ -1,0 +1,122 @@
+[
+ {
+  "id": "tide-trip-gaps-what-causes-tides",
+  "topicId": "tides-bars",
+  "question": "You are reading the tide tables before a weekend trip. What causes the tides?",
+  "options": [
+   "The gravitational pull of the sun and moon on the oceans.",
+   "Wind blowing water onto the coast and then away from it again.",
+   "Changes in air pressure as high and low pressure systems pass over.",
+   "Ocean currents such as the East Australian Current running along the coast."
+  ],
+  "explanation": "Tides are caused by the gravitational pull of the sun and moon on the oceans, shaped by the ocean and the coastline, which is why the moon's phases set the spring and neap cycle. Wind and air pressure only change the height of a tide on the day, and ocean currents are a separate flow from the tidal streams.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 2.10: tides",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "What causes the tides",
+   "layout": {
+    "kind": "card",
+    "icon": "weather",
+    "label": "Rise and fall of the tide"
+   },
+   "vessels": [],
+   "id": "tide-trip-gaps-what-causes-tides"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "tide-trip-gaps-offshore-breeze-shore",
+  "topicId": "weather",
+  "question": "A fresh offshore breeze is blowing off the land across a big bay. Where will you find the smallest waves?",
+  "options": [
+   "Close to the windward shore, the one the wind blows off, where it has crossed little open water.",
+   "Close to the far shore, the one the wind blows onto.",
+   "In the middle of the bay, well away from both shores.",
+   "Anywhere in the bay, as an offshore breeze makes waves the same size everywhere."
+  ],
+  "explanation": "Waves grow with the fetch, the stretch of open water the wind blows across, so close to the shore the wind blows off there is little fetch and the water stays smoother. The further you run downwind across the bay, the bigger the waves become, so keep under the windward shore for a sheltered run or anchorage.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 2.9: weather",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Waves across a big bay",
+   "layout": {
+    "kind": "card",
+    "icon": "weather",
+    "label": "Offshore breeze across a big bay"
+   },
+   "vessels": [],
+   "id": "tide-trip-gaps-offshore-breeze-shore"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "tide-trip-gaps-displacement-bar",
+  "topicId": "tides-bars",
+  "question": "You are bringing a displacement cruiser, which cannot plane, back in across a coastal bar with a swell running. How should you cross?",
+  "options": [
+   "Very slowly, to avoid broaching, and in extreme conditions stand off in deep water or divert.",
+   "Ride the back of a wave at the wave's speed, as a planing boat would.",
+   "At full throttle, surfing down the face of a wave to get across quickly.",
+   "Stop on the bar between sets and wait there for a calm gap."
+  ],
+  "explanation": "A displacement boat cannot keep pace with the waves the way a planing boat riding the back of a wave does, so it comes in very slowly to avoid broaching, being slewed side on to the swell. When conditions are extreme, the safest decision may be to stand off in deep water or divert to another port rather than cross.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 4.8: bar crossings",
+    "url": "https://www.msq.qld.gov.au/safety"
+   },
+   {
+    "reference": "Maritime Safety Queensland: crossing coastal bars",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Returning across the bar",
+   "layout": {
+    "kind": "card",
+    "icon": "bar",
+    "label": "Bringing a displacement boat in over a bar"
+   },
+   "vessels": [],
+   "id": "tide-trip-gaps-displacement-bar"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "tide-trip-gaps-trailer-bearings",
+  "topicId": "planning",
+  "question": "You tow your boat to the ramp on a trailer and launch it most weekends. What is the greatest cause of trailer trouble?",
+  "options": [
+   "Wheel bearings that are not kept greased.",
+   "Trailer lights that stop working.",
+   "Tyres worn below the legal tread depth.",
+   "A frayed winch strap or cable."
+  ],
+  "explanation": "A boat trailer's wheels usually go into the water at every launch and retrieval, and its wheel bearings are the greatest cause of trailer trouble, so keep them greased as part of routine maintenance. Lights, tyres and the winch strap still need checking before each tow, but they are not the leading cause.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 2.1 to 2.5: boat and equipment checks",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Trailer maintenance",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Towing and launching from a trailer"
+   },
+   "vessels": [],
+   "id": "tide-trip-gaps-trailer-bearings"
+  },
+  "correctIndex": 0
+ }
+]
