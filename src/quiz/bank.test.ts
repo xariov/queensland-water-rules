@@ -2017,6 +2017,56 @@ describe('question bank', () => {
     expect(neaps.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests cold water heat loss, child CPR, the causes of boat fires and mayday priority', () => {
+    // Knowledge base section 13 "Cold water, survival and first aid": cold
+    // water drains body heat up to 25 times faster than air, and CPR on a
+    // child aged 1 to 8 uses the heel of one hand. Section 13 "Fire": common
+    // small boat fire causes include backfire into fuel vapour, hot
+    // exhausts, oily rags catching fire by themselves and static while
+    // refuelling. Section 14 "Emergency calls": a mayday has absolute
+    // priority over all traffic and is made only on the skipper's
+    // authority. Statewide content the CAT may test, so only questions
+    // outside Local waters count, matched on the stem or correct option.
+    // The CPR check needs the correct option, as the infant CPR question
+    // names the heel of one hand as a wrong option, and the mayday check
+    // needs mayday too, as the mobile phone question's correct option
+    // names distress priority while testing something else.
+    const statewide = allQuestions.filter((question) => !isLocalWatersQuestion(question));
+    const stemAndAnswer = (question: Question): string =>
+      `${question.question} ${question.options[question.correctIndex]}`;
+    const coldWater = statewide.filter(
+      (question) =>
+        question.topicId === 'emergencies' &&
+        /\bcold water\b/i.test(stemAndAnswer(question)) &&
+        /\b25 times\b/i.test(stemAndAnswer(question)),
+    );
+    expect(coldWater.length).toBeGreaterThanOrEqual(1);
+    const childCpr = statewide.filter(
+      (question) =>
+        question.topicId === 'emergencies' &&
+        /\bchild\b/i.test(question.question) &&
+        /\bCPR\b/.test(question.question) &&
+        /\bheel of one hand\b/i.test(question.options[question.correctIndex]),
+    );
+    expect(childCpr.length).toBeGreaterThanOrEqual(1);
+    const fireCauses = statewide.filter(
+      (question) =>
+        question.topicId === 'emergencies' &&
+        /\bcause/i.test(question.question) &&
+        /\bfires?\b/i.test(question.question) &&
+        /\b(?:backfire|exhaust|oily rags|static)\b/i.test(question.options[question.correctIndex]),
+    );
+    expect(fireCauses.length).toBeGreaterThanOrEqual(1);
+    const maydayPriority = statewide.filter(
+      (question) =>
+        question.topicId === 'distress' &&
+        /\bmayday\b/i.test(stemAndAnswer(question)) &&
+        /\bpriority\b/i.test(question.options[question.correctIndex]) &&
+        /\bskipper'?s authority\b/i.test(question.options[question.correctIndex]),
+    );
+    expect(maydayPriority.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);
