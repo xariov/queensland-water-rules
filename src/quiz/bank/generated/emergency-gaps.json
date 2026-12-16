@@ -61,12 +61,12 @@
   "topicId": "emergencies",
   "question": "Which of these are common causes of fire on small boats?",
   "options": [
-   "Backfire into fuel vapour, fuel leaking onto a hot exhaust, oily rags igniting by themselves, and static sparks while refuelling.",
-   "Only cooking on board, as a boat without a stove or LPG has no real fire risk.",
-   "Only a running engine, as nothing on a boat can catch fire once the engine is switched off.",
-   "Mostly lightning strikes, as engines and fuel systems are built so they rarely start fires."
+   "Backfire into fuel vapour, oily rags igniting by themselves and static while refuelling.",
+   "Overloading, poor weight distribution and waves striking the boat side on.",
+   "Running short of fuel, water getting into the fuel and a flat starting battery.",
+   "Misreading the beacons, ignoring colour changes in the water and a falling tide."
   ],
-  "explanation": "Most small boat fires start with fuel: backfire into fuel vapour, fuel lines leaking onto hot exhausts, static while refuelling, and petrol vapour or leaking LPG sinking into the bilge, while oily rags can catch fire by themselves and electrical short circuits or overloads start others. Keep the fuel system tight, rags out of closed lockers and the bilge ventilated, so a fire has nothing to start from.",
+  "explanation": "Most small boat fires start with fuel: backfire into fuel vapour, fuel leaking onto a hot exhaust, static while refuelling, or petrol vapour and leaking LPG pooling in the bilge, while oily rags can catch fire by themselves and electrical shorts or overloads start others. Overloading leads to capsizes, fuel and battery trouble to breakdowns, and misread beacons to groundings, but none of them starts a fire.",
   "citations": [
    {
     "reference": "BoatSafe workbook sections 5.3 to 5.8: fire on board",
