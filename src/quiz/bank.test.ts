@@ -1821,6 +1821,45 @@ describe('question bank', () => {
     expect(towedPartiallySmooth.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests what makes a boat an open boat, carrying an EPIRB on a boat that needs no registration, and refilling portable fuel tanks ashore', () => {
+    // Rule corrections "Lifejacket wear rules", Definitions: an open boat
+    // has no permanent rigid deckhouse, cabin or enclosed occupiable space.
+    // Knowledge base section 4 "EPIRBs": the EPIRB rule also binds boats
+    // that do not have to be registered, beyond smooth and partially smooth
+    // waters and more than 2 nautical miles from land. Knowledge base
+    // section 11 "Fuel planning": never refill portable fuel tanks in the
+    // boat; take them ashore. Statewide content the CAT may test, so only
+    // questions outside Local waters count, matched on the stem or correct
+    // option. The EPIRB check also needs the stem to name a boat that needs
+    // no registration, as the general carriage and AMSA registration
+    // questions already name a registered EPIRB.
+    const statewide = allQuestions.filter((question) => !isLocalWatersQuestion(question));
+    const stemAndAnswer = (question: Question): string =>
+      `${question.question} ${question.options[question.correctIndex]}`;
+    const openBoat = statewide.filter(
+      (question) =>
+        question.topicId === 'lifejacket-wearing' &&
+        /\b(?:cabin|deckhouse)\b/.test(stemAndAnswer(question)) &&
+        /open boat/i.test(stemAndAnswer(question)),
+    );
+    expect(openBoat.length).toBeGreaterThanOrEqual(1);
+    const epirbNoRegistration = statewide.filter(
+      (question) =>
+        question.topicId === 'signalling-equipment' &&
+        /\bregist/i.test(stemAndAnswer(question)) &&
+        /\bEPIRB\b/.test(stemAndAnswer(question)) &&
+        /\b(?:not|no)\b[^.?!]*\bregist/i.test(question.question),
+    );
+    expect(epirbNoRegistration.length).toBeGreaterThanOrEqual(1);
+    const portableTankAshore = statewide.filter(
+      (question) =>
+        question.topicId === 'fire-safety' &&
+        /\bportable\b/i.test(stemAndAnswer(question)) &&
+        /\bashore\b/i.test(stemAndAnswer(question)),
+    );
+    expect(portableTankAshore.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);

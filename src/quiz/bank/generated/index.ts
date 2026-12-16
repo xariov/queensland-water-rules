@@ -30,6 +30,7 @@ import lights from './lights.json' with { type: 'json' };
 import maintenance from './maintenance.json' with { type: 'json' };
 import marks from './marks.json' with { type: 'json' };
 import navigation from './navigation.json' with { type: 'json' };
+import openBoatFuel from './open-boat-fuel.json' with { type: 'json' };
 import ops from './ops.json' with { type: 'json' };
 import overboardPlan from './overboard-plan.json' with { type: 'json' };
 import plateFlotation from './plate-flotation.json' with { type: 'json' };
@@ -78,6 +79,7 @@ export const generatedQuestions: Question[] = [
   ...(maintenance as Question[]),
   ...(marks as Question[]),
   ...(navigation as Question[]),
+  ...(openBoatFuel as Question[]),
   ...(ops as Question[]),
   ...(overboardPlan as Question[]),
   ...(plateFlotation as Question[]),
