@@ -128,6 +128,44 @@ Management) Regulation 2012 and Marine Parks (Moreton Bay) Zoning Plan
 2019 on legislation.qld.gov.au, and Gold Coast Waterways Authority
 notices and pages on gcwa.qld.gov.au.
 
+## Scripts
+
+Maintenance scripts in `scripts/`, run with Node from the repository root:
+
+- `node scripts/integrate-generated.ts [--check] [--replace] <batch.json> [...more]`:
+  adds question batches to the bank as described above, and regenerates
+  `src/quiz/bank/generated/index.ts`; `--check` reports what would be
+  dropped without writing anything.
+- `scripts/integrate.ts`: the library `integrate-generated.ts` uses
+  (citation shorthand, normalizing and validating a question with a trial
+  render, id collisions, the slice index source); not run directly, and
+  tested by `scripts/integrate.test.ts`.
+- `node scripts/check-bank.ts`: validates the whole bank and prints its
+  structural errors, ignoring the minimum of two questions per topic;
+  exits non-zero if there are any.
+- `node scripts/audit-scene-text.ts`: prints every question whose scene
+  shows text or an identifying hint (each card's icon, label and badge, a
+  lights view silhouette, distance ring labels) beside its question and
+  correct answer, for checking by eye that no scene gives the answer
+  away. Read only.
+- `node scripts/apply-scene-patches.ts <patches.json> [...more]`: applies
+  JSON patch files of scene text fixes (card label, badge or icon, lights
+  view silhouette, distance ring labels; the format is in its header
+  comment) to the question files in `src/quiz/bank/generated/`. It edits
+  those slice files directly with no validation, so run `npm test` after
+  it. Ids it cannot find there, such as hand-authored questions, are
+  listed for fixing by hand.
+- `node scripts/render-static.ts [--sample N]`: validates every demo
+  gallery scene and every bank scene and renders each to its own page at
+  `screenshots/<scene id>.html` (gitignored), without a browser;
+  `--sample N` renders about N scenes spread across the list. Exits
+  non-zero if any scene fails validation.
+- `node scripts/render-icons.ts`: re-renders the PNG app icons in
+  `public/` from `public/icon.svg` (see Development).
+
+A test (`scripts/readme.test.ts`) fails if a script in `scripts/` is
+missing from this list.
+
 ## Deploying
 
 Pushes to `main` run tests, build, and deploy to GitHub Pages via
