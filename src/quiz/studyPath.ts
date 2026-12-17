@@ -25,6 +25,7 @@ export interface Lesson {
 }
 
 const ASSESSMENT_FACTS = 'Assessment facts (as run in 2026)';
+const WHEN_THE_LIMIT_BINDS = 'When the 0.05 limit binds on a boat (verified December 2026)';
 const LICENSING = 'Workbook Introduction';
 const PWC_LICENSING = 'Workbook Introduction and s7.1';
 const REGISTRATION = 'Workbook s1.9';
@@ -175,7 +176,11 @@ export const STUDY_PATH: readonly Lesson[] = [
         source: SAFETY_EQUIPMENT,
       },
       {
-        text: 'Recommended: oars or paddles under 6 m, a bailer under 5 m, and a bilge pump from 5 m.',
+        text: 'Recommended anchor cable: under 5 m, one anchor with 18 m in smooth waters or 27 m beyond; 5 m to under 8 m, 27 m; 8 m and over, two anchors with 37 m each.',
+        source: EQUIPMENT_FACTSHEET,
+      },
+      {
+        text: 'Recommended: oars or paddles under 6 m, a bailer under 5 m, a 45 L a minute bilge pump from 5 m and a 70 L a minute pump from 8 m.',
         source: EQUIPMENT_FACTSHEET,
       },
     ],
@@ -205,6 +210,10 @@ export const STUDY_PATH: readonly Lesson[] = [
       },
       {
         text: 'Inflatable jackets need their gas cylinder serviced on schedule, and only count while in date.',
+        source: SAFETY_EQUIPMENT,
+      },
+      {
+        text: 'Stow lifejackets where everyone can see them, or mark their locker with a sign reading "lifejackets" in red on white or white on red.',
         source: SAFETY_EQUIPMENT,
       },
     ],
@@ -245,6 +254,10 @@ export const STUDY_PATH: readonly Lesson[] = [
       },
       {
         text: 'Use the EPIRB as a last resort, after radio, flares, V sheet and phone. Hold the antenna upright with a clear view of the sky.',
+        source: SAFETY_EQUIPMENT,
+      },
+      {
+        text: 'Once set off, an EPIRB transmits for at least 48 hours. Built-in GPS narrows its position from about 5 km to about 120 m.',
         source: SAFETY_EQUIPMENT,
       },
       {
@@ -319,6 +332,10 @@ export const STUDY_PATH: readonly Lesson[] = [
       {
         text: 'The master answers for the boat even when someone else drives, so the master stays under 0.05 and makes sure the driver is too.',
         source: ALCOHOL,
+      },
+      {
+        text: 'The 0.05 limit binds while the boat is in use or about to be used in navigation, anchored mid-trip included, but not while it is tied up at its berth for the night.',
+        source: WHEN_THE_LIMIT_BINDS,
       },
       { text: 'Police can breath test you on the water, at boat ramps and in marinas.', source: ALCOHOL },
       {
