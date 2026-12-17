@@ -67,7 +67,7 @@ The domain language agreed in that session lives in /CONTEXT.md.
    Point), smooth southern Moreton Bay south of the Cleveland Point to
    Amity Point line, smooth Pumicestone Passage, and how the northern
    entrance, South Passage, Jumpinpin and the Gold Coast Seaway are
-   treated. Moreton Bay and Brisbane now has 20 questions written from
+   treated. Moreton Bay and Brisbane now has 22 questions written from
    them, over the roughly 8-12 goal and led by water limit
    boundaries (see question 7). The existing Moreton Bay questions in
    generated/ops.json and the Broadwater buoyage question in
@@ -309,7 +309,18 @@ The domain language agreed in that session lives in /CONTEXT.md.
    Creek's 6 knot limit binds vessels 8 m and over, so a 9 m cruiser is
    held to 6 knots there even well clear of people and boats, against
    the 40 knot smooth waters limit, the city reach's 15 knots and the
-   statewide 6 knot rule within 30 m. The
+   statewide 6 knot rule within 30 m. Two more, added later in December
+   2026, bring the region to 22: one tests that the Brisbane River's 8
+   knot limit upstream of Luggage Point, like its 13 knot limit from the
+   entrance beacons to Luggage Point, binds only ships drawing 3.0 m or
+   more, so it does not bind a 6 m runabout, against 8 knots for every
+   vessel, a limit binding only vessels 8 m and over and 13 knots for
+   every vessel; the other tests the Logan River's 6 knot limit for
+   every vessel in the reach around the M1 bridges marked by advisory
+   signs, against the 40 knot smooth waters limit with the river's 6
+   knot limits applying only upstream of Waterford and in its
+   tributaries, a limit binding only vessels 8 m and over as on the Pine
+   and Caboolture rivers and the city reach's 15 knots. The
    Moreton Bay and Brisbane lesson now has eight key points,
    water limit boundaries first, with its two Lake Wivenhoe points
    merged into one; the statewide water limits lesson already teaches
