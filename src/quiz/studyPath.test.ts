@@ -1,10 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { isRecordedSource } from './recordedSources.ts';
+import type { KeyPoint } from './studyPath.ts';
 import { nextLesson, STUDY_PATH } from './studyPath.ts';
 import { LOCAL_WATERS_AREA, topics } from './topics.ts';
 
 const allPoints = STUDY_PATH.flatMap((lesson) => lesson.points);
 const lessonIndex = (topicId: string): number => STUDY_PATH.findIndex((lesson) => lesson.topicId === topicId);
+const pointsOf = (topicId: string): readonly KeyPoint[] =>
+  STUDY_PATH.find((lesson) => lesson.topicId === topicId)?.points ?? [];
+const teaches = (topicId: string, ...patterns: RegExp[]): KeyPoint[] =>
+  pointsOf(topicId).filter((point) => patterns.every((pattern) => pattern.test(point.text)));
 
 describe('study path content', () => {
   it('has exactly one lesson for every topic and none for unknown topics', () => {
@@ -70,6 +75,38 @@ describe('study path content', () => {
       expect(point.text, point.text).not.toMatch(/[\u2013\u2014]/);
       expect(point.source, point.source).not.toMatch(/[\u2013\u2014]/);
     }
+  });
+});
+
+describe('study path lessons teach what their practice tests', () => {
+  it('alcohol: the 0.05 limit does not bind at a berth', () => {
+    // Rule corrections "When the 0.05 limit binds on a boat", tested by
+    // ops-al-marina-berth.
+    const berth = teaches('alcohol', /\bberth\b/);
+    expect(berth.length).toBeGreaterThan(0);
+    for (const point of berth) {
+      expect(point.source).toBe('When the 0.05 limit binds on a boat (verified December 2026)');
+    }
+  });
+
+  it('equipment scales: the recommended anchor cable and bilge pumps', () => {
+    // Knowledge base section 4 "Anchors, bailing, oars, water, navigation
+    // gear", tested by safety-anchor-smooth, equipment-scale-anchors-8m and
+    // equipment-scale-bilge-pump-8m.
+    expect(teaches('equipment-scales', /\b18 m\b/, /\b37 m\b/).length).toBeGreaterThan(0);
+    expect(teaches('equipment-scales', /\b45 L\b/, /\b70 L\b/).length).toBeGreaterThan(0);
+  });
+
+  it('lifejacket types: the stowage sign', () => {
+    // Knowledge base section 4 "Lifejackets", the Storage bullet, tested by
+    // equipment-scale-lifejacket-sign.
+    expect(teaches('lifejacket-types', /\blifejackets\b/, /\bred on white\b/).length).toBeGreaterThan(0);
+  });
+
+  it('signalling equipment: how long an EPIRB transmits and how closely it is found', () => {
+    // Knowledge base section 4 "EPIRBs", the Performance bullet, tested by
+    // equipment-scale-epirb-48-hours and dive-lights-epirb-gps-accuracy.
+    expect(teaches('signalling-equipment', /\b48 hours\b/, /\b120 m\b/).length).toBeGreaterThan(0);
   });
 });
 
