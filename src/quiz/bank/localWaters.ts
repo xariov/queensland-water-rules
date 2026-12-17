@@ -275,6 +275,21 @@ export const localWatersQuestions: Question[] = [
     scene: cardScene('local-brisbane-river-city-speed', 'A cruiser in the city reach', 'chart', 'Brisbane River, city reach'),
   },
   {
+    id: 'local-brisbane-river-luggage-point-speed',
+    topicId: 'local-moreton-bay-brisbane',
+    question: 'You take your 6 metre runabout up the Brisbane River past Luggage Point, well clear of people in the water, moored boats and jetties. Does the river\'s 8 knot speed limit upstream of Luggage Point bind you?',
+    options: [
+      'No, because that limit, like the 13 knot limit below Luggage Point, binds only ships drawing 3.0 metres or more.',
+      'Yes, because the 8 knot limit binds every vessel upstream of Luggage Point.',
+      'No, because that limit binds only vessels 8 metres and over, as on the Pine and Caboolture rivers.',
+      'No, because every vessel on the river is held to 13 knots instead.',
+    ],
+    correctIndex: 0,
+    explanation: 'The MSQ schedule of speed limits sets 13 knots on the Brisbane River from the entrance beacons to Luggage Point and 8 knots upstream of Luggage Point, but both limits bind only ships drawing 3.0 metres or more, so neither binds your runabout. The river is smooth waters, like every river, so where no other limit applies you are held to the 40 knot smooth waters limit, and everywhere to the statewide rules such as 6 knots within 30 metres of people in the water, moored boats, jetties and pontoons. Limits binding only vessels 8 metres and over belong elsewhere, such as the 15 knot limit between the Story Bridge and the William Jolly Bridge and the 6 knot limits on the Pine and Caboolture rivers.',
+    citations: [msqSpeedLimitSchedule, speedNearPeopleAndStructures],
+    scene: cardScene('local-brisbane-river-luggage-point-speed', 'A runabout past Luggage Point', 'chart', 'Brisbane River, past Luggage Point'),
+  },
+  {
     id: 'local-moreton-bay-tangalooma-wrecks-speed',
     topicId: 'local-moreton-bay-brisbane',
     question: 'You are motoring your runabout through the Tangalooma Wrecks anchorage, between the wrecks and Moreton Island\'s western shore, more than 30 metres from every anchored boat and swimmer. How fast may you go?',
@@ -367,6 +382,21 @@ export const localWatersQuestions: Question[] = [
     explanation: 'The MSQ schedule of speed limits makes the Logan River 6 knots for every vessel, whatever its length, upstream of the overhead road bridge at Waterford, in all its tributaries except the Albert River, and in a reach around the M1 bridges marked by advisory signs. The Albert River is 6 knots too, above the downstream overhead road bridge at Yatala and in all its tributaries. The 6 knot limits binding only vessels 8 metres and over belong to Bald Hills Creek, the Caboolture River and the North and South Pine rivers, and the 15 knot limit to the Brisbane River between the Story Bridge and the William Jolly Bridge.',
     citations: [msqSpeedLimitSchedule],
     scene: cardScene('local-logan-river-speed', 'A runabout on the Logan River', 'chart', 'Logan River, above Waterford'),
+  },
+  {
+    id: 'local-logan-river-m1-bridges-speed',
+    topicId: 'local-moreton-bay-brisbane',
+    question: 'You take your 5 metre runabout along the Logan River and under the M1 bridges, in the reach marked by advisory signs, well clear of people in the water, moored boats and jetties. What speed limit applies to you there?',
+    options: [
+      '6 knots, the limit for every vessel in the reach around the M1 bridges.',
+      'Up to 40 knots, the smooth waters limit, because the river\'s 6 knot limits apply only upstream of the overhead road bridge at Waterford and in its tributaries.',
+      'Up to 40 knots, because the reach\'s 6 knot limit binds only vessels 8 metres and over, as on the Pine and Caboolture rivers.',
+      '15 knots, the same limit as on the Brisbane River between the Story Bridge and the William Jolly Bridge.',
+    ],
+    correctIndex: 0,
+    explanation: 'The MSQ schedule of speed limits makes the Logan River 6 knots for every vessel, whatever its length, in a reach around the M1 bridges marked by advisory signs, from about 180 metres upstream of the northbound bridge to about 500 metres downstream of the southbound bridge. That reach has its own 6 knot limit, apart from the river\'s 6 knot limits upstream of the overhead road bridge at Waterford and in all its tributaries except the Albert River, so the 40 knot smooth waters limit does not apply in it. The 6 knot limits binding only vessels 8 metres and over belong to Bald Hills Creek, the Caboolture River and the North and South Pine rivers, and the 15 knot limit to the Brisbane River between the Story Bridge and the William Jolly Bridge.',
+    citations: [msqSpeedLimitSchedule],
+    scene: cardScene('local-logan-river-m1-bridges-speed', 'A runabout at the M1 bridges', 'chart', 'Logan River, M1 bridges'),
   },
   {
     id: 'local-moreton-bay-tingalpa-creek-speed',

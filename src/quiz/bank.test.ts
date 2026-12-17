@@ -307,6 +307,32 @@ describe('question bank', () => {
     expect(tingalpaOrCabbageTree.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests the Brisbane River limits for ships drawing 3.0 m or more and the Logan River M1 bridges reach with Local waters questions', () => {
+    // Knowledge base section 21 "Gazetted speed limits in Brisbane and Moreton
+    // Bay waters": the Brisbane River's 13 knots from the entrance beacons to
+    // Luggage Point and 8 knots upstream of it bind only ships drawing 3.0 m
+    // or more, while the Logan River is 6 knots for every vessel in a reach
+    // around the M1 bridges marked by advisory signs.
+    const speedLimitQuestions = allQuestions.filter(
+      (question) =>
+        isLocalWatersQuestion(question) &&
+        question.topicId === 'local-moreton-bay-brisbane' &&
+        question.citations.some((citation) => /\bschedule of speed limits\b/.test(citation.reference)),
+    );
+    const luggagePoint = speedLimitQuestions.filter(
+      (question) =>
+        /\bLuggage Point\b/.test(question.question) &&
+        /\b3\.0 m(etres)?\b/.test(question.options[question.correctIndex]),
+    );
+    const m1Bridges = speedLimitQuestions.filter(
+      (question) =>
+        /\bM1\b/.test(question.question) &&
+        /\b6 knots\b/.test(question.options[question.correctIndex]),
+    );
+    expect(luggagePoint.length).toBeGreaterThanOrEqual(1);
+    expect(m1Bridges.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('tests the 10 knot cap in the southern bay go slow areas with a Local waters question', () => {
     // Knowledge base section 21 "Moreton Bay Marine Park go slow areas":
     // Weinam Creek, Garden Island, Karragarra Channel and Krummel Passage are
