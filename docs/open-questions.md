@@ -207,7 +207,18 @@ The domain language agreed in that session lives in /CONTEXT.md.
    limit for every vessel on the Maroochy River from 1,500 m below the
    Coolum Creek junction to 1,050 m above the David Low Bridge, against
    6 knots on the whole river, the 40 knot smooth waters limit and a
-   limit binding only vessels 8 m and over.
+   limit binding only vessels 8 m and over. Three more, added later in
+   December 2026, bring the region to 16, one for each of the other
+   Sunshine Coast designated coastal bars, against the Mooloolah Bar
+   being the only one on the Sunshine Coast, no wear rule for adults in
+   daylight and only children under 12 having to wear one: crossing
+   the Noosa Bar in daylight in a 5 m open runabout with two adults
+   aboard, where the bar is the only rule that makes either of them
+   wear a lifejacket; crossing the Maroochy Bar in a 6 m open runabout
+   with two adults and a 9 year old, where all three must wear one,
+   not only the child; and crossing the Caloundra Bar, at the northern
+   end of Pumicestone Passage, in a cabin cruiser with adults in its
+   open cockpit, where everyone aged 1 or more in an open area must.
    Moreton Bay and Brisbane rules were sourced in December 2026 into
    knowledge-base.md section 21, from legislation.qld.gov.au and MSQ
    PDFs: the partially smooth limits of Moreton Bay (TOMSR Schedule
