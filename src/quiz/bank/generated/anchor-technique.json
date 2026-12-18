@@ -1,0 +1,118 @@
+[
+ {
+  "id": "anchor-technique-sand-not-coral",
+  "topicId": "anchoring",
+  "question": "You want to anchor in a coral area that has patches of sand between the coral. Where should the anchor go?",
+  "options": [
+   "On the sand, and on the coral only in an emergency.",
+   "On the coral, where the anchor grips more firmly than in sand.",
+   "On the coral, as long as you use a reef or grapnel anchor.",
+   "On whichever bottom lies under the boat when it starts to drift back."
+  ],
+  "explanation": "In coral areas anchor on sand, and on coral only in an emergency, so check the bottom type before you lower the anchor. A reef or grapnel anchor is made for coral and rock and does less damage there, but that is no reason to choose the coral when sand is close by.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 2.8 and 3.5: anchor and anchoring",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Anchoring in a coral area",
+   "layout": {
+    "kind": "card",
+    "icon": "anchor",
+    "label": "Anchoring in a coral area"
+   },
+   "vessels": [],
+   "id": "anchor-technique-sand-not-coral"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "anchor-technique-mark-rode-bitter-end",
+  "topicId": "anchoring",
+  "question": "What should you do to your anchor rode before you rely on it?",
+  "options": [
+   "Mark it at intervals so you know how much is out, and secure the bitter end to the boat.",
+   "Mark it at intervals, and leave the bitter end untied so the rode can run free if the anchor snags.",
+   "Secure the bitter end to the boat, and judge how much is out from the angle of the line.",
+   "Nothing, as a heavy enough anchor holds the boat without the bitter end tied off."
+  ],
+  "explanation": "Marks at intervals along the rode tell you how much is out, so you can pay out the right scope for the depth. Securing the bitter end to the boat stops the whole rode, and the anchor with it, running out over the side; if a fouled anchor will not come free, you cut the line instead.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 3.5: anchoring",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Preparing the anchor rode",
+   "layout": {
+    "kind": "card",
+    "icon": "anchor",
+    "label": "Preparing the anchor rode"
+   },
+   "vessels": [],
+   "id": "anchor-technique-mark-rode-bitter-end"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "anchor-technique-cockpit-gloves",
+  "topicId": "anchoring",
+  "question": "You are anchoring a small boat. Where should you handle the anchor from, and how should you haul it in?",
+  "options": [
+   "From the cockpit, wearing gloves when hauling.",
+   "From the foredeck at the bow, wearing gloves when hauling.",
+   "From the foredeck at the bow, bare handed for a better grip on the line.",
+   "From the cockpit, bare handed so you can feel the line for any dragging."
+  ],
+  "explanation": "In a small boat, handle the anchor from the cockpit rather than going forward onto the foredeck, where it is easier to lose your footing. Wear gloves when hauling, as a loaded line running through bare hands can burn them.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 3.5: anchoring",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Handling the anchor in a small boat",
+   "layout": {
+    "kind": "card",
+    "icon": "anchor",
+    "label": "Anchoring a small boat"
+   },
+   "vessels": [],
+   "id": "anchor-technique-cockpit-gloves"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "anchor-technique-long-stay-tide",
+  "topicId": "anchoring",
+  "question": "You are anchoring for a long stay. What should you allow for when you decide how much rode to pay out?",
+  "options": [
+   "The tide range, so the scope is still enough at high tide when the water is deeper.",
+   "Only the depth at the time, since an anchor that is dug in will keep holding.",
+   "The depth at low tide, since the shallowest water needs the most rode.",
+   "Nothing extra, as a long stay needs the same rode as a short stop."
+  ],
+  "explanation": "Scope is the ratio of rode paid out to water depth, so as the tide rises the same length of rode gives a shorter scope and a steeper pull, and a flatter pull holds better. On a long stay allow for the tide range, and remember that changes in wind and sea also affect holding power.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 3.5: anchoring",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Anchoring for a long stay",
+   "layout": {
+    "kind": "card",
+    "icon": "anchor",
+    "label": "Anchoring for a long stay"
+   },
+   "vessels": [],
+   "id": "anchor-technique-long-stay-tide"
+  },
+  "correctIndex": 0
+ }
+]

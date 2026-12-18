@@ -2498,6 +2498,54 @@ describe('question bank', () => {
     expect(shippingInspector.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests anchoring on sand not coral, marking the rode and securing the bitter end, handling the anchor from the cockpit, and allowing for the tide range on a long stay', () => {
+    // Knowledge base section 9 "Anchor types": in coral areas anchor on
+    // sand, and on coral only in an emergency. "Ground tackle": mark the
+    // rode at intervals so you know how much is out, and secure the bitter
+    // end to the boat. "Technique": in small boats handle the anchor from
+    // the cockpit rather than the foredeck and wear gloves when hauling, and
+    // allow for tide range when anchoring for a long stay (Workbook s3.5).
+    // Statewide content the CAT may test, so only questions outside Local
+    // waters count, matched on the correct option and the cited workbook
+    // section, as the bank already names the coral fact only in explanations.
+    const anchoring = allQuestions.filter(
+      (question) => question.topicId === 'anchoring' && !isLocalWatersQuestion(question),
+    );
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const citesWorkbookAnchoring = (question: Question): boolean =>
+      question.citations.some((citation) => /\bBoatSafe workbook sections? (?:[\d.]+ and )?3\.5\b/.test(citation.reference));
+    const sandNotCoral = anchoring.filter(
+      (question) =>
+        /\bcoral\b/.test(question.question) &&
+        /\bsand\b/.test(correctOption(question)) &&
+        /\bcoral only in an emergency\b/.test(correctOption(question)) &&
+        citesWorkbookAnchoring(question),
+    );
+    expect(sandNotCoral.length).toBeGreaterThanOrEqual(1);
+    const markedRode = anchoring.filter(
+      (question) =>
+        /\bMark it at intervals so you know how much is out\b/.test(correctOption(question)) &&
+        /\bsecure the bitter end to the boat\b/.test(correctOption(question)) &&
+        citesWorkbookAnchoring(question),
+    );
+    expect(markedRode.length).toBeGreaterThanOrEqual(1);
+    const fromTheCockpit = anchoring.filter(
+      (question) =>
+        /\bsmall boat\b/.test(question.question) &&
+        /\bcockpit\b/.test(correctOption(question)) &&
+        /\bgloves\b/.test(correctOption(question)) &&
+        citesWorkbookAnchoring(question),
+    );
+    expect(fromTheCockpit.length).toBeGreaterThanOrEqual(1);
+    const tideRange = anchoring.filter(
+      (question) =>
+        /\blong stay\b/.test(question.question) &&
+        /\btide range\b/.test(correctOption(question)) &&
+        citesWorkbookAnchoring(question),
+    );
+    expect(tideRange.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);
