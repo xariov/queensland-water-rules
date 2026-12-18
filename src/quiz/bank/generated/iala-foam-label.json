@@ -1,0 +1,122 @@
+[
+ {
+  "id": "iala-foam-label-queensland-buoyage-system",
+  "topicId": "lateral-marks",
+  "question": "Which buoyage system sets out the marks and beacons you will meet on Queensland waters?",
+  "options": [
+   "The IALA Buoyage System A.",
+   "The IALA Buoyage System B.",
+   "A Queensland system of its own, different from the rest of Australia.",
+   "Each port's own local system, shown only on that port's chart."
+  ],
+  "explanation": "Queensland, like the rest of Australia, uses the IALA Buoyage System A, where each type of mark is known by its colour, shape, topmark and light. Under it you keep red port marks on your left and green starboard marks on your right when travelling upstream from seaward, which can feel like driving on the wrong side of the road.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 4.2: IALA buoyage system",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Buoyage on Queensland waters",
+   "layout": {
+    "kind": "card",
+    "icon": "chart",
+    "label": "Marks and beacons in Queensland"
+   },
+   "vessels": [],
+   "id": "iala-foam-label-queensland-buoyage-system"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "iala-foam-label-foam-and-vaporising-liquid",
+  "topicId": "fire-safety",
+  "question": "A chandlery stocks a foam extinguisher and a vaporising liquid extinguisher. How do you tell them apart, and which fires does each suit?",
+  "options": [
+   "Foam has a blue band and suits classes B and A; vaporising liquid has a yellow band and suits classes E, A and B.",
+   "Foam has a yellow band and suits classes B and A; vaporising liquid has a blue band and suits classes E, A and B.",
+   "Foam has a blue band and suits classes E, A and B; vaporising liquid has a yellow band and suits classes B and A.",
+   "Foam has a black band and suits classes E and B; vaporising liquid has a white band and suits classes B and E."
+  ],
+  "explanation": "A blue band marks foam, which suits class B flammable liquids and class A solids only, so it is not one to reach for on an electrical fire. A yellow band marks vaporising liquid, which covers class E electrical fires as well as classes A and B, while a black band is carbon dioxide and a white band dry chemical powder.",
+  "citations": [
+   {
+    "reference": "QFES fire extinguishers information sheet",
+    "url": "https://www.fire.qld.gov.au/sites/default/files/2021-04/Using-Fire-Outdoors-Fire-Extinguishers.pdf"
+   }
+  ],
+  "scene": {
+   "title": "Telling two extinguishers apart",
+   "layout": {
+    "kind": "card",
+    "icon": "fireExtinguisher",
+    "label": "Foam and vaporising liquid extinguishers"
+   },
+   "vessels": [],
+   "id": "iala-foam-label-foam-and-vaporising-liquid"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "iala-foam-label-registration-label-placement",
+  "topicId": "registration",
+  "question": "You have just registered your runabout and your PWC. Where does the registration label go on each?",
+  "options": [
+   "On the runabout, outside on the stern or the port side near the symbols; on the PWC, on the port side near the symbols.",
+   "On the runabout, outside on the starboard side near the bow; on the PWC, on the starboard side near the symbols.",
+   "On the runabout, inside near the steering position; on the PWC, under the seat with its papers.",
+   "On the runabout, outside on the stern or the port side near the symbols; on the PWC, on the bow near the handlebars."
+  ],
+  "explanation": "The registration label goes on the outside of the boat, on the stern or the port side, near the registration symbols, and on a PWC it goes on the port side near its symbols. The inside position near the steering is where the Australian Builders Plate is fixed, not the label.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 1.9: registration",
+    "url": "https://www.msq.qld.gov.au/safety"
+   },
+   {
+    "reference": "BoatSafe workbook section 7.2: PWC registration",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Displaying the registration label",
+   "layout": {
+    "kind": "card",
+    "icon": "registration",
+    "label": "Registration label on a runabout and PWC"
+   },
+   "vessels": [],
+   "id": "iala-foam-label-registration-label-placement"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "iala-foam-label-who-is-a-shipping-inspector",
+  "topicId": "incidents",
+  "question": "A marine incident must be reported to a shipping inspector. Who counts as a shipping inspector?",
+  "options": [
+   "Maritime Safety Queensland marine officers, Queensland Water Police and Boating and Fisheries Patrol officers.",
+   "Volunteer coast guard and marine rescue crews, who attend most incidents on the water.",
+   "Local council rangers and the attendants at the nearest public boat ramp.",
+   "Only Queensland Water Police officers, as reporting an incident is a police matter."
+  ],
+  "explanation": "Shipping inspectors include Maritime Safety Queensland marine officers, Queensland Water Police and Queensland Boating and Fisheries Patrol officers, and the report goes to one of them within 48 hours on the approved form. A volunteer rescue crew may help you on the water, but telling them is not the report the law requires.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 4.13: marine incident reporting",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Who takes a marine incident report",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Reporting a marine incident"
+   },
+   "vessels": [],
+   "id": "iala-foam-label-who-is-a-shipping-inspector"
+  },
+  "correctIndex": 0
+ }
+]
