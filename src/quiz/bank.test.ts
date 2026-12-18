@@ -2546,6 +2546,63 @@ describe('question bank', () => {
     expect(tideRange.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests the grade C treated sewage distance, drinking water for the trip, a bucket with a rope, and keeping navigation lights unobscured with spare bulbs', () => {
+    // Knowledge base section 3 "Pollution": grade C treated sewage may not be
+    // discharged within 0.5 nm (926 m) of a person in the water, aquaculture
+    // resources or a reef (Workbook s4.14). Section 4 "Anchors, bailing,
+    // oars, water, navigation gear": carry enough drinking water for everyone
+    // for the trip plus extra for emergencies, and a solid bucket with about
+    // 2 m of rope that doubles as bailer and fire bucket (Workbook s2.6 and
+    // s2.8; Safety Equipment Factsheet). Section 8 "When lights are
+    // required": lights must not be obscured by the superstructure, the
+    // masthead or all-round white light sits on the centreline, and spare
+    // bulbs are carried at night (Workbook s4.5). Statewide content the CAT
+    // may test, so only questions outside Local waters count, matched on the
+    // correct option and the cited source, as the bank already names 0.5 nm
+    // and the bucket's rope only in wrong options and explanations.
+    const statewide = allQuestions.filter((question) => !isLocalWatersQuestion(question));
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const cites = (question: Question, pattern: RegExp): boolean =>
+      question.citations.some((citation) => pattern.test(citation.reference));
+    const gradeC = statewide.filter(
+      (question) =>
+        question.topicId === 'environment' &&
+        /\bgrade C treated sewage\b/.test(question.question) &&
+        /\b0\.5 nautical miles \(926 m\)/.test(correctOption(question)) &&
+        cites(question, /\bsection 4\.14: pollution\b/),
+    );
+    expect(gradeC.length).toBeGreaterThanOrEqual(1);
+    const citesSafetyEquipment = (question: Question): boolean =>
+      cites(question, /\bBoatSafe workbook sections 2\.6 and 2\.8\b/) &&
+      cites(question, /^Maritime Safety Queensland: safety equipment for recreational ships$/);
+    const drinkingWater = statewide.filter(
+      (question) =>
+        question.topicId === 'equipment-scales' &&
+        /\bdrinking water\b/.test(question.question) &&
+        /\bEnough for everyone aboard for the trip, plus extra for emergencies\b/.test(correctOption(question)) &&
+        citesSafetyEquipment(question),
+    );
+    expect(drinkingWater.length).toBeGreaterThanOrEqual(1);
+    const bucketWithRope = statewide.filter(
+      (question) =>
+        question.topicId === 'equipment-scales' &&
+        /\bbucket\b/.test(question.question) &&
+        /\babout 2 m of rope\b/.test(correctOption(question)) &&
+        /\bdoubles as a bailer and a fire bucket\b/.test(correctOption(question)) &&
+        citesSafetyEquipment(question),
+    );
+    expect(bucketWithRope.length).toBeGreaterThanOrEqual(1);
+    const lightsUnobscured = statewide.filter(
+      (question) =>
+        question.topicId === 'nav-lights' &&
+        /\bsuperstructure cannot hide them\b/.test(correctOption(question)) &&
+        /\ball-round white light on the centreline\b/.test(correctOption(question)) &&
+        /\bcarry spare bulbs\b/.test(correctOption(question)) &&
+        cites(question, /\bsection 4\.5: navigation lights\b/),
+    );
+    expect(lightsUnobscured.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);

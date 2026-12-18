@@ -56,6 +56,7 @@ import sailLights from './sail-lights.json' with { type: 'json' };
 import sailMeetsSail from './sail-meets-sail.json' with { type: 'json' };
 import sea from './sea.json' with { type: 'json' };
 import seaState from './sea-state.json' with { type: 'json' };
+import sewageBucket from './sewage-bucket.json' with { type: 'json' };
 import sewageIncidents from './sewage-incidents.json' with { type: 'json' };
 import statewideGaps from './statewide-gaps.json' with { type: 'json' };
 import survivalAid from './survival-aid.json' with { type: 'json' };
@@ -119,6 +120,7 @@ export const generatedQuestions: Question[] = [
   ...(sailMeetsSail as Question[]),
   ...(sea as Question[]),
   ...(seaState as Question[]),
+  ...(sewageBucket as Question[]),
   ...(sewageIncidents as Question[]),
   ...(statewideGaps as Question[]),
   ...(survivalAid as Question[]),
