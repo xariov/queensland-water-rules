@@ -55,6 +55,7 @@ import sea from './sea.json' with { type: 'json' };
 import seaState from './sea-state.json' with { type: 'json' };
 import sewageIncidents from './sewage-incidents.json' with { type: 'json' };
 import statewideGaps from './statewide-gaps.json' with { type: 'json' };
+import survivalAid from './survival-aid.json' with { type: 'json' };
 import tideTables from './tide-tables.json' with { type: 'json' };
 import tideTripGaps from './tide-trip-gaps.json' with { type: 'json' };
 import towedInflatable from './towed-inflatable.json' with { type: 'json' };
@@ -113,6 +114,7 @@ export const generatedQuestions: Question[] = [
   ...(seaState as Question[]),
   ...(sewageIncidents as Question[]),
   ...(statewideGaps as Question[]),
+  ...(survivalAid as Question[]),
   ...(tideTables as Question[]),
   ...(tideTripGaps as Question[]),
   ...(towedInflatable as Question[]),

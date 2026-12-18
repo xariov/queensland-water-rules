@@ -2337,6 +2337,43 @@ describe('question bank', () => {
     expect(carbonDioxideElectrical.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests irukandji symptoms delayed up to an hour, huddling as a group, a rescuer attached to the boat, and a constrictive bandage for life threatening bleeding', () => {
+    // Knowledge base section 13 "Cold water, survival and first aid":
+    // irukandji symptoms can be delayed 5 to 60 minutes after the sting,
+    // huddling in a group can extend survival time by up to 50 percent,
+    // and life threatening limb bleeding takes an uncovered constrictive
+    // bandage at least 5 cm wide. Section 13 "Person overboard": a rescuer
+    // who must enter the water wears a lifejacket and stays attached to
+    // the boat by line. Statewide content the CAT may test, so only
+    // questions outside Local waters count, matched on the correct option,
+    // as the bank already names each fact only in explanations.
+    const statewide = allQuestions.filter((question) => !isLocalWatersQuestion(question));
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const emergencies = statewide.filter((question) => question.topicId === 'emergencies');
+    const irukandjiDelay = emergencies.filter((question) =>
+      /\b5 to 60 minutes\b/.test(correctOption(question)),
+    );
+    expect(irukandjiDelay.length).toBeGreaterThanOrEqual(1);
+    const huddle = emergencies.filter(
+      (question) =>
+        /\bhuddl\w*/i.test(correctOption(question)) &&
+        (/\b50 percent\b/.test(correctOption(question)) || /\b50 percent\b/.test(question.explanation)),
+    );
+    expect(huddle.length).toBeGreaterThanOrEqual(1);
+    const tetheredRescuer = emergencies.filter(
+      (question) =>
+        /\blifejacket\b/i.test(correctOption(question)) &&
+        /\b(?:attached|tied|tethered)\b/i.test(correctOption(question)),
+    );
+    expect(tetheredRescuer.length).toBeGreaterThanOrEqual(1);
+    const constrictiveBandage = emergencies.filter(
+      (question) =>
+        /\bconstrictive bandage\b/i.test(correctOption(question)) &&
+        /\b5 cm\b/.test(correctOption(question)),
+    );
+    expect(constrictiveBandage.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);

@@ -1,0 +1,118 @@
+[
+ {
+  "id": "survival-aid-irukandji-delay",
+  "topicId": "emergencies",
+  "question": "In tropical waters, a swimmer feels a small sting from something they never saw. Ten minutes later they say they feel fine. What should you do?",
+  "options": [
+   "Keep treating it as a possible irukandji sting, with vinegar, a watch on their breathing and help on the way, as symptoms can be delayed 5 to 60 minutes.",
+   "Nothing more, as a sting with no symptoms after a few minutes carries no risk.",
+   "Rinse the sting with fresh water and let them carry on swimming.",
+   "Apply a firm pressure bandage over the whole limb and splint it."
+  ],
+  "explanation": "Irukandji stings are potentially fatal, and the symptoms can take up to an hour to appear, so feeling fine soon after a sting proves nothing. Flood the sting with vinegar, watch their breathing and get urgent help. A pressure bandage over the whole limb is the treatment for blue-ringed octopus and cone shell venom, not for jellyfish stings.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook, DRSABCD factsheet",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "An unseen sting in tropical waters",
+   "layout": {
+    "kind": "card",
+    "icon": "firstAid",
+    "label": "Marine sting"
+   },
+   "vessels": [],
+   "id": "survival-aid-irukandji-delay"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "survival-aid-huddle-together",
+  "topicId": "emergencies",
+  "question": "Your boat has sunk and three of you are in the water wearing lifejackets, with nothing to climb onto. How do you make your survival time last longest while you wait for rescue?",
+  "options": [
+   "Huddle together, which can extend survival time by up to 50 percent.",
+   "Spread apart, each in the HELP position, so searchers see more targets.",
+   "Swim for shore together so you keep each other going.",
+   "Tread water steadily to keep your bodies warm."
+  ],
+  "explanation": "Huddling shares body heat and cuts heat loss, which can extend survival time by up to 50 percent. The HELP position is for someone alone in the water. Swimming and treading water pump heat away from your body, and distances to shore look shorter over water than they are.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: preparing for emergencies",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Waiting for rescue as a group",
+   "layout": {
+    "kind": "card",
+    "icon": "lifejacket",
+    "label": "Three people in the water"
+   },
+   "vessels": [],
+   "id": "survival-aid-huddle-together"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "survival-aid-rescuer-on-a-line",
+  "topicId": "emergencies",
+  "question": "A person overboard cannot reach the line or lifebuoy you have thrown, and someone aboard must go into the water to help them. How should the rescuer go in?",
+  "options": [
+   "Wearing a lifejacket and attached to the boat by a line.",
+   "Without a lifejacket, so the strongest swimmer can reach them faster.",
+   "Swimming out free while holding the lifebuoy for the person.",
+   "Only if the person is within 30 m, and then without any line."
+  ],
+  "explanation": "Nobody jumps in after a person overboard unless they must, because it can double the potential drownings. If someone really must go in, a lifejacket keeps them afloat and a line to the boat means they cannot be swept away and can be pulled back with the person.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 5.3 to 5.8: person overboard",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Going in to help a person overboard",
+   "layout": {
+    "kind": "card",
+    "icon": "lifebuoy",
+    "label": "Person overboard"
+   },
+   "vessels": [],
+   "id": "survival-aid-rescuer-on-a-line"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "survival-aid-constrictive-bandage",
+  "topicId": "emergencies",
+  "question": "A propeller has cut a swimmer's leg. Direct pressure and raising the leg are not stopping the bleeding, and it is life threatening. What do you do next?",
+  "options": [
+   "Apply an uncovered constrictive bandage at least 5 cm wide.",
+   "Tie a thin cord tightly around the leg and cover it with the dressing.",
+   "Apply an ice pack to the wound and wait for help.",
+   "Release the pressure every few minutes to let the blood flow."
+  ],
+  "explanation": "When direct pressure and raising the limb cannot control life threatening bleeding from a limb, the next step is a constrictive bandage at least 5 cm wide, left uncovered so it can be seen and checked. A thin cord is far too narrow, and ice or easing the pressure does nothing to stop the bleeding, so call 000 as well.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook, DRSABCD factsheet",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Bleeding that will not stop",
+   "layout": {
+    "kind": "card",
+    "icon": "firstAid",
+    "label": "A propeller cut"
+   },
+   "vessels": [],
+   "id": "survival-aid-constrictive-bandage"
+  },
+  "correctIndex": 0
+ }
+]
