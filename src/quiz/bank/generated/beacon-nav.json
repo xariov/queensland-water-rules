@@ -1,0 +1,89 @@
+[
+ {
+  "id": "beacon-nav-epirb-alert-time",
+  "topicId": "signalling-equipment",
+  "question": "You activate your 406 MHz EPIRB with a clear view of the sky. How soon can search authorities be alerted?",
+  "options": [
+   "Within about 3 minutes through geostationary satellites, or about 90 minutes on average through orbiting satellites.",
+   "Only once it has transmitted continuously for 48 hours.",
+   "Only when an aircraft flying overhead picks up its signal.",
+   "Only after AMSA has phoned the owner to check the alert is real."
+  ],
+  "explanation": "Geostationary satellites can pass the alert to search authorities within about 3 minutes, and orbiting satellites within about 90 minutes on average. Keep this apart from the red flashing light that appears after about 3 minutes, which only shows that the beacon is transmitting. The beacon then keeps transmitting for at least 48 hours to guide searchers to you.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: safety equipment for recreational ships",
+    "url": "https://www.msq.qld.gov.au/safety/safety-equipment-recreational-ships"
+   }
+  ],
+  "scene": {
+   "title": "How soon an EPIRB alert gets through",
+   "layout": {
+    "kind": "card",
+    "icon": "epirb",
+    "label": "EPIRB activated under a clear sky"
+   },
+   "vessels": [],
+   "id": "beacon-nav-epirb-alert-time"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "beacon-nav-pwc-electronic-navigation",
+  "topicId": "equipment-scales",
+  "question": "You plan to ride a PWC into partially smooth waters and have no room for a paper chart and compass. What navigation equipment should you carry?",
+  "options": [
+   "You should carry an electronic navigation device.",
+   "None, because PWC are exempt from navigation equipment.",
+   "A hand-held VHF marine radio instead.",
+   "None, because navigation equipment is recommended only in open waters."
+  ],
+  "explanation": "In partially smooth and open waters the safety equipment scale recommends a chart and a liquid damped compass, or other direction finding or positioning equipment. A PWC without a chart or compass should carry an electronic navigation device instead, so you can still fix your position and find your way. A radio lets you call for help, but it does not tell you where you are.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: safety equipment for recreational ships",
+    "url": "https://www.msq.qld.gov.au/safety/safety-equipment-recreational-ships"
+   }
+  ],
+  "scene": {
+   "title": "Navigation gear on a PWC",
+   "layout": {
+    "kind": "card",
+    "icon": "pwc",
+    "label": "PWC heading into partially smooth waters"
+   },
+   "vessels": [],
+   "id": "beacon-nav-pwc-electronic-navigation"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "beacon-nav-drowning-no-lifejacket",
+  "topicId": "lifejacket-wearing",
+  "question": "Of the people who drown in boating deaths, how many were not wearing a lifejacket?",
+  "options": [
+   "More than 80 percent.",
+   "About half.",
+   "About a quarter.",
+   "Fewer than 10 percent."
+  ],
+  "explanation": "More than 80 percent of drowning victims in boating deaths were not wearing a lifejacket, and most of these deaths involve small boats. A lifejacket only keeps you afloat if you are already wearing it when you end up in the water.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 5.3 to 5.8: cold water and survival",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Lifejackets and boating drownings",
+   "layout": {
+    "kind": "card",
+    "icon": "lifejacket",
+    "label": "Boating drownings"
+   },
+   "vessels": [],
+   "id": "beacon-nav-drowning-no-lifejacket"
+  },
+  "correctIndex": 0
+ }
+]
