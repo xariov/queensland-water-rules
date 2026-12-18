@@ -2374,6 +2374,41 @@ describe('question bank', () => {
     expect(constrictiveBandage.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests systems moving east over 2 to 3 days, the calmer morning land breeze, warnings renewed every 6 hours, and high pressure lowering the tide', () => {
+    // Knowledge base section 10 "Reading a weather map": systems generally
+    // move eastward, taking two to three days to cross Australia, and the
+    // morning land breeze typically gives better sea conditions early;
+    // "Weather sources and products": coastal warnings are renewed every 6
+    // hours; "Tides": high pressure lowers the actual sea level and wind
+    // pushes water the way it blows. Statewide content the CAT may test, so
+    // only questions outside Local waters count, matched on the correct
+    // option, as the bank already names each fact only in explanations,
+    // wrong options or the low pressure case.
+    const statewide = allQuestions.filter((question) => !isLocalWatersQuestion(question));
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const weather = statewide.filter((question) => question.topicId === 'weather');
+    const systemsMoveEast = weather.filter(
+      (question) =>
+        /\b(?:2 to 3|two to three) days\b/.test(correctOption(question)) && /\beast/i.test(correctOption(question)),
+    );
+    expect(systemsMoveEast.length).toBeGreaterThanOrEqual(1);
+    const morningLandBreeze = weather.filter(
+      (question) => /\bmorning\b/i.test(correctOption(question)) && /\bland breeze\b/i.test(correctOption(question)),
+    );
+    expect(morningLandBreeze.length).toBeGreaterThanOrEqual(1);
+    const warningRenewed = weather.filter(
+      (question) => /\bwarning\b/i.test(question.question) && /\b6 hours\b/.test(correctOption(question)),
+    );
+    expect(warningRenewed.length).toBeGreaterThanOrEqual(1);
+    const highPressureTide = statewide.filter(
+      (question) =>
+        question.topicId === 'tides-bars' &&
+        /\bhigh\b/i.test(question.question) &&
+        /\b(?:less|lower|shallower)\b/i.test(correctOption(question)),
+    );
+    expect(highPressureTide.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);
