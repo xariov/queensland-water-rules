@@ -30,6 +30,7 @@ import grounding from './grounding.json' with { type: 'json' };
 import gw from './gw.json' with { type: 'json' };
 import handling from './handling.json' with { type: 'json' };
 import hullFireRamp from './hull-fire-ramp.json' with { type: 'json' };
+import ialaFoamLabel from './iala-foam-label.json' with { type: 'json' };
 import leadsFlags from './leads-flags.json' with { type: 'json' };
 import lessonGaps from './lesson-gaps.json' with { type: 'json' };
 import licenceIncident from './licence-incident.json' with { type: 'json' };
@@ -91,6 +92,7 @@ export const generatedQuestions: Question[] = [
   ...(gw as Question[]),
   ...(handling as Question[]),
   ...(hullFireRamp as Question[]),
+  ...(ialaFoamLabel as Question[]),
   ...(leadsFlags as Question[]),
   ...(lessonGaps as Question[]),
   ...(licenceIncident as Question[]),

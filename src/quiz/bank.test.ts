@@ -2442,6 +2442,62 @@ describe('question bank', () => {
     expect(drowningWithoutLifejacket.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests Queensland using IALA A buoyage, the foam and vaporising liquid extinguisher bands, where the registration label goes, and who is a shipping inspector', () => {
+    // Knowledge base section 7: Queensland uses the IALA Buoyage System A
+    // (Workbook s4.2). Section 4 "Fire fighting equipment": foam has a blue
+    // band and suits classes B and A, vaporising liquid a yellow band and
+    // classes E, A and B (QFES Fire Sheet). Section 2 "Registration symbols
+    // and labels": the label goes outside on the stern or port side near the
+    // symbols, and on a PWC on the port side (Workbook s1.9, s7.2). Section 3
+    // "Marine incidents and reporting": shipping inspectors include MSQ
+    // marine officers, Queensland Water Police and Boating and Fisheries
+    // Patrol officers (Workbook s4.13). Statewide content the CAT may test,
+    // so only questions outside Local waters count, matched on the correct
+    // option and the cited source, as the bank already names each fact only
+    // in explanations or wrong options.
+    const statewide = allQuestions.filter((question) => !isLocalWatersQuestion(question));
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const cites = (question: Question, pattern: RegExp): boolean =>
+      question.citations.some((citation) => pattern.test(citation.reference));
+    const ialaA = statewide.filter(
+      (question) =>
+        question.topicId === 'lateral-marks' &&
+        /\bQueensland\b/.test(question.question) &&
+        /\bIALA Buoyage System A\b/.test(correctOption(question)) &&
+        cites(question, /\bsection 4\.2: IALA buoyage system\b/),
+    );
+    expect(ialaA.length).toBeGreaterThanOrEqual(1);
+    const foamAndVaporisingLiquid = statewide.filter(
+      (question) =>
+        question.topicId === 'fire-safety' &&
+        /\bFoam has a blue band and suits classes B and A\b/.test(correctOption(question)) &&
+        /\bvaporising liquid has a yellow band and suits classes E, A and B\b/.test(correctOption(question)) &&
+        cites(question, /^QFES fire extinguishers information sheet$/),
+    );
+    expect(foamAndVaporisingLiquid.length).toBeGreaterThanOrEqual(1);
+    const registrationLabel = statewide.filter(
+      (question) =>
+        question.topicId === 'registration' &&
+        /\blabel\b/.test(question.question) &&
+        /\bPWC\b/.test(question.question) &&
+        /\boutside on the stern or the port side near the symbols\b/.test(correctOption(question)) &&
+        /\bon the PWC, on the port side\b/.test(correctOption(question)) &&
+        cites(question, /\bsection 1\.9: registration\b/) &&
+        cites(question, /\bsection 7\.2: PWC registration\b/),
+    );
+    expect(registrationLabel.length).toBeGreaterThanOrEqual(1);
+    const shippingInspector = statewide.filter(
+      (question) =>
+        question.topicId === 'incidents' &&
+        /\bWho counts as a shipping inspector\b/.test(question.question) &&
+        /\bMaritime Safety Queensland marine officers\b/.test(correctOption(question)) &&
+        /\bQueensland Water Police\b/.test(correctOption(question)) &&
+        /\bBoating and Fisheries Patrol officers\b/.test(correctOption(question)) &&
+        cites(question, /\bsection 4\.13: marine incident reporting\b/),
+    );
+    expect(shippingInspector.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);
