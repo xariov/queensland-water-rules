@@ -414,6 +414,21 @@ export const localWatersQuestions: Question[] = [
     scene: cardScene('local-moreton-bay-tingalpa-creek-speed', 'A runabout on Tingalpa Creek', 'chart', 'Tingalpa Creek, above Molle Road'),
   },
   {
+    id: 'local-lake-somerset-speed',
+    topicId: 'local-moreton-bay-brisbane',
+    question: 'You take your 5 metre runabout out on Lake Somerset, well clear of people in the water, moored boats and jetties. What speed limits apply to you on the lake?',
+    options: [
+      'No speed limit, except 6 knots for every vessel in an area across the lake\'s northern part.',
+      'Up to 40 knots anywhere on the lake, the smooth waters limit.',
+      'No speed limit, except 6 knots in an area across the lake\'s northern part for vessels 8 metres and over.',
+      'No speed limit anywhere on the lake, because its only 6 knot rule is the statewide one within 30 metres of people and boats.',
+    ],
+    correctIndex: 0,
+    explanation: 'The MSQ schedule of speed limits gives Lake Somerset no speed limit, not even the 40 knot smooth waters limit, except a 6 knot area across the lake\'s northern part that binds every vessel, whatever its length, and that the schedule fixes by coordinates rather than by a named landmark. The statewide rules still apply everywhere on the lake, such as 6 knots within 30 metres of people in the water, moored boats, jetties and pontoons. The 6 knot limits binding only vessels 8 metres and over belong to Bald Hills Creek, the Caboolture River and the North and South Pine rivers.',
+    citations: [msqSpeedLimitSchedule, speedNearPeopleAndStructures],
+    scene: cardScene('local-lake-somerset-speed', 'A runabout on Lake Somerset', 'chart', 'Lake Somerset'),
+  },
+  {
     id: 'local-moreton-bay-go-slow-pwc',
     topicId: 'local-moreton-bay-brisbane',
     question: 'You ride your PWC into the Moreton Bay Marine Park go slow area for turtles and dugongs at Peel Island. How may you use it there?',

@@ -37,7 +37,7 @@ limit boundaries and the EPIRB line at its northern entrance, the
 Gold Coast Seaway water limit, the Moreton Bay, Gold Coast and
 Sunshine Coast coastal bars, Brisbane River, Pine, Caboolture, Logan
 and Albert rivers, Tingalpa, Cabbage Tree and Bald Hills creeks, Tangalooma
-Wrecks, Manly Harbour and Sunshine Coast speed limits, Moreton Bay Marine Park go slow areas, the Lake Wivenhoe and Noosa River marine zones, the Tallebudgera Creek
+Wrecks, Manly Harbour, Lake Somerset and Sunshine Coast speed limits, Moreton Bay Marine Park go slow areas, the Lake Wivenhoe and Noosa River marine zones, the Tallebudgera Creek
 PWC ban, the Gold Coast and Sunshine Coast freestyling and waterskiing
 bans, the Marine Stadium ban and Gold Coast 6 knot waters), tagged by
 region; practice deals it like

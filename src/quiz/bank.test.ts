@@ -333,6 +333,22 @@ describe('question bank', () => {
     expect(m1Bridges.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests the Lake Somerset 6 knot area with a Local waters question', () => {
+    // Knowledge base section 21 "Gazetted speed limits in Brisbane and Moreton
+    // Bay waters": Lake Somerset has no speed limit, except a 6 knot area
+    // across its northern part that binds every vessel.
+    const lakeSomerset = allQuestions.filter(
+      (question) =>
+        question.topicId === 'local-moreton-bay-brisbane' &&
+        /\bLake Somerset\b/.test(question.question) &&
+        /\b6 knots\b/.test(question.options[question.correctIndex]) &&
+        /\bnorthern part\b/.test(question.options[question.correctIndex]) &&
+        question.citations.some((citation) => /\bschedule of speed limits\b/.test(citation.reference)),
+    );
+    expect(lakeSomerset.length).toBeGreaterThanOrEqual(1);
+    expect(lakeSomerset.filter((question) => !isLocalWatersQuestion(question)).map((question) => question.id)).toEqual([]);
+  });
+
   it('tests the 10 knot cap in the southern bay go slow areas with a Local waters question', () => {
     // Knowledge base section 21 "Moreton Bay Marine Park go slow areas":
     // Weinam Creek, Garden Island, Karragarra Channel and Krummel Passage are

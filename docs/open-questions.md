@@ -320,15 +320,21 @@ The domain language agreed in that session lives in /CONTEXT.md.
    signs, against the 40 knot smooth waters limit with the river's 6
    knot limits applying only upstream of Waterford and in its
    tributaries, a limit binding only vessels 8 m and over as on the Pine
-   and Caboolture rivers and the city reach's 15 knots. The
+   and Caboolture rivers and the city reach's 15 knots. A
+   twenty-third, added later in December 2026, brings the region to 23:
+   it tests that Lake Somerset has no speed limit, not even the 40 knot
+   smooth waters limit, except a 6 knot area across its northern part
+   that binds every vessel, against 40 knots across the whole lake, a
+   limit binding only vessels 8 m and over and no limit but the
+   statewide 6 knot rule within 30 m. The
    Moreton Bay and Brisbane lesson now has eight key points,
    water limit boundaries first, with its two Lake Wivenhoe points
    merged into one; the statewide water limits lesson already teaches
    the 2 nm EPIRB belt around any land, so the region's lesson no
    longer repeats it. The Brisbane River rowing light stays in its
-   statewide topic. Not yet tested by questions of their own: the
-   other speed limit entries (the Brisbane River's 6 knot reach from
-   Kookaburra Park up to Mount Crosby Weir and Lake Somerset).
+   statewide topic. Not yet tested by a question of its own: the
+   other speed limit entry (the Brisbane River's 6 knot reach from
+   Kookaburra Park up to Mount Crosby Weir).
    The Gold Coast water limits and designated coastal bars were
    sourced in December 2026 into knowledge-base.md section 19, from
    TOMSR Schedules 1, 7 and 8 and MSQ's Brisbane south water limits
