@@ -1,0 +1,118 @@
+[
+ {
+  "id": "fire-spill-approach-windward",
+  "topicId": "emergencies",
+  "question": "A cruiser nearby is on fire and you go to help. How should you approach it?",
+  "options": [
+   "From windward, cautiously, so smoke and burning fuel drift away from your boat.",
+   "From leeward, so you can pick up anyone who jumps into the water.",
+   "From downwind, so the smoke blows away from you.",
+   "Straight in from whichever side is closest, to save time."
+  ],
+  "explanation": "The wind carries a burning boat's smoke, flames and any burning fuel spreading on the water downwind, so coming in from leeward puts your own boat in their path. Approach from windward, where they drift away from you, and stay cautious because the fire can flare up or spread.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook: fire on board",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Going to help a burning boat",
+   "layout": {
+    "kind": "card",
+    "icon": "fireExtinguisher",
+    "label": "Cruiser on fire nearby"
+   },
+   "vessels": [],
+   "id": "fire-spill-approach-windward"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "fire-spill-ventilate-after-spill",
+  "topicId": "fire-safety",
+  "question": "While you are refuelling, some petrol spills into the boat. What must you do before starting the engine?",
+  "options": [
+   "Pump the bilge by hand and ventilate the boat wide open for at least 30 minutes.",
+   "Run the electric bilge pump to clear the fuel, then start.",
+   "Run the blower for 5 minutes, then start.",
+   "Start straight away and let the running engine clear the fumes."
+  ],
+  "explanation": "Petrol vapour is heavier than air and pools in the bilge, where one spark from a starter, a switch or an electric pump can ignite it. Pump by hand, open the boat right up and give the vapour at least 30 minutes to clear, then check for a fuel smell before starting.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: safety equipment for recreational ships",
+    "url": "https://www.msq.qld.gov.au/safety/safety-equipment-recreational-ships"
+   }
+  ],
+  "scene": {
+   "title": "Fuel spilt while refuelling",
+   "layout": {
+    "kind": "card",
+    "icon": "fuel",
+    "label": "Petrol spilt into the boat"
+   },
+   "vessels": [],
+   "id": "fire-spill-ventilate-after-spill"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "fire-spill-no-radio-or-phone",
+  "topicId": "fire-safety",
+  "question": "Your boat's fixed fuel tank is being filled at the fuel dock. Which of these must you not do while it fills?",
+  "options": [
+   "Use the marine radio or a mobile phone.",
+   "Keep the nozzle touching the filler.",
+   "Keep the fire extinguisher handy.",
+   "Keep the hatches closed."
+  ],
+  "explanation": "Petrol vapour gathers around the filler while a tank fills, and a radio or phone is a possible source of sparks, so leave them alone until refuelling is done. Keeping the nozzle touching the filler stops static sparks, and closed hatches and a handy extinguisher are part of the same refuelling drill.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: safety equipment for recreational ships",
+    "url": "https://www.msq.qld.gov.au/safety/safety-equipment-recreational-ships"
+   }
+  ],
+  "scene": {
+   "title": "While the tank is filling",
+   "layout": {
+    "kind": "card",
+    "icon": "fuel",
+    "label": "Filling a fixed fuel tank"
+   },
+   "vessels": [],
+   "id": "fire-spill-no-radio-or-phone"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "fire-spill-carbon-dioxide-electrical",
+  "topicId": "fire-safety",
+  "question": "Wiring behind the dash starts to smoulder. Apart from dry chemical powder, which extinguisher suits this electrical fire?",
+  "options": [
+   "A carbon dioxide extinguisher, with a black band.",
+   "A water extinguisher, with an all red body.",
+   "A foam extinguisher, with a blue band.",
+   "A wet chemical extinguisher, with an oatmeal band."
+  ],
+  "explanation": "Electrical fires are class E, and the carbon dioxide extinguisher, with a black band, covers class E and class B liquids, as dry chemical powder does. Water suits class A solids only, foam classes B and A, and wet chemical cooking oil fires and class A, so none of them is meant for burning wiring.",
+  "citations": [
+   {
+    "reference": "QFES fire extinguishers information sheet",
+    "url": "https://www.fire.qld.gov.au/sites/default/files/2021-04/Using-Fire-Outdoors-Fire-Extinguishers.pdf"
+   }
+  ],
+  "scene": {
+   "title": "Electrical fire at the helm",
+   "layout": {
+    "kind": "card",
+    "icon": "fireExtinguisher",
+    "label": "Wiring smouldering behind the dash"
+   },
+   "vessels": [],
+   "id": "fire-spill-carbon-dioxide-electrical"
+  },
+  "correctIndex": 0
+ }
+]
