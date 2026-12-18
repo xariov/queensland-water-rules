@@ -2409,6 +2409,39 @@ describe('question bank', () => {
     expect(highPressureTide.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests how soon an EPIRB alert reaches search authorities, a PWC\'s electronic navigation device, and how many boating drowning victims wore no lifejacket', () => {
+    // Knowledge base section 4 "EPIRBs": geostationary satellites can alert
+    // search authorities within about 3 minutes, orbiting satellites within
+    // about 90 minutes on average; "Anchors, bailing, oars, water, navigation
+    // gear": a PWC without a chart or compass should carry an electronic
+    // navigation device. Section 13
+    // "Cold water, survival and first aid": more than 80 percent of drowning
+    // victims in boating deaths were not wearing a lifejacket. Statewide
+    // content the CAT may test, so only questions outside Local waters
+    // count, matched on the correct option, as the bank already names each
+    // fact only in explanations or wrong options, or not at all.
+    const statewide = allQuestions.filter((question) => !isLocalWatersQuestion(question));
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const epirbAlertTime = statewide.filter(
+      (question) =>
+        question.topicId === 'signalling-equipment' &&
+        /\b3 minutes\b/.test(correctOption(question)) &&
+        /\b90 minutes\b/.test(correctOption(question)),
+    );
+    expect(epirbAlertTime.length).toBeGreaterThanOrEqual(1);
+    const pwcNavigationDevice = statewide.filter(
+      (question) =>
+        question.topicId === 'equipment-scales' &&
+        /\b(?:PWC|personal watercraft)\b/.test(question.question) &&
+        /\belectronic navigation device\b/i.test(correctOption(question)),
+    );
+    expect(pwcNavigationDevice.length).toBeGreaterThanOrEqual(1);
+    const drowningWithoutLifejacket = statewide.filter(
+      (question) => question.topicId === 'lifejacket-wearing' && /\b80 percent\b/.test(correctOption(question)),
+    );
+    expect(drowningWithoutLifejacket.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);
