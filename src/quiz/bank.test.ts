@@ -2288,6 +2288,55 @@ describe('question bank', () => {
     expect(untreatedNearReef.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests approaching a burning boat from windward, 30 minutes of ventilation after a fuel spill, no radio or phone while refuelling, and the carbon dioxide extinguisher', () => {
+    // Knowledge base section 13 "Fire": approach another vessel on fire
+    // from windward and stay cautious. Section 11 "Fuel planning": while
+    // refuelling, do not operate radios or phones, and if fuel spilt, pump
+    // bilges by hand and ventilate the boat wide open for at least 30
+    // minutes. Section 4 "Fire extinguisher types": carbon dioxide has a
+    // black band and covers classes E and B. Statewide content the CAT may
+    // test, so only questions outside Local waters count, matched on the
+    // stem and the correct option, as the bank already names each fact
+    // only in explanations or wrong options. The windward check skips the
+    // question on abandoning your own burning boat, and the carbon dioxide
+    // check rejects a vaporising liquid option, as it also covers class E
+    // and would be a second right answer.
+    const statewide = allQuestions.filter((question) => !isLocalWatersQuestion(question));
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const approachWindward = statewide.filter(
+      (question) =>
+        question.topicId === 'emergencies' &&
+        question.id !== 'fire-afloat-abandon-windward' &&
+        /\b(?:on fire|burning)\b/i.test(question.question) &&
+        /\bwindward\b/i.test(correctOption(question)),
+    );
+    expect(approachWindward.length).toBeGreaterThanOrEqual(1);
+    const ventilateAfterSpill = statewide.filter(
+      (question) =>
+        question.topicId === 'fire-safety' &&
+        /\bspil\w*/i.test(question.question) &&
+        /\b30 minutes\b/.test(correctOption(question)),
+    );
+    expect(ventilateAfterSpill.length).toBeGreaterThanOrEqual(1);
+    const noRadioOrPhone = statewide.filter(
+      (question) =>
+        question.topicId === 'fire-safety' &&
+        /\bfuel\w*/i.test(question.question) &&
+        /\bradio\b/i.test(correctOption(question)) &&
+        /\bphone\b/i.test(correctOption(question)),
+    );
+    expect(noRadioOrPhone.length).toBeGreaterThanOrEqual(1);
+    const carbonDioxideElectrical = statewide.filter(
+      (question) =>
+        question.topicId === 'fire-safety' &&
+        /\b(?:electrical|wiring)\b/i.test(question.question) &&
+        /\bcarbon dioxide\b/i.test(correctOption(question)) &&
+        /\bblack band\b/i.test(correctOption(question)) &&
+        !question.options.some((option) => /\bvaporising liquid\b/i.test(option)),
+    );
+    expect(carbonDioxideElectrical.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);
