@@ -931,4 +931,55 @@ export const localWatersQuestions: Question[] = [
     citations: [coastalBarsSchedule, lifejacketWear, msqLifejackets],
     scene: cardScene('local-sunshine-coast-mooloolah-bar', 'Heading out the Mooloolah River mouth', 'bar', 'Mooloolah River mouth'),
   },
+  {
+    id: 'local-sunshine-coast-noosa-bar',
+    topicId: 'local-sunshine-coast',
+    question: 'In daylight you take your 5 metre open runabout, with one adult friend aboard, from the Noosa River out through the river mouth near Noosa Heads to fish offshore. Must you both wear lifejackets while crossing the mouth?',
+    options: [
+      'Yes: the Noosa Bar is a designated coastal bar, so everyone aged 1 or more on an open boat must wear one while crossing.',
+      'No: on the Sunshine Coast only the Mooloolah Bar is a designated coastal bar.',
+      'No: with two adults aboard in daylight, no wear rule applies to either of you.',
+      'No: only children under 12 must wear one on an open boat, and there are none aboard.',
+    ],
+    correctIndex: 0,
+    explanation: 'Schedule 1 of the 2016 Regulation names the Noosa Bar, near Noosa Heads where the Noosa River meets the sea, as a designated coastal bar, as well as the Maroochy, Mooloolah and Caloundra bars. Crossing any of them, everyone aged 1 year or more on an open boat of any length must wear a lifejacket. Away from a bar, in daylight with two adults aboard, the open boat wear rules would bind only children under 12, so the bar is the only rule here that makes either of you wear one.',
+    citations: [coastalBarsSchedule, lifejacketWear, msqLifejackets],
+    // Set by hand: derived tags would miss the bar crossing, which the stem calls only the river mouth.
+    tags: ['sunshine coast', 'lifejackets', 'bar crossings'],
+    scene: cardScene('local-sunshine-coast-noosa-bar', 'Out through the Noosa River mouth', 'bar', 'Noosa River mouth'),
+  },
+  {
+    id: 'local-sunshine-coast-maroochy-bar',
+    topicId: 'local-sunshine-coast',
+    question: 'One morning you take your 6 metre open runabout out through the Maroochy River mouth near Maroochydore, with your partner and your 9 year old daughter aboard. Who must wear a lifejacket while crossing the mouth?',
+    options: [
+      'All three of you, because the Maroochy Bar is a designated coastal bar, so everyone aged 1 or more on an open boat must.',
+      'Only your daughter, because on the Sunshine Coast only the Mooloolah Bar is a designated coastal bar.',
+      'Only your daughter, because the wear rules for an open boat bind only children under 12, bar or not.',
+      'No one, because in daylight no wear rule applies on a boat with two adults aboard.',
+    ],
+    correctIndex: 0,
+    explanation: 'Schedule 1 of the 2016 Regulation names the Maroochy Bar, near Maroochydore at the Maroochy River mouth, as a designated coastal bar, as well as the Noosa, Mooloolah and Caloundra bars. Crossing any of them, everyone aged 1 year or more on an open boat of any length must wear a lifejacket, adults included. Away from a bar, in daylight with two adults aboard, only your daughter would have to wear one, as every child aged 1 to under 12 on an open boat underway must.',
+    citations: [coastalBarsSchedule, lifejacketWear, msqLifejackets],
+    // Set by hand: derived tags would miss the bar crossing, which the stem calls only the river mouth.
+    tags: ['sunshine coast', 'lifejackets', 'bar crossings', 'children'],
+    scene: cardScene('local-sunshine-coast-maroochy-bar', 'Out through the Maroochy River mouth', 'bar', 'Maroochy River mouth'),
+  },
+  {
+    id: 'local-sunshine-coast-caloundra-bar',
+    topicId: 'local-sunshine-coast',
+    question: 'In daylight you head out to sea from the northern end of Pumicestone Passage at Caloundra in your cabin cruiser, with three adult friends sitting in its open cockpit. Who on board must wear a lifejacket while crossing the entrance?',
+    options: [
+      'Everyone aged 1 or more in an open area of the boat, your friends included, because the Caloundra Bar is a designated coastal bar.',
+      'No one: on the Sunshine Coast only the Mooloolah Bar is a designated coastal bar.',
+      'Only children under 12 in an open area, so no one aboard.',
+      'No one: in daylight no wear rule applies to adults.',
+    ],
+    correctIndex: 0,
+    explanation: 'Schedule 1 of the 2016 Regulation names the Caloundra Bar, near Caloundra where the northern end of Pumicestone Passage meets the sea, as a designated coastal bar, as well as the Noosa, Maroochy and Mooloolah bars. Crossing any of them, everyone aged 1 year or more on an open boat of any length must wear a lifejacket, and on other boats, such as a cabin cruiser, everyone aged 1 year or more in an open area must, so your friends in the cockpit must wear one. Away from a bar, a boat with a cabin needs only children under 12 in an open area to wear one.',
+    citations: [coastalBarsSchedule, lifejacketWear, msqLifejackets],
+    // Set by hand: derived tags would miss the bar crossing, which the stem calls only the entrance.
+    tags: ['sunshine coast', 'lifejackets', 'bar crossings'],
+    scene: cardScene('local-sunshine-coast-caloundra-bar', 'Out through the Caloundra entrance', 'bar', 'Pumicestone Passage, Caloundra'),
+  },
 ];

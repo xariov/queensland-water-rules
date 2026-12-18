@@ -495,6 +495,28 @@ describe('question bank', () => {
     expect(maroochy.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests the Noosa, Maroochy and Caloundra bars as designated coastal bars with Local waters questions', () => {
+    // Knowledge base section 20 "Designated coastal bars": TOMSR schedule 1
+    // names the Noosa, Maroochy, Mooloolah and Caloundra bars, so crossing
+    // any of them brings the bar-crossing lifejacket rule.
+    const barQuestions = allQuestions.filter(
+      (question) =>
+        isLocalWatersQuestion(question) &&
+        question.topicId === 'local-sunshine-coast' &&
+        citesTomsrSchedule(question, 1) &&
+        /\bdesignated coastal bar\b/.test(question.options[question.correctIndex]),
+    );
+    const untested = ['Noosa', 'Maroochy', 'Caloundra'].filter(
+      (bar) =>
+        !barQuestions.some(
+          (question) =>
+            new RegExp(`\\b${bar}\\b`).test(question.question) &&
+            new RegExp(`\\b${bar} Bar\\b`).test(question.options[question.correctIndex]),
+        ),
+    );
+    expect(untested).toEqual([]);
+  });
+
   it('never teaches a repealed waterways management plan as current', () => {
     // Knowledge base sections 19 and 20: the Transport Infrastructure
     // (Waterways Management) Regulation 2012 repealed the Gold Coast and
