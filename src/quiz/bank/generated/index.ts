@@ -60,6 +60,7 @@ import tideTables from './tide-tables.json' with { type: 'json' };
 import tideTripGaps from './tide-trip-gaps.json' with { type: 'json' };
 import towedInflatable from './towed-inflatable.json' with { type: 'json' };
 import towingExtra from './towing-extra.json' with { type: 'json' };
+import weatherShifts from './weather-shifts.json' with { type: 'json' };
 import weatherTides from './weather-tides.json' with { type: 'json' };
 
 export const generatedQuestions: Question[] = [
@@ -119,5 +120,6 @@ export const generatedQuestions: Question[] = [
   ...(tideTripGaps as Question[]),
   ...(towedInflatable as Question[]),
   ...(towingExtra as Question[]),
+  ...(weatherShifts as Question[]),
   ...(weatherTides as Question[]),
 ];

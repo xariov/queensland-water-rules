@@ -1,0 +1,122 @@
+[
+ {
+  "id": "weather-shifts-systems-move-east",
+  "topicId": "weather",
+  "question": "On Thursday a deep low lies over Western Australia, and you plan a Saturday trip off south east Queensland. What should you expect of that low?",
+  "options": [
+   "It could reach you by the weekend, because weather systems generally move east and take 2 to 3 days to cross Australia.",
+   "It is heading away from you, because weather systems generally move west across Australia.",
+   "It will stay over Western Australia, because lows stay where they form.",
+   "It will take about two weeks to reach the east coast, so your Saturday trip is unaffected."
+  ],
+  "explanation": "Weather systems generally move eastward, taking two to three days to cross Australia, so a low in the west on Thursday can be off south east Queensland by the weekend. When planning a trip a few days ahead, watch what the weather map shows to the west of you.",
+  "citations": [
+   {
+    "reference": "Bureau of Meteorology: marine forecasts and warnings",
+    "url": "https://www.bom.gov.au/marine/"
+   }
+  ],
+  "scene": {
+   "title": "Reading a weather map",
+   "layout": {
+    "kind": "card",
+    "icon": "weather",
+    "label": "Deep low over Western Australia"
+   },
+   "vessels": [],
+   "id": "weather-shifts-systems-move-east"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "weather-shifts-morning-land-breeze",
+  "topicId": "weather",
+  "question": "On a summer day, when are sea conditions usually best for a small boat, and why?",
+  "options": [
+   "Early morning, when the land breeze blows offshore and the sea is usually calmer.",
+   "Mid afternoon, once the sea breeze has set in.",
+   "Late afternoon, as the thunderstorms clear.",
+   "Around midday, when the land is hottest."
+  ],
+  "explanation": "Overnight the land cools, giving an offshore land breeze in the morning and typically better sea conditions early. As the land heats, an onshore sea breeze builds through the afternoon, often strong in summer and feeding late afternoon thunderstorms.",
+  "citations": [
+   {
+    "reference": "Bureau of Meteorology: marine forecasts and warnings",
+    "url": "https://www.bom.gov.au/marine/"
+   }
+  ],
+  "scene": {
+   "title": "Land and sea breezes in Queensland",
+   "layout": {
+    "kind": "card",
+    "icon": "weather",
+    "label": "Summer day on the water"
+   },
+   "vessels": [],
+   "id": "weather-shifts-morning-land-breeze"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "weather-shifts-warning-renewed",
+  "topicId": "weather",
+  "question": "A strong wind warning is current for your coastal waters. How often is it renewed while it remains current?",
+  "options": [
+   "Every 6 hours.",
+   "Once a day, with the morning forecast.",
+   "Every hour.",
+   "Only when the wind changes direction."
+  ],
+  "explanation": "Coastal warnings are issued whenever strong winds, gales, storm force or stronger winds are expected, and are renewed every 6 hours while current. Check the latest issue before you leave and keep monitoring forecasts on the water.",
+  "citations": [
+   {
+    "reference": "Bureau of Meteorology: marine forecasts and warnings",
+    "url": "https://www.bom.gov.au/marine/"
+   }
+  ],
+  "scene": {
+   "title": "Bureau of Meteorology coastal warnings",
+   "layout": {
+    "kind": "card",
+    "icon": "weather",
+    "label": "Strong wind warning current"
+   },
+   "vessels": [],
+   "id": "weather-shifts-warning-renewed"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "weather-shifts-high-pressure-offshore-wind",
+  "topicId": "tides-bars",
+  "question": "A strong high has sat over the coast for days with a fresh wind blowing offshore, and you plan to cross a shallow bank at the predicted low water. How much water should you expect?",
+  "options": [
+   "Less than the tide table predicts, because high pressure lowers the sea level and an offshore wind pushes water away from the coast.",
+   "More than the tide table predicts, because high pressure pushes the sea level up.",
+   "Exactly the predicted depth, because the tide tables already allow for the weather.",
+   "The predicted depth, with only the time of low water changing."
+  ],
+  "explanation": "Weather modifies the tide the tables predict: high pressure lowers the actual sea level and low pressure raises it. Strong, prolonged wind also pushes water the way it blows, so an offshore wind adds to the drop and a shallow bank can have less water over it than the table suggests.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 2.10: tides",
+    "url": "https://www.msq.qld.gov.au/safety"
+   },
+   {
+    "reference": "Queensland Tide Tables, Maritime Safety Queensland",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Weather and tide heights",
+   "layout": {
+    "kind": "card",
+    "icon": "chart",
+    "label": "Strong high over the coast"
+   },
+   "vessels": [],
+   "id": "weather-shifts-high-pressure-offshore-wind"
+  },
+  "correctIndex": 0
+ }
+]
