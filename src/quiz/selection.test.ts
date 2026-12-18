@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   applyAnswer, currentQuestionId, newPass, removeQuestions, REQUEUE_DISTANCE, shuffled,
 } from './selection.ts';
+import type { PassPriority } from './selection.ts';
 
 /** Deterministic random source cycling through the given values. */
 function fixedRandom(values: number[]): () => number {
@@ -10,6 +11,28 @@ function fixedRandom(values: number[]): () => number {
 }
 
 const IDS = ['q1', 'q2', 'q3', 'q4', 'q5'];
+
+/** A pass priority built from the ids last answered wrong and the ids never answered. */
+function priorityFrom(wrong: readonly string[], unseen: readonly string[]): PassPriority {
+  const wrongIds = new Set(wrong);
+  const unseenIds = new Set(unseen);
+  return { isWrong: (id) => wrongIds.has(id), isUnseen: (id) => unseenIds.has(id) };
+}
+
+/**
+ * Assert the queue is exactly the given groups back to back, comparing each
+ * segment's sorted contents so the check does not depend on shuffle order.
+ */
+function expectSegments(queue: readonly string[], groups: readonly string[][]): void {
+  expect(queue).toHaveLength(groups.reduce((total, group) => total + group.length, 0));
+  let start = 0;
+  for (const group of groups) {
+    expect(queue.slice(start, start + group.length).sort()).toEqual([...group].sort());
+    start += group.length;
+  }
+}
+
+const RANDOM_VALUES = [[0], [0.5], [0.3, 0.7, 0.1, 0.9], [0.99]];
 
 describe('shuffled', () => {
   it('returns a permutation without mutating the input', () => {
@@ -60,6 +83,53 @@ describe('the practice queue', () => {
     state = applyAnswer(state, IDS, fixedRandom([0.2]), false);
     expect(state.pass).toBe(1);
     expect(state.queue).toEqual(['q3']);
+  });
+});
+
+describe('pass priority', () => {
+  const priority = priorityFrom(['q4'], ['q2', 'q5']);
+
+  it('deals every id once: last-wrong ids, then unseen ids, then the rest', () => {
+    for (const values of RANDOM_VALUES) {
+      const state = newPass(IDS, fixedRandom(values), 1, priority);
+      expect(state.pass).toBe(1);
+      expectSegments(state.queue, [['q4'], ['q2', 'q5'], ['q1', 'q3']]);
+    }
+  });
+
+  it('groups an id that is both wrong and unseen as wrong', () => {
+    const state = newPass(IDS, fixedRandom([0.3, 0.7, 0.1, 0.9]), 1, priorityFrom(['q4', 'q2'], ['q2', 'q5']));
+    expectSegments(state.queue, [['q2', 'q4'], ['q5'], ['q1', 'q3']]);
+  });
+
+  it('without a priority still deals a permutation of all ids', () => {
+    const state = newPass(IDS, fixedRandom([0.3, 0.7, 0.1, 0.9]));
+    expect(state.pass).toBe(1);
+    expectSegments(state.queue, [IDS]);
+  });
+
+  it('puts unseen ids first when nothing was answered wrong', () => {
+    const state = newPass(IDS, fixedRandom([0.3, 0.7, 0.1, 0.9]), 1, priorityFrom([], ['q2', 'q5']));
+    expectSegments(state.queue, [['q2', 'q5'], ['q1', 'q3', 'q4']]);
+  });
+
+  it('deals a permutation of all ids when nothing is wrong or unseen', () => {
+    const state = newPass(IDS, fixedRandom([0.3, 0.7, 0.1, 0.9]), 1, priorityFrom([], []));
+    expectSegments(state.queue, [IDS]);
+  });
+
+  it('applies the priority when an exhausted queue rolls over into a new pass', () => {
+    const state = applyAnswer({ queue: ['q3'], pass: 1 }, IDS, fixedRandom([0.3, 0.7, 0.1, 0.9]), true, priority);
+    expect(state.pass).toBe(2);
+    expectSegments(state.queue, [['q4'], ['q2', 'q5'], ['q1', 'q3']]);
+  });
+
+  it('leaves the remaining queue and pass alone when the queue is not exhausted', () => {
+    const state = applyAnswer(
+      { queue: ['q1', 'q2', 'q3'], pass: 4 }, IDS, fixedRandom([0.3, 0.7, 0.1, 0.9]), true,
+      priorityFrom(['q3'], ['q2']),
+    );
+    expect(state).toEqual({ queue: ['q2', 'q3'], pass: 4 });
   });
 });
 
