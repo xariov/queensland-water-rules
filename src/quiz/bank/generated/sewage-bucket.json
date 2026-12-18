@@ -1,0 +1,130 @@
+[
+ {
+  "id": "sewage-bucket-grade-c-distance",
+  "topicId": "environment",
+  "question": "You are in open waters with a treatment system that produces grade C treated sewage. What is the closest you may discharge it to a reef?",
+  "options": [
+   "No closer than 0.5 nautical miles (926 m).",
+   "No closer than 700 m.",
+   "No closer than 1 nautical mile.",
+   "As close as you like, because treated sewage is unrestricted outside prohibited waters."
+  ],
+  "explanation": "Grade C treated sewage may not be discharged within 0.5 nautical miles (926 m) of a reef, aquaculture resources or a person in the water. Better treatment earns a shorter limit: grade B is 700 m and only grade A is unrestricted outside prohibited waters, while 1 nautical mile is the untreated sewage limit near aquaculture resources in open waters.",
+  "citations": [
+   {
+    "reference": "Transport Operations (Marine Pollution) Act 1995",
+    "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/act-1995-002"
+   },
+   {
+    "reference": "BoatSafe workbook section 4.14: pollution",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Grade C treated sewage",
+   "layout": {
+    "kind": "card",
+    "icon": "chart",
+    "label": "Grade C treated sewage near a reef"
+   },
+   "vessels": [],
+   "id": "sewage-bucket-grade-c-distance"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "sewage-bucket-drinking-water",
+  "topicId": "equipment-scales",
+  "question": "You are taking three friends out for the day on smooth waters. How much drinking water should you carry?",
+  "options": [
+   "Enough for everyone aboard for the trip, plus extra for emergencies.",
+   "Enough for everyone aboard for the trip, with nothing extra.",
+   "None, because drinking water is only recommended beyond smooth waters.",
+   "Enough for the skipper only, as passengers bring their own."
+  ],
+  "explanation": "Drinking water is recommended in all waters, smooth waters included: carry enough for everyone on board for the trip, plus extra for emergencies. A breakdown on a short trip can keep everyone out far longer than planned.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 2.6 and 2.8: safety equipment",
+    "url": "https://www.msq.qld.gov.au/safety"
+   },
+   {
+    "reference": "Maritime Safety Queensland: safety equipment for recreational ships",
+    "url": "https://www.msq.qld.gov.au/safety/safety-equipment-recreational-ships"
+   }
+  ],
+  "scene": {
+   "title": "Packing for a day on smooth waters",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Day trip on smooth waters"
+   },
+   "vessels": [],
+   "id": "sewage-bucket-drinking-water"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "sewage-bucket-bucket-with-rope",
+  "topicId": "equipment-scales",
+  "question": "Which bucket does the safety equipment guidance recommend carrying on any boat, and why?",
+  "options": [
+   "A solid metal or plastic bucket with about 2 m of rope, which doubles as a bailer and a fire bucket.",
+   "A solid metal or plastic bucket with about 10 m of rope, used as a sea anchor in rough weather.",
+   "A light collapsible bucket with no rope, kept for rinsing gear and washing the deck.",
+   "No bucket at all, once the boat has a bilge pump fitted."
+  ],
+  "explanation": "Carry at least one solidly built metal or plastic bucket with about 2 m of rope on any boat, because it doubles as a bailer and a fire bucket. Bilge pumps are recommended for boats 5 m and over, but the bucket is recommended on any boat, so a pump does not replace it.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 2.6 and 2.8: safety equipment",
+    "url": "https://www.msq.qld.gov.au/safety"
+   },
+   {
+    "reference": "Maritime Safety Queensland: safety equipment for recreational ships",
+    "url": "https://www.msq.qld.gov.au/safety/safety-equipment-recreational-ships"
+   }
+  ],
+  "scene": {
+   "title": "Choosing a bucket for the boat",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "A bucket for any boat"
+   },
+   "vessels": [],
+   "id": "sewage-bucket-bucket-with-rope"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "sewage-bucket-lights-unobscured-spare-bulbs",
+  "topicId": "nav-lights",
+  "question": "You are fitting navigation lights to your boat before your first night trip. Which setup follows the guidance?",
+  "options": [
+   "Mount them where the superstructure cannot hide them, put the masthead or all-round white light on the centreline where practical, and carry spare bulbs.",
+   "Mount them low behind the superstructure to shield them from spray, put the masthead or all-round white light on the centreline where practical, and carry spare bulbs.",
+   "Mount them where the superstructure cannot hide them, put the masthead or all-round white light out to one side to keep it clear of the helm, and carry spare bulbs.",
+   "Mount them where the superstructure cannot hide them, put the masthead or all-round white light on the centreline where practical, and rely on a torch instead of spare bulbs."
+  ],
+  "explanation": "Lights only work if other boats can see them, so position them where the superstructure does not obscure them, with the masthead or all-round white light on the centreline where practical. Carry spare bulbs at night, because a torch is a signalling device, not a substitute for navigation lights.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 4.5: navigation lights",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Fitting navigation lights",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Navigation lights for a night trip"
+   },
+   "vessels": [],
+   "id": "sewage-bucket-lights-unobscured-spare-bulbs"
+  },
+  "correctIndex": 0
+ }
+]
