@@ -73,7 +73,7 @@ The domain language agreed in that session lives in /CONTEXT.md.
    generated/ops.json and the Broadwater buoyage question in
    generated/marks.json stay in their statewide topics, because they
    come from the statewide workbook and may be on the CAT. Today the
-   bank holds 23 Moreton Bay and Brisbane questions, 17 Gold Coast
+   bank holds 23 Moreton Bay and Brisbane questions, 20 Gold Coast
    questions and 16 Sunshine Coast questions.
 
 4. **Question depth vs the 100 percent bar.** Resolved (planning
@@ -397,3 +397,20 @@ The domain language agreed in that session lives in /CONTEXT.md.
    knots for every vessel, the 40 knot smooth waters limit because the
    6 knot limit binds only vessels 8 m and over, and 6 knots only from
    8 am to midday, as at Crab Island.
+   Three more, added later in December 2026, bring the Gold Coast to
+   20. One tows a waterskier at 5 pm on a Sunday on the Nerang River
+   between the Capri Bridge and the Bundall Road Bridge at Sorrento,
+   where the Waterways Management Regulation allows towing only from
+   8 am to 4 pm, against 7 am to 7 pm as on Tallebudgera Creek, no
+   waterskiing ban on the river, and a ban at all times upstream of
+   the Gold Coast Bridge. One takes a 9 m cruiser up the Nerang River
+   upstream of the Gold Coast Highway Bridge, where the MSQ schedule
+   of speed limits holds vessels 8 m and over to 6 knots, against the
+   40 knot smooth waters limit because the 6 knot limit binds only
+   vessels under 8 m or only the canals and watercourses running into
+   the river, and 15 knots as on the Brisbane River through the city.
+   The last asks when the wider 6 knot zone between the mainland
+   foreshore from Biggera Waters to Labrador and Wave Break Island
+   applies: on 26 January and over the Australia Day long weekend,
+   against only on 26 January, every day from 1 December to 31 January
+   like the Noosa River holiday limit, and every weekend in January.
