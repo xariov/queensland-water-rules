@@ -109,6 +109,13 @@ describe('lessons teach what their questions test', () => {
     expect(teaches('local-gold-coast', /\bWave Break Island\b/, /\b26 January\b/, /\bAustralia Day long weekend\b/)).toBeDefined();
   });
 
+  it('teaches the Maroochy River 20 knot reach in the Sunshine Coast lesson, keeping its 6 knot limits', () => {
+    expect(teaches('local-sunshine-coast', /\bMaroochy River\b/, /\bDavid Low Bridge\b/, /\b20 knots for all\b/)?.source)
+      .toBe('MSQ schedule of speed limits');
+    expect(teaches('local-sunshine-coast', /\b6 knots\b/, /\bCurrimundi Lake\b/, /\bMooloolah River below McKenzies Bridge\b/,
+      /\b100 m\b/, /\bPumicestone Passage\b/, /\bCaloundra\b/)).toBeDefined();
+  });
+
   it('keeps the Moreton Bay and Brisbane water limit boundaries first', () => {
     const [first, second, third] = pointsOf('local-moreton-bay-brisbane');
     expect(first?.text).toMatch(/\bCleveland Point\b.*\bAmity Point\b.*\bPumicestone Passage\b.*\b0\.5 nm\b/);
