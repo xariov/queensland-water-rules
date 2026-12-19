@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { statesIndexedAmount } from './indexedAmount.ts';
 import { isRecordedSource } from './recordedSources.ts';
 import { nextLesson, STUDY_PATH } from './studyPath.ts';
 import { LOCAL_WATERS_AREA, topics } from './topics.ts';
@@ -61,8 +62,7 @@ describe('study path content', () => {
   });
 
   it('never states an indexed amount (see the authoring guide)', () => {
-    const indexedAmount = /\$\s*\d|penalty units?\b/i;
-    for (const point of allPoints) expect(indexedAmount.test(point.text), point.text).toBe(false);
+    for (const point of allPoints) expect(statesIndexedAmount(point.text), point.text).toBe(false);
   });
 
   it('uses no em dash or en dash', () => {

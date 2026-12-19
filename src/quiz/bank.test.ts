@@ -9,6 +9,7 @@ import { TAG_VOCABULARY } from './tags.ts';
 import { isLocalWatersQuestion, isPwcQuestion } from './mockTest.ts';
 import { STUDY_PATH } from './studyPath.ts';
 import { PRACTICAL_DAY } from './practicalDay.ts';
+import { statesIndexedAmount } from './indexedAmount.ts';
 import type { Layout, Scene } from '../scene/model.ts';
 
 /** The text a scene draws: a card's label and badge, and every distance ring's label. */
@@ -690,11 +691,10 @@ describe('question bank', () => {
   });
 
   it('never tests an indexed amount (see the authoring guide)', () => {
-    const indexedAmount = /\$\s*\d|penalty units?\b/i;
     for (const question of allQuestions) {
       const texts = [question.question, ...question.options, question.explanation, JSON.stringify(question.scene)];
       for (const text of texts) {
-        expect(indexedAmount.test(text), `${question.id}: '${text.slice(0, 60)}'`).toBe(false);
+        expect(statesIndexedAmount(text), `${question.id}: '${text.slice(0, 60)}'`).toBe(false);
       }
     }
   });
