@@ -221,6 +221,11 @@ The domain language agreed in that session lives in /CONTEXT.md.
    not only the child; and crossing the Caloundra Bar, at the northern
    end of Pumicestone Passage, in a cabin cruiser with adults in its
    open cockpit, where everyone aged 1 or more in an open area must.
+   The Sunshine Coast lesson, still eight key points, now teaches the
+   Maroochy River's 20 knot reach for every vessel above the David Low
+   Bridge in the same point as the 6 knot limits on Currimundi Lake,
+   the Mooloolah River below McKenzies Bridge and the 100 m strip of
+   Pumicestone Passage along Caloundra.
    Moreton Bay and Brisbane rules were sourced in December 2026 into
    knowledge-base.md section 21, from legislation.qld.gov.au and MSQ
    PDFs: the partially smooth limits of Moreton Bay (TOMSR Schedule

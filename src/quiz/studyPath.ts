@@ -959,7 +959,7 @@ export const STUDY_PATH: readonly Lesson[] = [
         source: SPEED_LIMIT_SCHEDULE,
       },
       {
-        text: 'Currimundi Lake, the Mooloolah River below McKenzies Bridge and a 100 m strip along the Caloundra shore of Pumicestone Passage are 6 knots.',
+        text: '6 knots: Currimundi Lake, the Mooloolah River below McKenzies Bridge and a 100 m strip of Pumicestone Passage along Caloundra. 20 knots for all: a Maroochy River reach above the David Low Bridge.',
         source: SPEED_LIMIT_SCHEDULE,
       },
       {
