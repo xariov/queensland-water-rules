@@ -1,0 +1,117 @@
+[
+ {
+  "id": "emergency-care-compression-depth",
+  "topicId": "emergencies",
+  "question": "You are giving CPR to an adult on your boat. How far do you press the centre of the chest down with each compression?",
+  "options": [
+   "About one third of the depth of the chest.",
+   "About half the depth of the chest.",
+   "About one quarter of the depth of the chest.",
+   "Only lightly, just enough to see the chest move."
+  ],
+  "explanation": "Each compression presses the centre of the chest down about one third of its depth, because shallow pushes do not move enough blood to keep the brain alive. The same one third applies to adults, children and infants, only the hands change, and attach a defibrillator as soon as one is available.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook, DRSABCD factsheet",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "CPR compressions",
+   "layout": {
+    "kind": "card",
+    "icon": "firstAid",
+    "label": "CPR on an adult"
+   },
+   "vessels": [],
+   "id": "emergency-care-compression-depth"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "emergency-care-hypothermia-never",
+  "topicId": "emergencies",
+  "question": "You are rewarming a crew member with hypothermia after a fall into cold water. Which statement about their care is correct?",
+  "options": [
+   "Never rub or massage their limbs, give them alcohol, or put them in a hot bath or by a fire.",
+   "Never give them alcohol, but rub their arms and legs briskly to warm them.",
+   "Never rub their limbs, but a warming drink of brandy helps once they are conscious.",
+   "Never rub their limbs or give them alcohol, but a hot bath rewarms them quickly and safely."
+  ],
+  "explanation": "Rewarm hypothermia gently and gradually with shelter, dry layers, a space blanket or shared body heat, and give warm sweet drinks only if they are conscious. Alcohol opens the blood vessels in the skin so more heat escapes, and rubbing the limbs or rapid rewarming in a hot bath or by a fire can drive cold blood to the heart and trigger cardiac arrest.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 5.3 to 5.8: cold water and survival",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Rewarming after cold water",
+   "layout": {
+    "kind": "card",
+    "icon": "firstAid",
+    "label": "Rewarming a hypothermic crew member"
+   },
+   "vessels": [],
+   "id": "emergency-care-hypothermia-never"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "emergency-care-hull-hole",
+  "topicId": "emergencies",
+  "question": "Your boat strikes a submerged log and water starts coming in through a hole in the hull. What should you do about the hole?",
+  "options": [
+   "Block it with whatever you have on board that slows the water coming in.",
+   "Leave it, and put all your effort into bailing the water out.",
+   "Leave it, and swim for the shore before the boat goes down."
+  ],
+  "explanation": "Slowing the inflow buys time: stuff the hole with a cushion, a towel, clothing or whatever else fits, then bail or pump, get lifejackets on and call for help. Bailing alone rarely keeps up with an open hole, and a boat, even partly submerged, is easier to find and gives you support, so stay with it rather than swim.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 5.0 and 5.2: emergency response",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Taking on water",
+   "layout": {
+    "kind": "card",
+    "icon": "lifebuoy",
+    "label": "Water coming in through the hull"
+   },
+   "vessels": [],
+   "id": "emergency-care-hull-hole"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "emergency-care-engine-cover",
+  "topicId": "emergencies",
+  "question": "Your engine has stopped offshore in rain and spray. You have anchored and now start working on the engine. How should you go about it?",
+  "options": [
+   "Work under a waterproof cover, because a wet ignition makes restarting hard.",
+   "Work in the open as quickly as you can, as speed matters more than keeping the engine dry.",
+   "Take the engine cover off and leave it off, so the wind can dry the ignition out.",
+   "Keep cranking the starter until it fires, as the engine's heat will dry the ignition."
+  ],
+  "explanation": "Water on the ignition leads and electrics can short out the spark, so shelter the engine under a waterproof cover such as a tarpaulin while you troubleshoot. Carry tools and learn basic troubleshooting before you go, and consider an auxiliary motor with its own fuel tank so one fault or bad tank of fuel cannot strand you.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 5.1: engine failure",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Stalled engine at anchor",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Working on a stalled engine at anchor"
+   },
+   "vessels": [],
+   "id": "emergency-care-engine-cover"
+  },
+  "correctIndex": 0
+ }
+]
