@@ -94,6 +94,20 @@ describe('lessons teach what their questions test', () => {
     expect(teaches('tides-bars', /\blow pressure\b/i, /\bhigh pressure\b/i)).toBeDefined();
     expect(teaches('tides-bars', /\bhighest astronomical tide\b|\bHAT\b/)).toBeDefined();
   });
+
+  it('teaches the Nerang River towing hours in the Gold Coast lesson, keeping the Tallebudgera Creek PWC ban', () => {
+    expect(teaches('local-gold-coast', /\bNerang\b/, /\bCapri\b/, /\bBundall Road\b/, /\b8 am to 4 pm\b/)?.source)
+      .toBe('Waterways Management Regulation s18');
+    expect(teaches('local-gold-coast', /\bTallebudgera Creek\b/, /\bPWC\b/)).toBeDefined();
+  });
+
+  it('teaches the Gold Coast 6 knot limits that bind by length or time', () => {
+    expect(teaches('local-gold-coast', /\bNerang River\b/, /\bGold Coast Highway Bridge\b/, /\b8 m and over\b/)?.source)
+      .toBe('MSQ schedule of speed limits');
+    expect(teaches('local-gold-coast', /\bCrab Island\b/, /\b8 m and over\b/, /\b8 am to midday\b/)).toBeDefined();
+    expect(teaches('local-gold-coast', /\bCoomera Island\b/, /\b6\.5 m and over\b/)).toBeDefined();
+    expect(teaches('local-gold-coast', /\bWave Break Island\b/, /\b26 January\b/, /\bAustralia Day long weekend\b/)).toBeDefined();
+  });
 });
 
 describe('nextLesson', () => {
