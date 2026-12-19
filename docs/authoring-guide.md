@@ -27,9 +27,11 @@ amount in the bank silently goes stale within a year. Never make an
 indexed amount the tested fact, a distractor discriminator, or part of
 an explanation. Test the durable structure instead: who can be fined,
 what the obligation is, who it binds. "You can be fined on the spot" is
-fine; "fines start at $333" is not. A bank test fails on any dollar
-amount or penalty units in a question's stem, options, explanation or
-scene.
+fine; "fines start at $333" is not. One check
+(`statesIndexedAmount` in `src/quiz/indexedAmount.ts`) finds any dollar
+amount or penalty units, and tests fail when it finds one in a
+question's stem, options, explanation or scene, a study path key point,
+or a practical day section heading, group heading or item.
 
 ## Batch file shape
 

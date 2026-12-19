@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { statesIndexedAmount } from './indexedAmount.ts';
 import { PRACTICAL_DAY } from './practicalDay.ts';
 
 const readDoc = (name: string): string =>
@@ -32,6 +33,14 @@ describe('practical day content', () => {
     for (const source of new Set(allItems.map((item) => item.source))) {
       expect(sourceDocs.includes(source), source).toBe(true);
     }
+  });
+
+  it('never states an indexed amount (see the authoring guide)', () => {
+    const texts = PRACTICAL_DAY.flatMap((section) => [
+      section.title,
+      ...section.groups.flatMap((group) => [group.title, ...group.items.map((item) => item.text)]),
+    ]);
+    for (const text of texts) expect(statesIndexedAmount(text), text).toBe(false);
   });
 
   it('uses no em dash or en dash', () => {
