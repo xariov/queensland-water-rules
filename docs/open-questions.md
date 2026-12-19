@@ -414,3 +414,11 @@ The domain language agreed in that session lives in /CONTEXT.md.
    applies: on 26 January and over the Australia Day long weekend,
    against only on 26 January, every day from 1 December to 31 January
    like the Noosa River holiday limit, and every weekend in January.
+   The Gold Coast lesson, still eight key points led by the water
+   limits and coastal bars points, now teaches these limits too. Its
+   towing point gains the Nerang River hours and takes in the
+   Tallebudgera Creek PWC ban, which no longer has a point of its own;
+   its residential lakes point gains the Wave Break Island Australia
+   Day zone; and a new point covers the 6 knot limits that bind only
+   vessels 8 m and over (the Nerang River and, from 8 am to midday,
+   Crab Island) or 6.5 m and over (near Coomera Island).

@@ -906,13 +906,12 @@ export const STUDY_PATH: readonly Lesson[] = [
         text: 'The Gold Coast Seaway, Currumbin and Tallebudgera bars are designated coastal bars: crossing one, everyone aged 1 or more on an open boat must wear a lifejacket.',
         source: COASTAL_BARS,
       },
-      { text: 'PWC have been banned on Tallebudgera Creek since 1997.', source: PWC_WORKBOOK },
       {
         text: 'No craft may freestyle, surf or wave jump in the Gold Coast waters a regulation lists, such as all canals, or within 30 m of a craft or 60 m of a person in the water.',
         source: GOLD_COAST_FREESTYLING,
       },
       {
-        text: 'Waterskiing, tubes included, is banned on the Coomera River south arm at all times, and on Tallebudgera Creek except from 7 am to 7 pm on one set stretch.',
+        text: 'Towing, tubes included: never on the Coomera River south arm; on Tallebudgera Creek, closed to PWC, only 7 am to 7 pm on one stretch; on the Nerang, Capri to Bundall Road bridges, only 8 am to 4 pm.',
         source: GOLD_COAST_WATERSKIING,
       },
       {
@@ -920,7 +919,11 @@ export const STUDY_PATH: readonly Lesson[] = [
         source: MARINE_STADIUM,
       },
       {
-        text: 'The Burleigh Waters lakes, the Elanora lakes and other residential lakes the schedule names are 6 knots, as are all canals, boat harbours and marinas.',
+        text: 'All vessels keep to 6 knots on named lakes such as Burleigh Waters, in canals, boat harbours and marinas, and between Labrador and Wave Break Island on 26 January and the Australia Day long weekend.',
+        source: SPEED_LIMIT_SCHEDULE,
+      },
+      {
+        text: 'Some 6 knot limits bind only longer vessels: 8 m and over on the Nerang River upstream of the Gold Coast Highway Bridge and, from 8 am to midday, off Crab Island; 6.5 m and over near Coomera Island.',
         source: SPEED_LIMIT_SCHEDULE,
       },
       {
