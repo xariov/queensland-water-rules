@@ -57,8 +57,8 @@ The domain language agreed in that session lives in /CONTEXT.md.
    (see question 7), bringing the Gold Coast to 17. For the
    Sunshine Coast, the facts were sourced in December 2026 into
    knowledge-base.md section 20 (see question 7), and the Sunshine
-   Coast now has 13 questions written from them, a little over the
-   roughly 8-12 goal. For Moreton Bay and Brisbane, the facts were sourced in
+   Coast questions were written from them, a little over the roughly
+   8-12 goal. For Moreton Bay and Brisbane, the facts were sourced in
    December 2026 into knowledge-base.md section 21 (see question 7),
    written against TOMSR Schedules 7 and 8 and MSQ's real Brisbane
    north and south water limits maps: the partially smooth limits of
@@ -67,12 +67,14 @@ The domain language agreed in that session lives in /CONTEXT.md.
    Point), smooth southern Moreton Bay south of the Cleveland Point to
    Amity Point line, smooth Pumicestone Passage, and how the northern
    entrance, South Passage, Jumpinpin and the Gold Coast Seaway are
-   treated. Moreton Bay and Brisbane now has 22 questions written from
+   treated. The Moreton Bay and Brisbane questions were written from
    them, over the roughly 8-12 goal and led by water limit
    boundaries (see question 7). The existing Moreton Bay questions in
    generated/ops.json and the Broadwater buoyage question in
    generated/marks.json stay in their statewide topics, because they
-   come from the statewide workbook and may be on the CAT.
+   come from the statewide workbook and may be on the CAT. Today the
+   bank holds 23 Moreton Bay and Brisbane questions, 17 Gold Coast
+   questions and 16 Sunshine Coast questions.
 
 4. **Question depth vs the 100 percent bar.** Resolved (planning
    session, July 2026): mastered means the last two answers to a
