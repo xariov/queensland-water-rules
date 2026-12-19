@@ -73,6 +73,29 @@ describe('study path content', () => {
   });
 });
 
+describe('lessons teach what their questions test', () => {
+  const pointsOf = (topicId: string) => STUDY_PATH.find((lesson) => lesson.topicId === topicId)?.points ?? [];
+  const teaches = (topicId: string, ...patterns: RegExp[]) =>
+    pointsOf(topicId).find((point) => patterns.every((pattern) => pattern.test(point.text)));
+
+  it('teaches IALA A and the free flash rhythm of lateral marks', () => {
+    expect(teaches('lateral-marks', /\bIALA\b/, /\bSystem A\b/)?.source).toBe('Workbook s4.2');
+    expect(teaches('lateral-marks', /\bany flash rhythm\b/i)).toBeDefined();
+  });
+
+  it('teaches warning renewal, the Beaufort scale and swell in the weather lesson', () => {
+    expect(teaches('weather', /\b6 hours\b/)).toBeDefined();
+    expect(teaches('weather', /\bBeaufort\b/, /\b22 to 27 knots\b/)).toBeDefined();
+    expect(teaches('weather', /\bswell\b/i, /\b8 seconds\b/, /\b4 m\b/)).toBeDefined();
+  });
+
+  it('teaches tidal range, pressure and overhead clearances in the tides and bars lesson', () => {
+    expect(teaches('tides-bars', /\bMackay\b/, /\b6 m\b/)).toBeDefined();
+    expect(teaches('tides-bars', /\blow pressure\b/i, /\bhigh pressure\b/i)).toBeDefined();
+    expect(teaches('tides-bars', /\bhighest astronomical tide\b|\bHAT\b/)).toBeDefined();
+  });
+});
+
 describe('nextLesson', () => {
   it('starts at the first lesson when nothing is studied', () => {
     expect(nextLesson(STUDY_PATH, [])).toBe(STUDY_PATH[0]);
