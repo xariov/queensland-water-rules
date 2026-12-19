@@ -459,6 +459,47 @@ describe('question bank', () => {
     expect(coomeraIsland.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests the Nerang River towing hours and 8 m speed limit and the Wave Break Island Australia Day zone with Local waters questions', () => {
+    // Knowledge base section 19 "Waterskiing bans": upstream of the Gold
+    // Coast Bridge, towing on the Nerang River is allowed between the Capri
+    // Bridge and the Bundall Road Bridge, Sorrento, only from 8 am to 4 pm.
+    // "Gazetted speed limits in Gold Coast waters": the Nerang River is 6
+    // knots for vessels 8 m and over upstream of the Gold Coast Highway
+    // Bridge, and a wider 6 knot zone between the mainland foreshore and
+    // Wave Break Island applies on 26 January and over the Australia Day
+    // long weekend.
+    const goldCoast = allQuestions.filter(
+      (question) => isLocalWatersQuestion(question) && question.topicId === 'local-gold-coast',
+    );
+    const citesSpeedLimitSchedule = (question: Question): boolean =>
+      question.citations.some((citation) => /\bschedule of speed limits\b/.test(citation.reference));
+    const nerangSkiHours = goldCoast.filter(
+      (question) =>
+        /\bNerang River\b/.test(question.question) &&
+        /\b(?:Capri Bridge|Bundall Road Bridge)\b/.test(question.question) &&
+        /\b8 am\b/.test(question.options[question.correctIndex]) &&
+        /\b4 pm\b/.test(question.options[question.correctIndex]) &&
+        question.citations.some((citation) => /\bsection 18\b/.test(citation.reference)),
+    );
+    const nerangLargeVesselSpeed = goldCoast.filter(
+      (question) =>
+        /\bNerang River\b/.test(question.question) &&
+        /\b(?:8|9|10|11|12) m(?:etre)?\b/.test(question.question) &&
+        /\b6 knots\b/.test(question.options[question.correctIndex]) &&
+        citesSpeedLimitSchedule(question),
+    );
+    const waveBreakAustraliaDay = goldCoast.filter(
+      (question) =>
+        /\bWave Break Island\b/.test(question.question) &&
+        /\b26 January\b/.test(question.options[question.correctIndex]) &&
+        /\blong weekend\b/.test(question.options[question.correctIndex]) &&
+        citesSpeedLimitSchedule(question),
+    );
+    expect(nerangSkiHours.length).toBeGreaterThanOrEqual(1);
+    expect(nerangLargeVesselSpeed.length).toBeGreaterThanOrEqual(1);
+    expect(waveBreakAustraliaDay.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('covers the Sunshine Coast with Local waters questions no mock test form can deal', () => {
     // Knowledge base section 20 "Local waters: Sunshine Coast": region-specific
     // rules the CAT does not test, so every one must sit in Local waters,
