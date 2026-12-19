@@ -22,6 +22,7 @@ import equipmentScale from './equipment-scale.json' with { type: 'json' };
 import extinguisherUse from './extinguisher-use.json' with { type: 'json' };
 import extinguishers from './extinguishers.json' with { type: 'json' };
 import fireAfloat from './fire-afloat.json' with { type: 'json' };
+import fireGasChecks from './fire-gas-checks.json' with { type: 'json' };
 import fireSpill from './fire-spill.json' with { type: 'json' };
 import firstAid from './first-aid.json' with { type: 'json' };
 import firstAidExtra from './first-aid-extra.json' with { type: 'json' };
@@ -86,6 +87,7 @@ export const generatedQuestions: Question[] = [
   ...(extinguisherUse as Question[]),
   ...(extinguishers as Question[]),
   ...(fireAfloat as Question[]),
+  ...(fireGasChecks as Question[]),
   ...(fireSpill as Question[]),
   ...(firstAid as Question[]),
   ...(firstAidExtra as Question[]),
