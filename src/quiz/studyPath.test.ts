@@ -108,6 +108,34 @@ describe('lessons teach what their questions test', () => {
     expect(teaches('local-gold-coast', /\bCoomera Island\b/, /\b6\.5 m and over\b/)).toBeDefined();
     expect(teaches('local-gold-coast', /\bWave Break Island\b/, /\b26 January\b/, /\bAustralia Day long weekend\b/)).toBeDefined();
   });
+
+  it('keeps the Moreton Bay and Brisbane water limit boundaries first', () => {
+    const [first, second, third] = pointsOf('local-moreton-bay-brisbane');
+    expect(first?.text).toMatch(/\bCleveland Point\b.*\bAmity Point\b.*\bPumicestone Passage\b.*\b0\.5 nm\b/);
+    expect(second?.text).toMatch(/\bnorthern entrance\b.*\bEPIRB\b.*\bSouth Passage\b.*\blevel 100\b/);
+    expect(third?.text).toMatch(/\bSouth Passage\b.*\bJumpinpin\b.*\bcoastal bars\b/);
+  });
+
+  it('teaches which Moreton Bay and Brisbane speed limits bind every vessel and which bind only some', () => {
+    const region = 'local-moreton-bay-brisbane';
+    expect(teaches(region, /\bAll vessels\b/, /\b6 knots\b/, /\bBrisbane River\b/, /\bexcept the Bremer\b/, /\bLogan\b/,
+      /\bWaterford\b/, /\bTingalpa Creek\b/, /\bMolle Road\b/, /\bManly Harbour\b/, /\bTangalooma Wrecks\b/)?.source)
+      .toBe('MSQ schedule of speed limits');
+    expect(teaches(region, /\bOnly vessels 8 m and over\b/, /\b6 knots\b/, /\bPine\b/, /\bCaboolture\b/, /\bBald Hills Creek\b/))
+      .toBeDefined();
+    expect(teaches(region, /\b8 m and over\b/, /\b15 knots\b/, /\bStory Bridge\b/, /\bWilliam Jolly Bridge\b/)).toBeDefined();
+    expect(teaches(region, /\b13 knots\b/, /\b8 knots\b/, /\bLuggage Point\b/, /\bonly ships drawing 3\.0 m or more\b/))
+      .toBeDefined();
+    expect(teaches(region, /\bLake Somerset\b/, /\bno limit, not even 40 knots\b/, /\b6 knots for all\b/, /\bnorth\b/))
+      .toBeDefined();
+  });
+
+  it('teaches the 10 knot cap for vessels over 8 m in the southern Moreton Bay go slow areas, keeping the rules for every go slow area', () => {
+    expect(teaches('local-moreton-bay-brisbane', /\bgo slow\b/, /\bfour southern\b/, /\bKrummel Passage\b/,
+      /\bover 8 m\b/, /\b10 knots\b/)?.source).toBe('Moreton Bay Zoning Plan');
+    expect(teaches('local-moreton-bay-brisbane', /\bgo slow\b/, /\bplaning\b/, /\btowing\b/, /\bPWC\b/, /\bmost direct route\b/))
+      .toBeDefined();
+  });
 });
 
 describe('nextLesson', () => {
