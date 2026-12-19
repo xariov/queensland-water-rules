@@ -14,6 +14,7 @@ import coldCallFog from './cold-call-fog.json' with { type: 'json' };
 import distressCalls from './distress-calls.json' with { type: 'json' };
 import diveLights from './dive-lights.json' with { type: 'json' };
 import dyeFlags from './dye-flags.json' with { type: 'json' };
+import emergencyCare from './emergency-care.json' with { type: 'json' };
 import emergencyGaps from './emergency-gaps.json' with { type: 'json' };
 import environment from './environment.json' with { type: 'json' };
 import epirbHandling from './epirb-handling.json' with { type: 'json' };
@@ -79,6 +80,7 @@ export const generatedQuestions: Question[] = [
   ...(distressCalls as Question[]),
   ...(diveLights as Question[]),
   ...(dyeFlags as Question[]),
+  ...(emergencyCare as Question[]),
   ...(emergencyGaps as Question[]),
   ...(environment as Question[]),
   ...(epirbHandling as Question[]),

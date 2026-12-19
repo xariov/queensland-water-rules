@@ -2676,6 +2676,40 @@ describe('question bank', () => {
     expect(accessibleExtinguisher.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests chest compression depth, what never to do for hypothermia, blocking a hole in the hull, and keeping a stalled engine dry', () => {
+    // Knowledge base section 13 "Cold water, survival and first aid":
+    // compress the centre of the chest one third of its depth, and never rub
+    // or massage the limbs, give alcohol, or use a hot bath or a fire to
+    // treat hypothermia (Workbook s5.3 to s5.8; DRSABCD Factsheet). "General
+    // emergency response": block any hull holes with whatever slows the
+    // inflow (Workbook s5.0 and s5.2). "Engine failure": work under a
+    // waterproof cover, as a wet ignition frustrates restarts (Workbook
+    // s5.1). Statewide content the CAT may test, so only questions outside
+    // Local waters count, matched on the correct option, as the bank already
+    // names these facts only in explanations and wrong options.
+    const emergencyQuestions = allQuestions.filter(
+      (question) => question.topicId === 'emergencies' && !isLocalWatersQuestion(question),
+    );
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const compressionDepth = emergencyQuestions.filter((question) => /\bone third\b/i.test(correctOption(question)));
+    expect(compressionDepth.length).toBeGreaterThanOrEqual(1);
+    const hypothermiaNever = emergencyQuestions.filter(
+      (question) =>
+        /\bhypotherm/i.test(question.question) &&
+        /\b(?:rub|massage|alcohol|hot bath)\b/i.test(correctOption(question)),
+    );
+    expect(hypothermiaNever.length).toBeGreaterThanOrEqual(1);
+    const blockHole = emergencyQuestions.filter(
+      (question) => /\bhole\b/i.test(question.question) && /\b(?:block|plug|stuff)/i.test(correctOption(question)),
+    );
+    expect(blockHole.length).toBeGreaterThanOrEqual(1);
+    const dryIgnition = emergencyQuestions.filter(
+      (question) =>
+        /\bengine\b/i.test(question.question) && /\b(?:waterproof|dry)\b/i.test(correctOption(question)),
+    );
+    expect(dryIgnition.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);
