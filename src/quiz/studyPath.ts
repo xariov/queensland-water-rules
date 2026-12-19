@@ -79,7 +79,6 @@ const NOOSA_RIVER_ZONE = 'TOMSR Schedule 5';
 const SUNSHINE_COAST_FREESTYLING = 'Waterways Management Regulation s19';
 const RESTRICTED_WATER_SKI_AREAS = 'MSQ restricted water ski areas';
 const COASTAL_BARS = 'TOMSR Schedule 1';
-const PARTIALLY_SMOOTH_SCHEDULE = 'TOMSR Schedule 7';
 const SMOOTH_WATERS_SCHEDULE = 'TOMSR Schedule 8';
 const BRISBANE_NORTH_MAP = 'MSQ Brisbane north water limits map';
 const MORETON_BAY_ZONING_PLAN = 'Moreton Bay Zoning Plan';
@@ -862,19 +861,11 @@ export const STUDY_PATH: readonly Lesson[] = [
     topicId: 'local-moreton-bay-brisbane',
     points: [
       {
-        text: 'Moreton Bay south of a line from Cleveland Point to Amity Point is smooth water, as is Pumicestone Passage; north of that line the open bay is partially smooth.',
+        text: 'Moreton Bay south of a line from Cleveland Point to Amity Point is smooth, as is Pumicestone Passage. North of it the bay is partially smooth, but smooth within 0.5 nm of land, islands included.',
         source: SMOOTH_WATERS_SCHEDULE,
       },
       {
-        text: 'In the partially smooth bay, water within 0.5 nm of land counts as smooth, off island shores such as Moreton and Bribie as well as the mainland.',
-        source: BRISBANE_NORTH_MAP,
-      },
-      {
-        text: 'South Passage, between Moreton and North Stradbroke islands, is beyond partially smooth waters, so a boat there needs level 100 or higher lifejackets.',
-        source: PARTIALLY_SMOOTH_SCHEDULE,
-      },
-      {
-        text: 'Across the middle of the northern entrance the 2 nm EPIRB line runs along the bay\'s limit, so a boat leaving the bay there needs an EPIRB at once.',
+        text: 'Leave the bay through the middle of its northern entrance and you need an EPIRB at once. South Passage is beyond partially smooth waters, so a boat there needs level 100 or higher lifejackets.',
         source: BRISBANE_NORTH_MAP,
       },
       {
@@ -882,11 +873,19 @@ export const STUDY_PATH: readonly Lesson[] = [
         source: COASTAL_BARS,
       },
       {
-        text: 'Between the Story Bridge and the William Jolly Bridge, the Brisbane River limit is 15 knots for vessels 8 m and over.',
+        text: 'All vessels keep to 6 knots in creeks off the Brisbane River except the Bremer River, on the Logan above Waterford, up Tingalpa Creek from Molle Road, in Manly Harbour and at the Tangalooma Wrecks.',
         source: SPEED_LIMIT_SCHEDULE,
       },
       {
-        text: 'In Moreton Bay Marine Park go slow areas no vessel may plane or tow anyone, and a PWC may only travel by the most direct route between two places.',
+        text: 'Only vessels 8 m and over are bound by 15 knots between the Story Bridge and the William Jolly Bridge, and by 6 knots on the Pine and Caboolture rivers and Bald Hills Creek.',
+        source: SPEED_LIMIT_SCHEDULE,
+      },
+      {
+        text: 'The Brisbane River\'s 13 knots below Luggage Point and 8 knots above it bind only ships drawing 3.0 m or more. Lake Somerset has no limit, not even 40 knots, except 6 knots for all across its north.',
+        source: SPEED_LIMIT_SCHEDULE,
+      },
+      {
+        text: 'Moreton Bay Marine Park go slow areas ban planing and towing, and a PWC may only take the most direct route. In four southern ones, such as Krummel Passage, vessels over 8 m also keep to 10 knots.',
         source: MORETON_BAY_ZONING_PLAN,
       },
       {

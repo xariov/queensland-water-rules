@@ -340,12 +340,25 @@ The domain language agreed in that session lives in /CONTEXT.md.
    that binds every vessel, against 40 knots across the whole lake, a
    limit binding only vessels 8 m and over and no limit but the
    statewide 6 knot rule within 30 m. The
-   Moreton Bay and Brisbane lesson now has eight key points,
-   water limit boundaries first, with its two Lake Wivenhoe points
-   merged into one; the statewide water limits lesson already teaches
-   the 2 nm EPIRB belt around any land, so the region's lesson no
-   longer repeats it. The Brisbane River rowing light stays in its
-   statewide topic. Not yet tested by a question of its own: the
+   Moreton Bay and Brisbane lesson now has eight key points, led by
+   three on water limit boundaries and coastal bars: one joins the
+   Cleveland Point to Amity Point line, Pumicestone Passage and the
+   0.5 nm smooth strip, one joins the northern entrance EPIRB line and
+   South Passage's level 100 lifejackets, and one names the South
+   Passage and Jumpinpin bars. The statewide water limits lesson
+   already teaches the 2 nm EPIRB belt around any land, so the
+   region's lesson does not repeat it. Three speed limit points follow:
+   the 6 knot limits binding every vessel (the creeks off the Brisbane
+   River except the Bremer, the Logan above Waterford, Tingalpa Creek
+   above Molle Road, Manly Harbour and the Tangalooma Wrecks), the
+   limits binding only vessels 8 m and over (15 knots in the city reach
+   and 6 knots on the Pine and Caboolture rivers and Bald Hills Creek),
+   and the Brisbane River's 13 and 8 knot limits binding only ships
+   drawing 3.0 m or more, with Lake Somerset's lack of any limit but
+   6 knots across its north. The go slow point adds the 10 knot cap
+   for vessels over 8 m in the four southern areas such as Krummel
+   Passage, and the two Lake Wivenhoe points stay merged into one. The
+   Brisbane River rowing light stays in its statewide topic. Not yet tested by a question of its own: the
    other speed limit entry (the Brisbane River's 6 knot reach from
    Kookaburra Park up to Mount Crosby Weir).
    The Gold Coast water limits and designated coastal bars were
