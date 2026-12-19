@@ -403,12 +403,19 @@ export const STUDY_PATH: readonly Lesson[] = [
   {
     topicId: 'lateral-marks',
     points: [
+      {
+        text: 'Queensland uses the IALA Buoyage System A: each type of mark has its own mix of colour, shape, topmark and light.',
+        source: BUOYAGE,
+      },
       { text: 'Lateral marks show the sides of a channel: red port marks and green starboard marks.', source: BUOYAGE },
       {
         text: 'Heading upstream, away from the sea, keep red marks on your left and green on your right. Heading out to sea, swap them.',
         source: BUOYAGE,
       },
-      { text: 'At night port marks show a red light and starboard marks a green light.', source: BUOYAGE },
+      {
+        text: 'At night port marks show a red light and starboard marks a green light. Any flash rhythm may be used: the colour tells you the side.',
+        source: BUOYAGE,
+      },
       { text: 'Where a red and a green mark sit close together as a pair, pass between them.', source: BUOYAGE },
       {
         text: 'Where the direction is unclear, the chart shows a direction of buoyage arrow. In the Gold Coast Broadwater the Seaway counts as the sea entrance.',
@@ -588,7 +595,7 @@ export const STUDY_PATH: readonly Lesson[] = [
     topicId: 'weather',
     points: [
       {
-        text: 'Bureau of Meteorology coastal waters forecasts cover waters within 60 nm of the coast, and warnings go out for strong winds and above.',
+        text: 'Bureau of Meteorology coastal waters forecasts cover waters within 60 nm of the coast. Warnings go out for strong winds and above and are renewed every 6 hours.',
         source: WEATHER,
       },
       {
@@ -611,13 +618,21 @@ export const STUDY_PATH: readonly Lesson[] = [
         text: 'Seas roughly double over 12 hours of steady wind. If you see whitecaps offshore, stay in sheltered water.',
         source: WEATHER,
       },
+      {
+        text: 'Beaufort force 6, a strong breeze, is 22 to 27 knots with rough seas of 3 to 4 m. Force 8, a gale, is 34 to 40 knots.',
+        source: WEATHER,
+      },
+      {
+        text: 'Swell comes from distant weather: long and smooth, with a period over 8 seconds, and it breaks heavily in shallowing water. Heavy swell is over 4 m.',
+        source: WEATHER,
+      },
     ],
   },
   {
     topicId: 'tides-bars',
     points: [
       {
-        text: 'Most of the Queensland coast gets two high and two low tides a day, each almost an hour later than the day before.',
+        text: 'Most of the Queensland coast gets two high and two low tides a day, each almost an hour later than the day before. The range is about 6 m around Mackay.',
         source: TIDES,
       },
       {
@@ -626,6 +641,14 @@ export const STUDY_PATH: readonly Lesson[] = [
       },
       {
         text: 'Chart depths are measured from chart datum, usually the lowest astronomical tide. Actual depth is the charted depth plus the tide height.',
+        source: TIDES,
+      },
+      {
+        text: 'Low pressure raises the sea above the predicted tide and high pressure lowers it. Strong, lasting wind pushes water the way it blows.',
+        source: TIDES,
+      },
+      {
+        text: 'Charted overhead clearances are measured above highest astronomical tide (HAT), and they shrink during king tides and floods.',
         source: TIDES,
       },
       {
