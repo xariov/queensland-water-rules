@@ -2641,6 +2641,41 @@ describe('question bank', () => {
     expect(lightsUnobscured.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests watching for reflash, cooling an LPG cylinder threatened by fire, checking gas joints with soapy water, and mounting the extinguisher somewhere accessible', () => {
+    // Knowledge base section 13 "Fire": once a fire afloat is out, watch for
+    // reflash, and cool an LPG cylinder threatened by fire with water,
+    // evacuating if flames threaten to engulf it (Workbook s5.3 to s5.8).
+    // Section 11 "Boat and equipment checks": check LPG joints with soapy
+    // water, never a match (Workbook s2.1 to s2.5). Section 4 "Fire fighting
+    // equipment": mount at least one dry powder extinguisher in an
+    // accessible dry position, away from likely fire sources (Workbook
+    // s2.8). Statewide content the CAT may test, so only questions outside
+    // Local waters count, matched on the correct option, as the bank already
+    // names these facts only in explanations and wrong options.
+    const fireQuestions = allQuestions.filter(
+      (question) =>
+        (question.topicId === 'fire-safety' || question.topicId === 'emergencies') &&
+        !isLocalWatersQuestion(question),
+    );
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const reflash = fireQuestions.filter((question) =>
+      /\b(?:reflash|flar(?:e|ing) up again|re-?ignit)/i.test(correctOption(question)),
+    );
+    expect(reflash.length).toBeGreaterThanOrEqual(1);
+    const coolCylinder = fireQuestions.filter(
+      (question) =>
+        /\b(?:LPG|gas) (?:cylinder|bottle)\b/i.test(question.question) && /\bcool\b/i.test(correctOption(question)),
+    );
+    expect(coolCylinder.length).toBeGreaterThanOrEqual(1);
+    const soapyWater = fireQuestions.filter((question) => /\bsoapy water\b/i.test(correctOption(question)));
+    expect(soapyWater.length).toBeGreaterThanOrEqual(1);
+    const accessibleExtinguisher = fireQuestions.filter(
+      (question) =>
+        /\bextinguisher\b/i.test(question.question) && /\baccessible\b/i.test(correctOption(question)),
+    );
+    expect(accessibleExtinguisher.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);

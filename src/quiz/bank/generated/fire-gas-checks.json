@@ -1,0 +1,120 @@
+[
+ {
+  "id": "fire-gas-checks-after-the-fire",
+  "topicId": "emergencies",
+  "question": "You have just put out a fire in the engine compartment with your extinguisher. What should you do now?",
+  "options": [
+   "Keep the hatches and vents closed and watch for the fire flaring up again.",
+   "Open the hatches and vents to let the smoke and heat escape.",
+   "Restart the engine straight away and head for the nearest ramp.",
+   "Stow the empty extinguisher and stand the crew down, as the danger has passed."
+  ],
+  "explanation": "Fuel and fittings stay hot after the flames die, so a fire that looks out can flare up again (reflash) once it gets fresh air or a spark. Keep the hatches and vents closed to starve it of oxygen, consider isolating the battery rather than cranking the engine, and keep watching until you are sure it is out for good.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook: fire on board",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "After putting out a fire",
+   "layout": {
+    "kind": "card",
+    "icon": "fireExtinguisher",
+    "label": "Engine compartment fire just put out"
+   },
+   "vessels": [],
+   "id": "fire-gas-checks-after-the-fire"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "fire-gas-checks-cylinder-threatened",
+  "topicId": "fire-safety",
+  "question": "A fire on board is spreading toward your LPG cylinder. What should you do?",
+  "options": [
+   "Cool the cylinder with water, and evacuate the boat if the flames threaten to engulf it.",
+   "Open the cylinder valve to let the gas out before the heat builds up.",
+   "Turn on the bilge blower to clear any gas from around the cylinder.",
+   "Stay aboard fighting the fire however close the flames get, as leaving is the greater danger."
+  ],
+  "explanation": "Heat builds pressure inside an LPG cylinder, so keep it cool with water and keep its valve shut so no gas feeds the fire, and touch no electrical switches, as a spark can ignite leaking gas. If flames threaten to engulf the cylinder, get everyone off the boat, because no fire fighting is worth the risk of it bursting.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook: fire on board",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Fire near the gas cylinder",
+   "layout": {
+    "kind": "card",
+    "icon": "fireExtinguisher",
+    "label": "Fire spreading toward the LPG cylinder",
+    "badge": "LPG"
+   },
+   "vessels": [],
+   "id": "fire-gas-checks-cylinder-threatened"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "fire-gas-checks-joint-leak-test",
+  "topicId": "fire-safety",
+  "question": "How should you check the joints in your boat's LPG gas system for leaks?",
+  "options": [
+   "Brush soapy water over each joint and look for bubbles.",
+   "Pass a lit match or lighter along each joint and look for a flame.",
+   "Rely on a gas detector, as once one is fitted the joints need no other check.",
+   "Turn on the cabin lights and look for a haze of gas around each joint."
+  ],
+  "explanation": "Soapy water bubbles wherever gas escapes, so it finds a leak without any risk of ignition, whereas a match, a lighter or even the spark of a light switch can set leaking gas alight. LPG is heavier than air and pools in the bilge, so have the system installed and serviced by licensed gas fitters, and treat a gas detector or flame failure device as an extra safeguard, not a substitute for checking.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 2.1 to 2.5: boat and equipment checks",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Checking the gas system",
+   "layout": {
+    "kind": "card",
+    "icon": "fuel",
+    "label": "Checking the LPG system for leaks",
+    "badge": "LPG"
+   },
+   "vessels": [],
+   "id": "fire-gas-checks-joint-leak-test"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "fire-gas-checks-extinguisher-mounting",
+  "topicId": "fire-safety",
+  "question": "Where should you mount the dry powder extinguisher on a boat that carries fuel?",
+  "options": [
+   "In an accessible, dry position, away from likely fire sources.",
+   "Right beside the engine, where a fire is most likely to start.",
+   "Above the stove, so it is close at hand in the galley.",
+   "In a sealed locker below deck, where it stays dry and out of the way."
+  ],
+  "explanation": "A fire at the engine or the stove can cut you off from an extinguisher mounted beside it, and one shut away in a locker costs you seconds a small fire will not give you. Mount it where you can grab it quickly without reaching past a likely fire source, and keep it dry, out of the salt spray, so it works when you need it.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: safety equipment for recreational ships",
+    "url": "https://www.msq.qld.gov.au/safety/safety-equipment-recreational-ships"
+   }
+  ],
+  "scene": {
+   "title": "Mounting the extinguisher",
+   "layout": {
+    "kind": "card",
+    "icon": "fireExtinguisher",
+    "label": "Dry powder extinguisher on board"
+   },
+   "vessels": [],
+   "id": "fire-gas-checks-extinguisher-mounting"
+  },
+  "correctIndex": 0
+ }
+]
