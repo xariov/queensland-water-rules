@@ -611,6 +611,34 @@ describe('question bank', () => {
     expect(bribieBridge.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests the Bribie Island freestyling ban south of Wrights Creek and the lower Noosa River 20 knot limit outside the holidays with Local waters questions', () => {
+    // Knowledge base section 20: section 19 of the Waterways Management
+    // Regulation bans freestyling, surfing and wave jumping within 100 m of
+    // Bribie Island's shore south of Wrights Creek, and MSQ's schedule of
+    // speed limits makes the lower Noosa River downstream of a line from the
+    // eastern side of Sheep Island to Noosa North Shore 20 knots, with the
+    // holiday 6 knot limit on top only from 1 December to 31 January and at
+    // Easter.
+    const sunshineCoastQuestions = allQuestions.filter(
+      (question) => isLocalWatersQuestion(question) && question.topicId === 'local-sunshine-coast',
+    );
+    const bribieFreestyle = sunshineCoastQuestions.filter(
+      (question) =>
+        /\bWrights Creek\b/.test(question.question) &&
+        /freestyl|wave jump/i.test(question.options[question.correctIndex]) &&
+        question.citations.some((citation) => /section 19/.test(citation.reference)),
+    );
+    const noosaLowerRiver = sunshineCoastQuestions.filter(
+      (question) =>
+        /\bSheep Island\b/.test(question.question) &&
+        /\bNovember\b/.test(question.question) &&
+        /\b20 knots\b/.test(question.options[question.correctIndex]) &&
+        question.citations.some((citation) => /schedule of speed limits/.test(citation.reference)),
+    );
+    expect(bribieFreestyle.length).toBeGreaterThanOrEqual(1);
+    expect(noosaLowerRiver.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('never teaches a repealed waterways management plan as current', () => {
     // Knowledge base sections 19 and 20: the Transport Infrastructure
     // (Waterways Management) Regulation 2012 repealed the Gold Coast and

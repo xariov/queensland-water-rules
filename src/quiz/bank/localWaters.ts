@@ -857,6 +857,21 @@ export const localWatersQuestions: Question[] = [
     scene: cardScene('local-sunshine-coast-mooloolah-freestyle', 'A runabout on the Mooloolah River', 'chart', 'Mooloolah River, in a runabout'),
   },
   {
+    id: 'local-sunshine-coast-bribie-freestyle',
+    topicId: 'local-sunshine-coast',
+    question: 'You ride your PWC in Pumicestone Passage about 50 metres off Bribie Island\'s shore, south of Wrights Creek. No houses are in sight, and you are well over 30 metres from any other craft and 60 metres from anyone in the water. May you jump the swell?',
+    options: [
+      'No: the Waterways Management Regulation bans freestyling, surfing and wave jumping within 100 metres of Bribie Island\'s shore south of Wrights Creek.',
+      'Yes: the statewide 200 metre freestyling rule applies only near visible houses.',
+      'Yes: you are more than 30 metres from other craft and 60 metres from people in the water.',
+      'Yes: the regulation\'s Sunshine Coast freestyling bans cover only the Mooloolah River.',
+    ],
+    correctIndex: 0,
+    explanation: 'Section 19 of the Waterways Management Regulation bans any watercraft from freestyling, surfing or wave jumping within 100 metres of Bribie Island\'s shore south of Wrights Creek, one of three parts of Pumicestone Passage it lists beside the Mooloolah River, Tooway Creek and parts of the Maroochy River. Inside that strip the ban holds however far you are from houses, other craft and people in the water. Keeping 30 metres from other craft and 60 metres from people in the water, and the statewide 200 metre rule near visible houses, add to the listed bans; they never lift them.',
+    citations: [sunshineCoastFreestyling],
+    scene: cardScene('local-sunshine-coast-bribie-freestyle', 'A PWC off Bribie Island', 'pwc', 'Pumicestone Passage, off Bribie Island'),
+  },
+  {
     id: 'local-sunshine-coast-cootharaba-pwc',
     topicId: 'local-sunshine-coast',
     question: 'You want to ride your PWC on Lake Cootharaba. What applies?',
@@ -915,6 +930,21 @@ export const localWatersQuestions: Question[] = [
     explanation: 'On top of the permanent limits, a 6 knot limit covers the Noosa River, Noosa Inlet and their creeks from the river mouth up to near the "T" Boat Jetty on Gympie Terrace, Noosaville, Lake Weyba excepted. It applies over the summer holiday (1 December to 31 January) and at Easter (Good Friday to Easter Monday, plus the Easter school holidays).',
     citations: [msqSpeedLimitSchedule],
     scene: cardScene('local-sunshine-coast-noosa-holiday-speed', 'Summer on the Noosa River', 'chart', 'Lower Noosa River, 28 December'),
+  },
+  {
+    id: 'local-sunshine-coast-noosa-lower-river-speed',
+    topicId: 'local-sunshine-coast',
+    question: 'On a weekday in early November, outside both the summer holiday and Easter periods, you drive your runabout down the lower Noosa River, downstream of the line from the eastern side of Sheep Island to Noosa North Shore. You keep mid-river, more than 60 metres from the shore, outside Noosa Inlet, the waters between Noosa North Shore and Goat Island and the commercial PWC area, well clear of people in the water, moored boats and jetties. What is the speed limit?',
+    options: [
+      '20 knots, the permanent limit for the lower river there.',
+      '6 knots, because the holiday limit applies all year.',
+      'Up to 40 knots, the smooth waters limit.',
+      '6 knots at all times, because the river is a marine zone.',
+    ],
+    correctIndex: 0,
+    explanation: 'The MSQ schedule of speed limits makes the lower Noosa River downstream of a line from the eastern side of Sheep Island to Noosa North Shore 20 knots, outside its 6 knot areas and the commercial PWC area, so the 40 knot smooth waters limit does not apply there. The holiday 6 knot limit sits on top of it only over the summer holiday (1 December to 31 January) and at Easter. The Noosa River marine zone bans PWC and freestyling but sets no speed limit of its own.',
+    citations: [msqSpeedLimitSchedule],
+    scene: cardScene('local-sunshine-coast-noosa-lower-river-speed', 'A runabout on the lower Noosa River', 'chart', 'Lower Noosa River, early November'),
   },
   {
     id: 'local-sunshine-coast-mooloolah-towing',

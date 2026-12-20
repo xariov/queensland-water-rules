@@ -74,7 +74,7 @@ The domain language agreed in that session lives in /CONTEXT.md.
    generated/marks.json stay in their statewide topics, because they
    come from the statewide workbook and may be on the CAT. Today the
    bank holds 23 Moreton Bay and Brisbane questions, 22 Gold Coast
-   questions and 18 Sunshine Coast questions.
+   questions and 20 Sunshine Coast questions.
 
 4. **Question depth vs the 100 percent bar.** Resolved (planning
    session, July 2026): mastered means the last two answers to a
@@ -237,6 +237,19 @@ The domain language agreed in that session lives in /CONTEXT.md.
    no one may be towed, a child on a tube included, against only
    waterskiing being restricted, keeping to 6 knots under the bridge
    and 8 am to 5 pm hours.
+   Two more, also added in December 2026, bring the region to 20: one
+   tests section 19 of the Waterways Management Regulation, which bans
+   freestyling, surfing and wave jumping within 100 m of Bribie
+   Island's shore south of Wrights Creek, so a PWC rider 50 m off that
+   shore may not jump the swell, against the statewide 200 m rule
+   applying only near visible houses, the 30 m and 60 m distances
+   being enough and the bans covering only the Mooloolah River; the
+   other tests the lower Noosa River downstream of the line from the
+   eastern side of Sheep Island to Noosa North Shore in early
+   November, where a runabout mid-river is held to the permanent 20
+   knot limit, against the holiday 6 knot limit applying all year,
+   the 40 knot smooth waters limit and a 6 knot limit for the marine
+   zone.
    Moreton Bay and Brisbane rules were sourced in December 2026 into
    knowledge-base.md section 21, from legislation.qld.gov.au and MSQ
    PDFs: the partially smooth limits of Moreton Bay (TOMSR Schedule
