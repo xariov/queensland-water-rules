@@ -2923,6 +2923,53 @@ describe('question bank', () => {
     expect(securiteMessage.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests the 2 nm EPIRB belt around islands too small for the maps, the diver\'s inflatable diving jacket, showing proof of EPIRB registration, and a 4 kW boat needing registration but no licence', () => {
+    // Knowledge base section 5 "Definitions": the 2 nm EPIRB belt runs
+    // around any land above the highest water mark, including islands too
+    // small to show on the maps. Section 4 "Lifejackets": a diver wearing an
+    // inflatable diving jacket on a boat engaged in diving is the exception
+    // to carrying a lifejacket for each person (rule-corrections.md "Levels
+    // required by water" accepts one in smooth waters). Section 4 "EPIRBs":
+    // proof of AMSA registration must be shown to marine inspectors. Section
+    // 1 "RMDL": a boat with a 4 kW motor must be registered but can be
+    // driven unlicensed. Statewide content the CAT may test, so only
+    // questions outside Local waters count, as the bank already names these
+    // facts only in a Local waters question, explanations and wrong options.
+    const statewide = allQuestions.filter((question) => !isLocalWatersQuestion(question));
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const islandBelt = statewide.filter(
+      (question) =>
+        question.topicId === 'water-limits' &&
+        /\bisland|islet\b/i.test(question.question) &&
+        /\bmap\b/i.test(question.question) &&
+        /\bany land\b|\btoo small\b/i.test(correctOption(question)),
+    );
+    expect(islandBelt.length).toBeGreaterThanOrEqual(1);
+    const divingJacket = statewide.filter(
+      (question) =>
+        /diving jacket/i.test(question.question) &&
+        /\bno\b/i.test(correctOption(question)) &&
+        /div/i.test(correctOption(question)),
+    );
+    expect(divingJacket.length).toBeGreaterThanOrEqual(1);
+    const epirbProof = statewide.filter(
+      (question) =>
+        question.topicId === 'signalling-equipment' &&
+        /\bEPIRB\b/.test(question.question) &&
+        /officer|inspector/i.test(question.question) &&
+        /regist/i.test(correctOption(question)),
+    );
+    expect(epirbProof.length).toBeGreaterThanOrEqual(1);
+    const fourKilowatt = statewide.filter(
+      (question) =>
+        question.topicId === 'licences' &&
+        /\b4 kW\b/.test(question.question) &&
+        /regist/i.test(correctOption(question)) &&
+        /no (marine )?licence/i.test(correctOption(question)),
+    );
+    expect(fourKilowatt.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);
