@@ -1,0 +1,131 @@
+[
+ {
+  "id": "island-diver-reg-epirb-islet",
+  "topicId": "water-limits",
+  "question": "In open waters beyond the partially smooth limits, you are 3 nautical miles from the mainland but about 1 nautical mile from a small rocky islet. The islet stays above high water but is too small to show on the MSQ water limits map. Does the law require you to carry an EPIRB there?",
+  "options": [
+   "No: the 2 nautical mile belt runs around any land above the highest water mark, however small.",
+   "Yes: only the mainland and islands shown on the map count as land.",
+   "Yes: every boat in open waters must carry an EPIRB.",
+   "Only if the islet is inhabited."
+  ],
+  "explanation": "Beyond smooth and partially smooth waters, an EPIRB is required once you are more than 2 nautical miles from land, and land means any land above the highest water mark, even an islet too small to show on the maps. At 1 nautical mile from the islet you are inside its belt, but carry an EPIRB anyway if your trip will take you more than 2 nautical miles from all land.",
+  "citations": [
+   {
+    "reference": "Transport Operations (Marine Safety) Regulation 2016, section 9 (EPIRBs)",
+    "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2016-0154#sec.9"
+   },
+   {
+    "reference": "Maritime Safety Queensland: water limits maps",
+    "url": "https://www.msq.qld.gov.au/waterways/water-limit-maps"
+   }
+  ],
+  "scene": {
+   "title": "Near a small islet offshore",
+   "layout": {
+    "kind": "card",
+    "icon": "epirb",
+    "label": "A small islet offshore"
+   },
+   "vessels": [],
+   "id": "island-diver-reg-epirb-islet"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "island-diver-reg-diving-jacket",
+  "topicId": "lifejacket-types",
+  "question": "Your registered boat is on a dive trip in smooth waters, and a diver aboard is wearing a compliant inflatable diving jacket. Must you also carry a lifejacket for that diver?",
+  "options": [
+   "No: a diver wearing one on a boat engaged in diving needs no other lifejacket.",
+   "Yes: every person aged 1 or more needs a level 50 or higher lifejacket carried, divers included.",
+   "Yes, unless the diver is in the water at the time.",
+   "Only if your boat is under 4.8 metres."
+  ],
+  "explanation": "A lifejacket must be carried for every person aged 1 or more, except a diver wearing an inflatable diving jacket on a boat engaged in diving. In smooth waters a compliant inflatable diving jacket is accepted in place of a lifejacket, but everyone else aboard still needs their own.",
+  "citations": [
+   {
+    "reference": "Transport Operations (Marine Safety) Regulation 2016, section 22 (lifejackets to be carried)",
+    "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2016-0154#sec.22"
+   }
+  ],
+  "scene": {
+   "title": "A diver's inflatable jacket",
+   "layout": {
+    "kind": "card",
+    "icon": "divingFlag",
+    "label": "A diver in an inflatable diving jacket"
+   },
+   "vessels": [],
+   "id": "island-diver-reg-diving-jacket"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "island-diver-reg-epirb-proof",
+  "topicId": "signalling-equipment",
+  "question": "A marine officer stops your boat offshore and asks about your EPIRB. Besides it being within its expiry date, what must you be able to show?",
+  "options": [
+   "Proof that it is registered with the Australian Maritime Safety Authority.",
+   "A receipt showing where you bought it.",
+   "A certificate from a marine radio course.",
+   "Nothing more, because registering an EPIRB is optional."
+  ],
+  "explanation": "An EPIRB must be registered with the Australian Maritime Safety Authority (AMSA) in the name of the owner or master, renewed every 2 years, and proof of that registration must be shown to a marine inspector who asks. The registration links the beacon's digital identity to you, so rescuers can phone you to check an alert.",
+  "citations": [
+   {
+    "reference": "Transport Operations (Marine Safety) Regulation 2016, section 10 (EPIRB registration)",
+    "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2016-0154#sec.10"
+   },
+   {
+    "reference": "Maritime Safety Queensland: safety equipment for recreational ships",
+    "url": "https://www.msq.qld.gov.au/safety/safety-equipment-recreational-ships"
+   }
+  ],
+  "scene": {
+   "title": "An EPIRB check offshore",
+   "layout": {
+    "kind": "card",
+    "icon": "epirb",
+    "label": "A marine officer checks your EPIRB"
+   },
+   "vessels": [],
+   "id": "island-diver-reg-epirb-proof"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "island-diver-reg-four-kw",
+  "topicId": "licences",
+  "question": "Your tinny has a 4 kW outboard. What applies to it?",
+  "options": [
+   "It must be registered, but you need no marine licence to drive it.",
+   "It must be registered, and you need a marine licence to drive it.",
+   "You need a marine licence to drive it, but it need not be registered.",
+   "It need not be registered, and you need no marine licence to drive it."
+  ],
+  "explanation": "Registration starts at 3 kW of engine power, but a marine licence is needed only above 4.5 kW, so a 4 kW boat falls between the two thresholds. Register it, and you may drive it without a licence, unless you tow a skier or other person, which always needs a licensed driver.",
+  "citations": [
+   {
+    "reference": "Transport Operations (Marine Safety) Regulation 2016, section 55 (when a licence is required)",
+    "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2016-0154#sec.55"
+   },
+   {
+    "reference": "Transport Operations (Marine Safety) Regulation 2016, section 26 (which ships must be registered)",
+    "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2016-0154#sec.26"
+   }
+  ],
+  "scene": {
+   "title": "A tinny with a 4 kW outboard",
+   "layout": {
+    "kind": "card",
+    "icon": "registration",
+    "label": "A tinny with a small outboard",
+    "badge": "4 kW"
+   },
+   "vessels": [],
+   "id": "island-diver-reg-four-kw"
+  },
+  "correctIndex": 0
+ }
+]
