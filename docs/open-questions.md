@@ -73,7 +73,7 @@ The domain language agreed in that session lives in /CONTEXT.md.
    generated/ops.json and the Broadwater buoyage question in
    generated/marks.json stay in their statewide topics, because they
    come from the statewide workbook and may be on the CAT. Today the
-   bank holds 23 Moreton Bay and Brisbane questions, 22 Gold Coast
+   bank holds 23 Moreton Bay and Brisbane questions, 25 Gold Coast
    questions and 20 Sunshine Coast questions.
 
 4. **Question depth vs the 100 percent bar.** Resolved (planning
@@ -478,3 +478,24 @@ The domain language agreed in that session lives in /CONTEXT.md.
    because the runabout keeps 30 m from anchored boats, and 6 knots
    only on weekends. The Gold Coast lesson keeps its eight key points,
    the most a lesson may have.
+   Three more, added later in December 2026, bring the Gold Coast to
+   25. One tows children on a tube on Coombabah Lake, a Moreton Bay
+   Marine Park go slow area (knowledge-base.md section 21) where towing
+   a person is a banned motorised water sport, against towing being
+   allowed because the Gold Coast waterskiing bans name only the
+   Coomera River south arm, the Nerang River and Tallebudgera Creek,
+   allowed from 7 am to 7 pm as on Tallebudgera Creek, and allowed
+   within the lake's 6 knot limit. One takes a 5 m runabout up
+   Currumbin Creek, where every vessel is held to 6 knots, against the
+   40 knot smooth waters limit with the distance-off rules, the 40 knot
+   limit because the 6 knot limit binds only vessels 8 m and over as on
+   the Nerang River, and 6 knots only from 8 am to midday as off Crab
+   Island. The last motors a 5 m runabout into the North Wave Break
+   Island anchorage on an ordinary weekday, past a lit yellow special
+   mark buoy at one of its outer corners, where every vessel is held to
+   6 knots, against 6 knots only on Australia Day and its long weekend
+   like the wider Wave Break Island zone, the 40 knot smooth waters
+   limit with the distance-off rules, and no entry because yellow buoys
+   mark a swimming area. The Gold Coast topic's source references now
+   name the Moreton Bay Zoning Plan, and the lesson still keeps its
+   eight key points.

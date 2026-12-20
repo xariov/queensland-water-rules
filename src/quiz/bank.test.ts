@@ -528,6 +528,44 @@ describe('question bank', () => {
     expect(millionairesRow.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests the Coombabah Lake go slow area, the Currumbin Creek 6 knot limit and the North Wave Break Island anchorage with Local waters questions', () => {
+    // Knowledge base section 21 "Moreton Bay Marine Park go slow areas":
+    // Coombabah Lake is a go slow area for natural values, where towing a
+    // person is a banned motorised water sport, though the Gold Coast
+    // waterskiing bans in section 19 do not name it. Section 19 "Gazetted
+    // speed limits in Gold Coast waters": Currumbin Creek is 6 knots for
+    // every vessel, and the North Wave Break Island anchorage is 6 knots,
+    // with lit yellow special mark buoys at its outer corners.
+    const goldCoast = allQuestions.filter(
+      (question) => isLocalWatersQuestion(question) && question.topicId === 'local-gold-coast',
+    );
+    const citesSpeedLimitSchedule = (question: Question): boolean =>
+      question.citations.some((citation) => /\bschedule of speed limits\b/.test(citation.reference));
+    const coombabahLake = goldCoast.filter(
+      (question) =>
+        /\bCoombabah Lake\b/.test(question.question) &&
+        /go slow/i.test(question.options[question.correctIndex]) &&
+        question.citations.some((citation) => /Zoning Plan/.test(citation.reference)),
+    );
+    const currumbinCreek = goldCoast.filter(
+      (question) =>
+        /\bCurrumbin Creek\b/.test(question.question) &&
+        /\b6 knots\b/.test(question.options[question.correctIndex]) &&
+        /every vessel|all vessels/.test(question.options[question.correctIndex]) &&
+        citesSpeedLimitSchedule(question),
+    );
+    const northWaveBreak = goldCoast.filter(
+      (question) =>
+        /\bWave Break Island\b/.test(question.question) &&
+        /\byellow\b/.test(question.question) &&
+        /\b6 knots\b/.test(question.options[question.correctIndex]) &&
+        citesSpeedLimitSchedule(question),
+    );
+    expect(coombabahLake.length).toBeGreaterThanOrEqual(1);
+    expect(currumbinCreek.length).toBeGreaterThanOrEqual(1);
+    expect(northWaveBreak.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('covers the Sunshine Coast with Local waters questions no mock test form can deal', () => {
     // Knowledge base section 20 "Local waters: Sunshine Coast": region-specific
     // rules the CAT does not test, so every one must sit in Local waters,

@@ -278,6 +278,7 @@ const localWatersTopics: Topic[] = [
       'TOMSR Sch 8', 'TOMSR Sch 7', 'MSQ Brisbane south water limits map', 'TOMSR Sch 1',
       'MSQ personal watercraft guidance', 'TOMSR Sch 5', 'TOMSR s178', 'Waterways Management Regulation s18 and s19',
       'GCWA Marine Stadium notice', 'MSQ schedule of speed limits', 'GCWA speed limits', 'GCWA Paradise Point Channel trial',
+      'Moreton Bay Zoning Plan',
     ],
   },
   {
