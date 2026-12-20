@@ -74,7 +74,7 @@ The domain language agreed in that session lives in /CONTEXT.md.
    generated/marks.json stay in their statewide topics, because they
    come from the statewide workbook and may be on the CAT. Today the
    bank holds 23 Moreton Bay and Brisbane questions, 22 Gold Coast
-   questions and 16 Sunshine Coast questions.
+   questions and 18 Sunshine Coast questions.
 
 4. **Question depth vs the 100 percent bar.** Resolved (planning
    session, July 2026): mastered means the last two answers to a
@@ -226,6 +226,17 @@ The domain language agreed in that session lives in /CONTEXT.md.
    Bridge in the same point as the 6 knot limits on Currimundi Lake,
    the Mooloolah River below McKenzies Bridge and the 100 m strip of
    Pumicestone Passage along Caloundra.
+   Two more, added later in December 2026, bring the region to 18,
+   both on MSQ's restricted water ski areas: one tests Eudlo Creek's
+   reach from 50 m to 1,500 m upstream of the Fishermans Road public
+   boat ramp, where only a boat no longer than 6.4 m may tow, on a
+   single line, so a 7 m ski boat may not, against the reach being
+   open to any boat, the Tewantin 8 am to 5 pm hours and towing one
+   person with an observer aboard; the other tests the waters within
+   50 m north or south of the Bribie Island Bridge at Bellara, where
+   no one may be towed, a child on a tube included, against only
+   waterskiing being restricted, keeping to 6 knots under the bridge
+   and 8 am to 5 pm hours.
    Moreton Bay and Brisbane rules were sourced in December 2026 into
    knowledge-base.md section 21, from legislation.qld.gov.au and MSQ
    PDFs: the partially smooth limits of Moreton Bay (TOMSR Schedule
