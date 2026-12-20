@@ -1,0 +1,118 @@
+[
+ {
+  "id": "radio-weather-vhf-channel",
+  "topicId": "distress",
+  "question": "You want to hear a marine weather forecast on your VHF radio. Which channel carries weather in many areas?",
+  "options": [
+   "Channel 67.",
+   "Channel 16.",
+   "Channel 73.",
+   "Channel 88."
+  ],
+  "explanation": "VHF channel 67 carries weather in many areas, and many rescue stations monitor both 16 and 67 around the clock. Channel 16 is the emergency and initial calling channel, not for long broadcasts or chat, while 88 is the 27 MHz channel most volunteer rescue groups monitor.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: marine radio and emergency calls",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Weather on a VHF radio",
+   "layout": {
+    "kind": "card",
+    "icon": "radio",
+    "label": "Marine weather by VHF radio"
+   },
+   "vessels": [],
+   "id": "radio-weather-vhf-channel"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "radio-weather-hf-frequency",
+  "topicId": "distress",
+  "question": "You are well offshore with an MF/HF marine radio. Which frequency carries HF weather broadcasts?",
+  "options": [
+   "8176 kHz.",
+   "8291 kHz.",
+   "6215 kHz.",
+   "4125 kHz."
+  ],
+  "explanation": "HF weather broadcasts go out on 8176 kHz. 4125, 6215 and 8291 kHz are the MF/HF distress frequencies, monitored around the clock nationally, so do not mistake 8291 kHz, the closest of them, for the weather frequency.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: marine radio and emergency calls",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Weather on an MF/HF radio",
+   "layout": {
+    "kind": "card",
+    "icon": "radio",
+    "label": "Weather on an MF/HF radio offshore"
+   },
+   "vessels": [],
+   "id": "radio-weather-hf-frequency"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "radio-weather-coast-stations",
+  "topicId": "distress",
+  "question": "You fit an MF/HF radio for long range trips off the Queensland coast. Which statement about it is true?",
+  "options": [
+   "The coast stations at Cairns and Gladstone cover coastal waters to at least 200 nm, and the set needs a station licence.",
+   "The coast stations at Cairns and Gladstone cover coastal waters to at least 200 nm, and like a VHF set it needs no station licence.",
+   "Its range is line of sight, like a 27 MHz set, so it needs no station licence.",
+   "It needs no operator certificate, because the station licence covers whoever uses it."
+  ],
+  "explanation": "MF/HF is the long range radio: Queensland's coast radio stations at Cairns and Gladstone cover coastal waters to at least 200 nm seaward. Station licences are no longer needed for 27 MHz or VHF sets but are still required for MF/HF, and its operator must also hold an operating certificate, normally the Marine Radio Operators Certificate of Proficiency.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: marine radio and emergency calls",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Long range marine radio",
+   "layout": {
+    "kind": "card",
+    "icon": "radio",
+    "label": "Fitting an MF/HF radio"
+   },
+   "vessels": [],
+   "id": "radio-weather-coast-stations"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "radio-weather-securite-working",
+  "topicId": "distress",
+  "question": "You hear 'securite, securite, securite' on VHF channel 16. Where is the safety message itself passed?",
+  "options": [
+   "On a working channel, as only the initial call goes out on channel 16.",
+   "On channel 16, straight after the initial call, so every boat hears it.",
+   "On channel 16, because a safety call has the same priority as a mayday.",
+   "Nowhere, because securite is a complete message on its own."
+  ],
+  "explanation": "Securite is the safety call for important navigation or weather warnings, such as a large floating object or a storm warning, and coast stations usually make it. The initial call may go out on a distress frequency like channel 16, but the message itself moves to a working frequency, keeping 16 free for emergency and initial calls.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: marine radio and emergency calls",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Where a safety message goes",
+   "layout": {
+    "kind": "card",
+    "icon": "radio",
+    "label": "After a securite call"
+   },
+   "vessels": [],
+   "id": "radio-weather-securite-working"
+  },
+  "correctIndex": 0
+ }
+]
