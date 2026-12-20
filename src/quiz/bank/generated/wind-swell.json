@@ -1,0 +1,118 @@
+[
+ {
+  "id": "wind-swell-force-8-gale",
+  "topicId": "weather",
+  "question": "The forecast is for wind of force 8 on the Beaufort scale. What does that mean?",
+  "options": [
+   "A gale of 34 to 40 knots.",
+   "A strong breeze of 22 to 27 knots.",
+   "A fresh breeze of 17 to 21 knots.",
+   "A moderate breeze of 10 to 16 knots."
+  ],
+  "explanation": "Force 8 is a gale of 34 to 40 knots, and the Bureau of Meteorology issues a coastal warning whenever gales are expected. The lower anchors worth knowing are force 4, a moderate breeze of 10 to 16 knots, force 5, a fresh breeze of 17 to 21 knots, and force 6, a strong breeze of 22 to 27 knots.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 2.9: weather",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "A Beaufort scale forecast",
+   "layout": {
+    "kind": "card",
+    "icon": "weather",
+    "label": "Forecast: force 8"
+   },
+   "vessels": [],
+   "id": "wind-swell-force-8-gale"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "wind-swell-force-4",
+  "topicId": "weather",
+  "question": "The forecast is for wind of force 4 on the Beaufort scale. What wind and sea should you expect?",
+  "options": [
+   "A moderate breeze of 10 to 16 knots, with waves about 1 to 1.5 m.",
+   "A gentle breeze of 7 to 10 knots.",
+   "A fresh breeze of 17 to 21 knots.",
+   "A strong breeze of 22 to 27 knots, with rough seas around 3 to 4 m."
+  ],
+  "explanation": "Force 4 is a moderate breeze of 10 to 16 knots, enough to raise waves of about 1 to 1.5 m, and seas roughly double in size over 12 hours of steady wind. Below it, force 3 is a gentle breeze of 7 to 10 knots; above it, force 5 is a fresh breeze of 17 to 21 knots.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 2.9: weather",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "A Beaufort scale forecast",
+   "layout": {
+    "kind": "card",
+    "icon": "weather",
+    "label": "Forecast: force 4"
+   },
+   "vessels": [],
+   "id": "wind-swell-force-4"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "wind-swell-scales",
+  "topicId": "weather",
+  "question": "The forecast gives a swell of 2 to 4 m with a length of over 200 m. How is that swell described?",
+  "options": [
+   "A moderate, long swell.",
+   "A heavy, long swell.",
+   "A moderate, short swell.",
+   "A low, average swell."
+  ],
+  "explanation": "Swell height runs low (0 to 2 m), moderate (2 to 4 m) and heavy (over 4 m), and swell length runs short (under 100 m), average (100 to 200 m) and long (over 200 m). Height and length are separate scales, so a forecast swell takes one word from each.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 2.9: weather",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Swell in the forecast",
+   "layout": {
+    "kind": "card",
+    "icon": "weather",
+    "label": "Reading a swell forecast"
+   },
+   "vessels": [],
+   "id": "wind-swell-scales"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "wind-swell-growing",
+  "topicId": "weather",
+  "question": "All morning the swell keeps building, though the local wind stays light. What can that mean?",
+  "options": [
+   "A storm may be approaching.",
+   "The weather is settling, as swell builds only after a storm has passed.",
+   "Nothing, as only the local wind affects conditions for a small boat.",
+   "The tide has turned and is starting to run out."
+  ],
+  "explanation": "Swell is raised by distant weather systems and travels fast, so it can arrive well ahead of the weather that made it, and a growing swell can signal an approaching storm even under a light local wind. Check the latest forecast and warnings, and head for shelter early if conditions start to deteriorate.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 2.9: weather",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "A building swell",
+   "layout": {
+    "kind": "card",
+    "icon": "weather",
+    "label": "Swell building, wind light"
+   },
+   "vessels": [],
+   "id": "wind-swell-growing"
+  },
+  "correctIndex": 0
+ }
+]
