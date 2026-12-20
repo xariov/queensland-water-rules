@@ -501,6 +501,33 @@ describe('question bank', () => {
     expect(waveBreakAustraliaDay.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests the Jacobs Well 8 m speed limit and the Millionaires Row 6 knot limit with Local waters questions', () => {
+    // Knowledge base section 19 "Gazetted speed limits in Gold Coast
+    // waters": between Jacobs Well and Kangaroo Island the 6 knot limit
+    // binds only vessels 8 m and over, so a smaller boat keeps the 40 knot
+    // smooth waters limit; Tipplers Passage and the Jumpinpin anchorage
+    // known as Millionaires Row are 6 knots for every vessel.
+    const goldCoast = allQuestions.filter(
+      (question) => isLocalWatersQuestion(question) && question.topicId === 'local-gold-coast',
+    );
+    const citesSpeedLimitSchedule = (question: Question): boolean =>
+      question.citations.some((citation) => /\bschedule of speed limits\b/.test(citation.reference));
+    const jacobsWell = goldCoast.filter(
+      (question) =>
+        /\bJacobs Well\b/.test(question.question) &&
+        /\b40 knots?\b/.test(question.options[question.correctIndex]) &&
+        citesSpeedLimitSchedule(question),
+    );
+    const millionairesRow = goldCoast.filter(
+      (question) =>
+        /\bMillionaires Row\b|\bTipplers Passage\b/.test(question.question) &&
+        /\b6 knots?\b/.test(question.options[question.correctIndex]) &&
+        citesSpeedLimitSchedule(question),
+    );
+    expect(jacobsWell.length).toBeGreaterThanOrEqual(1);
+    expect(millionairesRow.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('covers the Sunshine Coast with Local waters questions no mock test form can deal', () => {
     // Knowledge base section 20 "Local waters: Sunshine Coast": region-specific
     // rules the CAT does not test, so every one must sit in Local waters,
