@@ -2836,6 +2836,41 @@ describe('question bank', () => {
     expect(threePointTurn.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests VHF channel 67 and HF 8176 kHz for weather, the Cairns and Gladstone coast stations\' reach, and moving a securite message to a working frequency', () => {
+    // Knowledge base section 14 "Radio equipment": VHF channel 67 carries
+    // weather in many areas, HF weather broadcasts are on 8176 kHz (also
+    // section 10 "Weather sources and products", Workbook s2.9), and the
+    // Queensland coast radio stations at Cairns and Gladstone cover coastal
+    // waters to at least 200 nm seaward. Section 14 "Emergency calls
+    // (spoken procedures)": a securite call may go out on a distress
+    // frequency, but the message itself moves to a working frequency
+    // (Workbook s6.2 and s6.3). Statewide content the CAT may test, so only
+    // questions outside Local waters count, matched on the correct option,
+    // as the bank already names these facts only in explanations and wrong
+    // options.
+    const statewide = allQuestions.filter((question) => !isLocalWatersQuestion(question));
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const vhfWeather = statewide.filter(
+      (question) => /\bweather\b/i.test(question.question) && /\b67\b/.test(correctOption(question)),
+    );
+    expect(vhfWeather.length).toBeGreaterThanOrEqual(1);
+    const hfWeather = statewide.filter(
+      (question) => /\bweather\b/i.test(question.question) && /\b8176\b/.test(correctOption(question)),
+    );
+    expect(hfWeather.length).toBeGreaterThanOrEqual(1);
+    const coastStations = statewide.filter(
+      (question) =>
+        /\b200\b/.test(correctOption(question)) && /\b(?:Cairns|Gladstone)\b/.test(correctOption(question)),
+    );
+    expect(coastStations.length).toBeGreaterThanOrEqual(1);
+    const securiteMessage = statewide.filter(
+      (question) =>
+        /\bs[eé]curit[eé]\b/i.test(question.question) &&
+        /\bworking (?:frequency|channel)\b/i.test(correctOption(question)),
+    );
+    expect(securiteMessage.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);
