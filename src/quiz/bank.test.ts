@@ -2488,6 +2488,47 @@ describe('question bank', () => {
     expect(highPressureTide.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests Beaufort force 8 as a gale, force 4\'s wind and waves, the swell height and length scales, and a growing swell warning of a storm', () => {
+    // Knowledge base section 10 "Wind and waves" (Workbook s2.9): force 4 is
+    // a moderate breeze of 10 to 16 knots with waves about 1 to 1.5 m, and
+    // force 8 a gale of 34 to 40 knots; swell height runs low 0 to 2 m,
+    // moderate 2 to 4 m and heavy over 4 m, and swell length short under
+    // 100 m, average 100 to 200 m and long over 200 m; a growing swell can
+    // signal an approaching storm. Statewide content the CAT may test, so
+    // only questions outside Local waters count, matched on the correct
+    // option, as the bank already names these facts only in explanations
+    // and wrong options. The scales check needs a swell figure in metres in
+    // the stem, as the sea and swell question's correct option already calls
+    // swell long without testing either scale.
+    const weather = allQuestions.filter(
+      (question) => question.topicId === 'weather' && !isLocalWatersQuestion(question),
+    );
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const forceEightGale = weather.filter(
+      (question) =>
+        /\bforce 8\b/i.test(question.question) &&
+        /\bgale\b/i.test(correctOption(question)) &&
+        /\b34\b/.test(correctOption(question)),
+    );
+    expect(forceEightGale.length).toBeGreaterThanOrEqual(1);
+    const forceFour = weather.filter(
+      (question) => /\bforce 4\b/i.test(question.question) && /\b10 to 16\b/.test(correctOption(question)),
+    );
+    expect(forceFour.length).toBeGreaterThanOrEqual(1);
+    const swellScales = weather.filter(
+      (question) =>
+        /\bswell\b/i.test(question.question) &&
+        /\b\d+ m\b/.test(question.question) &&
+        /\b(?:low|moderate)\b/i.test(correctOption(question)) &&
+        /\b(?:short|average|long)\b/i.test(correctOption(question)),
+    );
+    expect(swellScales.length).toBeGreaterThanOrEqual(1);
+    const growingSwellStorm = weather.filter(
+      (question) => /\bswell\b/i.test(question.question) && /\bstorm\b/i.test(correctOption(question)),
+    );
+    expect(growingSwellStorm.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('tests how soon an EPIRB alert reaches search authorities, a PWC\'s electronic navigation device, and how many boating drowning victims wore no lifejacket', () => {
     // Knowledge base section 4 "EPIRBs": geostationary satellites can alert
     // search authorities within about 3 minutes, orbiting satellites within
