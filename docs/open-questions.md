@@ -73,7 +73,7 @@ The domain language agreed in that session lives in /CONTEXT.md.
    generated/ops.json and the Broadwater buoyage question in
    generated/marks.json stay in their statewide topics, because they
    come from the statewide workbook and may be on the CAT. Today the
-   bank holds 23 Moreton Bay and Brisbane questions, 20 Gold Coast
+   bank holds 23 Moreton Bay and Brisbane questions, 22 Gold Coast
    questions and 16 Sunshine Coast questions.
 
 4. **Question depth vs the 100 percent bar.** Resolved (planning
@@ -440,3 +440,17 @@ The domain language agreed in that session lives in /CONTEXT.md.
    Day zone; and a new point covers the 6 knot limits that bind only
    vessels 8 m and over (the Nerang River and, from 8 am to midday,
    Crab Island) or 6.5 m and over (near Coomera Island).
+   Two more, added later in December 2026, bring the Gold Coast to 22.
+   One takes a 5 m runabout across the water between Jacobs Well and
+   Kangaroo Island, where the MSQ schedule of speed limits holds only
+   vessels 8 m and over to 6 knots, so the 40 knot smooth waters limit
+   and the statewide distance-off rules apply, against 6 knots for
+   every vessel, 6 knots only from 8 am to midday as at Crab Island,
+   and 30 knots because the limit binds vessels 6.5 m and over as near
+   Coomera Island. The other motors a 5 m runabout through the
+   Jumpinpin anchorage known as Millionaires Row on a weekday, where
+   every vessel is held to 6 knots, against the 40 knot smooth waters
+   limit because the 6 knot limit binds only vessels 8 m and over or
+   because the runabout keeps 30 m from anchored boats, and 6 knots
+   only on weekends. The Gold Coast lesson keeps its eight key points,
+   the most a lesson may have.
