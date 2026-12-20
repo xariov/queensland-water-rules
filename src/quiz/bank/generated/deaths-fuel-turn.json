@@ -1,0 +1,118 @@
+[
+ {
+  "id": "deaths-fuel-turn-overboard-deaths",
+  "topicId": "emergencies",
+  "question": "What is involved in most boating deaths?",
+  "options": [
+   "People falling overboard, often in calm water close to shore.",
+   "Boats capsizing in rough seas well offshore.",
+   "Collisions between boats travelling at speed.",
+   "Fires and explosions on board."
+  ],
+  "explanation": "Most boating fatalities involve people falling overboard, even in calm water near shore, where nobody expects trouble. Keep passengers seated and off the bow and side decks while the boat moves, and never jump in after someone who falls, as that only doubles the potential drownings.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 5.3 to 5.8: person overboard",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "What lies behind most boating deaths",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Boating deaths"
+   },
+   "vessels": [],
+   "id": "deaths-fuel-turn-overboard-deaths"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "deaths-fuel-turn-worst-conditions",
+  "topicId": "planning",
+  "question": "You are working out how much fuel your boat will use on a trip. Which conditions should you calculate the fuel use for?",
+  "options": [
+   "The worst conditions you expect, because rough water and headwinds raise fuel use a lot.",
+   "The calm conditions you expect, because the one third reserve covers any rough water.",
+   "The average conditions for the time of year, because the forecast can change.",
+   "The conditions at the ramp when you leave, because they show what the day will bring."
+  ],
+  "explanation": "Rough water and headwinds against the tide can raise consumption sharply, so budget the trip at the worst conditions you expect and then add at least a third in reserve on top. The reserve is for the unexpected, not for weather you could already see coming.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 2.1 to 2.5: fuel planning",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Working out fuel use",
+   "layout": {
+    "kind": "card",
+    "icon": "fuel",
+    "label": "Fuel planning"
+   },
+   "vessels": [],
+   "id": "deaths-fuel-turn-worst-conditions"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "deaths-fuel-turn-no-car-battery",
+  "topicId": "planning",
+  "question": "Your boat's battery will no longer hold a charge, and a friend offers you a spare battery from their car to fit before tomorrow's trip. Should you fit it?",
+  "options": [
+   "No. A car battery should never be used in a boat.",
+   "Yes, as long as it is fully charged and its terminals are tight.",
+   "Yes, for a day trip in smooth waters, but not for a trip offshore.",
+   "Only as a spare, kept aboard in case the boat's own battery fails."
+  ],
+  "explanation": "Battery failure is one of the major causes of breakdown at sea, so the checks before every trip call for charged batteries with tight terminals and never a car battery in a boat. Fit a proper marine battery before you go rather than making do.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 2.1 to 2.5: boat and equipment checks",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "A spare battery from the car",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Battery will not hold a charge"
+   },
+   "vessels": [],
+   "id": "deaths-fuel-turn-no-car-battery"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "deaths-fuel-turn-first-leg-starboard",
+  "topicId": "boat-handling",
+  "question": "You are about to make a three point turn in a boat with a single right-handed propeller. Which way should the first leg go?",
+  "options": [
+   "To starboard, so that going astern on the second leg walks the stern to port and helps the turn.",
+   "To port, because the boat's turning circle is tighter to port.",
+   "To port, so that going astern on the second leg walks the stern to starboard and helps the turn.",
+   "Either way, because transverse thrust has no effect when going astern."
+  ],
+  "explanation": "Going astern, a right-handed propeller walks the stern to port, and at slow speed in reverse that walk dominates the steering. Start the turn to starboard and the reverse leg swings the stern the helpful way, tightening the turn; start it to port and the reverse leg fights you.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 3.1: factors influencing manoeuvring",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Starting a three point turn",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Single right-handed propeller"
+   },
+   "vessels": [],
+   "id": "deaths-fuel-turn-first-leg-starboard"
+  },
+  "correctIndex": 0
+ }
+]
