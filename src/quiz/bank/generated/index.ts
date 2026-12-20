@@ -11,6 +11,7 @@ import berthAnchor from './berth-anchor.json' with { type: 'json' };
 import boatSewageGaps from './boat-sewage-gaps.json' with { type: 'json' };
 import canalFogSpeed from './canal-fog-speed.json' with { type: 'json' };
 import coldCallFog from './cold-call-fog.json' with { type: 'json' };
+import deathsFuelTurn from './deaths-fuel-turn.json' with { type: 'json' };
 import distressCalls from './distress-calls.json' with { type: 'json' };
 import diveLights from './dive-lights.json' with { type: 'json' };
 import dyeFlags from './dye-flags.json' with { type: 'json' };
@@ -78,6 +79,7 @@ export const generatedQuestions: Question[] = [
   ...(boatSewageGaps as Question[]),
   ...(canalFogSpeed as Question[]),
   ...(coldCallFog as Question[]),
+  ...(deathsFuelTurn as Question[]),
   ...(distressCalls as Question[]),
   ...(diveLights as Question[]),
   ...(dyeFlags as Question[]),

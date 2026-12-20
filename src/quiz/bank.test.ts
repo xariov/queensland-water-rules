@@ -2792,6 +2792,50 @@ describe('question bank', () => {
     expect(dryIgnition.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests how many boating deaths involve falling overboard, fuel planning for the worst conditions, never using a car battery in a boat, and which way to start a three point turn', () => {
+    // Knowledge base section 13 "Person overboard": most boating fatalities
+    // involve people falling overboard, even in calm water near shore
+    // (Workbook s5.3 to s5.8). Section 11 "Fuel planning" and section 17
+    // "Fuel management and engine sense": calculate fuel use for the worst
+    // conditions expected, as rough water and headwinds raise consumption
+    // (Workbook s2.1 to s2.5 and s1.2 to s1.6). Section 11 "Boat and
+    // equipment checks": never use car batteries in boats (Workbook s2.1 to
+    // s2.5; Pre-Departure Factsheet). Section 12 "Wind, tide and steering
+    // effects": with a right-handed propeller, begin a three point turn with
+    // the first leg to starboard (Workbook s3.1). Statewide content the CAT
+    // may test, so only questions outside Local waters count, matched on the
+    // correct option, as the bank already names these facts only in
+    // explanations and wrong options.
+    const statewide = allQuestions.filter((question) => !isLocalWatersQuestion(question));
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const overboardDeaths = statewide.filter(
+      (question) =>
+        question.topicId === 'emergencies' &&
+        /\b(?:deaths?|fatalit)/i.test(question.question) &&
+        /\boverboard\b/i.test(correctOption(question)),
+    );
+    expect(overboardDeaths.length).toBeGreaterThanOrEqual(1);
+    const worstConditionsFuel = statewide.filter(
+      (question) =>
+        question.topicId === 'planning' &&
+        /\bfuel\b/i.test(question.question) &&
+        /\b(?:worst|rough)\b/i.test(correctOption(question)),
+    );
+    expect(worstConditionsFuel.length).toBeGreaterThanOrEqual(1);
+    const noCarBattery = statewide.filter(
+      (question) =>
+        /\bbatter(?:y|ies)\b/i.test(question.question) && /\bcar batter(?:y|ies)\b/i.test(correctOption(question)),
+    );
+    expect(noCarBattery.length).toBeGreaterThanOrEqual(1);
+    const threePointTurn = statewide.filter(
+      (question) =>
+        question.topicId === 'boat-handling' &&
+        /\bthree.point turn\b/i.test(question.question) &&
+        /\bstarboard\b/i.test(correctOption(question)),
+    );
+    expect(threePointTurn.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);
