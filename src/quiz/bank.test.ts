@@ -586,6 +586,31 @@ describe('question bank', () => {
     expect(untested).toEqual([]);
   });
 
+  it('tests the Eudlo Creek towing reach and the Bribie Island Bridge restricted water ski area with Local waters questions', () => {
+    // Knowledge base section 20 "Waterskiing restrictions": MSQ's restricted
+    // water ski areas take in Eudlo Creek except the reach from 50 m to
+    // 1,500 m upstream of the Fishermans Road public boat ramp, where a boat
+    // no longer than 6.4 m may tow on a single line, and the waters within
+    // 50 m north or south of the Bribie Island Bridge at Bellara.
+    const restrictedAreaQuestions = allQuestions.filter(
+      (question) =>
+        isLocalWatersQuestion(question) &&
+        question.topicId === 'local-sunshine-coast' &&
+        question.citations.some((citation) => /\brestricted water ski areas\b/.test(citation.reference)),
+    );
+    const eudloCreek = restrictedAreaQuestions.filter(
+      (question) =>
+        /\bEudlo Creek\b/.test(question.question) && /\b6\.4\b/.test(question.options[question.correctIndex]),
+    );
+    const bribieBridge = restrictedAreaQuestions.filter(
+      (question) =>
+        /\bBribie Island Bridge\b/.test(question.question) &&
+        /\brestricted water ski area\b/i.test(question.options[question.correctIndex]),
+    );
+    expect(eudloCreek.length).toBeGreaterThanOrEqual(1);
+    expect(bribieBridge.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('never teaches a repealed waterways management plan as current', () => {
     // Knowledge base sections 19 and 20: the Transport Infrastructure
     // (Waterways Management) Regulation 2012 repealed the Gold Coast and
