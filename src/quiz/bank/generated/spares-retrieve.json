@@ -1,0 +1,118 @@
+[
+ {
+  "id": "spares-retrieve-shaft-fishing-line",
+  "topicId": "planning",
+  "question": "During routine maintenance you notice the seals on your outboard's propeller shaft are leaking. What is a common cause you should check for?",
+  "options": [
+   "Fishing line wound around the propeller shaft behind the propeller.",
+   "Running the engine at full throttle for too long.",
+   "Flushing the engine with fresh water after a salt water trip.",
+   "Leaving the engine tilted up while the boat sits on its trailer."
+  ],
+  "explanation": "Fishing line picked up by the propeller winds tightly around the shaft and cuts into the seals, letting water into the gearbox. Check the shaft for line whenever you change the gearbox oil; flushing with fresh water after salt water use helps the engine rather than harming it.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 2.1 to 2.5: boat and equipment checks",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Leaking propeller shaft seals",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Outboard propeller shaft"
+   },
+   "vessels": [],
+   "id": "spares-retrieve-shaft-fishing-line"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "spares-retrieve-outboard-spares",
+  "topicId": "planning",
+  "question": "You are packing the tools and spares for a day out in your outboard powered boat. Which spares for the outboard should you carry?",
+  "options": [
+   "Spare shear pins, a spare propeller and a spanner to fit them.",
+   "A spare engine cowling and a spare steering wheel.",
+   "A spare set of trailer lights and a wheel brace.",
+   "None, as long as the engine was serviced within the last year."
+  ],
+  "explanation": "A shear pin is meant to break when the propeller strikes something, protecting the engine, and a propeller can be damaged on rocks or a sandbank, so spares and the spanner to fit them can get you going again. A recent service does not stop either happening, and a cowling, steering wheel or trailer spares will not get a stopped propeller turning.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 2.1 to 2.5: boat and equipment checks",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Spares for the outboard",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Tools and spares"
+   },
+   "vessels": [],
+   "id": "spares-retrieve-outboard-spares"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "spares-retrieve-fresh-fuel",
+  "topicId": "planning",
+  "question": "Your boat's two stroke outboard has sat unused in the shed for months with old premix still in its tank. What should you do about the fuel before your next trip?",
+  "options": [
+   "Replace it with fresh fuel, because old two stroke premix breaks down and sludges.",
+   "Use it as it is, because premix keeps indefinitely in a closed tank.",
+   "Add more oil to the old premix to bring it back to strength.",
+   "Shake the tank well to mix the old premix back together, then use it."
+  ],
+  "explanation": "Old two stroke premix breaks down and forms sludge that can block filters and stop the engine, and fuel contamination is a major cause of breakdown at sea. Use fresh fuel, carry any spare fuel in approved airtight containers, and keep tanks topped up and closed to limit condensation.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 2.1 to 2.5: fuel planning",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Fuel left in the tank",
+   "layout": {
+    "kind": "card",
+    "icon": "fuel",
+    "label": "Boat unused for months"
+   },
+   "vessels": [],
+   "id": "spares-retrieve-fresh-fuel"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "spares-retrieve-ramp-retrieval",
+  "topicId": "planning",
+  "question": "You are retrieving your boat onto its trailer at a boat ramp. Which sequence is right?",
+  "options": [
+   "Winch the boat onto the trailer, stop the engine before raising it, drive clear of the ramp to clean up, then pull the bung to drain the bilge.",
+   "Winch the boat onto the trailer, raise the engine while it is still running, drive clear of the ramp, then pull the bung to drain the bilge.",
+   "Pull the bung to drain the bilge, then winch the boat onto the trailer and stop the engine before raising it.",
+   "Winch the boat onto the trailer, stop the engine before raising it, then clean up and pull the bung on the ramp before driving away."
+  ],
+  "explanation": "Retrieving reverses launching: winch the boat on, then stop the engine before you raise it, because a raised engine draws no cooling water and a spinning propeller can injure someone. Drive clear of the ramp before you clean up so you do not hold others up. Pull the bung only once the boat is out of the water, to drain the bilge, as pulling it any earlier lets water in.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 3.2: launching and retrieving",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Retrieving onto a trailer",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Boat ramp retrieval"
+   },
+   "vessels": [],
+   "id": "spares-retrieve-ramp-retrieval"
+  },
+  "correctIndex": 0
+ }
+]
