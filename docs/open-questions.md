@@ -263,6 +263,16 @@ The domain language agreed in that session lives in /CONTEXT.md.
    which are 6 knots for every vessel, against the reach's 20 knots,
    the 40 knot smooth waters limit and a limit binding only vessels
    8 m and over.
+   The Sunshine Coast lesson, still eight key points, now also teaches
+   the freestyling ban within 100 m of Bribie Island south of Wrights
+   Creek; the towing bans on Currimundi Lake, within 50 m either side
+   of the Bribie Island Bridge and on the Maroochy River's 20 knot
+   reach above the David Low Bridge; Eudlo Creek's 6.4 m single line
+   allowance beside the Mooloolah River's 4.3 m reach; and the lower
+   Noosa River's 20 knots below Sheep Island outside the holiday limit.
+   To make room, its two Noosa River marine zone points on the PWC
+   transit and the Tewantin 8 am to 5 pm waterskiing hours were merged
+   into one.
    Moreton Bay and Brisbane rules were sourced in December 2026 into
    knowledge-base.md section 21, from legislation.qld.gov.au and MSQ
    PDFs: the partially smooth limits of Moreton Bay (TOMSR Schedule

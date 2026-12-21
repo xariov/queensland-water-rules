@@ -137,6 +137,26 @@ describe('lessons teach what their questions test', () => {
       /\b100 m\b/, /\bPumicestone Passage\b/, /\bCaloundra\b/)).toBeDefined();
   });
 
+  it('teaches the Bribie Island freestyling ban in the Sunshine Coast lesson', () => {
+    expect(teaches('local-sunshine-coast', /\bBribie Island\b/, /\bWrights Creek\b/, /\b100 m\b/)?.source)
+      .toBe('Waterways Management Regulation s19');
+  });
+
+  it('teaches the Eudlo Creek, Bribie Island Bridge and Maroochy River towing rules in the Sunshine Coast lesson', () => {
+    const region = 'local-sunshine-coast';
+    expect(teaches(region, /\bEudlo Creek\b/, /\b6\.4 m\b/)?.source).toBe('MSQ restricted water ski areas');
+    expect(teaches(region, /\bBribie Island Bridge\b/, /\b50 m\b/)?.source).toBe('MSQ restricted water ski areas');
+    expect(teaches(region, /\btow/i, /\bMaroochy\b/, /\bDavid Low Bridge\b/)?.source).toBe('MSQ restricted water ski areas');
+  });
+
+  it('teaches the lower Noosa River 20 knots in the Sunshine Coast lesson, keeping the PWC transit, Tewantin hours and holiday limit', () => {
+    const region = 'local-sunshine-coast';
+    expect(teaches(region, /\bSheep Island\b/, /\b20 knots\b/)?.source).toBe('MSQ schedule of speed limits');
+    expect(teaches(region, /\bPWC\b/, /\bmost direct route\b/)).toBeDefined();
+    expect(teaches(region, /\bTewantin\b/, /\b8 am to 5 pm\b/)).toBeDefined();
+    expect(teaches(region, /\bLake Weyba\b/)).toBeDefined();
+  });
+
   it('keeps the Moreton Bay and Brisbane water limit boundaries first', () => {
     const [first, second, third] = pointsOf('local-moreton-bay-brisbane');
     expect(first?.text).toMatch(/\bCleveland Point\b.*\bAmity Point\b.*\bPumicestone Passage\b.*\b0\.5 nm\b/);

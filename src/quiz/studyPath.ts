@@ -955,23 +955,23 @@ export const STUDY_PATH: readonly Lesson[] = [
         source: NOOSA_RIVER_ZONE,
       },
       {
-        text: 'A PWC may still pass through the lower Noosa River to or from the sea by the most direct route, keeping near the middle or in a marked channel.',
+        text: 'A PWC may still pass through the lower Noosa River to or from the sea by the most direct route, near the middle or in a marked channel. Two Tewantin areas allow waterskiing only from 8 am to 5 pm.',
         source: NOOSA_RIVER_ZONE,
       },
       {
-        text: 'In two set areas of the Noosa River at Tewantin, the marine zone allows waterskiing only from 8 am to 5 pm.',
-        source: NOOSA_RIVER_ZONE,
-      },
-      {
-        text: 'No craft may freestyle, surf or wave jump in the Sunshine Coast waters a regulation lists, such as the Mooloolah River, or within 30 m of a craft or 60 m of a person in the water.',
+        text: 'No craft may freestyle, surf or wave jump in listed waters, such as the Mooloolah River or within 100 m of Bribie Island south of Wrights Creek, or within 30 m of a craft or 60 m of a person in water.',
         source: SUNSHINE_COAST_FREESTYLING,
       },
       {
-        text: 'Towing anyone, tubes included, is banned on Currimundi Lake and most of the Mooloolah River; on its one open reach, only boats 4.3 m or shorter may tow one person.',
+        text: 'Towing anyone, tubes included, is banned on Currimundi Lake, within 50 m either side of the Bribie Island Bridge and on the Maroochy River\'s 20 knot reach above the David Low Bridge.',
         source: RESTRICTED_WATER_SKI_AREAS,
       },
       {
-        text: 'Over summer (1 December to 31 January) and at Easter, the Noosa River from its mouth to Noosaville, creeks included, is 6 knots, except Lake Weyba.',
+        text: 'Most of the Mooloolah River and Eudlo Creek are closed to towing: on the Mooloolah\'s open reach only a boat 4.3 m or shorter may tow one person; on Eudlo Creek\'s, a boat up to 6.4 m on a single line.',
+        source: RESTRICTED_WATER_SKI_AREAS,
+      },
+      {
+        text: '6 knots over summer (1 December to 31 January) and Easter: the Noosa River mouth to Noosaville, creeks included, except Lake Weyba. Otherwise 20 knots below Sheep Island, outside its 6 knot areas.',
         source: SPEED_LIMIT_SCHEDULE,
       },
       {
