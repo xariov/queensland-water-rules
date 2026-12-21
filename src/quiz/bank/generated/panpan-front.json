@@ -1,0 +1,126 @@
+[
+ {
+  "id": "panpan-front-call-format",
+  "topicId": "distress",
+  "question": "Your boat is disabled and drifting toward a lee shore, but nobody is in grave and imminent danger yet. You make an urgency call on VHF channel 16. How does the call go?",
+  "options": [
+   "Say \"pan pan\" three times, \"hello all stations\" three times, and your boat name and call sign three times, then give your position and the assistance you need.",
+   "Say \"mayday\" three times and your boat name and call sign three times, then \"mayday\" and your boat name again, your position and the help you need.",
+   "Name the station you are calling up to three times, say \"this is\" and your boat name, then give your message and end with \"over\".",
+   "Say \"pan pan\" once, then give your boat name and call sign, your position and the assistance you need."
+  ],
+  "explanation": "The urgency call goes: \"pan pan\" three times, \"hello all stations\" three times, and your boat name and call sign three times, then your position and the assistance needed. It uses the same frequencies as a mayday, but a mayday has its own format and is only for grave and imminent danger, while \"this is\" and \"over\" belong to a routine call.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 6.2 and 6.3: marine radio and emergency calls",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Making an urgency call",
+   "layout": {
+    "kind": "card",
+    "icon": "radio",
+    "label": "Disabled boat, no immediate danger"
+   },
+   "vessels": [],
+   "id": "panpan-front-call-format"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "panpan-front-ill-crew",
+  "topicId": "distress",
+  "question": "Well offshore, a crew member becomes seriously ill and needs medical help soon. Your boat is sound and in no danger. What radio call should you make?",
+  "options": [
+   "A pan pan urgency call, because a person's safety is at risk but the boat is not in grave and imminent danger.",
+   "A mayday call, because any illness aboard counts as distress.",
+   "A securite call, because it is a safety message for other boats.",
+   "No radio call, just a mobile phone call home, since the boat itself is not in trouble."
+  ],
+  "explanation": "Pan pan is the urgency call for a very urgent message about the safety of the boat or a person when distress is not justified, and a seriously ill crew member is a classic example. A mayday is only for a boat threatened by grave and imminent danger, such as sinking or fire, and securite is for navigation and weather warnings. A phone is only a backup, as it has no distress priority and nearby boats cannot hear the call.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 6.2 and 6.3: marine radio and emergency calls",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Crew member taken ill offshore",
+   "layout": {
+    "kind": "card",
+    "icon": "radio",
+    "label": "Seriously ill crew, boat sound"
+   },
+   "vessels": [],
+   "id": "panpan-front-ill-crew"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "panpan-front-cold-front-anchorage",
+  "topicId": "weather",
+  "question": "A cold front is forecast to cross the coast tonight, and you plan to anchor overnight. Which anchorages should you avoid?",
+  "options": [
+   "Ones exposed to the west or south west, because the front brings a burst of violent weather and then stronger west or south west winds.",
+   "Ones exposed to the east or north east, because the front brings strong easterly winds behind it.",
+   "Ones exposed to the north, because the wind swings to a strong northerly once the front passes.",
+   "None in particular, because a cold front passes quickly and the wind settles back to where it was."
+  ],
+  "explanation": "A cold front brings a short burst of violent weather, then a shift to stronger west or south west winds, so an anchorage open to those directions can turn dangerous during the night. Pick one sheltered from the west and south west, and treat a fast moving band of dark cloud from the south west as a sign to seek shelter urgently.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 2.9: weather",
+    "url": "https://www.msq.qld.gov.au/safety"
+   },
+   {
+    "reference": "Bureau of Meteorology: marine forecasts and warnings",
+    "url": "https://www.bom.gov.au/marine/"
+   }
+  ],
+  "scene": {
+   "title": "Anchoring overnight with a front coming",
+   "layout": {
+    "kind": "card",
+    "icon": "anchor",
+    "label": "Cold front forecast tonight"
+   },
+   "vessels": [],
+   "id": "panpan-front-cold-front-anchorage"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "panpan-front-upwind-of-shelter",
+  "topicId": "weather",
+  "question": "You are heading out for a day's fishing, and the forecast says the wind will rise through the afternoon. How should you plan where you go?",
+  "options": [
+   "Plan to stay upwind of your home shelter, so you are not heading home into the rising wind and sea.",
+   "Plan to run downwind of your home shelter in the morning, so the wind is behind you on the way out.",
+   "Plan to be well offshore when the wind rises, where there is more room to ride it out.",
+   "Make no change to your plan, as long as you keep checking the forecast."
+  ],
+  "explanation": "If the wind will rise, plan to be upwind of your home shelter, so you are not pushing home into a rising wind and building sea, as rough water can substantially increase fuel use. Keep monitoring the forecasts, and if whitecaps show offshore, stay in sheltered water.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 2.9: weather",
+    "url": "https://www.msq.qld.gov.au/safety"
+   },
+   {
+    "reference": "Bureau of Meteorology: marine forecasts and warnings",
+    "url": "https://www.bom.gov.au/marine/"
+   }
+  ],
+  "scene": {
+   "title": "Planning a day trip",
+   "layout": {
+    "kind": "card",
+    "icon": "weather",
+    "label": "Wind forecast to rise"
+   },
+   "vessels": [],
+   "id": "panpan-front-upwind-of-shelter"
+  },
+  "correctIndex": 0
+ }
+]
