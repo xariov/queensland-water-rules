@@ -3138,6 +3138,49 @@ describe('question bank', () => {
     expect(upwindOfShelter.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests fishing line round the propeller shaft, the outboard spares to carry, fresh fuel and retrieving at a ramp', () => {
+    // Knowledge base section 11 "Boat and equipment checks": change the
+    // gearbox oil and check the shaft for fishing line, a common cause of
+    // leaking seals, and carry spare shear pins, a propeller and a spanner.
+    // Section 11 "Fuel planning": use fresh fuel, as old two stroke premix
+    // breaks down and sludges, and keep tanks topped up and closed to limit
+    // condensation (Workbook s2.1 to s2.5). Section 11 "Launching and
+    // retrieving": retrieval reverses launching, ending with pulling the bung
+    // to drain the bilge (Workbook s3.2). Statewide content the CAT may test,
+    // so only questions outside Local waters count, matched on the stem and
+    // the correct option, as the bank already names fishing line only in
+    // garbage questions.
+    const statewide = allQuestions.filter((question) => !isLocalWatersQuestion(question));
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const stemOrCorrect = (question: Question, pattern: RegExp): boolean =>
+      pattern.test(question.question) || pattern.test(correctOption(question));
+    const shaftFishingLine = statewide.filter(
+      (question) =>
+        question.topicId === 'planning' &&
+        stemOrCorrect(question, /\bfishing line\b/i) &&
+        stemOrCorrect(question, /\bseals?\b/i),
+    );
+    expect(shaftFishingLine.length).toBeGreaterThanOrEqual(1);
+    const outboardSpares = statewide.filter(
+      (question) => question.topicId === 'planning' && /\bshear pins?\b/i.test(correctOption(question)),
+    );
+    expect(outboardSpares.length).toBeGreaterThanOrEqual(1);
+    const freshFuel = statewide.filter(
+      (question) =>
+        question.topicId === 'planning' && /\b(?:premix|condensation|fresh fuel)\b/i.test(correctOption(question)),
+    );
+    expect(freshFuel.length).toBeGreaterThanOrEqual(1);
+    const launchingTopic = allQuestions.find((question) => question.id === 'hull-fire-ramp-launching')?.topicId;
+    expect(launchingTopic).toBeDefined();
+    const retrieving = statewide.filter(
+      (question) =>
+        question.topicId === launchingTopic &&
+        /\bretriev/i.test(question.question) &&
+        /\bbung\b/i.test(correctOption(question)),
+    );
+    expect(retrieving.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);
