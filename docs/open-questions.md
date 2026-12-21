@@ -74,7 +74,7 @@ The domain language agreed in that session lives in /CONTEXT.md.
    generated/marks.json stay in their statewide topics, because they
    come from the statewide workbook and may be on the CAT. Today the
    bank holds 23 Moreton Bay and Brisbane questions, 25 Gold Coast
-   questions and 20 Sunshine Coast questions.
+   questions and 22 Sunshine Coast questions.
 
 4. **Question depth vs the 100 percent bar.** Resolved (planning
    session, July 2026): mastered means the last two answers to a
@@ -250,6 +250,19 @@ The domain language agreed in that session lives in /CONTEXT.md.
    knot limit, against the holiday 6 knot limit applying all year,
    the 40 knot smooth waters limit and a 6 knot limit for the marine
    zone.
+   Two more, also added in December 2026, bring the region to 22: one
+   tests the Maroochy River reach from 1,500 m below the Coolum Creek
+   junction to 1,050 m above the David Low Bridge, where every vessel
+   may do 20 knots but which is an MSQ restricted water ski area, so a
+   5 m ski boat may not tow a skier there, against a 20 knot reach
+   being open to towing, the Tewantin 8 am to 5 pm hours and Eudlo
+   Creek's 6.4 m single line allowance; the other tests the waters
+   marked off by speed signs near the Maroochy River mouth, between a
+   point about 110 m downstream of the Picnic Point boat ramp, Channel
+   and Goat islands, and the most downstream groyne at Cotton Tree,
+   which are 6 knots for every vessel, against the reach's 20 knots,
+   the 40 knot smooth waters limit and a limit binding only vessels
+   8 m and over.
    Moreton Bay and Brisbane rules were sourced in December 2026 into
    knowledge-base.md section 21, from legislation.qld.gov.au and MSQ
    PDFs: the partially smooth limits of Moreton Bay (TOMSR Schedule

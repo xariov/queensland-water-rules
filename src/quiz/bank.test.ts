@@ -649,6 +649,34 @@ describe('question bank', () => {
     expect(bribieBridge.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests the Maroochy River 20 knot reach being closed to towing and the 6 knot limit off Cotton Tree with Local waters questions', () => {
+    // Knowledge base section 20: MSQ's restricted water ski areas include the
+    // Maroochy River from 1,500 m below the Coolum Creek junction to 1,050 m
+    // above the David Low Bridge, the same reach the MSQ schedule of speed
+    // limits makes 20 knots, and the schedule makes the signed waters between
+    // the Picnic Point boat ramp, Channel and Goat islands and the most
+    // downstream groyne at Cotton Tree 6 knots for every vessel.
+    const sunshineCoastQuestions = allQuestions.filter(
+      (question) => isLocalWatersQuestion(question) && question.topicId === 'local-sunshine-coast',
+    );
+    const maroochyReachTowing = sunshineCoastQuestions.filter(
+      (question) =>
+        /\bMaroochy River\b/.test(question.question) &&
+        /\bDavid Low Bridge\b/.test(question.question) &&
+        /\brestricted water ski area\b/i.test(question.options[question.correctIndex]) &&
+        question.citations.some((citation) => /\brestricted water ski areas\b/.test(citation.reference)),
+    );
+    const cottonTree = sunshineCoastQuestions.filter(
+      (question) =>
+        /\bCotton Tree\b/.test(question.question) &&
+        /\b6 knots\b/.test(question.options[question.correctIndex]) &&
+        /every vessel|all vessels/.test(question.options[question.correctIndex]) &&
+        question.citations.some((citation) => /\bschedule of speed limits\b/.test(citation.reference)),
+    );
+    expect(maroochyReachTowing.length).toBeGreaterThanOrEqual(1);
+    expect(cottonTree.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('tests the Bribie Island freestyling ban south of Wrights Creek and the lower Noosa River 20 knot limit outside the holidays with Local waters questions', () => {
     // Knowledge base section 20: section 19 of the Waterways Management
     // Regulation bans freestyling, surfing and wave jumping within 100 m of
