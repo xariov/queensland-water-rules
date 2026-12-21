@@ -3096,6 +3096,48 @@ describe('question bank', () => {
     expect(fourKilowatt.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests the pan pan call format, a seriously ill crew member as a pan pan, anchorages exposed to the west or south west before a cold front, and staying upwind of home shelter', () => {
+    // Knowledge base section 14 "Emergency calls (spoken procedures)": pan
+    // pan is the urgency call when distress is not justified, such as a
+    // seriously ill crew member, made as "pan pan" three times, "hello all
+    // stations" three times, then the boat name and call sign three times
+    // (Workbook s6.2 and s6.3). Section 10 "Reading a weather map": a cold
+    // front brings a short burst of violent weather then stronger west or
+    // south west winds, so beware overnight anchorages exposed to the west
+    // or south west; "Wind and waves": plan to be upwind of home shelter if
+    // the wind will rise (Workbook s2.9). Statewide content the CAT may
+    // test, so only questions outside Local waters count, matched on the
+    // correct option, as the bank already names "hello all stations" only
+    // in a wrong option and an explanation.
+    const statewide = allQuestions.filter((question) => !isLocalWatersQuestion(question));
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const panPanFormat = statewide.filter(
+      (question) =>
+        question.topicId === 'distress' &&
+        /\bpan pan\b/i.test(correctOption(question)) &&
+        /\bhello all stations\b/i.test(correctOption(question)),
+    );
+    expect(panPanFormat.length).toBeGreaterThanOrEqual(1);
+    const illCrew = statewide.filter(
+      (question) =>
+        question.topicId === 'distress' &&
+        /\bill\b/i.test(question.question) &&
+        /\bpan pan\b/i.test(correctOption(question)),
+    );
+    expect(illCrew.length).toBeGreaterThanOrEqual(1);
+    const coldFrontAnchorage = statewide.filter(
+      (question) =>
+        question.topicId === 'weather' &&
+        (/\bcold front\b/i.test(question.question) || /\bcold front\b/i.test(correctOption(question))) &&
+        /\bwest\b/i.test(correctOption(question)),
+    );
+    expect(coldFrontAnchorage.length).toBeGreaterThanOrEqual(1);
+    const upwindOfShelter = statewide.filter(
+      (question) => question.topicId === 'weather' && /\bupwind\b/i.test(correctOption(question)),
+    );
+    expect(upwindOfShelter.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);

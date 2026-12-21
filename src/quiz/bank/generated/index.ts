@@ -48,6 +48,7 @@ import navigation from './navigation.json' with { type: 'json' };
 import openBoatFuel from './open-boat-fuel.json' with { type: 'json' };
 import ops from './ops.json' with { type: 'json' };
 import overboardPlan from './overboard-plan.json' with { type: 'json' };
+import panpanFront from './panpan-front.json' with { type: 'json' };
 import plateFlotation from './plate-flotation.json' with { type: 'json' };
 import prep from './prep.json' with { type: 'json' };
 import propWalk from './prop-walk.json' with { type: 'json' };
@@ -118,6 +119,7 @@ export const generatedQuestions: Question[] = [
   ...(openBoatFuel as Question[]),
   ...(ops as Question[]),
   ...(overboardPlan as Question[]),
+  ...(panpanFront as Question[]),
   ...(plateFlotation as Question[]),
   ...(prep as Question[]),
   ...(propWalk as Question[]),
