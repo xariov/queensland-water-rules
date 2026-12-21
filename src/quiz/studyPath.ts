@@ -282,6 +282,10 @@ export const STUDY_PATH: readonly Lesson[] = [
         source: FIRE_SHEET,
       },
       {
+        text: 'Other extinguisher bands: dry chemical powder white, foam blue, carbon dioxide black (classes E and B) and vaporising liquid yellow.',
+        source: FIRE_SHEET,
+      },
+      {
         text: 'LPG is heavier than air and pools in the bilge. Check gas joints with soapy water, never a flame.',
         source: PRE_DEPARTURE,
       },
@@ -542,8 +546,9 @@ export const STUDY_PATH: readonly Lesson[] = [
         text: 'A Danforth suits most small boats in sand and mud. A reef anchor, whose prongs straighten to pull free, suits coral and rock.',
         source: ANCHORING,
       },
+      { text: 'In coral areas, anchor on sand, and on coral only in an emergency.', source: ANCHORING },
       {
-        text: 'Put 2 to 3 m of chain between anchor and rope, and use nylon rope, never floating polypropylene.',
+        text: 'Put 2 to 3 m of chain between anchor and rope, and use nylon rope, never floating polypropylene. Mark the rode at intervals so you know how much is out, and secure its bitter end to the boat.',
         source: ANCHORING,
       },
       {
@@ -685,11 +690,15 @@ export const STUDY_PATH: readonly Lesson[] = [
       },
       { text: 'Never refill portable fuel tanks in the boat: take them ashore.', source: PRE_DEPARTURE },
       {
-        text: 'The main causes of breakdown are fuel problems, mechanical failure and flat batteries.',
+        text: 'The main causes of breakdown are fuel problems, mechanical failure and flat batteries. Never use a car battery in a boat.',
         source: PRE_DEPARTURE,
       },
       {
         text: 'Service the engine at least yearly or every 100 hours, flush it with fresh water after salt water use, and replace anodes worn below 60 percent of their size.',
+        source: PRE_DEPARTURE,
+      },
+      {
+        text: 'If you forget the bung, drive fast enough for the water to drain out, then fit it.',
         source: PRE_DEPARTURE,
       },
     ],
@@ -737,10 +746,17 @@ export const STUDY_PATH: readonly Lesson[] = [
         source: RADIO,
       },
       {
-        text: 'VHF channel 16 is the emergency and calling channel. VHF operators need a marine radio operator\'s certificate.',
+        text: 'Securite is the safety call for important navigation or weather warnings, usually from coast stations. The first call may use a distress frequency, but the message moves to a working frequency.',
         source: RADIO,
       },
-      { text: 'Most volunteer rescue groups listen on 27 MHz channel 88.', source: RADIO },
+      {
+        text: 'VHF channel 16 is the emergency and calling channel, and channel 67 carries weather in many areas. VHF operators need a marine radio operator\'s certificate.',
+        source: RADIO,
+      },
+      {
+        text: 'Most volunteer rescue groups listen on 27 MHz channel 88. HF weather broadcasts are on 8176 kHz, and the Cairns and Gladstone coast stations cover coastal waters to at least 200 nm out.',
+        source: RADIO,
+      },
       {
         text: 'A mobile phone is a backup only: nearby boats cannot hear your call and rescuers cannot direction-find it.',
         source: RADIO,
