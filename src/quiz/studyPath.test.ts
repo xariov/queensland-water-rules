@@ -95,6 +95,27 @@ describe('lessons teach what their questions test', () => {
     expect(teaches('tides-bars', /\bhighest astronomical tide\b|\bHAT\b/)).toBeDefined();
   });
 
+  it('teaches securite, the radio weather broadcasts and the HF coast stations in the distress lesson', () => {
+    expect(teaches('distress', /\bsecurit/i, /\bworking\b/)?.source).toBe('Workbook s6.2 and s6.3');
+    expect(teaches('distress', /\b67\b/, /\bweather\b/i)).toBeDefined();
+    expect(teaches('distress', /\b8176 kHz\b/)).toBeDefined();
+    expect(teaches('distress', /\bCairns\b/, /\bGladstone\b/, /\b200 nm\b/)).toBeDefined();
+  });
+
+  it('teaches the extinguisher band colours in the fire safety lesson', () => {
+    expect(teaches('fire-safety', /\bwhite\b/, /\bblue\b/, /\bblack\b/, /\byellow\b/)?.source).toBe('QFES Fire Sheet');
+  });
+
+  it('teaches anchoring on sand among coral and marking the rode in the anchoring lesson', () => {
+    expect(teaches('anchoring', /\bcoral\b/, /\bsand\b/, /\bemergency\b/)?.source).toBe('Workbook s3.5');
+    expect(teaches('anchoring', /\bbitter end\b/)?.source).toBe('Workbook s3.5');
+  });
+
+  it('teaches never fitting a car battery and the forgotten bung in the planning lesson', () => {
+    expect(teaches('planning', /\bcar batter/i)).toBeDefined();
+    expect(teaches('planning', /\bbung\b/)).toBeDefined();
+  });
+
   it('teaches the Nerang River towing hours in the Gold Coast lesson, keeping the Tallebudgera Creek PWC ban', () => {
     expect(teaches('local-gold-coast', /\bNerang\b/, /\bCapri\b/, /\bBundall Road\b/, /\b8 am to 4 pm\b/)?.source)
       .toBe('Waterways Management Regulation s18');
