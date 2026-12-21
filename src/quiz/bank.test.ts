@@ -3181,6 +3181,52 @@ describe('question bank', () => {
     expect(retrieving.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests what causes a capsize, preventing seasickness, a PWC\'s checks before launching and riding a PWC in through surf', () => {
+    // Knowledge base section 13 "Capsize": overloading (reduced freeboard),
+    // poor weight distribution and unexpected waves cause capsizes; aim the
+    // bow into waves. Section 13 "Cold water, survival and first aid":
+    // prevent seasickness by avoiding alcohol and rich food, watching the
+    // horizon, staying in fresh air and taking medication before the trip
+    // (Workbook s5.3 to s5.8). Section 16 "PWC pre-departure and assessment
+    // points": before launching, confirm the intake grate is clear and lock
+    // down compartments and seats (PWCL Standard Units 1 to 3, Workbook
+    // s7.3). Section 16 "Freestyling and surf": coming in, ride behind a wave,
+    // not on its face (Workbook s7.0). Statewide content the CAT may test, so
+    // only questions outside Local waters count, matched on the stem and the
+    // correct option, as the bank already names capsize causes only as a
+    // wrong option and seasickness only in a drug rules question.
+    const statewide = allQuestions.filter((question) => !isLocalWatersQuestion(question));
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const capsizeCauses = statewide.filter(
+      (question) =>
+        question.topicId === 'emergencies' &&
+        ((/\boverload/i.test(correctOption(question)) && /\bweight\b/i.test(correctOption(question))) ||
+          (/\bwaves?\b/i.test(question.question) && /\bbow\b/i.test(correctOption(question)))),
+    );
+    expect(capsizeCauses.length).toBeGreaterThanOrEqual(1);
+    const seasickness = statewide.filter(
+      (question) =>
+        question.topicId === 'emergencies' &&
+        /\bseasick/i.test(question.question) &&
+        /\b(?:horizon|fresh air)\b/i.test(correctOption(question)),
+    );
+    expect(seasickness.length).toBeGreaterThanOrEqual(1);
+    const prelaunchChecks = statewide.filter(
+      (question) =>
+        question.topicId === 'pwc' &&
+        /\b(?:compartments?|seats?)\b/i.test(correctOption(question)) &&
+        /\bintake\b/i.test(correctOption(question)),
+    );
+    expect(prelaunchChecks.length).toBeGreaterThanOrEqual(1);
+    const ridingInThroughSurf = statewide.filter(
+      (question) =>
+        question.topicId === 'pwc' &&
+        /\bsurf\b|\bwaves?\b/i.test(question.question) &&
+        /\bbehind\b/i.test(correctOption(question)),
+    );
+    expect(ridingInThroughSurf.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);

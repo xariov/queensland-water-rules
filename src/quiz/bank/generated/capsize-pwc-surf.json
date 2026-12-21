@@ -1,0 +1,118 @@
+[
+ {
+  "id": "capsize-pwc-surf-capsize-causes",
+  "topicId": "emergencies",
+  "question": "What most often causes a small boat to capsize?",
+  "options": [
+   "Overloading, poor weight distribution and unexpected waves.",
+   "Static sparks while refuelling and oily rags in the bilge.",
+   "Anchoring by the bow rather than the stern.",
+   "Running the engine at low revs for too long."
+  ],
+  "explanation": "Overloading cuts the freeboard, crowding people or gear to one side makes the boat unstable, and an unexpected wave striking side on can roll it, so meet waves bow first. A boat without flotation can sink within seconds, while sparks and oily rags start fires, not capsizes.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 5.3 to 5.8: capsize and person overboard",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Why small boats capsize",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Capsize risks"
+   },
+   "vessels": [],
+   "id": "capsize-pwc-surf-capsize-causes"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "capsize-pwc-surf-seasickness",
+  "topicId": "emergencies",
+  "question": "A guest on tomorrow's trip is prone to seasickness. What should you advise them?",
+  "options": [
+   "Take medication before the trip, avoid alcohol and rich food, stay in fresh air and watch the horizon.",
+   "Lie down in the closed cabin as soon as you start to feel queasy.",
+   "Wait until you feel sick before taking a seasickness tablet.",
+   "Eat a big rich meal before leaving so your stomach is settled."
+  ],
+  "explanation": "Seasickness tablets work best taken before the trip, and fresh air with your eyes on the horizon helps your balance settle, while alcohol, rich food and a stuffy cabin make it worse. Many tablets cause drowsiness, especially with alcohol, so whoever takes one should not drive the boat if it leaves them drowsy.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook, DRSABCD factsheet",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "A guest prone to seasickness",
+   "layout": {
+    "kind": "card",
+    "icon": "firstAid",
+    "label": "Prone to seasickness"
+   },
+   "vessels": [],
+   "id": "capsize-pwc-surf-seasickness"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "capsize-pwc-surf-prelaunch-checks",
+  "topicId": "pwc",
+  "question": "You are about to launch your PWC from a ramp. Which checks belong before it goes in the water?",
+  "options": [
+   "Bungs secure, steering and throttle working, intake grate clear, and compartments and seats locked down.",
+   "Only the fuel level, as the jet pump needs no other checks.",
+   "None until it is afloat, as the engine must be running to test anything.",
+   "Bungs removed so the hull can drain while you ride."
+  ],
+  "explanation": "Before launching, check the hull for cracks and leaks, secure the bungs, test the steering and throttle, check the battery, fuel, oil, spark plugs and electrics, and make sure nothing blocks the intake grate. Lock down compartments and seats so they cannot fly open, and fuel up on land where you can.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: personal watercraft",
+    "url": "https://www.msq.qld.gov.au/safety/personal-watercraft"
+   }
+  ],
+  "scene": {
+   "title": "Checking a PWC at the ramp",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Before launching"
+   },
+   "vessels": [],
+   "id": "capsize-pwc-surf-prelaunch-checks"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "capsize-pwc-surf-riding-in",
+  "topicId": "pwc",
+  "question": "You are bringing your PWC back to the beach through small surf. How should you ride the waves in?",
+  "options": [
+   "Ride in behind a wave, not on its face, as broaching on a wave's lip can wreck the craft and injure you.",
+   "Ride on the face of a wave so it carries you onto the sand.",
+   "Turn side on to the waves so you can watch each one coming.",
+   "Ride in fast, overtaking the waves before they break."
+  ],
+  "explanation": "On a wave's face or lip the PWC can broach, slewing side on and rolling, which can wreck the craft and injure the rider; staying behind a wave keeps you in control. Going out, meet the waves head on, and within 60 metres of the shore keep to 6 knots or less when beaching.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: personal watercraft",
+    "url": "https://www.msq.qld.gov.au/safety/personal-watercraft"
+   }
+  ],
+  "scene": {
+   "title": "Riding a PWC in through surf",
+   "layout": {
+    "kind": "card",
+    "icon": "pwc",
+    "label": "Heading in to the beach"
+   },
+   "vessels": [],
+   "id": "capsize-pwc-surf-riding-in"
+  },
+  "correctIndex": 0
+ }
+]
