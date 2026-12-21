@@ -19,6 +19,36 @@ function isSiteHomePage(url: string): boolean {
   }
 }
 
+/** The most sentences the authoring guide allows in an explanation. */
+export const MAX_EXPLANATION_SENTENCES = 3;
+
+/**
+ * Abbreviations whose full stop can come before a capital or a number
+ * without ending a sentence, as in "the No. 7 starboard lateral beacon".
+ * `No` is the only one the bank uses; the rest are common in prose.
+ */
+const ABBREVIATIONS = new Set(['No', 'e.g', 'i.e', 'vs']);
+
+/**
+ * The number of sentences in `text`. A sentence ends at `.`, `?` or `!`
+ * followed by whitespace and then a capital letter or a digit (as in
+ * "8176 kHz carries HF weather broadcasts"), or at the end of the text.
+ * A full stop after an abbreviation such as `No.` or `e.g.` does not end
+ * one, and a decimal such as `0.5 nm` never does, since no space follows
+ * its point.
+ */
+export function countSentences(text: string): number {
+  const trimmed = text.trim();
+  if (trimmed === '') return 0;
+  let count = 1;
+  for (const match of trimmed.matchAll(/([A-Za-z.]*)([.?!])\s+(?=[A-Z0-9])/g)) {
+    const [, word, punctuation] = match;
+    if (punctuation === '.' && ABBREVIATIONS.has(word)) continue;
+    count += 1;
+  }
+  return count;
+}
+
 export function validateQuestion(question: Question, topics: Topic[]): string[] {
   const errors: string[] = [];
   const report = (message: string): void => {
@@ -48,6 +78,10 @@ export function validateQuestion(question: Question, topics: Topic[]): string[] 
   }
   if (question.question.trim() === '') report('question text is empty');
   if (question.explanation.trim() === '') report('explanation is empty');
+  const sentences = countSentences(question.explanation);
+  if (sentences > MAX_EXPLANATION_SENTENCES) {
+    report(`explanation has ${sentences} sentences; the authoring guide allows 1 to ${MAX_EXPLANATION_SENTENCES}`);
+  }
   // Options must lead with substantive text: a leading vessel label reads
   // like a broken multiple-choice letter once the options are shuffled.
   for (const option of question.options) {

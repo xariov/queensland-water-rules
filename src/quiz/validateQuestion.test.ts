@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { allQuestions } from './bank/index.ts';
 import type { Citation, Question } from './model.ts';
 import { topics } from './topics.ts';
-import { validateQuestion } from './validateQuestion.ts';
+import { countSentences, validateQuestion } from './validateQuestion.ts';
 
 /** A valid bank question with its citations swapped for `citations`. */
 function citing(...citations: Citation[]): Question {
@@ -55,5 +55,52 @@ describe('validateQuestion citations', () => {
       url: 'https://www.legislation.qld.gov.au/view/whole/html/inforce/current/act-1994-014',
     });
     expect(validateQuestion(question, topics)).toEqual([]);
+  });
+});
+
+/** A valid bank question explaining itself with `explanation`. */
+function explaining(explanation: string): Question {
+  const question = allQuestions[0];
+  return { ...question, explanation };
+}
+
+describe('countSentences', () => {
+  it('counts a sentence ending at the end of the text, with or without a full stop', () => {
+    expect(countSentences('Keep right.')).toBe(1);
+    expect(countSentences('Keep right')).toBe(1);
+    expect(countSentences('   ')).toBe(0);
+  });
+
+  it('ends a sentence at a question mark or an exclamation mark', () => {
+    expect(countSentences('Is the hull taking water? Check the bilge.')).toBe(2);
+    expect(countSentences('Never cross a bar alone! Log your trip.')).toBe(2);
+  });
+
+  it('ends a sentence before one that starts with a number', () => {
+    expect(countSentences('Weather goes out on HF. 8176 kHz carries it.')).toBe(2);
+  });
+
+  it('does not end a sentence after No., e.g. or i.e.', () => {
+    expect(countSentences('Pass the No. 7 starboard lateral beacon. Then slow down.')).toBe(2);
+    expect(countSentences('Some waters, e.g. Moreton Bay, set their own limits.')).toBe(1);
+    expect(countSentences('Stay in the marked channel, i.e. Canaipa Passage, after dark.')).toBe(1);
+  });
+
+  it('does not end a sentence at a decimal point', () => {
+    expect(countSentences('A ship drawing 3.0 m keeps to 13 knots within 0.5 nm of the beacons. Give it room.')).toBe(2);
+  });
+});
+
+describe('validateQuestion explanation length', () => {
+  it('accepts an explanation of 3 sentences', () => {
+    const question = explaining('Keep right in a channel. Is it narrow? Then keep well right!');
+    expect(validateQuestion(question, topics)).toEqual([]);
+  });
+
+  it('rejects an explanation of 4 sentences', () => {
+    const question = explaining('Keep right in a channel. Is it narrow? Then keep well right! Slow down near the No. 7 beacon.');
+    expect(validateQuestion(question, topics)).toEqual([
+      `${allQuestions[0].id}: explanation has 4 sentences; the authoring guide allows 1 to 3`,
+    ]);
   });
 });

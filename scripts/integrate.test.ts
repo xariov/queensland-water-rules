@@ -90,6 +90,16 @@ describe('normalizeQuestion', () => {
       "test-collared-levels: option repeats another option: 'levels 100, 150 and 275.'",
     ]);
   });
+
+  it('drops a question whose explanation has more than 3 sentences', () => {
+    const { problems } = normalizeQuestion(rawQuestion({
+      explanation: 'Level 100 and higher jackets have a collar. It supports the head. '
+        + 'That keeps an unconscious wearer face up. Level 50 jackets have none.',
+    }));
+    expect(problems).toEqual([
+      'test-collared-levels: explanation has 4 sentences; the authoring guide allows 1 to 3',
+    ]);
+  });
 });
 
 describe('findIdCollisions', () => {
