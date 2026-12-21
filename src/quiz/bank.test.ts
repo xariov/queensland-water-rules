@@ -566,6 +566,38 @@ describe('question bank', () => {
     expect(northWaveBreak.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests the Labrador Channel and lower Tallebudgera Creek 6 knot limits with Local waters questions', () => {
+    // Knowledge base section 19 "Gazetted speed limits in Gold Coast
+    // waters": the Labrador Channel and the water inshore of it at
+    // Southport, from the foreshore near Brisbane Road to south of Central
+    // Street, are 6 knots for every vessel, every day, unlike the wider
+    // Wave Break Island zone that is 6 knots only over Australia Day.
+    // Tallebudgera Creek is 6 knots seaward of a line across the creek at
+    // the Awoonga Avenue boat ramp, Burleigh Waters, and upstream of a line
+    // at Mallawa Drive, Palm Beach.
+    const goldCoast = allQuestions.filter(
+      (question) => isLocalWatersQuestion(question) && question.topicId === 'local-gold-coast',
+    );
+    const citesSpeedLimitSchedule = (question: Question): boolean =>
+      question.citations.some((citation) => /\bschedule of speed limits\b/.test(citation.reference));
+    const labradorChannel = goldCoast.filter(
+      (question) =>
+        /\bLabrador Channel\b/.test(question.question) &&
+        /\b6 knots\b/.test(question.options[question.correctIndex]) &&
+        /every vessel|all vessels/.test(question.options[question.correctIndex]) &&
+        citesSpeedLimitSchedule(question),
+    );
+    const tallebudgeraCreek = goldCoast.filter(
+      (question) =>
+        /\bTallebudgera Creek\b/.test(question.question) &&
+        /\bAwoonga Avenue\b/.test(question.question) &&
+        /\b6 knots\b/.test(question.options[question.correctIndex]) &&
+        citesSpeedLimitSchedule(question),
+    );
+    expect(labradorChannel.length).toBeGreaterThanOrEqual(1);
+    expect(tallebudgeraCreek.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('covers the Sunshine Coast with Local waters questions no mock test form can deal', () => {
     // Knowledge base section 20 "Local waters: Sunshine Coast": region-specific
     // rules the CAT does not test, so every one must sit in Local waters,

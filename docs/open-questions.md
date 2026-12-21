@@ -73,7 +73,7 @@ The domain language agreed in that session lives in /CONTEXT.md.
    generated/ops.json and the Broadwater buoyage question in
    generated/marks.json stay in their statewide topics, because they
    come from the statewide workbook and may be on the CAT. Today the
-   bank holds 23 Moreton Bay and Brisbane questions, 25 Gold Coast
+   bank holds 23 Moreton Bay and Brisbane questions, 27 Gold Coast
    questions and 22 Sunshine Coast questions.
 
 4. **Question depth vs the 100 percent bar.** Resolved (planning
@@ -522,3 +522,19 @@ The domain language agreed in that session lives in /CONTEXT.md.
    mark a swimming area. The Gold Coast topic's source references now
    name the Moreton Bay Zoning Plan, and the lesson still keeps its
    eight key points.
+   Two more, added later in December 2026, bring the Gold Coast to 27.
+   One motors a 5 m runabout along the Labrador Channel at Southport,
+   off the foreshore between Brisbane Road and Central Street, on an
+   ordinary weekday in March, where every vessel is held to 6 knots
+   every day, against 6 knots only on 26 January and over the
+   Australia Day long weekend as in the wider Wave Break Island zone,
+   the 40 knot smooth waters limit with the distance-off rules, and the
+   40 knot limit because the 6 knot limit binds only vessels 8 m and
+   over as off Crab Island. The other drives a 5 m runabout in the
+   lower reach of Tallebudgera Creek, seaward of the line at the
+   Awoonga Avenue boat ramp, Burleigh Waters, where every vessel is
+   held to 6 knots, against the 40 knot smooth waters limit with the
+   distance-off rules, the 40 knot limit because the 6 knot limit binds
+   only vessels 8 m and over as on the Nerang River, and no entry
+   because the creek is a marine zone, which bans only PWC. The lesson
+   still keeps its eight key points.
