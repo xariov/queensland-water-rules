@@ -10,6 +10,7 @@ import beaconNav from './beacon-nav.json' with { type: 'json' };
 import berthAnchor from './berth-anchor.json' with { type: 'json' };
 import boatSewageGaps from './boat-sewage-gaps.json' with { type: 'json' };
 import canalFogSpeed from './canal-fog-speed.json' with { type: 'json' };
+import capsizePwcSurf from './capsize-pwc-surf.json' with { type: 'json' };
 import coldCallFog from './cold-call-fog.json' with { type: 'json' };
 import deathsFuelTurn from './deaths-fuel-turn.json' with { type: 'json' };
 import distressCalls from './distress-calls.json' with { type: 'json' };
@@ -82,6 +83,7 @@ export const generatedQuestions: Question[] = [
   ...(berthAnchor as Question[]),
   ...(boatSewageGaps as Question[]),
   ...(canalFogSpeed as Question[]),
+  ...(capsizePwcSurf as Question[]),
   ...(coldCallFog as Question[]),
   ...(deathsFuelTurn as Question[]),
   ...(distressCalls as Question[]),
