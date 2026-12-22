@@ -141,6 +141,23 @@ describe('lessons teach what their questions test', () => {
     expect(teaches('shapes-sounds', /\bwhite hand flare\b/, /\blight beam\b/)?.source).toBe('Workbook s4.4');
   });
 
+  it('teaches keeping clear of a boat to windward on an unknown tack in the sailing give way lesson', () => {
+    expect(teaches('give-way-sail', /\bwindward\b/, /\b(?:unsure|not sure|cannot tell)\b/i)?.source).toBe('Workbook s4.3');
+  });
+
+  it('teaches a ship reaching you 15 minutes after the horizon and holding course when already well clear in the channels lesson', () => {
+    expect(teaches('channels-traffic', /\b15 minutes\b/)?.source).toBe('Workbook s4.9');
+    expect(teaches('channels-traffic', /\bport to port\b/, /\bhold your course\b/i)).toBeDefined();
+  });
+
+  it('teaches opening the leads to starboard and sector lights in the cardinal marks lesson', () => {
+    expect(teaches('cardinal-marks', /\bleads\b/, /\bstarboard\b/, /\bsector lights?\b/i)?.source).toBe('Workbook s4.2');
+  });
+
+  it('teaches sailing boat lights in the navigation lights lesson', () => {
+    expect(teaches('nav-lights', /\bunder sail\b/i, /\b7 m\b/, /\b20 m\b/, /\bred over green\b/)?.source).toBe('Workbook s4.5');
+  });
+
   it('teaches the Nerang River towing hours in the Gold Coast lesson, keeping the Tallebudgera Creek PWC ban', () => {
     expect(teaches('local-gold-coast', /\bNerang\b/, /\bCapri\b/, /\bBundall Road\b/, /\b8 am to 4 pm\b/)?.source)
       .toBe('Waterways Management Regulation s18');

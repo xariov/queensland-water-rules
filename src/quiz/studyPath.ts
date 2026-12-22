@@ -386,7 +386,11 @@ export const STUDY_PATH: readonly Lesson[] = [
         source: RULES_OF_THE_ROAD,
       },
       {
-        text: 'Wind on the same side: the windward boat keeps clear of the leeward one.',
+        text: 'Wind on the same side: the windward boat keeps clear of the leeward one. The windward side is the side opposite the mainsail.',
+        source: RULES_OF_THE_ROAD,
+      },
+      {
+        text: 'Wind on your port side and unsure which side a boat to windward has the wind on? Keep clear of it.',
         source: RULES_OF_THE_ROAD,
       },
       { text: 'A sailing boat using its motor, even with sails up, is a power boat.', source: LIGHTS },
@@ -396,7 +400,7 @@ export const STUDY_PATH: readonly Lesson[] = [
     topicId: 'channels-traffic',
     points: [
       {
-        text: 'In a narrow channel keep to the starboard side and pass oncoming boats port to port.',
+        text: 'In a narrow channel keep to the starboard side and pass oncoming boats port to port. If you will already pass well clear, hold your course.',
         source: RULES_OF_THE_ROAD,
       },
       { text: 'Big ships cannot leave the channel, so keep clear of them, and never anchor in a channel.', source: RULES_OF_THE_ROAD },
@@ -406,7 +410,7 @@ export const STUDY_PATH: readonly Lesson[] = [
       },
       { text: 'Cross a shipping channel at right angles, behind a large ship.', source: SHIPPING_CHANNELS },
       {
-        text: 'A large ship can need up to 2 nm to stop, and its bow can hide a blind spot several hundred metres long.',
+        text: 'A ship first seen on the horizon can reach you in about 15 minutes. It can need up to 2 nm to stop, and its bow can hide a blind spot several hundred metres long.',
         source: SHIPPING_CHANNELS,
       },
       { text: 'In poor visibility slow down or stop, and be ready to act at once.', source: RULES_OF_THE_ROAD },
@@ -463,6 +467,10 @@ export const STUDY_PATH: readonly Lesson[] = [
         text: 'Leads are pairs of beacons that put you in the middle of the channel when they line up. Fixed blue lights mark the channel centre under bridges.',
         source: BUOYAGE,
       },
+      {
+        text: 'In a large channel, open the leads slightly to starboard to keep right, especially at night. Sector lights show coloured arcs that warn of hazards and mark the clear channel.',
+        source: BUOYAGE,
+      },
     ],
   },
   {
@@ -475,6 +483,10 @@ export const STUDY_PATH: readonly Lesson[] = [
       { text: 'A drifting boat is still underway and shows its underway lights.', source: LIGHTS },
       {
         text: 'A power boat under 12 m shows sidelights with a masthead light and a stern light, or sidelights with an all-round white light.',
+        source: LIGHTS,
+      },
+      {
+        text: 'Under sail, a boat 7 m to 20 m shows sidelights and a stern light, separately or in one lantern at or near the masthead. With separate lights it may add all-round red over green.',
         source: LIGHTS,
       },
       { text: 'At anchor, a boat under 50 m shows one all-round white light where it is best seen.', source: LIGHTS },
