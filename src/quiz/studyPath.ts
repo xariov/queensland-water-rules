@@ -501,6 +501,10 @@ export const STUDY_PATH: readonly Lesson[] = [
       },
       { text: 'Five or more short blasts: I am unsure of your intentions.', source: SOUND_SIGNALS },
       {
+        text: 'To attract attention, use a white hand flare, a light beam directed at the danger, or any light or sound signal that cannot be mistaken for an authorised signal.',
+        source: SOUND_SIGNALS,
+      },
+      {
         text: 'In poor visibility sound at least every 2 minutes: one long blast for a power boat making way, two long when stopped.',
         source: SOUND_SIGNALS,
       },
@@ -600,6 +604,10 @@ export const STUDY_PATH: readonly Lesson[] = [
       { text: 'Rain can cut visibility below 500 m, and without a compass it is easy to get lost.', source: NAVIGATING },
       {
         text: 'At night slow down, use a spotlight sparingly and never into another skipper\'s eyes, and dim screens to keep your night vision.',
+        source: NAVIGATING,
+      },
+      {
+        text: 'At night depth perception and distance judgement degrade, unlit buoys are hard to spot and city lights confuse. Keep passengers seated and everyone in a lifejacket.',
         source: NAVIGATING,
       },
     ],
@@ -872,6 +880,10 @@ export const STUDY_PATH: readonly Lesson[] = [
     points: [
       {
         text: 'A capable observer aged 13 or older watches the skier at all times, so the licensed driver can keep a lookout ahead.',
+        source: TOWING,
+      },
+      {
+        text: 'Agree hand signals before the tow, and the observer relays them to the driver. Get under way only once the ski tips show above the water.',
         source: TOWING,
       },
       {

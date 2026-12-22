@@ -129,6 +129,18 @@ describe('lessons teach what their questions test', () => {
     expect(teaches('incidents', /\b48 hours\b/, /\bin writing\b/)).toBeDefined();
   });
 
+  it('teaches night distance judgement and seated passengers in lifejackets in the navigation lesson', () => {
+    expect(teaches('navigation', /\bdistance judgement\b/, /\bseated\b/, /\blifejacket\b/)?.source).toBe('Workbook s4.6');
+  });
+
+  it('teaches the agreed hand signals and the ski tips before getting under way in the towing lesson', () => {
+    expect(teaches('towing', /\bhand signals\b/, /\bski tips\b/)?.source).toBe('Workbook s4.10');
+  });
+
+  it('teaches the signals that attract attention in the shapes and sounds lesson', () => {
+    expect(teaches('shapes-sounds', /\bwhite hand flare\b/, /\blight beam\b/)?.source).toBe('Workbook s4.4');
+  });
+
   it('teaches the Nerang River towing hours in the Gold Coast lesson, keeping the Tallebudgera Creek PWC ban', () => {
     expect(teaches('local-gold-coast', /\bNerang\b/, /\bCapri\b/, /\bBundall Road\b/, /\b8 am to 4 pm\b/)?.source)
       .toBe('Waterways Management Regulation s18');
