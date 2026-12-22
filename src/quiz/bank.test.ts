@@ -2013,6 +2013,27 @@ describe('question bank', () => {
     expect(poorVisibility.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('teaches crossing a shipping channel behind a ship, never a clearance for crossing ahead of it', () => {
+    // Knowledge base section 6 "Channels and shipping" and the
+    // channels-traffic lesson: cross a channel at right angles, behind a
+    // large ship, when clear. No source gives a clearance for crossing
+    // ahead of a ship; the only 500 m in the knowledge base is rain
+    // cutting visibility, in section 17.
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const fiveHundredMetres = /\b500\s*(?:m|metres)\b/i;
+    const statesFiveHundredMetres = allQuestions
+      .filter((question) => question.topicId === 'channels-traffic')
+      .filter((question) =>
+        [question.question, ...question.options, question.explanation].some((text) => fiveHundredMetres.test(text)),
+      )
+      .map((question) => question.id);
+    expect(statesFiveHundredMetres).toEqual([]);
+    const shipCrossing = allQuestions.find((question) => question.id === 'gw-500-metre-clearance');
+    expect(shipCrossing?.topicId).toBe('channels-traffic');
+    expect(correctOption(shipCrossing!)).toMatch(/\bbehind\b/i);
+    expect(correctOption(shipCrossing!)).toMatch(/\bright angles\b/i);
+  });
+
   it('tests servicing an EPIRB by its expiry date, an accidental EPIRB activation and disposing of an old EPIRB', () => {
     // Knowledge base section 4 "EPIRBs": an EPIRB must show a printed expiry
     // date and be serviced or replaced by the manufacturer or agent by that
