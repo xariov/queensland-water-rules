@@ -158,6 +158,26 @@ describe('lessons teach what their questions test', () => {
     expect(teaches('nav-lights', /\bunder sail\b/i, /\b7 m\b/, /\b20 m\b/, /\bred over green\b/)?.source).toBe('Workbook s4.5');
   });
 
+  it('teaches virtual licences in the licences lesson', () => {
+    expect(teaches('licences', /\bvirtual\b/)?.source).toBe('Workbook Introduction');
+  });
+
+  it('teaches where the registration label goes and MSQ endorsement at 15 m in the registration lesson', () => {
+    expect(teaches('registration', /\blabel\b/, /\bport\b/)?.source).toBe('Workbook s1.9');
+    expect(teaches('registration', /\b15 m\b/, /\bendorse/i)?.source).toBe('Workbook s1.9');
+  });
+
+  it('teaches the nautical mile as a minute of latitude and the GPS datum in the navigation lesson', () => {
+    expect(teaches('navigation', /\bminute of latitude\b/, /\b1852 m\b/)).toBeDefined();
+    expect(teaches('navigation', /\bGPS\b/, /\bdatum\b/)).toBeDefined();
+  });
+
+  it('teaches berthing lines and the reverse pivot point in the boat handling lesson', () => {
+    expect(teaches('boat-handling', /\bsprings?\b/, /\bslack\b/, /\bstern first\b|\breverse away\b/)?.source)
+      .toBe('Workbook s3.3 and s3.4');
+    expect(teaches('boat-handling', /\bpivot/, /\breverse\b/, /\baft\b/)).toBeDefined();
+  });
+
   it('teaches the Nerang River towing hours in the Gold Coast lesson, keeping the Tallebudgera Creek PWC ban', () => {
     expect(teaches('local-gold-coast', /\bNerang\b/, /\bCapri\b/, /\bBundall Road\b/, /\b8 am to 4 pm\b/)?.source)
       .toBe('Waterways Management Regulation s18');

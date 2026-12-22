@@ -104,6 +104,7 @@ export const STUDY_PATH: readonly Lesson[] = [
       },
       { text: 'Whoever drives a boat towing a waterskier must hold a marine licence.', source: TOWING },
       { text: 'Queensland marine licences never expire.', source: ASSESSMENT_FACTS },
+      { text: 'Queensland marine licences are virtual: you need not carry proof of your licence on the water.', source: LICENSING },
     ],
   },
   {
@@ -112,12 +113,20 @@ export const STUDY_PATH: readonly Lesson[] = [
       { text: 'Any recreational boat with a motor of 3 kW or more must be registered.', source: REGISTRATION },
       { text: 'When you buy a registered boat, lodge the transfer within 14 days.', source: REGISTRATION },
       {
+        text: 'A boat 15 m or longer needs MSQ endorsement before it can be registered or transferred, or have its details changed.',
+        source: REGISTRATION,
+      },
+      {
         text: 'Registration symbols contrast with the hull: at least 150 mm high on both sides of a boat that can plane, and at least 75 mm on other boats.',
         source: REGISTRATION,
       },
       {
         text: 'On a PWC the symbols go on both sides, at least 100 mm high and readable from 30 m.',
         source: PWC_REGISTRATION,
+      },
+      {
+        text: 'The registration label goes outside, on the stern or port side near the symbols; on a PWC, on the port side near the symbols.',
+        source: REGISTRATION,
       },
       {
         text: 'A tender used within 2 nm of its registered boat needs no registration of its own, but is marked "tender" with the parent boat\'s symbols.',
@@ -547,7 +556,7 @@ export const STUDY_PATH: readonly Lesson[] = [
         source: PRE_DEPARTURE,
       },
       {
-        text: 'Going ahead, a boat pivots well forward, so the stern swings wide when you turn.',
+        text: 'Going ahead, a boat pivots well forward, so the stern swings wide when you turn. In reverse the pivot moves aft and the bow follows, so reversing into a tight spot is often easier.',
         source: MANOEUVRING,
       },
       {
@@ -556,6 +565,10 @@ export const STUDY_PATH: readonly Lesson[] = [
       },
       {
         text: 'Tie the boat to a fixed point with a bowline, the knot the RMDL practical requires.',
+        source: BERTHING,
+      },
+      {
+        text: 'Alongside, use a bow line and a stern line, adding bow and stern springs on a bigger boat. Leave slack for the tide on a fixed berth, and leave stern first or reverse away.',
         source: BERTHING,
       },
       {
@@ -602,7 +615,7 @@ export const STUDY_PATH: readonly Lesson[] = [
     topicId: 'navigation',
     points: [
       {
-        text: 'One knot is one nautical mile an hour, and a nautical mile is about 1852 m, so speed and time give you distance run.',
+        text: 'One knot is one nautical mile an hour, and a nautical mile is one minute of latitude, about 1852 m, so speed and time give you distance run.',
         source: NAVIGATING,
       },
       {
@@ -610,7 +623,7 @@ export const STUDY_PATH: readonly Lesson[] = [
         source: NAVIGATING,
       },
       {
-        text: 'GPS can fail or disagree with the chart. Carry a chart and compass too, and check GPS positions against them.',
+        text: 'GPS can fail, and its datum may not match the chart\'s. Carry a chart and compass too, and check GPS positions against them.',
         source: NAVIGATING,
       },
       { text: 'Rain can cut visibility below 500 m, and without a compass it is easy to get lost.', source: NAVIGATING },
