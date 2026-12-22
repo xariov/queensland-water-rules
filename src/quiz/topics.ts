@@ -53,7 +53,7 @@ const safeOperationTopics: Topic[] = [
     id: 'incidents',
     title: 'Marine incidents and duties',
     area: 'Safe operation',
-    summary: 'What counts as a marine incident, duties after a collision, and reporting deadlines.',
+    summary: 'The general safety obligation, what counts as a marine incident, duties after a collision, and reporting deadlines.',
     sourceRefs: ['TOMS Act s89', 'TOMSR s58'],
   },
   {
