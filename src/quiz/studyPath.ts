@@ -63,6 +63,7 @@ const EMERGENCIES = 'Workbook s5.3 to s5.8';
 const FIRST_AID = 'DRSABCD Factsheet';
 const DISTRESS_SIGNALS = 'Workbook s6.1';
 const RADIO = 'Workbook s6.2 and s6.3';
+const GENERAL_SAFETY = 'Workbook s1.11';
 const INCIDENTS = 'Workbook s4.13';
 const POLLUTION = 'Workbook s4.14';
 const WILDLIFE_AND_WRECKS = 'Workbook s4.14 and s4.15';
@@ -306,9 +307,17 @@ export const STUDY_PATH: readonly Lesson[] = [
         text: 'It is also 6 knots within 30 m of a jetty, wharf, pontoon or boat ramp, and in harbours and marinas.',
         source: LOCAL_RULES,
       },
+      {
+        text: 'Statewide, the MSQ schedule of speed limits sets 6 knots in all canals and 40 knots in smooth waters, and holds hire and drive PWC to 30 knots in all Queensland waters.',
+        source: SPEED_LIMIT_SCHEDULE,
+      },
       { text: 'Keep at least 30 m from a diver shown by a code flag A.', source: LOCAL_RULES },
       { text: '30 m is about ten lengths of a 3 m boat, or five of a 6 m boat.', source: LOCAL_RULES },
       { text: 'You answer for your wash, even when you are under the posted limit.', source: LOCAL_RULES },
+      {
+        text: 'Away from set limits, keep a proper lookout and a safe speed for the visibility, traffic, hazards, depth, manoeuvrability and background lighting.',
+        source: RULES_OF_THE_ROAD,
+      },
       {
         text: 'Within 100 m of a cable ferry, slow to 6 knots, sound one long blast and pass astern of it.',
         source: FERRIES,
@@ -771,7 +780,18 @@ export const STUDY_PATH: readonly Lesson[] = [
   {
     topicId: 'incidents',
     points: [
-      { text: 'Report a marine incident to a shipping inspector within 48 hours.', source: INCIDENTS },
+      {
+        text: 'The general safety obligation: the owner and the master (the operator) must make sure the boat is safe, properly equipped and crewed, and operated safely.',
+        source: GENERAL_SAFETY,
+      },
+      {
+        text: 'Breaches include overloading a boat until it swamps, not showing passengers where the lifejackets are and how to put them on, and getting lost because you cannot read a chart or use a compass.',
+        source: GENERAL_SAFETY,
+      },
+      {
+        text: 'Report a marine incident to a shipping inspector within 48 hours, in writing on the approved form.',
+        source: INCIDENTS,
+      },
       {
         text: 'Marine incidents include collisions, strandings, losing someone from a boat, serious injury or death, and losing or abandoning a boat.',
         source: INCIDENTS,

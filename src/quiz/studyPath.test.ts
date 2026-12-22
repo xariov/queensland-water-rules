@@ -116,6 +116,19 @@ describe('lessons teach what their questions test', () => {
     expect(teaches('planning', /\bbung\b/)).toBeDefined();
   });
 
+  it('teaches the statewide canal, smooth waters and hire and drive PWC limits and safe speed in the speed and distance lesson', () => {
+    expect(teaches('speed-distance', /\bcanals\b/, /\b40 knots\b/, /\bsmooth waters\b/, /\bhire and drive\b/, /\b30 knots\b/)?.source)
+      .toBe('MSQ schedule of speed limits');
+    expect(teaches('speed-distance', /\bsafe speed\b/, /\bvisibility\b/, /\bbackground lighting\b/)?.source)
+      .toBe('Workbook s4.3');
+  });
+
+  it('teaches the general safety obligation and the written incident report in the incidents lesson', () => {
+    expect(teaches('incidents', /\bgeneral safety obligation\b/i, /\bowner\b/, /\bmaster\b/)?.source).toBe('Workbook s1.11');
+    expect(teaches('incidents', /\boverload/i, /\blifejackets\b/, /\bchart\b/)).toBeDefined();
+    expect(teaches('incidents', /\b48 hours\b/, /\bin writing\b/)).toBeDefined();
+  });
+
   it('teaches the Nerang River towing hours in the Gold Coast lesson, keeping the Tallebudgera Creek PWC ban', () => {
     expect(teaches('local-gold-coast', /\bNerang\b/, /\bCapri\b/, /\bBundall Road\b/, /\b8 am to 4 pm\b/)?.source)
       .toBe('Waterways Management Regulation s18');
