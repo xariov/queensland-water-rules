@@ -1726,22 +1726,22 @@
  {
   "id": "gw-500-metre-clearance",
   "topicId": "channels-traffic",
-  "question": "If you must cross ahead of a moving ship, what is a sensible minimum clearance to allow?",
+  "question": "A ship is coming along the channel you need to cross, and you think you could make it across ahead of it. What should you do?",
   "options": [
-   "About 500 metres - any closer and the ship may not see you or be able to react.",
-   "About 30 metres.",
-   "About 100 metres.",
-   "One ship length is always enough."
+   "Wait, then cross the channel at right angles behind the ship once it is clear.",
+   "Cross ahead, because a vessel approaching from your port side must give way to you.",
+   "Cross ahead if you are quick, because the ship can stop for you if it must.",
+   "Cross ahead on a long diagonal, keeping your speed up."
   ],
-  "explanation": "Give a moving ship around 500 metres of clear water if you have to cross its path: it can be covering hundreds of metres a minute, its bow blind spot can swallow a small boat, and it cannot stop or swerve. When in doubt, cross astern instead.",
+  "explanation": "A ship cannot leave the channel, can need up to 2 nautical miles to stop, and can hide a small boat in a bow blind spot several hundred metres long. Small boats keep clear of big ships in a channel, whichever side the ship comes from. Wait for it to pass, then cross at right angles behind it once the channel is clear.",
   "citations": [
    {
-    "reference": "Maritime Safety Queensland: boating safely near ships",
+    "reference": "BoatSafe Workbook section 4.9 (navigating near shipping channels)",
     "url": "https://www.msq.qld.gov.au/safety"
    }
   ],
   "scene": {
-   "title": "Crossing well ahead of a ship in the channel",
+   "title": "Small boat waiting to cross a channel as a ship comes through",
    "animate": false,
    "layout": {
     "kind": "channel",
