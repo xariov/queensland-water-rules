@@ -70,6 +70,7 @@ const INCIDENTS = 'Workbook s4.13';
 const POLLUTION = 'Workbook s4.14';
 const WILDLIFE_AND_WRECKS = 'Workbook s4.14 and s4.15';
 const PWC_WORKBOOK = 'Workbook s7.0';
+const PWC_PRE_DEPARTURE = 'PWCL Standard Units 1 to 3; Workbook s7.3';
 const TOWING = 'Workbook s4.10';
 const PWC_TOWING = 'Workbook s7.5';
 const LAKE_WIVENHOE = 'Lake Wivenhoe marine zone';
@@ -770,15 +771,17 @@ export const STUDY_PATH: readonly Lesson[] = [
     topicId: 'emergencies',
     points: [
       {
+        text: 'Overloading, poor weight distribution and unexpected waves cause capsizes, so meet waves bow first. Reboard any boat over the stern, where it is lowest and most stable.',
+        source: EMERGENCIES,
+      },
+      {
         text: 'Stay with a capsized or swamped boat: it is far easier to spot than a swimmer, and the shore is further than it looks.',
         source: STAYING_WITH_THE_BOAT,
       },
       {
-        text: 'Person overboard: keep watching them, turn the bow toward the side they fell (swinging the propeller away), stop, and throw flotation.',
+        text: 'Person overboard: keep watching them, turn the bow toward the side they fell (swinging the propeller away), stop, and throw flotation. Never jump in after them: that doubles the people at risk.',
         source: EMERGENCIES,
       },
-      { text: 'Never jump in after them: that doubles the number of people at risk.', source: EMERGENCIES },
-      { text: 'Climb back aboard over the stern, where the boat is lowest and most stable.', source: EMERGENCIES },
       {
         text: 'Cold water drains body heat up to 25 times faster than air. Huddle together or hold the HELP position, and avoid swimming.',
         source: EMERGENCIES,
@@ -793,6 +796,10 @@ export const STUDY_PATH: readonly Lesson[] = [
       },
       {
         text: 'Box jellyfish or irukandji sting: flood it with vinegar and get urgent help. Blue-ringed octopus or cone shell: firm pressure bandage over the whole limb, and be ready to give CPR.',
+        source: EMERGENCIES,
+      },
+      {
+        text: 'Prevent seasickness: take medication before the trip, avoid alcohol and rich food, and stay in fresh air watching the horizon. Many tablets cause drowsiness.',
         source: EMERGENCIES,
       },
     ],
@@ -904,20 +911,20 @@ export const STUDY_PATH: readonly Lesson[] = [
         source: PWC_WORKBOOK,
       },
       {
-        text: 'Freestyling and wave jumping in coastal waters must be more than 200 m from shore where houses stand near the shoreline.',
+        text: 'Freestyling and wave jumping in coastal waters must be more than 200 m from shore where houses stand near the shoreline. Ride in through surf behind a wave: on its face a PWC can broach.',
         source: PWC_WORKBOOK,
       },
       {
-        text: 'A self-circling PWC comes back toward you after a fall, so wait for it rather than swimming after it.',
-        source: PWC_WORKBOOK,
-      },
-      {
-        text: 'Passengers hold the lifejacket straps of the person in front, never the rear handle.',
+        text: 'A self-circling PWC comes back toward you after a fall, so wait for it rather than swimming after it. Passengers hold the lifejacket straps of the person in front, never the rear handle.',
         source: PWC_WORKBOOK,
       },
       {
         text: 'A PWC needs at least about 600 mm of water under it, or it sucks up sand and damages the impeller.',
         source: PWC_WORKBOOK,
+      },
+      {
+        text: 'Before launching, check the hull for leaks, secure the bungs, test steering and throttle, check battery, fuel, oil and electrics, clear the intake grate, and lock down seats and compartments.',
+        source: PWC_PRE_DEPARTURE,
       },
     ],
   },

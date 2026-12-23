@@ -171,6 +171,21 @@ describe('lessons teach what their questions test', () => {
       /\bsuspended or cancelled\b/)?.source).toBe('Workbook s4.11');
   });
 
+  it('teaches what causes a capsize, preventing seasickness, a PWC\'s checks before launching and riding a PWC in through surf, keeping the points they merged with', () => {
+    expect(teaches('emergencies', /\bOverloading\b/, /\bweight distribution\b/, /\bunexpected waves\b/, /\bcapsizes\b/,
+      /\bbow first\b/)?.source).toBe('Workbook s5.3 to s5.8');
+    expect(teaches('emergencies', /\bseasickness\b/, /\bmedication before the trip\b/, /\balcohol\b/, /\brich food\b/,
+      /\bfresh air\b/, /\bhorizon\b/)?.source).toBe('Workbook s5.3 to s5.8');
+    expect(teaches('pwc', /\bBefore launching\b/, /\bbungs\b/, /\bsteering and throttle\b/, /\bintake grate\b/,
+      /\bseats and compartments\b/)?.source).toBe('PWCL Standard Units 1 to 3; Workbook s7.3');
+    expect(teaches('pwc', /\bsurf\b/, /\bbehind a wave\b/, /\bface\b/, /\bbroach\b/)?.source).toBe('Workbook s7.0');
+    expect(teaches('emergencies', /\bNever jump in\b/)).toBeDefined();
+    expect(teaches('emergencies', /\bover the stern\b/, /\blowest and most stable\b/)).toBeDefined();
+    expect(teaches('pwc', /\bFreestyling\b/, /\b200 m\b/)).toBeDefined();
+    expect(teaches('pwc', /\bself-circling\b/)).toBeDefined();
+    expect(teaches('pwc', /\blifejacket straps\b/, /\brear handle\b/)).toBeDefined();
+  });
+
   it('teaches the signals that attract attention in the shapes and sounds lesson', () => {
     expect(teaches('shapes-sounds', /\bwhite hand flare\b/, /\blight beam\b/)?.source).toBe('Workbook s4.4');
   });
