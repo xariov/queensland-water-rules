@@ -215,6 +215,34 @@ describe('session persistence', () => {
     }
   });
 
+  it('round-trips the bank ids recorded with the session', () => {
+    const storage = memoryStorage();
+    saveSession(storage, { queue: ['q2'], pass: 1, filter: null, bankIds: ['q1', 'q2'] });
+    expect(loadSession(storage, ['q1', 'q2', 'q3'])).toEqual({
+      queue: ['q2'], pass: 1, filter: null, bankIds: ['q1', 'q2'],
+    });
+  });
+
+  it('loads a malformed bankIds as absent and keeps the rest of the session', () => {
+    for (const bankIds of ['q1', 1, null, true, {}, ['q1', 2], [['q1']]]) {
+      const storage = memoryStorage({
+        [SESSION_KEY]: JSON.stringify({ queue: ['q1'], pass: 2, filter: { tags: ['lights'], search: '' }, bankIds }),
+      });
+      const session = loadSession(storage, ['q1']);
+      expect(session).toEqual({ queue: ['q1'], pass: 2, filter: { tags: ['lights'], search: '' } });
+      expect(session).not.toHaveProperty('bankIds');
+    }
+  });
+
+  it('loads a session saved without bankIds', () => {
+    const storage = memoryStorage({
+      [SESSION_KEY]: JSON.stringify({ queue: ['q2', 'q1'], pass: 3, filter: null }),
+    });
+    const session = loadSession(storage, ['q1', 'q2']);
+    expect(session).toEqual({ queue: ['q2', 'q1'], pass: 3, filter: null });
+    expect(session).not.toHaveProperty('bankIds');
+  });
+
   it('discards a stored session referencing questions no longer in the bank', () => {
     const storage = memoryStorage({
       [SESSION_KEY]: JSON.stringify({ queue: ['q1', 'removed'], pass: 1 }),

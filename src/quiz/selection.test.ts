@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  applyAnswer, currentQuestionId, newPass, removeQuestions, REQUEUE_DISTANCE, shuffled,
+  addNewQuestions, applyAnswer, currentQuestionId, newPass, removeQuestions, REQUEUE_DISTANCE, shuffled,
 } from './selection.ts';
 import type { PassPriority } from './selection.ts';
 
@@ -148,6 +148,39 @@ describe('removing questions from the queue', () => {
     const state = { queue: ['q1', 'q2'], pass: 1 };
     expect(removeQuestions(state, ['q9'])).toEqual({ queue: ['q1', 'q2'], pass: 1 });
     expect(removeQuestions(state, ['q1', 'q2']).queue).toEqual([]);
+    expect(state).toEqual({ queue: ['q1', 'q2'], pass: 1 });
+  });
+});
+
+describe('adding questions new to the bank', () => {
+  it('puts the new ids straight after the current question, keeping the rest and the pass', () => {
+    for (const values of RANDOM_VALUES) {
+      const state = { queue: ['q1', 'q3', 'q2'], pass: 4 };
+      const result = addNewQuestions(state, [...IDS, 'q6'], ['q1', 'q2', 'q3', 'q4'], fixedRandom(values));
+      expect(result.pass).toBe(4);
+      expect(result.queue[0]).toBe('q1');
+      expectSegments(result.queue, [['q1'], ['q5', 'q6'], ['q3', 'q2']]);
+      expect(result.queue.slice(3)).toEqual(['q3', 'q2']);
+    }
+  });
+
+  it('skips ids already queued, ids outside the pool and ids already known', () => {
+    const state = { queue: ['q1', 'q2'], pass: 1 };
+    // q2 is queued though not known, q4 is known though not queued, and q5
+    // is not known but outside the pool (another topic, say).
+    const result = addNewQuestions(state, ['q1', 'q2', 'q3', 'q4'], ['q1', 'q4'], fixedRandom([0.5]));
+    expect(result).toEqual({ queue: ['q1', 'q3', 'q2'], pass: 1 });
+  });
+
+  it('returns the state unchanged when nothing is new', () => {
+    const state = { queue: ['q2', 'q1'], pass: 2 };
+    expect(addNewQuestions(state, ['q1', 'q2', 'q3'], ['q1', 'q2', 'q3'], fixedRandom([0.5]))).toBe(state);
+    expect(state).toEqual({ queue: ['q2', 'q1'], pass: 2 });
+  });
+
+  it('leaves the input state alone when it adds ids', () => {
+    const state = { queue: ['q1', 'q2'], pass: 1 };
+    addNewQuestions(state, IDS, ['q1', 'q2'], fixedRandom([0.5]));
     expect(state).toEqual({ queue: ['q1', 'q2'], pass: 1 });
   });
 });

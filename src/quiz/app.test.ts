@@ -311,6 +311,51 @@ describe('practice after a mock test masters questions', () => {
   });
 });
 
+describe('questions added to the bank since the session was saved', () => {
+  const [first, second, third, added] = allIds;
+  const bankBefore = (...missing: string[]): string[] => allIds.filter((id) => !missing.includes(id));
+
+  it('deals a new question straight after the current one', async () => {
+    saveSession(localStorage, { queue: [first, second, third], pass: 1, filter: null, bankIds: bankBefore(added) });
+    await bootApp();
+    expect(shownQuestion().id).toBe(first);
+    expect(loadSession(localStorage, allIds)).toEqual({
+      queue: [first, added, second, third], pass: 1, filter: null, bankIds: allIds,
+    });
+
+    answer(true);
+    element('#next').click();
+    expect(shownQuestion().id).toBe(added);
+  });
+
+  it('restores a session saved without the bank ids exactly as it was', async () => {
+    saveSession(localStorage, { queue: [first, second, third], pass: 1, filter: null });
+    await bootApp();
+    expect(shownQuestion().id).toBe(first);
+    expect(loadSession(localStorage, allIds)!.queue).toEqual([first, second, third]);
+
+    answer(true);
+    element('#next').click();
+    expect(shownQuestion().id).toBe(second);
+  });
+
+  it('adds to lesson topic practice only the new questions in that topic', async () => {
+    const topicId = allQuestions.find((question) => allQuestions
+      .filter((candidate) => candidate.topicId === question.topicId).length >= 3)!.topicId;
+    const [current, next, newInTopic] = allQuestions
+      .filter((question) => question.topicId === topicId).map((question) => question.id);
+    const newElsewhere = allQuestions.find((question) => question.topicId !== topicId)!.id;
+    const filter = { tags: [], search: '', topicId };
+    saveSession(localStorage, {
+      queue: [current, next], pass: 1, filter, bankIds: bankBefore(newInTopic, newElsewhere),
+    });
+    await bootApp();
+
+    expect(shownQuestion().id).toBe(current);
+    expect(loadSession(localStorage, allIds)!.queue).toEqual([current, newInTopic, next]);
+  });
+});
+
 describe('a mock test across reloads', () => {
   it('resumes a test mid-way at the same question, and its misses still count', async () => {
     await bootApp();
