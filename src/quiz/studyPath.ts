@@ -53,6 +53,7 @@ const LIGHTS = 'Workbook s4.5';
 const SOUND_SIGNALS = 'Workbook s4.4';
 const CODE_FLAGS = 'Workbook s4.1';
 const MANOEUVRING = 'Workbook s3.1';
+const LAUNCHING_AND_RETRIEVING = 'Workbook s3.2';
 const BERTHING = 'Workbook s3.3 and s3.4';
 const ANCHORING = 'Workbook s3.5';
 const NAVIGATING = 'Workbook s4.6';
@@ -732,11 +733,7 @@ export const STUDY_PATH: readonly Lesson[] = [
     topicId: 'planning',
     points: [
       {
-        text: 'Make a trip plan every time: where you are going, when you will be back, who is aboard, and the boat\'s details.',
-        source: PRE_DEPARTURE,
-      },
-      {
-        text: 'Leave it with someone reliable, who calls 000 and asks for police if you are overdue.',
+        text: 'Make a trip plan every time: where you are going, when you will be back, who is aboard, and the boat\'s details. Leave it with someone reliable, who calls 000 for police if you are overdue.',
         source: PRE_DEPARTURE,
       },
       {
@@ -744,10 +741,9 @@ export const STUDY_PATH: readonly Lesson[] = [
         source: PRE_DEPARTURE,
       },
       {
-        text: 'Carry fuel for the trip plus at least a third in reserve, worked out for the worst conditions you expect.',
+        text: 'Carry fuel for the trip plus at least a third in reserve, for the worst conditions you expect. Use fresh fuel, as old two stroke premix sludges. Refill portable tanks ashore, never in the boat.',
         source: PRE_DEPARTURE,
       },
-      { text: 'Never refill portable fuel tanks in the boat: take them ashore.', source: PRE_DEPARTURE },
       {
         text: 'The main causes of breakdown are fuel problems, mechanical failure and flat batteries. Never use a car battery in a boat.',
         source: PRE_DEPARTURE,
@@ -757,8 +753,16 @@ export const STUDY_PATH: readonly Lesson[] = [
         source: PRE_DEPARTURE,
       },
       {
+        text: 'Carry spare shear pins, a spare propeller and a spanner. Check the propeller shaft for fishing line when you change the gearbox oil: it is a common cause of leaking seals.',
+        source: PRE_DEPARTURE,
+      },
+      {
         text: 'If you forget the bung, drive fast enough for the water to drain out, then fit it.',
         source: PRE_DEPARTURE,
+      },
+      {
+        text: 'Retrieving reverses launching: winch the boat on, stop the engine before raising it, drive clear of the ramp to clean up, then pull the bung to drain the bilge.',
+        source: LAUNCHING_AND_RETRIEVING,
       },
     ],
   },
