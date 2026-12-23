@@ -36,6 +36,7 @@ const WATER_LIMITS_MAPS = 'Water Limits Maps';
 const EQUIPMENT_TABLE = 'Workbook s2.6';
 const EQUIPMENT_FACTSHEET = 'Safety Equipment Factsheet';
 const SAFETY_EQUIPMENT = 'Workbook s2.8';
+const NAVIGATION_EQUIPMENT = 'Workbook s2.6 and s2.8';
 const NO_FLOTATION_EXEMPTION = 'Level flotation exemption removed (1 June 2024)';
 const LIFEJACKET_STANDARDS = 'Lifejacket standards (from 1 September 2025)';
 const LIFEJACKET_LEVELS = 'TOMSR s22';
@@ -180,7 +181,7 @@ export const STUDY_PATH: readonly Lesson[] = [
         source: SAFETY_EQUIPMENT,
       },
       {
-        text: 'From partially smooth waters out, registered boats and PWC add a V sheet, two red hand flares and two orange smoke signals.',
+        text: 'From partially smooth waters out, registered boats and PWC add a V sheet, two red hand flares and two orange smoke signals. Not a PWC in an approved aquatic event or beyond them within 0.5 nm of land.',
         source: SAFETY_EQUIPMENT,
       },
       {
@@ -190,6 +191,10 @@ export const STUDY_PATH: readonly Lesson[] = [
       {
         text: 'Recommended: oars or paddles under 6 m, a bailer under 5 m, and a bilge pump from 5 m.',
         source: EQUIPMENT_FACTSHEET,
+      },
+      {
+        text: 'Recommended in partially smooth and open waters: a chart and liquid damped compass for the area, or other positioning gear. A PWC without them should carry an electronic navigation device.',
+        source: NAVIGATION_EQUIPMENT,
       },
     ],
   },
@@ -254,6 +259,10 @@ export const STUDY_PATH: readonly Lesson[] = [
     points: [
       {
         text: 'An EPIRB must be a 406 MHz digital beacon registered with AMSA, and the registration is renewed every 2 years.',
+        source: SAFETY_EQUIPMENT,
+      },
+      {
+        text: 'An EPIRB shows a printed expiry date, and by that date it must be serviced or replaced by the manufacturer or its agent.',
         source: SAFETY_EQUIPMENT,
       },
       {
@@ -346,6 +355,10 @@ export const STUDY_PATH: readonly Lesson[] = [
         source: ALCOHOL,
       },
       { text: 'Police can breath test you on the water, at boat ramps and in marinas.', source: ALCOHOL },
+      {
+        text: 'Drink or drug driving afloat can bring penalties from fines up to imprisonment, and your marine licence can be suspended or cancelled.',
+        source: ALCOHOL,
+      },
       {
         text: 'Drugs include prescription medicines: seasickness and hayfever tablets can cause drowsiness, worse with alcohol.',
         source: ALCOHOL,
