@@ -10,6 +10,12 @@ import type { QueueState } from './selection.ts';
 /** The persisted practice session: the queue plus any active selection. */
 export interface StoredSession extends QueueState {
   filter?: QuestionFilter | null;
+  /**
+   * Every question id in the bank when the session was saved, so questions
+   * added since can join the pass. Absent in sessions saved before it was
+   * recorded.
+   */
+  bankIds?: string[];
 }
 
 export interface QuestionProgress {
@@ -124,7 +130,13 @@ export function masteredCount(progress: ProgressV1, questionIds: readonly string
   return questionIds.filter((id) => isMastered(progress, id)).length;
 }
 
-/** Restore a persisted session, discarding it if the bank has changed. */
+/**
+ * Restore a persisted session, discarding it if a queued question has left
+ * the bank. The bank ids recorded at save time come back only as an array
+ * of strings; anything else loads as absent and the rest of the session
+ * still loads. Questions added to the bank since are not queued here: the
+ * app deals them into the pass (see addNewQuestions).
+ */
 export function loadSession(storage: StringStorage, validIds: readonly string[]): StoredSession | null {
   try {
     const raw = storage.getItem(SESSION_KEY);
@@ -147,7 +159,11 @@ export function loadSession(storage: StringStorage, validIds: readonly string[])
       // So must practice of a study lesson's topic.
       if (typeof state.filter.topicId === 'string') filter.topicId = state.filter.topicId;
     }
-    return { queue: state.queue, pass: state.pass, filter };
+    const session: StoredSession = { queue: state.queue, pass: state.pass, filter };
+    if (Array.isArray(state.bankIds) && state.bankIds.every((id) => typeof id === 'string')) {
+      session.bankIds = state.bankIds;
+    }
+    return session;
   } catch {
     return null;
   }

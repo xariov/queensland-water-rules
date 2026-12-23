@@ -44,7 +44,8 @@ _Avoid_: quiz, drill
 **Pass**:
 One complete deal of every question in practice, those last answered
 wrong first, then unseen ones, then the rest; a new pass starts when the
-queue empties.
+queue empties. Questions added to the bank during a pass join it straight
+after the current question.
 
 **Study path**:
 The ordered run of **Lessons**, one per **Topic**, meant to come before

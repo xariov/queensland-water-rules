@@ -15,7 +15,7 @@ import { filterQuestions, isFilterEmpty, type QuestionFilter } from './filter.ts
 import { validateBank } from './validateQuestion.ts';
 import type { Citation, Question } from './model.ts';
 import {
-  applyAnswer, currentQuestionId, newPass, type QueueState, removeQuestions, shuffled,
+  addNewQuestions, applyAnswer, currentQuestionId, newPass, type QueueState, removeQuestions, shuffled,
 } from './selection.ts';
 import {
   emptyProgress, isMastered, isMistake, loadProgress, loadSession, loadStudied, markStudied,
@@ -83,6 +83,14 @@ let currentFilter: QuestionFilter | null = storedSession?.filter ?? null;
 if (isFilterEmpty(currentFilter)) currentFilter = null;
 let poolIds = poolFor(currentFilter);
 let queueState: QueueState = storedSession ?? newPass(poolIds, Math.random, 1, passPriority());
+// Questions added to the bank since the session was saved join this pass
+// straight after the current question, within the session's selection, and
+// the result is saved. A session saved before the bank was recorded with it
+// restores as it was.
+if (storedSession?.bankIds !== undefined) {
+  queueState = addNewQuestions(storedSession, poolIds, storedSession.bankIds, Math.random);
+  persistSession(queueState);
+}
 
 // A shared link (#q=<id>) opens straight to that question, ahead of the rest,
 // even if it is filtered out or already mastered. It replaces the stored
@@ -265,7 +273,7 @@ function showToast(message: string): void {
 }
 
 function persistSession(state: QueueState): void {
-  saveSession(localStorage, { ...state, filter: currentFilter });
+  saveSession(localStorage, { ...state, filter: currentFilter, bankIds: allIds });
 }
 
 /**

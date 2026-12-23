@@ -100,3 +100,24 @@ export function removeQuestions(state: QueueState, ids: readonly string[]): Queu
   const removed = new Set(ids);
   return { queue: state.queue.filter((id) => !removed.has(id)), pass: state.pass };
 }
+
+/**
+ * Deal questions added to the bank since the queue was saved in this pass:
+ * every pool id not among the known ids and not already queued goes, in a
+ * shuffled order, straight after the current question. The current
+ * question, the order of the rest and the pass number are kept. With
+ * nothing new, the state is returned as it is.
+ */
+export function addNewQuestions(
+  state: QueueState,
+  poolIds: readonly string[],
+  knownIds: readonly string[],
+  random: RandomSource,
+): QueueState {
+  const known = new Set([...knownIds, ...state.queue]);
+  const added = poolIds.filter((id) => !known.has(id));
+  if (added.length === 0) return state;
+  const [current, ...rest] = state.queue;
+  const head = current === undefined ? [] : [current];
+  return { queue: [...head, ...shuffled(added, random), ...rest], pass: state.pass };
+}
