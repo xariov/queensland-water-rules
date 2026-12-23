@@ -146,6 +146,23 @@ describe('lessons teach what their questions test', () => {
     ).toBe('Workbook s4.10');
   });
 
+  it('teaches the PWC flare and V sheet exemption near land and chart and compass carriage in the equipment scales lesson', () => {
+    expect(teaches('equipment-scales', /\bPWC\b/, /\bV sheet\b/, /\bflares\b/, /\bapproved aquatic event\b/,
+      /\bbeyond them within 0\.5 nm of land\b/)?.source).toBe('Workbook s2.8');
+    expect(teaches('equipment-scales', /\bpartially smooth and open waters\b/, /\bchart\b/, /\bliquid damped compass\b/,
+      /\bPWC\b/, /\belectronic navigation device\b/)?.source).toBe('Workbook s2.6 and s2.8');
+  });
+
+  it('teaches servicing or replacing an EPIRB by its expiry date in the signalling equipment lesson', () => {
+    expect(teaches('signalling-equipment', /\bEPIRB\b/, /\bexpiry date\b/, /\bserviced or replaced\b/, /\bmanufacturer\b/)?.source)
+      .toBe('Workbook s2.8');
+  });
+
+  it('teaches the drink and drug driving penalties afloat in the alcohol lesson', () => {
+    expect(teaches('alcohol', /\bdrink or drug driving\b/i, /\bfines\b/, /\bimprisonment\b/, /\bmarine licence\b/,
+      /\bsuspended or cancelled\b/)?.source).toBe('Workbook s4.11');
+  });
+
   it('teaches the signals that attract attention in the shapes and sounds lesson', () => {
     expect(teaches('shapes-sounds', /\bwhite hand flare\b/, /\blight beam\b/)?.source).toBe('Workbook s4.4');
   });
