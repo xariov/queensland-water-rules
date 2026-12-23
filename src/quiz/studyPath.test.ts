@@ -116,6 +116,14 @@ describe('lessons teach what their questions test', () => {
     expect(teaches('planning', /\bbung\b/)).toBeDefined();
   });
 
+  it('teaches fishing line round the propeller shaft, the outboard spares, fresh fuel and retrieving at a ramp in the planning lesson', () => {
+    expect(teaches('planning', /\bfishing line\b/, /\bpropeller shaft\b/, /\bleaking seals\b/)?.source).toBe('Workbook s2.1 to s2.5');
+    expect(teaches('planning', /\bshear pins\b/, /\bspare propeller\b/, /\bspanner\b/)?.source).toBe('Workbook s2.1 to s2.5');
+    expect(teaches('planning', /\bfresh fuel\b/, /\bold two stroke premix\b/, /\bsludges\b/)?.source).toBe('Workbook s2.1 to s2.5');
+    expect(teaches('planning', /\bRetrieving\b/, /\bwinch\b/, /\bstop the engine before raising\b/, /\bdrive clear of the ramp\b/,
+      /\bpull the bung\b/)?.source).toBe('Workbook s3.2');
+  });
+
   it('teaches the statewide canal, smooth waters and hire and drive PWC limits and safe speed in the speed and distance lesson', () => {
     expect(teaches('speed-distance', /\bcanals\b/, /\b40 knots\b/, /\bsmooth waters\b/, /\bhire and drive\b/, /\b30 knots\b/)?.source)
       .toBe('MSQ schedule of speed limits');
