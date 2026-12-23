@@ -575,23 +575,23 @@ export const STUDY_PATH: readonly Lesson[] = [
         source: PRE_DEPARTURE,
       },
       {
+        text: 'A catamaran is stable and turns flat, and a cathedral or tri hull is stable and turns well. Inflatables and RIBs are stable with a soft, wet ride, but prone to punctures and UV damage.',
+        source: MANOEUVRING,
+      },
+      {
         text: 'Going ahead, a boat pivots well forward, so the stern swings wide when you turn. In reverse the pivot moves aft and the bow follows, so reversing into a tight spot is often easier.',
         source: MANOEUVRING,
       },
       {
-        text: 'A right-handed propeller walks the stern to port in reverse, so start a three point turn to starboard and come alongside port side to.',
+        text: 'Boats answer helm and throttle only after a lag, so act early. A right-handed propeller walks the stern to port in reverse: start a three point turn to starboard and come alongside port side to.',
         source: MANOEUVRING,
-      },
-      {
-        text: 'Tie the boat to a fixed point with a bowline, the knot the RMDL practical requires.',
-        source: BERTHING,
       },
       {
         text: 'Alongside, use a bow line and a stern line, adding bow and stern springs on a bigger boat. Leave slack for the tide on a fixed berth, and leave stern first or reverse away.',
         source: BERTHING,
       },
       {
-        text: 'Pick up a mooring slowly, heading into whichever of the wind or tide is stronger so it acts as a brake, and do not overrun it: the mooring line can foul the propeller.',
+        text: 'Pick up a mooring slowly, into the stronger of wind or tide as a brake, and do not overrun it: its line can foul the propeller. Tie to a fixed point with a bowline, the RMDL practical knot.',
         source: BERTHING,
       },
     ],
@@ -664,15 +664,15 @@ export const STUDY_PATH: readonly Lesson[] = [
         source: WEATHER,
       },
       {
-        text: 'Gusts can be up to 40 percent stronger than the forecast average, and some waves twice the average height.',
+        text: 'Gusts can be up to 40 percent stronger than the forecast average, and some waves twice the average height. A forecast\'s synopsis gives the highs, lows and fronts due over the next 36 hours.',
         source: WEATHER,
       },
       {
-        text: 'Closely spaced isobars mean strong wind. Weather systems usually move east across Australia.',
+        text: 'In the southern hemisphere wind flows anticlockwise out of a high and clockwise into a low. Closely spaced isobars mean strong wind, and systems usually move east across Australia.',
         source: WEATHER,
       },
       {
-        text: 'In the southern hemisphere wind flows anticlockwise out of a high and clockwise into a low.',
+        text: 'A cold front brings a short burst of violent weather, then stronger west or south west winds, so avoid overnight anchorages exposed to the west or south west.',
         source: WEATHER,
       },
       {
@@ -680,7 +680,7 @@ export const STUDY_PATH: readonly Lesson[] = [
         source: WEATHER,
       },
       {
-        text: 'Seas roughly double over 12 hours of steady wind. If you see whitecaps offshore, stay in sheltered water.',
+        text: 'Seas roughly double over 12 hours of steady wind. If you see whitecaps offshore, stay in sheltered water, and if the wind will rise, plan to stay upwind of your home shelter.',
         source: WEATHER,
       },
       {
@@ -812,7 +812,11 @@ export const STUDY_PATH: readonly Lesson[] = [
         source: RADIO,
       },
       {
-        text: 'Pan pan is the urgency call when distress is not justified, such as drifting disabled toward a lee shore.',
+        text: 'Pan pan is the urgency call when distress is not justified, such as a disabled boat drifting toward a lee shore or a seriously ill crew member.',
+        source: RADIO,
+      },
+      {
+        text: 'For a pan pan call, say "pan pan" three times, "hello all stations" three times and your boat name and call sign three times, then give your position and the help you need.',
         source: RADIO,
       },
       {
@@ -832,10 +836,9 @@ export const STUDY_PATH: readonly Lesson[] = [
         source: RADIO,
       },
       {
-        text: 'Distress signals include a mayday call, red flares, orange smoke, an EPIRB, a V sheet, a dye marker by day, SOS, and slowly raising and lowering outstretched arms.',
+        text: 'Distress signals: a mayday call, red flares, orange smoke, an EPIRB, a V sheet, a dye marker by day, SOS, and slowly raising and lowering outstretched arms. Using one when not in distress is illegal.',
         source: DISTRESS_SIGNALS,
       },
-      { text: 'Using a distress signal when you are not in distress is illegal.', source: DISTRESS_SIGNALS },
     ],
   },
   {

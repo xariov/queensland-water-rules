@@ -186,6 +186,25 @@ describe('lessons teach what their questions test', () => {
     expect(teaches('pwc', /\blifejacket straps\b/, /\brear handle\b/)).toBeDefined();
   });
 
+  it('teaches the other hull forms, the lag before a boat answers its helm, the 36 hour synopsis, a seriously ill crew member as a pan pan and its call, the cold front anchorages and staying upwind of shelter, keeping the points they merged with', () => {
+    expect(teaches('boat-handling', /\bcatamaran\b/, /\bturns flat\b/)?.source).toBe('Workbook s3.1');
+    expect(teaches('boat-handling', /\bRIBs?\b/, /\bpunctures\b/, /\bUV\b/)?.source).toBe('Workbook s3.1');
+    expect(teaches('boat-handling', /\blag\b/, /\bhelm\b/, /\bthrottle\b/, /\bearly\b/)?.source).toBe('Workbook s3.1');
+    expect(teaches('weather', /\bsynopsis\b/, /\bhighs, lows and fronts\b/, /\b36 hours\b/)?.source).toBe('Workbook s2.9');
+    expect(teaches('weather', /\bcold front\b/, /\banchorages\b/, /\bwest or south west\b/)?.source).toBe('Workbook s2.9');
+    expect(teaches('weather', /\bwind will rise\b/, /\bupwind of your home shelter\b/)?.source).toBe('Workbook s2.9');
+    expect(teaches('distress', /\bPan pan\b/, /\bseriously ill crew member\b/)?.source).toBe('Workbook s6.2 and s6.3');
+    expect(teaches('distress', /"pan pan" three times/, /"hello all stations" three times/, /\bcall sign three times\b/,
+      /\bposition\b/)?.source).toBe('Workbook s6.2 and s6.3');
+    expect(teaches('boat-handling', /\bpropeller walks the stern to port\b/, /\bthree point turn\b/, /\bport side to\b/))
+      .toBeDefined();
+    expect(teaches('boat-handling', /\bmooring\b/, /\boverrun\b/, /\bbowline\b/, /\bRMDL\b/)).toBeDefined();
+    expect(teaches('weather', /\b40 percent\b/, /\btwice the average height\b/)).toBeDefined();
+    expect(teaches('weather', /\banticlockwise out of a high\b/, /\bisobars\b/, /\bmove east\b/)).toBeDefined();
+    expect(teaches('weather', /\b12 hours\b/, /\bwhitecaps\b/)).toBeDefined();
+    expect(teaches('distress', /\bDistress signals\b/, /\bV sheet\b/, /\billegal\b/)).toBeDefined();
+  });
+
   it('teaches the signals that attract attention in the shapes and sounds lesson', () => {
     expect(teaches('shapes-sounds', /\bwhite hand flare\b/, /\blight beam\b/)?.source).toBe('Workbook s4.4');
   });
