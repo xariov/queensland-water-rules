@@ -137,6 +137,15 @@ describe('lessons teach what their questions test', () => {
     expect(teaches('towing', /\bhand signals\b/, /\bski tips\b/)?.source).toBe('Workbook s4.10');
   });
 
+  it('teaches required versus recommended equipment and what counts as waterskiing in their lessons', () => {
+    expect(
+      teaches('equipment-scales', /\bRequired\b/, /\bRecommended\b/, /\bgeneral safety obligation\b/)?.source,
+    ).toBe('Workbook s2.6');
+    expect(
+      teaches('towing', /\bbare feet\b/, /\binflatable toys\b/, /\bparasail\b/, /\bowner or master\b/, /\bhazards\b/)?.source,
+    ).toBe('Workbook s4.10');
+  });
+
   it('teaches the signals that attract attention in the shapes and sounds lesson', () => {
     expect(teaches('shapes-sounds', /\bwhite hand flare\b/, /\blight beam\b/)?.source).toBe('Workbook s4.4');
   });
