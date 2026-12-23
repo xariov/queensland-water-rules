@@ -1,0 +1,184 @@
+[
+ {
+  "id": "hull-forms-turns-flat",
+  "topicId": "boat-handling",
+  "question": "Which hull form is stable and turns flat, rather than leaning into its turns?",
+  "options": [
+   "A catamaran, with its two hulls.",
+   "A semi-displacement hull, with its deep V forward.",
+   "A displacement hull, which ploughs through the water.",
+   "Every hull form, once it is up on the plane."
+  ],
+  "explanation": "A catamaran's two hulls make it stable, and it turns flat. A cathedral or tri hull is also stable and turns well, while a semi-displacement hull has a deep V forward, needs big engines to plane and gives a soft ride offshore.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 3.1: factors influencing manoeuvring",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Hull forms and turning",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Choosing a hull form"
+   },
+   "vessels": [],
+   "id": "hull-forms-turns-flat"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "hull-forms-punctures-and-uv",
+  "topicId": "boat-handling",
+  "question": "Which hull form gives a stable but soft, wet ride, and is prone to punctures and damage from the sun's UV?",
+  "options": [
+   "An inflatable or a RIB.",
+   "A catamaran.",
+   "A cathedral or tri hull.",
+   "A semi-displacement hull."
+  ],
+  "explanation": "Inflatables and RIBs (rigid hull inflatable boats) are stable with a soft, wet ride, but their tubes are prone to punctures and UV damage, so check them before each trip. A catamaran is stable and turns flat, a cathedral or tri hull is stable and turns well, and a semi-displacement hull has a deep V forward that needs big engines to plane but rides softly offshore.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 3.1: factors influencing manoeuvring",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Hull forms and their drawbacks",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Soft, wet ride"
+   },
+   "vessels": [],
+   "id": "hull-forms-punctures-and-uv"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "hull-forms-helm-lag",
+  "topicId": "boat-handling",
+  "question": "You are easing into a tight marina berth. Why should you make your helm and throttle changes early?",
+  "options": [
+   "A boat answers the helm and throttle only after a lag, carrying on as it was for a moment.",
+   "A boat answers the helm instantly, like a car, so only the throttle needs an early start.",
+   "The engine can stall if you move the throttle while the boat is turning.",
+   "Early changes save fuel, but the boat still answers the moment you act."
+  ],
+  "explanation": "Turning the wheel or moving the throttle does not change a boat's path or speed straight away: it carries on its old course for a moment, a distance called its advance, before it answers. In close quarters, anticipate that lag by acting early and in small steps instead of waiting until you are almost at the berth.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 3.1: factors influencing manoeuvring",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Into a tight berth",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Tight marina berth"
+   },
+   "vessels": [],
+   "id": "hull-forms-helm-lag"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "hull-forms-turn-away-early",
+  "topicId": "boat-handling",
+  "question": "You are motoring slowly through a crowded mooring area and need to turn away from a moored boat ahead. When should you put the helm over?",
+  "options": [
+   "Earlier than feels necessary, as the boat carries on its old course for a moment before it answers.",
+   "At the last moment, as at slow speed the boat turns the instant you move the wheel.",
+   "Once the bow is level with the moored boat, so the stern swings clear of it.",
+   "Whenever suits you, as there is no delay in a boat's response at slow speed."
+  ],
+  "explanation": "A boat responds to its helm and throttle only after a lag, so in close quarters you allow for it by acting early and leaving room. The throttle lags too: going into reverse does not stop the boat at once, so start slowing well before you need to stop.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 3.1: factors influencing manoeuvring",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Turning in a crowded mooring area",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Moored boat ahead"
+   },
+   "vessels": [],
+   "id": "hull-forms-turn-away-early"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "hull-forms-forecast-synopsis",
+  "topicId": "weather",
+  "question": "Which part of a coastal waters forecast tells you about the highs, lows and fronts on the way?",
+  "options": [
+   "The synopsis, which covers the highs, lows and fronts expected over the next 36 hours.",
+   "The station observations, which report the highs, lows and fronts measured over the past day.",
+   "The coastal warnings, which are issued only once a front is within 6 hours of the coast.",
+   "The sea and swell section, which tracks each front out to 60 nm from the coast."
+  ],
+  "explanation": "Alongside any warnings, a coastal waters forecast gives a synopsis of the highs, lows and fronts expected over the next 36 hours, the expected wind, sea, swell and visibility, and observations from weather stations. Station observations report what is happening now, and coastal warnings are issued whenever strong winds or worse are expected, then renewed every 6 hours.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 2.9: weather",
+    "url": "https://www.msq.qld.gov.au/safety"
+   },
+   {
+    "reference": "Bureau of Meteorology: marine forecasts and warnings",
+    "url": "https://www.bom.gov.au/marine/"
+   }
+  ],
+  "scene": {
+   "title": "Reading a coastal waters forecast",
+   "layout": {
+    "kind": "card",
+    "icon": "weather",
+    "label": "Coastal waters forecast"
+   },
+   "vessels": [],
+   "id": "hull-forms-forecast-synopsis"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "hull-forms-synopsis-period",
+  "topicId": "weather",
+  "question": "How far ahead does the synopsis in a coastal waters forecast look?",
+  "options": [
+   "The next 36 hours.",
+   "The next 12 hours.",
+   "The next 24 hours.",
+   "The next 72 hours."
+  ],
+  "explanation": "The synopsis describes the highs, lows and fronts expected over the next 36 hours, longer than a day on the water, so it shows whether a change is coming before you get home. Do not confuse it with coastal warnings, which are renewed every 6 hours, or with the forecast's reach of 60 nm off the coast.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 2.9: weather",
+    "url": "https://www.msq.qld.gov.au/safety"
+   },
+   {
+    "reference": "Bureau of Meteorology: marine forecasts and warnings",
+    "url": "https://www.bom.gov.au/marine/"
+   }
+  ],
+  "scene": {
+   "title": "How far the synopsis looks ahead",
+   "layout": {
+    "kind": "card",
+    "icon": "weather",
+    "label": "Forecast synopsis"
+   },
+   "vessels": [],
+   "id": "hull-forms-synopsis-period"
+  },
+  "correctIndex": 0
+ }
+]

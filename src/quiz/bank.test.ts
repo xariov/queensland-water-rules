@@ -3309,6 +3309,52 @@ describe('question bank', () => {
     expect(safeWaterway.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests the other hull forms, the lag before a boat answers its helm and throttle, and the coastal forecast synopsis looking 36 hours ahead', () => {
+    // Knowledge base section 12 "Hulls and propulsion": a semi-displacement
+    // hull has a deep V forward, needs big engines to plane and rides softly
+    // offshore; a catamaran is stable and turns flat; a cathedral or tri hull
+    // is stable and turns well; inflatables and RIBs are stable with a soft,
+    // wet ride but prone to punctures and UV damage. Section 12 "Wind, tide
+    // and steering effects": a boat responds to helm and throttle after a
+    // lag, so anticipate it in close quarters (Workbook s3.1). Section 10
+    // "Weather sources and products": coastal forecasts include a synopsis
+    // of the highs, lows and fronts expected over the next 36 hours
+    // (Workbook s2.9). Statewide content the CAT may test, so only questions
+    // outside Local waters count, matched on the correct option or the
+    // explanation.
+    const statewide = allQuestions.filter((question) => !isLocalWatersQuestion(question));
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const teaches = (question: Question, ...patterns: RegExp[]): boolean =>
+      patterns.every((pattern) => pattern.test(correctOption(question)) || pattern.test(question.explanation));
+    const inTopic = (topicId: string, ...patterns: RegExp[]): Question[] =>
+      statewide.filter((question) => question.topicId === topicId && teaches(question, ...patterns));
+    const semiDisplacement = inTopic(
+      'boat-handling',
+      /\bsemi-displacement\b/i,
+      /\bdeep V forward\b/i,
+      /\bbig engines to plane\b/i,
+      /\b(?:soft ride|rides softly) offshore\b/i,
+    );
+    expect(semiDisplacement.length).toBeGreaterThanOrEqual(1);
+    const catamaranTurnsFlat = inTopic('boat-handling', /\bcatamaran\b/i, /\bstable\b/i, /\bturns flat\b/i);
+    expect(catamaranTurnsFlat.length).toBeGreaterThanOrEqual(1);
+    const cathedralTurnsWell = inTopic('boat-handling', /\bcathedral or tri hull\b/i, /\bstable\b/i, /\bturns well\b/i);
+    expect(cathedralTurnsWell.length).toBeGreaterThanOrEqual(1);
+    const inflatablesAndRibs = inTopic(
+      'boat-handling',
+      /\binflatables?\b/i,
+      /\bRIBs?\b/,
+      /\bwet ride\b/i,
+      /\bpunctures\b/i,
+      /\bUV\b/,
+    );
+    expect(inflatablesAndRibs.length).toBeGreaterThanOrEqual(1);
+    const helmLag = inTopic('boat-handling', /\bhelm\b/i, /\bthrottle\b/i, /\blag\b/i, /\bclose quarters\b/i);
+    expect(helmLag.length).toBeGreaterThanOrEqual(1);
+    const forecastSynopsis = inTopic('weather', /\bsynopsis\b/i, /\bhighs, lows and fronts\b/i, /\b36 hours\b/i);
+    expect(forecastSynopsis.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);
