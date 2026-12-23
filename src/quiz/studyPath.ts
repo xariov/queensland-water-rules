@@ -168,6 +168,10 @@ export const STUDY_PATH: readonly Lesson[] = [
         source: EQUIPMENT_TABLE,
       },
       {
+        text: 'Required items must be carried. Recommended items are not legally required, but they are suggested so you can meet the general safety obligation.',
+        source: EQUIPMENT_TABLE,
+      },
+      {
         text: 'Every boat, in all waters, carries a lifejacket for each person aged 1 and over.',
         source: NO_FLOTATION_EXEMPTION,
       },
@@ -903,6 +907,10 @@ export const STUDY_PATH: readonly Lesson[] = [
   {
     topicId: 'towing',
     points: [
+      {
+        text: 'Waterskiing covers anyone towed on skis, bare feet, boards, inflatable toys or a parasail. The owner or master checks the water has the depth, room to turn and no hazards.',
+        source: TOWING,
+      },
       {
         text: 'A capable observer aged 13 or older watches the skier at all times, so the licensed driver can keep a lookout ahead.',
         source: TOWING,

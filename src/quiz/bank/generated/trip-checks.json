@@ -1,0 +1,266 @@
+[
+ {
+  "id": "trip-checks-required-versus-recommended",
+  "topicId": "equipment-scales",
+  "question": "The safety equipment tables list some items as required and others as recommended. What is the difference?",
+  "options": [
+   "Required items must be carried; recommended items are not legally required but help you meet the general safety obligation.",
+   "Required items are for registered boats; recommended items are for boats that need no registration.",
+   "Required items apply in open waters; recommended items apply in smooth and partially smooth waters.",
+   "Both must be carried, but a missing recommended item is only a warning, never a fine."
+  ],
+  "explanation": "Required equipment must be on board for your type of boat and every water you use on the trip. Recommended equipment is not a legal requirement, but it is suggested so you can meet the general safety obligation to keep the boat safe and properly equipped.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: safety equipment for recreational ships",
+    "url": "https://www.msq.qld.gov.au/safety/safety-equipment-recreational-ships"
+   },
+   {
+    "reference": "BoatSafe workbook section 2.6: safety equipment table",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Required versus recommended equipment",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Safety equipment tables"
+   },
+   "vessels": [],
+   "id": "trip-checks-required-versus-recommended"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "trip-checks-recommended-left-ashore",
+  "topicId": "equipment-scales",
+  "question": "Your boat carries every item the equipment table requires for your waters, but none of the recommended items. Which is true?",
+  "options": [
+   "You meet the carriage law, but the recommended items are there to help you meet your general safety obligation.",
+   "You are breaking the law, as recommended items must be carried as well.",
+   "You are breaking the law only once you go beyond smooth waters.",
+   "Your safety duties are fully met, as the required list is all the law asks of you."
+  ],
+  "explanation": "Only required items are compulsory, so leaving the recommended ones ashore is not a carriage offence. The general safety obligation still makes the owner and master answerable for a safe, properly equipped boat, and recommended items such as oars or a bailer are suggested so you can meet it.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: safety equipment for recreational ships",
+    "url": "https://www.msq.qld.gov.au/safety/safety-equipment-recreational-ships"
+   },
+   {
+    "reference": "Transport Operations (Marine Safety) Act 1994, sections 41 and 43 (general safety obligations)",
+    "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/act-1994-014#sec.41"
+   }
+  ],
+  "scene": {
+   "title": "Only the required items aboard",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Required items only"
+   },
+   "vessels": [],
+   "id": "trip-checks-recommended-left-ashore"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "trip-checks-radio-and-charts",
+  "topicId": "planning",
+  "question": "You are getting ready for a run along the coast. Which checks belong on your list before you leave?",
+  "options": [
+   "Test the radio, ideally by logging on, and carry up to date charts that show ports of refuge.",
+   "Leave the radio off until you need it, to save the battery, and navigate by a phone map.",
+   "Skip the radio test if it worked last trip, and carry whatever charts are already aboard.",
+   "Test the radio with a mayday call on channel 16, and carry charts only for night runs."
+  ],
+  "explanation": "Logging on with your local volunteer marine rescue group proves the radio sends and receives, and tells them where you are going. Up to date charts showing ports of refuge tell you where to run for shelter if conditions turn, and a radio that worked last trip can still fail today.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 2.1 to 2.5: boat and equipment checks",
+    "url": "https://www.msq.qld.gov.au/safety"
+   },
+   {
+    "reference": "Maritime Safety Queensland: trip planning and preparation",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Radio and charts before departure",
+   "layout": {
+    "kind": "card",
+    "icon": "radio",
+    "label": "Before you leave"
+   },
+   "vessels": [],
+   "id": "trip-checks-radio-and-charts"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "trip-checks-every-trip-boat-checks",
+  "topicId": "planning",
+  "question": "Which of these belong on your check of the boat before every trip, even a short one?",
+  "options": [
+   "Anchor rigged and ready, a sharp knife handy, engine oil and coolant checked, and self-drainers clear.",
+   "A full engine service, new spark plugs and a gearbox oil change.",
+   "A new water pump impeller and new sacrificial anodes.",
+   "Fuel and the bung only, since engine checks wait for the yearly service."
+  ],
+  "explanation": "Before every trip have the anchor rigged so it can go down fast if the engine fails, a sharp knife within reach for a fouled line, oil and coolant checked, and the self-drainers clear so water can leave the deck. Services, plugs, impellers and anodes are routine maintenance done on a schedule or when worn, but oil and coolant are checked every time.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 2.1 to 2.5: boat and equipment checks",
+    "url": "https://www.msq.qld.gov.au/safety"
+   },
+   {
+    "reference": "Maritime Safety Queensland: trip planning and preparation",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Checking the boat before a trip",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Before every trip"
+   },
+   "vessels": [],
+   "id": "trip-checks-every-trip-boat-checks"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "trip-checks-seaworthiness-covers",
+  "topicId": "incidents",
+  "question": "Seaworthiness is part of the general safety obligation. What does it cover?",
+  "options": [
+   "A boat and motor that suit the activity and area, a sound hull, loading with adequate freeboard, and the required equipment aboard.",
+   "Only the hull: a boat is seaworthy as long as it does not leak.",
+   "Only paperwork: current registration and a licensed skipper.",
+   "Only what the builders plate shows, such as the maximum people and engine power."
+  ],
+  "explanation": "A seaworthy boat suits the activity and area, has a hull in good condition, is loaded with adequate freeboard and carries its required equipment. It also means staying within the limits of the skipper and crew and following the regulations, such as showing the correct navigation lights at night.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 1.8: seaworthiness",
+    "url": "https://www.msq.qld.gov.au/safety"
+   },
+   {
+    "reference": "Transport Operations (Marine Safety) Act 1994, sections 41 and 43 (general safety obligations)",
+    "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/act-1994-014#sec.41"
+   }
+  ],
+  "scene": {
+   "title": "What seaworthiness covers",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Seaworthiness"
+   },
+   "vessels": [],
+   "id": "trip-checks-seaworthiness-covers"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "trip-checks-seaworthy-night-lights",
+  "topicId": "incidents",
+  "question": "Your boat is sound, properly loaded and fully equipped, and your crew are capable. You plan a run after dark, but the navigation lights do not work. Is the boat seaworthy for this trip?",
+  "options": [
+   "No: seaworthiness includes following the regulations, such as showing correct navigation lights at night.",
+   "Yes: seaworthiness covers only the hull, the loading and the equipment.",
+   "Yes, as long as you carry a torch to use as a signalling light.",
+   "Yes, as long as you keep to 6 knots or less."
+  ],
+  "explanation": "Seaworthiness covers more than the boat itself: it includes operating within the limits of the skipper and crew and following the regulations, such as correct navigation lights at night. A torch is a signalling light and does not replace navigation lights, so fix them or go by day.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 1.8: seaworthiness",
+    "url": "https://www.msq.qld.gov.au/safety"
+   },
+   {
+    "reference": "Transport Operations (Marine Safety) Act 1994, sections 41 and 43 (general safety obligations)",
+    "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/act-1994-014#sec.41"
+   }
+  ],
+  "scene": {
+   "title": "A night run with faulty lights",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Navigation lights not working"
+   },
+   "vessels": [],
+   "id": "trip-checks-seaworthy-night-lights"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "trip-checks-what-counts-as-waterskiing",
+  "topicId": "towing",
+  "question": "You plan to tow a friend lying on an inflatable tube behind your boat. Do the waterskiing rules apply?",
+  "options": [
+   "Yes: towing a person on an inflatable toy is waterskiing, as is towing on bare feet, a board or a parasail.",
+   "No: the waterskiing rules cover only a person standing on skis.",
+   "No: only boards and skis count, as an inflatable floats on its own.",
+   "Only beyond smooth waters, where tube rides are treated as waterskiing."
+  ],
+  "explanation": "Waterskiing means towing a person on skis, on bare feet, on inflatable toys, on boards or under a parasail. So a tube ride needs an observer, a lifejacket on the rider and the usual clearances, just like towing a skier.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 4.10: waterskiing rules",
+    "url": "https://www.msq.qld.gov.au/safety"
+   },
+   {
+    "reference": "Maritime Safety Queensland: waterskiing and towed water sports",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Towing a person on a tube",
+   "layout": {
+    "kind": "card",
+    "icon": "skiFlag",
+    "label": "Towing an inflatable tube"
+   },
+   "vessels": [],
+   "id": "trip-checks-what-counts-as-waterskiing"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "trip-checks-ski-waterway-safe",
+  "topicId": "towing",
+  "question": "Before you start towing a skier, who must confirm the waterway is safe for it, and what do they check?",
+  "options": [
+   "The owner or master: that the water is deep enough, there is room to turn, and there are no hazards.",
+   "The skier, who checks only that the water is warm enough to fall into.",
+   "The observer, who checks only that no other boats are in sight.",
+   "Nobody, as any water open to boats is open to waterskiing."
+  ],
+  "explanation": "The owner or master is responsible for confirming the waterway suits skiing: enough depth, enough width to turn safely, and no hazards. The observer's job is to watch the skier at all times, not to judge the waterway.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 4.10: waterskiing rules",
+    "url": "https://www.msq.qld.gov.au/safety"
+   },
+   {
+    "reference": "Maritime Safety Queensland: waterskiing and towed water sports",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Choosing water for skiing",
+   "layout": {
+    "kind": "card",
+    "icon": "skiFlag",
+    "label": "Before towing a skier"
+   },
+   "vessels": [],
+   "id": "trip-checks-ski-waterway-safe"
+  },
+  "correctIndex": 0
+ }
+]

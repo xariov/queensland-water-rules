@@ -3248,6 +3248,67 @@ describe('question bank', () => {
     expect(ridingInThroughSurf.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests required versus recommended equipment, the checks before every trip, what seaworthiness covers and what counts as waterskiing', () => {
+    // Knowledge base section 4 "Framework": required equipment must be
+    // carried, while recommended equipment is suggested so you meet the
+    // general safety obligation (Workbook s2.6; Safety Equipment Factsheet).
+    // Section 11 "Boat and equipment checks": before every trip test the
+    // radio, ideally by logging on, carry up to date charts showing ports of
+    // refuge, have the anchor rigged and ready, a sharp knife handy, engine
+    // oil and coolant checked and the self-drainers clear (Workbook s2.1 to
+    // s2.5). Section 3 "The general safety obligation": seaworthiness covers
+    // a boat and propulsion suited to the activity and area, the hull's
+    // condition, loading with adequate freeboard, the required equipment,
+    // the limits of skipper and crew and following regulations such as
+    // navigation lights at night (Workbook s1.8). Section 15: waterskiing
+    // includes towing on bare feet, inflatable toys, boards or a parasail,
+    // and the owner or master confirms the waterway is safe (Workbook
+    // s4.10). Statewide content the CAT may test, so only questions outside
+    // Local waters count, matched on the correct option or the explanation.
+    const statewide = allQuestions.filter((question) => !isLocalWatersQuestion(question));
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const teaches = (question: Question, ...patterns: RegExp[]): boolean =>
+      patterns.every((pattern) => pattern.test(correctOption(question)) || pattern.test(question.explanation));
+    const inTopic = (topicId: string, ...patterns: RegExp[]): Question[] =>
+      statewide.filter((question) => question.topicId === topicId && teaches(question, ...patterns));
+    const requiredVersusRecommended = inTopic(
+      'equipment-scales',
+      /\brequired\b/i,
+      /\brecommended\b/i,
+      /\bgeneral safety obligation\b/i,
+    );
+    expect(requiredVersusRecommended.length).toBeGreaterThanOrEqual(1);
+    const radioAndCharts = inTopic('planning', /\bradio\b/i, /\blogging on\b/i, /\bports? of refuge\b/i);
+    expect(radioAndCharts.length).toBeGreaterThanOrEqual(1);
+    const boatChecks = inTopic(
+      'planning',
+      /\banchor rigged\b/i,
+      /\bsharp knife\b/i,
+      /\bcoolant\b/i,
+      /\bself-drainers\b/i,
+    );
+    expect(boatChecks.length).toBeGreaterThanOrEqual(1);
+    const seaworthiness = inTopic('incidents', /\bseaworth/i, /\bhull\b/i, /\bfreeboard\b/i, /\brequired equipment\b/i);
+    expect(seaworthiness.length).toBeGreaterThanOrEqual(1);
+    const seaworthinessLimitsAndLights = inTopic(
+      'incidents',
+      /\bseaworth/i,
+      /\blimits of the skipper and crew\b/i,
+      /\bnavigation lights at night\b/i,
+    );
+    expect(seaworthinessLimitsAndLights.length).toBeGreaterThanOrEqual(1);
+    const whatCountsAsWaterskiing = inTopic(
+      'towing',
+      /\bwaterskiing\b/i,
+      /\bbare feet\b/i,
+      /\binflatable toys?\b/i,
+      /\bparasail\b/i,
+    );
+    expect(whatCountsAsWaterskiing.length).toBeGreaterThanOrEqual(1);
+    const safeWaterway = inTopic('towing', /\bowner or master\b/i, /\b(?:depth|deep)\b/i, /\bturn\b/i, /\bhazards\b/i);
+    expect(safeWaterway.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);
