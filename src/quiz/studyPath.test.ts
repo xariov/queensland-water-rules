@@ -209,6 +209,15 @@ describe('lessons teach what their questions test', () => {
       .toBe('Workbook s5.3 to s5.8');
   });
 
+  it('teaches when not to fight a fire, the 5 year pressure test, the refuelling drill and the LPG emergency in the fire safety lesson, keeping the points they merged with', () => {
+    expect(pointsOf('fire-safety')).toHaveLength(8);
+    expect(teaches('fire-safety', /\b5 years\b/, /\bescape\b/)?.source).toBe('QFES Fire Sheet');
+    expect(teaches('fire-safety', /\bradio\b/, /\b30 minutes\b/, /\bbilge\b/)?.source).toBe('Workbook s2.1 to s2.5');
+    expect(teaches('fire-safety', /\bcylinder\b/, /\bcool\b/i, /\bengulf\b/)?.source).toBe('Workbook s5.3 to s5.8');
+    expect(teaches('fire-safety', /\bPASS\b/, /\b10 to 12 seconds\b/)).toBeDefined();
+    expect(teaches('fire-safety', /\bwet chemical\b/, /\ball red\b/)).toBeDefined();
+  });
+
   it('teaches the other hull forms, the lag before a boat answers its helm, the 36 hour synopsis, a seriously ill crew member as a pan pan and its call, the cold front anchorages and staying upwind of shelter, keeping the points they merged with', () => {
     expect(teaches('boat-handling', /\bcatamaran\b/, /\bturns flat\b/)?.source).toBe('Workbook s3.1');
     expect(teaches('boat-handling', /\bRIBs?\b/, /\bpunctures\b/, /\bUV\b/)?.source).toBe('Workbook s3.1');

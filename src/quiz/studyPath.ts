@@ -320,16 +320,15 @@ export const STUDY_PATH: readonly Lesson[] = [
         source: FIRE_SHEET,
       },
       {
-        text: 'PASS: Pull the pin, Aim at the base of the fire, Squeeze the handle, Sweep side to side.',
-        source: FIRE_SHEET,
-      },
-      { text: 'A 1 kg dry powder extinguisher empties in only about 10 to 12 seconds.', source: FIRE_SHEET },
-      {
-        text: 'Match the extinguisher to the fire: water (all red) suits class A solids only, and wet chemical (oatmeal band) suits cooking oil fires.',
+        text: 'PASS: Pull the pin, Aim at the base of the fire, Squeeze the handle, Sweep side to side. A 1 kg dry powder extinguisher empties in only about 10 to 12 seconds.',
         source: FIRE_SHEET,
       },
       {
-        text: 'Other extinguisher bands: dry chemical powder white, foam blue, carbon dioxide black (classes E and B) and vaporising liquid yellow.',
+        text: 'Bands: water all red (class A only), wet chemical oatmeal (cooking oils), dry chemical powder white, foam blue, carbon dioxide black (classes E and B), vaporising liquid yellow.',
+        source: FIRE_SHEET,
+      },
+      {
+        text: 'Fight a fire only if the extinguisher suits it, you can put it out quickly, your escape is clear and everyone else is out. Have extinguishers pressure tested every 5 years.',
         source: FIRE_SHEET,
       },
       {
@@ -337,7 +336,11 @@ export const STUDY_PATH: readonly Lesson[] = [
         source: PRE_DEPARTURE,
       },
       {
-        text: 'Refuelling: moor, shut down engines and electrics, take portable tanks ashore, and sniff the bilge for fuel before starting.',
+        text: 'Smell gas? Stop motors, close the cylinder valve, ventilate and touch no switches. Cool a cylinder a fire threatens with water; if flames may engulf it, leave the boat.',
+        source: EMERGENCIES,
+      },
+      {
+        text: 'Refuelling: moor, stop engines and electrics, take portable tanks ashore, use no radio or phone. Sniff the bilge before starting; after a spill, hand pump it and air the boat at least 30 minutes.',
         source: PRE_DEPARTURE,
       },
     ],
