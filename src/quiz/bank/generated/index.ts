@@ -6,6 +6,7 @@
 import type { Question } from '../../model.ts';
 import anchorLights from './anchor-lights.json' with { type: 'json' };
 import anchorTechnique from './anchor-technique.json' with { type: 'json' };
+import anchoragePhones from './anchorage-phones.json' with { type: 'json' };
 import beaconNav from './beacon-nav.json' with { type: 'json' };
 import berthAnchor from './berth-anchor.json' with { type: 'json' };
 import boatSewageGaps from './boat-sewage-gaps.json' with { type: 'json' };
@@ -81,6 +82,7 @@ import windSwell from './wind-swell.json' with { type: 'json' };
 export const generatedQuestions: Question[] = [
   ...(anchorLights as Question[]),
   ...(anchorTechnique as Question[]),
+  ...(anchoragePhones as Question[]),
   ...(beaconNav as Question[]),
   ...(berthAnchor as Question[]),
   ...(boatSewageGaps as Question[]),

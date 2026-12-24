@@ -3355,6 +3355,35 @@ describe('question bank', () => {
     expect(forecastSynopsis.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests extra lighting in a busy anchorage, ropes trailing near the propeller, boating clothes you can swim in and satellite phones for long range calls', () => {
+    // Knowledge base section 8 "Non-powered and anchored boats": anchor
+    // lights are compulsory sunset to sunrise, and you show extra
+    // (non-navigation) lighting in busy anchorages (Workbook s4.5). Section
+    // 11 "Boat and equipment checks": dress against sun, wind and cold,
+    // avoid clothing that kills buoyancy and test that you can swim in your
+    // boating clothes; when taking off, check for trailing ropes near the
+    // propeller (Workbook s2.1 to s2.5). Section 14 "Radio equipment":
+    // satellite phones and terminals are expensive but the preferred long
+    // range option, especially with HF coast monitoring's uncertain future
+    // (Workbook s6.2 and s6.3). Statewide content the CAT may test, so only
+    // questions outside Local waters count, matched on the correct option or
+    // the explanation.
+    const statewide = allQuestions.filter((question) => !isLocalWatersQuestion(question));
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const teaches = (question: Question, ...patterns: RegExp[]): boolean =>
+      patterns.every((pattern) => pattern.test(correctOption(question)) || pattern.test(question.explanation));
+    const inTopic = (topicId: string, ...patterns: RegExp[]): Question[] =>
+      statewide.filter((question) => question.topicId === topicId && teaches(question, ...patterns));
+    const busyAnchorage = inTopic('nav-lights', /\bbusy anchorage\b/i);
+    expect(busyAnchorage.length).toBeGreaterThanOrEqual(1);
+    const trailingRopes = inTopic('planning', /\btrailing\b/, /\bpropeller\b/);
+    expect(trailingRopes.length).toBeGreaterThanOrEqual(1);
+    const swimInClothes = inTopic('planning', /\bswim\b/, /\bcloth/);
+    expect(swimInClothes.length).toBeGreaterThanOrEqual(1);
+    const satellitePhones = inTopic('distress', /\bsatellite phone/i);
+    expect(satellitePhones.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);
