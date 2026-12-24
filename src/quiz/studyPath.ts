@@ -808,15 +808,15 @@ export const STUDY_PATH: readonly Lesson[] = [
         source: EMERGENCIES,
       },
       {
-        text: 'Cold water drains body heat up to 25 times faster than air. Huddle together or hold the HELP position, and avoid swimming.',
+        text: 'Cold water drains body heat up to 25 times faster than air: huddle together or hold the HELP position, and avoid swimming. Rewarm gently: never rub limbs, give alcohol, or use a hot bath or a fire.',
         source: EMERGENCIES,
       },
       {
-        text: 'Fire afloat: turn so the wind carries the flames away from the boat, shut off fuel and gas, and aim at the base of the fire.',
+        text: 'Fire afloat: turn so the wind carries flames away, shut off fuel and gas, aim at the base, and watch for reflash. Approach a burning boat from windward, and never abandon one to leeward.',
         source: EMERGENCIES,
       },
       {
-        text: 'DRSABCD: Danger, Response, Send for help, Airway, Breathing, CPR, Defibrillation. CPR is 30 compressions then 2 breaths.',
+        text: 'DRSABCD: Danger, Response, Send for help, Airway, Breathing, CPR, Defibrillation. CPR is 30 compressions then 2 breaths, pressing the centre of the chest down one third of its depth.',
         source: FIRST_AID,
       },
       {
