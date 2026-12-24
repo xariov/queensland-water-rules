@@ -227,6 +227,10 @@ export const STUDY_PATH: readonly Lesson[] = [
         text: 'Inflatable jackets need their gas cylinder serviced on schedule, and only count while in date.',
         source: SAFETY_EQUIPMENT,
       },
+      {
+        text: 'In smooth waters, a diver wearing a compliant inflatable diving jacket on a boat engaged in diving needs no other lifejacket.',
+        source: LIFEJACKET_LEVELS,
+      },
     ],
   },
   {
@@ -240,20 +244,27 @@ export const STUDY_PATH: readonly Lesson[] = [
         text: 'An open boat is one with no permanent rigid cabin, deckhouse or enclosed space.',
         source: LIFEJACKET_WEAR,
       },
-      { text: 'Open boat under 4.8 m at night: everyone aged 1 or older wears one.', source: LIFEJACKET_WEAR },
       {
-        text: 'Open boat under 4.8 m by day with only one person aged 12 or older aboard: that person wears one.',
+        text: 'Open boat under 4.8 m: at night everyone aged 1 or older wears one; by day, if only one person aged 12 or older is aboard, that person does.',
         source: LIFEJACKET_WEAR,
       },
       {
-        text: 'Children aged 1 to under 12 wear one on an open boat of any length, and in the open areas of any other boat.',
+        text: 'Children aged 1 to under 12 wear one on an open boat of any length, and in the open areas of any other boat. Babies under 1 are outside the wear laws, and MSQ advises against taking them boating.',
         source: LIFEJACKET_WEAR,
       },
       {
-        text: 'Crossing a designated coastal bar: everyone aged 1 or older on an open boat, and everyone in the open areas of any other boat.',
+        text: 'Crossing a designated coastal bar: all aged 1 or older on an open boat, or in an open area of other boats. A gazette notice adds sea and surf kayaks, rowboats, rafts, pedal boats and small sailboats.',
         source: LIFEJACKET_WEAR,
       },
       { text: 'PWC riders and passengers wear a lifejacket at all times.', source: SAFETY_EQUIPMENT },
+      {
+        text: 'A pouch style inflatable only counts once unpacked and worn around the neck, ready to inflate, whenever wearing is compulsory, such as on a bar crossing.',
+        source: SAFETY_EQUIPMENT,
+      },
+      {
+        text: 'More than 80 percent of people who drown in boating deaths were not wearing a lifejacket.',
+        source: EMERGENCIES,
+      },
     ],
   },
   {
