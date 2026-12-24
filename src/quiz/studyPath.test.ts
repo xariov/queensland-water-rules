@@ -205,6 +205,16 @@ describe('lessons teach what their questions test', () => {
     expect(teaches('distress', /\bDistress signals\b/, /\bV sheet\b/, /\billegal\b/)).toBeDefined();
   });
 
+  it('teaches the pouch inflatable worn at the neck, babies under 1, kayaks on coastal bars, boating drownings without a lifejacket and the diving jacket, keeping both 4.8 m rules in one point', () => {
+    expect(teaches('lifejacket-wearing', /\bpouch\b/, /\bneck\b/)?.source).toBe('Workbook s2.8');
+    expect(teaches('lifejacket-wearing', /\bunder 1\b/)).toBeDefined();
+    expect(teaches('lifejacket-wearing', /\bcoastal bar\b/, /\bkayaks?\b/)).toBeDefined();
+    expect(teaches('lifejacket-wearing', /\b80 percent\b/)?.source).toBe('Workbook s5.3 to s5.8');
+    expect(teaches('lifejacket-wearing', /\b4\.8 m\b/, /\bat night\b/, /\b12 or older\b/)).toBeDefined();
+    expect(pointsOf('lifejacket-types')).toHaveLength(7);
+    expect(teaches('lifejacket-types', /\bdiving jacket\b/, /\bsmooth waters\b/)?.source).toBe('TOMSR s22');
+  });
+
   it('teaches the signals that attract attention in the shapes and sounds lesson', () => {
     expect(teaches('shapes-sounds', /\bwhite hand flare\b/, /\blight beam\b/)?.source).toBe('Workbook s4.4');
   });
