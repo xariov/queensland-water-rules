@@ -373,8 +373,8 @@ describe('lessons teach what their questions test', () => {
   it('teaches the 10 knot cap for vessels over 8 m in the southern Moreton Bay go slow areas, keeping the rules for every go slow area', () => {
     expect(teaches('local-moreton-bay-brisbane', /\bgo slow\b/, /\bfour southern\b/, /\bKrummel Passage\b/,
       /\bover 8 m\b/, /\b10 knots\b/)?.source).toBe('Moreton Bay Zoning Plan');
-    expect(teaches('local-moreton-bay-brisbane', /\bgo slow\b/, /\bplaning\b/, /\btowing\b/, /\bPWC\b/, /\bmost direct route\b/))
-      .toBeDefined();
+    expect(teaches('local-moreton-bay-brisbane', /\bgo slow\b/, /\bplaning\b/, /\btowing\b/, /\bcircling\b/, /\bPWC\b/,
+      /\bmost direct route\b/)).toBeDefined();
   });
 });
 

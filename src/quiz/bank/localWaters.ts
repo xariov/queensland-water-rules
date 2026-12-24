@@ -260,6 +260,21 @@ export const localWatersQuestions: Question[] = [
     scene: cardScene('local-moreton-bay-jumpinpin-bar', 'A bar crossing at Jumpinpin', 'bar', 'Jumpinpin Bar'),
   },
   {
+    id: 'local-moreton-bay-south-passage-bar',
+    topicId: 'local-moreton-bay-brisbane',
+    question: 'In daylight you take your 6 metre open runabout, with two adult friends, out of Moreton Bay to sea through South Passage, between Moreton Island and North Stradbroke Island. Must you all wear lifejackets for the bar crossing?',
+    options: [
+      'Yes: the South Passage Bar is a designated coastal bar, so everyone aged 1 or more on an open boat must.',
+      'No: the bar-crossing rule covers only open boats under 4.8 metres.',
+      'No: Jumpinpin is the only designated coastal bar in Moreton Bay.',
+      'No: only children under 12 must, as on any open boat underway.',
+    ],
+    correctIndex: 0,
+    explanation: 'Schedule 1 of the 2016 Regulation names both the South Passage Bar, between Moreton Island and North Stradbroke Island, and the Jumpinpin Bar as designated coastal bars. Crossing one, everyone aged 1 year or more on an open boat of any length must wear a lifejacket, so you and both friends must, not just any children under 12 aboard. The old rule covering only open boats under 4.8 metres no longer applies.',
+    citations: [coastalBarsSchedule, lifejacketWear, msqLifejackets],
+    scene: cardScene('local-moreton-bay-south-passage-bar', 'A bar crossing at South Passage', 'bar', 'South Passage Bar'),
+  },
+  {
     id: 'local-brisbane-river-city-speed',
     topicId: 'local-moreton-bay-brisbane',
     question: 'You drive your 9 metre cruiser up the Brisbane River through the city, between the Story Bridge and the William Jolly Bridge. What speed limit applies to you there?',
@@ -474,6 +489,23 @@ export const localWatersQuestions: Question[] = [
     explanation: 'The Marine Parks (Moreton Bay) Zoning Plan 2019 sets two kinds of go slow area: go slow areas for turtles and dugongs, and go slow areas for natural values, which protect relatively undisturbed places such as Tripcony Bight-Long Island, Westaways Creek, Hays Inlet, Willes Island and Swan Bay-Never Never Creek. In every go slow area no one may drive a vessel of any length in planing or non-displacement mode or use it for a motorised water sport, so your runabout must stay off the plane; at Tripcony Bight-Long Island these rules do not apply in the marked navigation channel. The 40 knot smooth waters limit gives way to them, and the 10 knot cap for vessels more than 8 metres long belongs to four southern bay areas for turtles and dugongs, such as Krummel Passage.',
     citations: [moretonBayZoningPlan],
     scene: cardScene('local-moreton-bay-go-slow-natural-values', 'A runabout at Tripcony Bight-Long Island', 'chart', 'Tripcony Bight-Long Island go slow area'),
+  },
+  {
+    id: 'local-moreton-bay-go-slow-circling',
+    topicId: 'local-moreton-bay-brisbane',
+    question: 'You idle your 5 metre runabout off the plane in slow, tight circles in the Moreton Bay Marine Park go slow area at Hays Inlet, to give your children a look around. May you?',
+    options: [
+      'No: driving other than in a straight line, such as circling, is a motorised water sport, which every go slow area bans, even off the plane.',
+      'Yes: go slow areas ban only planing.',
+      'Yes: the go slow rules bind only in the areas for turtles and dugongs.',
+      'Yes: only a PWC must keep to the most direct route.',
+    ],
+    correctIndex: 0,
+    explanation: 'The Marine Parks (Moreton Bay) Zoning Plan 2019 bans planing and motorised water sports in every go slow area, both those for turtles and dugongs and those for natural values such as Hays Inlet. A motorised water sport includes driving a motorised vessel other than in a straight line, such as circling, weaving, or surfing or jumping waves, swell or wash, beyond any necessary turn, so staying off the plane is not enough. Using a PWC other than to travel by the most direct reasonable route is one more motorised water sport, not the only one.',
+    citations: [moretonBayZoningPlan],
+    // Set by hand: derived tags would read 'children' as a question on the children's lifejacket rules.
+    tags: ['moreton bay and brisbane'],
+    scene: cardScene('local-moreton-bay-go-slow-circling', 'Circling at Hays Inlet', 'chart', 'Hays Inlet go slow area'),
   },
   {
     id: 'local-tallebudgera-pwc',

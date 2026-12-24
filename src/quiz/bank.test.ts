@@ -382,6 +382,31 @@ describe('question bank', () => {
     expect(naturalValues.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests the South Passage Bar and circling off the plane in a go slow area with Local waters questions', () => {
+    // Knowledge base section 21 "Designated coastal bars": schedule 1 names
+    // the South Passage Bar, so everyone aged 1 or more on an open boat must
+    // wear a lifejacket crossing it. "Moreton Bay Marine Park go slow areas":
+    // every go slow area bans motorised water sports, which include driving
+    // other than in a straight line, such as circling, even off the plane.
+    const moretonBay = allQuestions.filter(
+      (question) => isLocalWatersQuestion(question) && question.topicId === 'local-moreton-bay-brisbane',
+    );
+    const southPassageBar = moretonBay.filter(
+      (question) =>
+        /\bSouth Passage\b/.test(question.question) &&
+        /\bdesignated coastal bar\b/.test(question.options[question.correctIndex]) &&
+        question.citations.some((citation) => /\bschedule 1\b/.test(citation.reference)),
+    );
+    const goSlowCircling = moretonBay.filter(
+      (question) =>
+        /\bcircl/i.test(question.question) &&
+        /\bmotorised water sport\b/.test(question.options[question.correctIndex]) &&
+        question.citations.some((citation) => /\bZoning Plan\b/.test(citation.reference)),
+    );
+    expect(southPassageBar.length).toBeGreaterThanOrEqual(1);
+    expect(goSlowCircling.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('covers the Gold Coast with Local waters questions no mock test form can deal', () => {
     // Knowledge base section 19 "Local waters: Gold Coast": region-specific
     // rules the CAT does not test, so every one must sit in Local waters,
