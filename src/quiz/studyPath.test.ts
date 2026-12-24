@@ -166,6 +166,21 @@ describe('lessons teach what their questions test', () => {
       .toBe('Workbook s2.8');
   });
 
+  it('teaches EPIRB proof of registration, switching on by hand, disposal and lit flare handling, keeping the signalling equipment lesson at 7 points', () => {
+    expect(pointsOf('signalling-equipment')).toHaveLength(7);
+    for (const point of pointsOf('signalling-equipment')) expect(point.source, point.text).toBe('Workbook s2.8');
+    expect(teaches('signalling-equipment', /\bproof\b/, /\bregist/)).toBeDefined();
+    expect(teaches('signalling-equipment', /\bred flashing light\b/, /\b3 minutes\b/)).toBeDefined();
+    expect(teaches('signalling-equipment', /\bdispos/, /\blandfill\b/)).toBeDefined();
+    expect(teaches('signalling-equipment', /\bdownwind\b/, /\bsea\b/)).toBeDefined();
+  });
+
+  it('teaches the water limits maps and a trip crossing all three categories in the water limits lesson', () => {
+    expect(pointsOf('water-limits')).toHaveLength(7);
+    expect(teaches('water-limits', /\bwater limits maps\b/i)?.source).toBe('Water Limits Maps');
+    expect(teaches('water-limits', /\ball three\b/, /\bopen waters\b/)?.source).toBe('Water Limits Maps');
+  });
+
   it('teaches the drink and drug driving penalties afloat in the alcohol lesson', () => {
     expect(teaches('alcohol', /\bdrink or drug driving\b/i, /\bfines\b/, /\bimprisonment\b/, /\bmarine licence\b/,
       /\bsuspended or cancelled\b/)?.source).toBe('Workbook s4.11');

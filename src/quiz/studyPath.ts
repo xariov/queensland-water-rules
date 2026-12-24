@@ -158,6 +158,14 @@ export const STUDY_PATH: readonly Lesson[] = [
       },
       { text: 'Open waters are everything beyond the smooth and partially smooth limits.', source: WATER_LIMITS },
       {
+        text: 'One trip can cross all three: smooth in a river, partially smooth across a bay such as Moreton Bay, then open waters offshore past the islands.',
+        source: WATER_LIMITS_MAPS,
+      },
+      {
+        text: 'Maritime Safety Queensland\'s water limits maps, one for each port area from Thursday Island to the Gold Coast, show exactly where each category begins.',
+        source: WATER_LIMITS_MAPS,
+      },
+      {
         text: 'Beyond partially smooth limits, the red EPIRB line runs 2 nm out from any land above high water, even islands too small to show on the maps.',
         source: WATER_LIMITS_MAPS,
       },
@@ -271,7 +279,7 @@ export const STUDY_PATH: readonly Lesson[] = [
     topicId: 'signalling-equipment',
     points: [
       {
-        text: 'An EPIRB must be a 406 MHz digital beacon registered with AMSA, and the registration is renewed every 2 years.',
+        text: 'An EPIRB must be a 406 MHz digital beacon registered with AMSA, and the registration is renewed every 2 years. Show proof of registration to a marine inspector who asks.',
         source: SAFETY_EQUIPMENT,
       },
       {
@@ -279,18 +287,21 @@ export const STUDY_PATH: readonly Lesson[] = [
         source: SAFETY_EQUIPMENT,
       },
       {
-        text: 'Use the EPIRB as a last resort, after radio, flares, V sheet and phone. Hold the antenna upright with a clear view of the sky.',
+        text: 'Use the EPIRB as a last resort, after radio, flares, V sheet and phone. Hold the antenna upright with a clear sky view. A red flashing light after about 3 minutes shows it is transmitting.',
         source: SAFETY_EQUIPMENT,
       },
       {
-        text: 'Set it off by accident? Switch it off and call the Rescue Coordination Centre, because every activation gets a response.',
+        text: 'Set it off by accident? Switch it off and call the Rescue Coordination Centre, because every activation gets a response. Disable an old one before disposal: in landfill it can set itself off.',
         source: SAFETY_EQUIPMENT,
       },
       {
         text: 'A red hand flare works day or night and can be seen up to about 6 nm. Orange smoke is daytime only, up to about 2 nm.',
         source: SAFETY_EQUIPMENT,
       },
-      { text: 'Only in-date flares count toward the required kit.', source: SAFETY_EQUIPMENT },
+      {
+        text: 'Only in-date flares count toward the required kit. Hold a lit flare downwind, and cool a spent one in the sea.',
+        source: SAFETY_EQUIPMENT,
+      },
       {
         text: 'The V sheet is a fluorescent orange-red sheet with a black V, shown to aircraft and boats to signal distress.',
         source: SAFETY_EQUIPMENT,
