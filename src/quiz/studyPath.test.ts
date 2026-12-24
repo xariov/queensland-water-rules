@@ -201,6 +201,14 @@ describe('lessons teach what their questions test', () => {
     expect(teaches('pwc', /\blifejacket straps\b/, /\brear handle\b/)).toBeDefined();
   });
 
+  it('teaches CPR compression depth, gentle rewarming for hypothermia, and watching for reflash, approaching from windward and never abandoning to leeward in the emergencies lesson', () => {
+    expect(pointsOf('emergencies')).toHaveLength(8);
+    expect(teaches('emergencies', /\bone third\b/, /\b30 compressions\b/)).toBeDefined();
+    expect(teaches('emergencies', /\brub\b/, /\balcohol\b/, /\bhot bath\b/)?.source).toBe('Workbook s5.3 to s5.8');
+    expect(teaches('emergencies', /\bwindward\b/, /\bleeward\b/, /\b(?:reflash|flar(?:e|ing) up)\b/)?.source)
+      .toBe('Workbook s5.3 to s5.8');
+  });
+
   it('teaches the other hull forms, the lag before a boat answers its helm, the 36 hour synopsis, a seriously ill crew member as a pan pan and its call, the cold front anchorages and staying upwind of shelter, keeping the points they merged with', () => {
     expect(teaches('boat-handling', /\bcatamaran\b/, /\bturns flat\b/)?.source).toBe('Workbook s3.1');
     expect(teaches('boat-handling', /\bRIBs?\b/, /\bpunctures\b/, /\bUV\b/)?.source).toBe('Workbook s3.1');
