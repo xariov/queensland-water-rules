@@ -73,7 +73,7 @@ The domain language agreed in that session lives in /CONTEXT.md.
    generated/ops.json and the Broadwater buoyage question in
    generated/marks.json stay in their statewide topics, because they
    come from the statewide workbook and may be on the CAT. Today the
-   bank holds 23 Moreton Bay and Brisbane questions, 27 Gold Coast
+   bank holds 25 Moreton Bay and Brisbane questions, 27 Gold Coast
    questions and 22 Sunshine Coast questions.
 
 4. **Question depth vs the 100 percent bar.** Resolved (planning
@@ -391,7 +391,17 @@ The domain language agreed in that session lives in /CONTEXT.md.
    smooth waters limit, except a 6 knot area across its northern part
    that binds every vessel, against 40 knots across the whole lake, a
    limit binding only vessels 8 m and over and no limit but the
-   statewide 6 knot rule within 30 m. The
+   statewide 6 knot rule within 30 m. Two more, added later in
+   December 2026, bring the region to 25: one tests that crossing the
+   South Passage Bar, a designated coastal bar like Jumpinpin, in a 6 m
+   open runabout by day means everyone aged 1 or more aboard must wear
+   a lifejacket, against the old rule covering only open boats under
+   4.8 m, Jumpinpin being the bay's only designated coastal bar and
+   only children under 12 having to; the other tests that idling in
+   slow circles off the plane in the Hays Inlet go slow area is a
+   banned motorised water sport, against go slow areas banning only
+   planing, go slow rules binding only in the areas for turtles and
+   dugongs and only a PWC having to keep to the most direct route. The
    Moreton Bay and Brisbane lesson now has eight key points, led by
    three on water limit boundaries and coastal bars: one joins the
    Cleveland Point to Amity Point line, Pumicestone Passage and the
@@ -407,9 +417,11 @@ The domain language agreed in that session lives in /CONTEXT.md.
    and 6 knots on the Pine and Caboolture rivers and Bald Hills Creek),
    and the Brisbane River's 13 and 8 knot limits binding only ships
    drawing 3.0 m or more, with Lake Somerset's lack of any limit but
-   6 knots across its north. The go slow point adds the 10 knot cap
-   for vessels over 8 m in the four southern areas such as Krummel
-   Passage, and the two Lake Wivenhoe points stay merged into one. The
+   6 knots across its north. The go slow point names circling, as well
+   as planing and towing, among what every go slow area bans, and adds
+   the 10 knot cap for vessels over 8 m in the four southern areas such
+   as Krummel Passage, and the two Lake Wivenhoe points stay merged
+   into one. The
    Brisbane River rowing light stays in its statewide topic. Not yet tested by a question of its own: the
    other speed limit entry (the Brisbane River's 6 knot reach from
    Kookaburra Park up to Mount Crosby Weir).

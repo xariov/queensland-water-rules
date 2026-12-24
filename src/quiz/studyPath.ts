@@ -1025,7 +1025,7 @@ export const STUDY_PATH: readonly Lesson[] = [
         source: SPEED_LIMIT_SCHEDULE,
       },
       {
-        text: 'Moreton Bay Marine Park go slow areas ban planing and towing, and a PWC may only take the most direct route. In four southern ones, such as Krummel Passage, vessels over 8 m also keep to 10 knots.',
+        text: 'Marine Park go slow areas ban planing, towing and circling, and a PWC may only take the most direct route. In four southern ones, such as Krummel Passage, vessels over 8 m also keep to 10 knots.',
         source: MORETON_BAY_ZONING_PLAN,
       },
       {
