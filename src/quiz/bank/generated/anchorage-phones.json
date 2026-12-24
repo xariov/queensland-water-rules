@@ -1,0 +1,242 @@
+[
+ {
+  "id": "anchorage-phones-busy-anchorage-lighting",
+  "topicId": "nav-lights",
+  "question": "Your 8 m cruiser is anchored for the night in a busy anchorage, with other boats coming and going. What lighting should you show?",
+  "options": [
+   "Your all-round white anchor light, plus extra lighting such as deck lights so others see you.",
+   "Your sidelights and stern light, so others can tell which way you are lying.",
+   "Two all-round white anchor lights, the higher one forward.",
+   "No lights at all, because boats inside an anchorage do not need them."
+  ],
+  "explanation": "Anchor lights are compulsory from sunset to sunrise, and a boat under 50 m shows one all-round white light where it is best seen; in a busy anchorage you also show extra lighting, such as deck or cockpit lights, so boats moving through can see you. Two anchor lights are for boats over 50 m, and sidelights and a stern light are for a boat under way.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 4.5: navigation lights",
+    "url": "https://www.msq.qld.gov.au/safety"
+   },
+   {
+    "reference": "COLREGS, rule 30 (anchored vessels)",
+    "url": "https://www.amsa.gov.au/safety-navigation/navigating-coastal-waters/international-regulations-preventing-collisions-sea"
+   }
+  ],
+  "scene": {
+   "title": "Anchored overnight among other boats",
+   "layout": {
+    "kind": "card",
+    "icon": "anchor",
+    "label": "Anchored in a busy anchorage"
+   },
+   "vessels": [],
+   "id": "anchorage-phones-busy-anchorage-lighting"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "anchorage-phones-deck-lights-not-nav",
+  "topicId": "nav-lights",
+  "question": "You are anchored in a busy anchorage after sunset with your anchor light on, and you also switch on your deck lights. Which statement is correct?",
+  "options": [
+   "The deck lights help others see you, and they are not navigation lights, so they do not signal any special status.",
+   "The deck lights are not allowed, because any light beyond the anchor light means a vessel with special status.",
+   "The deck lights can replace the anchor light while the anchorage is busy.",
+   "Only boats over 50 m may show extra lighting at anchor."
+  ],
+  "explanation": "In a busy anchorage, extra non-navigation lighting such as deck lights helps other boats see you, on top of the all-round white anchor light you must show from sunset to sunrise. It is ordinary lighting, not an extra navigation light, so it does not claim the special status that extra navigation lights signal, such as a vessel fishing or restricted in ability to manoeuvre.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 4.5: navigation lights",
+    "url": "https://www.msq.qld.gov.au/safety"
+   },
+   {
+    "reference": "COLREGS, rule 30 (anchored vessels)",
+    "url": "https://www.amsa.gov.au/safety-navigation/navigating-coastal-waters/international-regulations-preventing-collisions-sea"
+   }
+  ],
+  "scene": {
+   "title": "Deck lights on at anchor",
+   "layout": {
+    "kind": "card",
+    "icon": "torch",
+    "label": "Anchored after sunset"
+   },
+   "vessels": [],
+   "id": "anchorage-phones-deck-lights-not-nav"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "anchorage-phones-trailing-ropes",
+  "topicId": "planning",
+  "question": "Your crew have cast off and you are about to put the engine in gear and move away from the jetty. What should you check first?",
+  "options": [
+   "That no ropes are trailing in the water near the propeller.",
+   "That a passenger is sitting on the bow to keep it down.",
+   "That the throttle is ready to open fully so you clear the jetty quickly.",
+   "That the bung is out so the bilge can drain as you go."
+  ],
+  "explanation": "A mooring line left trailing near the propeller can wrap around it and stop the engine just as you leave the jetty, so check for trailing ropes before you move off. Then move off slowly, with everyone seated and weight centred, and the bung in.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 2.1 to 2.5: taking off",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Leaving the jetty",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "About to move off"
+   },
+   "vessels": [],
+   "id": "anchorage-phones-trailing-ropes"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "anchorage-phones-moving-off-safely",
+  "topicId": "planning",
+  "question": "Which of these is the safe way to move off from a berth with passengers on board?",
+  "options": [
+   "Slowly, with weight centred and no ropes trailing near the propeller.",
+   "Quickly, so the boat is under way before the wind pushes it back onto the berth.",
+   "With a passenger on the bow to watch for ropes in the water.",
+   "With the crew sitting on the side decks, legs over the side, ready to fend off."
+  ],
+  "explanation": "Most injuries happen when people fall overboard while the boat is moving, so nobody rides the bow or side decks or dangles their legs, and weight stays centred. Move off and berth slowly, after checking that no ropes are trailing near the propeller where they could foul it.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 2.1 to 2.5: taking off",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Moving off with passengers",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Leaving the berth"
+   },
+   "vessels": [],
+   "id": "anchorage-phones-moving-off-safely"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "anchorage-phones-swim-in-clothes",
+  "topicId": "planning",
+  "question": "You are choosing what to wear for a day out on the boat. What should you check about your boating clothes?",
+  "options": [
+   "That you can swim in them, by testing it before you rely on them.",
+   "That they are heavy enough to keep you warm even once they fill with water.",
+   "Nothing, because a lifejacket makes your clothing irrelevant if you go in.",
+   "That they are waterproof boots and full wet weather gear, whatever the forecast."
+  ],
+  "explanation": "Dress to protect yourself from sun, wind and cold, but avoid clothing that kills your buoyancy, such as heavy gear that drags you down once it is waterlogged. Test that you can swim in your boating clothes, because anyone can end up in the water without warning.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 2.1 to 2.5: boat and equipment checks",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Dressing for a day on the water",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Choosing what to wear"
+   },
+   "vessels": [],
+   "id": "anchorage-phones-swim-in-clothes"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "anchorage-phones-dress-sun-wind-cold",
+  "topicId": "planning",
+  "question": "Which choice of boating clothes best follows the advice for planning a trip?",
+  "options": [
+   "Clothes that protect you from sun, wind and cold, and that you have tested you can swim in.",
+   "Heavy jeans and work boots, because they stand up to a boat deck.",
+   "As little as possible, so nothing slows you down if you fall in.",
+   "Several thick layers of wool, because staying warm matters more than staying afloat."
+  ],
+  "explanation": "Good boating clothes protect you from sun, wind and cold without killing your buoyancy, so skip heavy clothing that soaks up water and drags you down. Test that you can swim in what you wear on the boat before you ever need to.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 2.1 to 2.5: boat and equipment checks",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "What to wear on the boat",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Boating clothes"
+   },
+   "vessels": [],
+   "id": "anchorage-phones-dress-sun-wind-cold"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "anchorage-phones-satellite-long-range",
+  "topicId": "distress",
+  "question": "You are planning a long passage well offshore. Which way of calling for help is the preferred long range option?",
+  "options": [
+   "A satellite phone or satellite terminal, despite the cost.",
+   "A mobile phone, kept charged in a waterproof bag.",
+   "A 27 MHz radio, as volunteer rescue groups monitor channel 88.",
+   "A handheld VHF radio on channel 16."
+  ],
+  "explanation": "Satellite phones and terminals are expensive, but they are the preferred long range option, especially as HF coast radio monitoring has an uncertain future. A mobile phone is a backup only, 27 MHz reaches only line of sight, and a handheld VHF is a short range radio.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 6.2 and 6.3: marine radio and emergency calls",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Calling for help far offshore",
+   "layout": {
+    "kind": "card",
+    "icon": "radio",
+    "label": "A long offshore passage"
+   },
+   "vessels": [],
+   "id": "anchorage-phones-satellite-long-range"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "anchorage-phones-satellite-why",
+  "topicId": "distress",
+  "question": "Why are satellite phones and terminals the preferred option for long range calls from a boat, even though they are expensive?",
+  "options": [
+   "They reach far beyond VHF or 27 MHz radio, and HF coast radio monitoring has an uncertain future.",
+   "They are cheaper to buy and run than a marine radio.",
+   "They remove the need to log on and off with a volunteer rescue station.",
+   "Every nearby boat hears a satellite phone call for help, like a mayday on channel 16."
+  ],
+  "explanation": "Satellite phones and terminals cost a lot, but they are the preferred long range option, especially as HF coast radio monitoring has an uncertain future. They do not replace logging on and off with a volunteer rescue station for every offshore trip, and VHF remains the preferred short range radio.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 6.2 and 6.3: marine radio and emergency calls",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Long range calls from a boat",
+   "layout": {
+    "kind": "card",
+    "icon": "radio",
+    "label": "Long range calls"
+   },
+   "vessels": [],
+   "id": "anchorage-phones-satellite-why"
+  },
+  "correctIndex": 0
+ }
+]
