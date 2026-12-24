@@ -267,6 +267,13 @@ describe('lessons teach what their questions test', () => {
     expect(teaches('distress', /\bmobile phone is a backup only\b/, /\bdirection-find\b/)).toBeDefined();
   });
 
+  it('teaches the untreated sewage rules and the grade B and C treated sewage distances in the environment lesson, keeping the points they merged with', () => {
+    expect(pointsOf('environment')).toHaveLength(8);
+    expect(teaches('environment', /\bgrade C\b/, /\b926 m\b/, /\bgrade B\b/, /\b700 m\b/)?.source).toBe('Workbook s4.14');
+    expect(teaches('environment', /\buntreated\b/i, /\bsmooth waters\b/, /\b7 to 15\b/, /\b16\b/)?.source).toBe('Workbook s4.14');
+    expect(teaches('environment', /\bRegional Harbour Master\b/, /\bplastics\b/)).toBeDefined();
+  });
+
   it('teaches the signals that attract attention in the shapes and sounds lesson', () => {
     expect(teaches('shapes-sounds', /\bwhite hand flare\b/, /\blight beam\b/)?.source).toBe('Workbook s4.4');
   });

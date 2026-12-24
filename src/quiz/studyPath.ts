@@ -907,13 +907,22 @@ export const STUDY_PATH: readonly Lesson[] = [
   {
     topicId: 'environment',
     points: [
-      { text: 'Nothing goes overboard: take rubbish ashore, and never let plastics into the water.', source: POLLUTION },
+      {
+        text: 'Nothing goes overboard: take rubbish ashore, never let plastics into the water, and report any pollution to the local Regional Harbour Master.',
+        source: POLLUTION,
+      },
       {
         text: 'Never pump oily bilge water overboard; soak it up with absorbent pads. Leave about 2 percent space in fuel tanks.',
         source: POLLUTION,
       },
-      { text: 'No sewage, treated or not, in boat harbours, canals and marinas.', source: POLLUTION },
-      { text: 'Report any pollution to the local Regional Harbour Master.', source: POLLUTION },
+      {
+        text: 'No sewage, treated or not, in boat harbours, canals and marinas. Treated sewage: grade C not within 926 m of a person in the water, aquaculture or a reef; grade B not within 700 m.',
+        source: POLLUTION,
+      },
+      {
+        text: 'Untreated sewage: none in smooth waters. In open waters, none within 1 nm of aquaculture; with 7 to 15 aboard, none within 1 nm of a reef, island or the mainland; with 16 or more, none at all.',
+        source: POLLUTION,
+      },
       {
         text: 'Whales and dolphins: stay at least 100 m away, and within 300 m hold a steady speed of 5 knots or less.',
         source: WILDLIFE_AND_WRECKS,
