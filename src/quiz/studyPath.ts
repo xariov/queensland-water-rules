@@ -539,7 +539,10 @@ export const STUDY_PATH: readonly Lesson[] = [
         text: 'Under sail, a boat 7 m to 20 m shows sidelights and a stern light, separately or in one lantern at or near the masthead. With separate lights it may add all-round red over green.',
         source: LIGHTS,
       },
-      { text: 'At anchor, a boat under 50 m shows one all-round white light where it is best seen.', source: LIGHTS },
+      {
+        text: 'At anchor, a boat under 50 m shows one all-round white light where it is best seen. In a busy anchorage, add extra lighting such as deck lights: these are not navigation lights.',
+        source: LIGHTS,
+      },
       {
         text: 'Extra lights above the basic set mean a vessel with special status, such as fishing, towing or not under command: keep clear.',
         source: LIGHTS,
@@ -780,7 +783,7 @@ export const STUDY_PATH: readonly Lesson[] = [
         source: PRE_DEPARTURE,
       },
       {
-        text: 'If you forget the bung, drive fast enough for the water to drain out, then fit it.',
+        text: 'Dress for sun, wind and cold in clothes you can swim in. Before moving off, check no rope trails near the propeller. Forgot the bung? Drive fast enough for the water to drain out, then fit it.',
         source: PRE_DEPARTURE,
       },
       {
@@ -854,7 +857,7 @@ export const STUDY_PATH: readonly Lesson[] = [
         source: RADIO,
       },
       {
-        text: 'A mobile phone is a backup only: nearby boats cannot hear your call and rescuers cannot direction-find it.',
+        text: 'A mobile phone is a backup only: nearby boats cannot hear your call and rescuers cannot direction-find it. For long range calls, a satellite phone is the preferred option, despite the cost.',
         source: RADIO,
       },
       {
