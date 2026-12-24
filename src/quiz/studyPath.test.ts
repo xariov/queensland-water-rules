@@ -137,6 +137,16 @@ describe('lessons teach what their questions test', () => {
     expect(teaches('incidents', /\b48 hours\b/, /\bin writing\b/)).toBeDefined();
   });
 
+  it('teaches seaworthiness in the incidents lesson and the before every trip checks in the planning lesson, keeping the points they merged with', () => {
+    expect(pointsOf('incidents')).toHaveLength(8);
+    expect(teaches('incidents', /\bseaworth/i, /\bhull\b/, /\bfreeboard\b/, /\bnavigation lights\b/)?.source)
+      .toBe('Workbook s1.8');
+    expect(teaches('incidents', /\binjur/, /\bundamaged\b/)).toBeDefined();
+    expect(pointsOf('planning')).toHaveLength(8);
+    expect(teaches('planning', /\bports of refuge\b/, /\bcoolant\b/, /\bself-drainers\b/, /\blog(?:ging)? on\b/,
+      /\blog off\b/)?.source).toBe('Workbook s2.1 to s2.5');
+  });
+
   it('teaches night distance judgement and seated passengers in lifejackets in the navigation lesson', () => {
     expect(teaches('navigation', /\bdistance judgement\b/, /\bseated\b/, /\blifejacket\b/)?.source).toBe('Workbook s4.6');
   });

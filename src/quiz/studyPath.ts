@@ -66,6 +66,7 @@ const FIRST_AID = 'DRSABCD Factsheet';
 const DISTRESS_SIGNALS = 'Workbook s6.1';
 const RADIO = 'Workbook s6.2 and s6.3';
 const GENERAL_SAFETY = 'Workbook s1.11';
+const SEAWORTHINESS = 'Workbook s1.8';
 const INCIDENTS = 'Workbook s4.13';
 const POLLUTION = 'Workbook s4.14';
 const WILDLIFE_AND_WRECKS = 'Workbook s4.14 and s4.15';
@@ -766,7 +767,7 @@ export const STUDY_PATH: readonly Lesson[] = [
         source: PRE_DEPARTURE,
       },
       {
-        text: 'Log on with your local volunteer marine rescue group, especially beyond smooth waters, and log off when you get back.',
+        text: 'Before every trip: test the radio by logging on with volunteer marine rescue (and log off when back), carry charts showing ports of refuge, rig the anchor, and check oil, coolant and self-drainers.',
         source: PRE_DEPARTURE,
       },
       {
@@ -877,18 +878,21 @@ export const STUDY_PATH: readonly Lesson[] = [
         source: GENERAL_SAFETY,
       },
       {
+        text: 'A seaworthy boat suits the activity and area, has a sound hull and enough freeboard, carries the required safety gear, is run within the crew\'s limits and shows correct navigation lights at night.',
+        source: SEAWORTHINESS,
+      },
+      {
         text: 'Breaches include overloading a boat until it swamps, not showing passengers where the lifejackets are and how to put them on, and getting lost because you cannot read a chart or use a compass.',
         source: GENERAL_SAFETY,
       },
       {
-        text: 'Report a marine incident to a shipping inspector within 48 hours, in writing on the approved form.',
+        text: 'Report a marine incident to a shipping inspector within 48 hours, in writing on the approved form. One that injures someone is always reported, even if the boat is undamaged.',
         source: INCIDENTS,
       },
       {
         text: 'Marine incidents include collisions, strandings, losing someone from a boat, serious injury or death, and losing or abandoning a boat.',
         source: INCIDENTS,
       },
-      { text: 'An incident that injures someone is always reported, even if the boat is undamaged.', source: INCIDENTS },
       { text: 'The owner reports losing or abandoning a boat. The master reports everything else.', source: INCIDENTS },
       {
         text: 'After a collision, stay at the scene, help anyone injured where you safely can, and give the owner\'s details to the other operator.',
