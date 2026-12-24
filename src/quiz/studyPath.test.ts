@@ -230,6 +230,16 @@ describe('lessons teach what their questions test', () => {
     expect(teaches('lifejacket-types', /\bdiving jacket\b/, /\bsmooth waters\b/)?.source).toBe('TOMSR s22');
   });
 
+  it('teaches extra lighting in a busy anchorage, ropes trailing near the propeller, boating clothes you can swim in and satellite phones, keeping the points they merged with', () => {
+    expect(teaches('nav-lights', /\bbusy anchorage\b/i)?.source).toBe('Workbook s4.5');
+    expect(teaches('planning', /\bpropeller\b/, /\brope/)?.source).toBe('Workbook s2.1 to s2.5');
+    expect(teaches('planning', /\bswim\b/)?.source).toBe('Workbook s2.1 to s2.5');
+    expect(teaches('distress', /\bsatellite phone/i)?.source).toBe('Workbook s6.2 and s6.3');
+    expect(teaches('nav-lights', /\bAt anchor\b/, /\bunder 50 m\b/, /\ball-round white light\b/)).toBeDefined();
+    expect(teaches('planning', /\bbung\b/, /\bdrain out\b/)).toBeDefined();
+    expect(teaches('distress', /\bmobile phone is a backup only\b/, /\bdirection-find\b/)).toBeDefined();
+  });
+
   it('teaches the signals that attract attention in the shapes and sounds lesson', () => {
     expect(teaches('shapes-sounds', /\bwhite hand flare\b/, /\blight beam\b/)?.source).toBe('Workbook s4.4');
   });
