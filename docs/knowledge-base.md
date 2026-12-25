@@ -296,6 +296,7 @@ Practical reading of the maps: enclosed bays such as Moreton Bay, Hervey Bay, Cl
 - Crossing: the boat on your right (starboard side) is the stand-on vessel. As give-way vessel, keep clear by altering course or slowing to pass astern of the other boat. **[likely tested]**
 - Stand-on vessel duties: hold course and speed so you are predictable; but if the give-way boat does not act, you must take action to avoid collision. This does not relieve the other boat of its obligation. **[likely tested]**
 - Overtaking: the overtaking boat may pass on either side but must keep well clear and must not cut in front after passing. This applies whether the overtaking boat is power or sail: a sailing boat overtaking a power boat gives way. **[likely tested]**
+- When a boat is overtaking: it comes up on another vessel from more than 22.5 degrees abaft that vessel's beam, where at night it would see only the other's stern light and neither sidelight. If in doubt, assume you are overtaking. A later change in the bearing between the two never turns the overtaking boat into a crossing one, so it keeps clear until it is finally past and clear. **[likely tested]** (COLREGS rule 13, https://treaties.un.org/doc/Publication/UNTS/Volume%201050/volume-1050-I-15824-English.pdf, verified December 2026)
 
 ### Sailing boat rules
 

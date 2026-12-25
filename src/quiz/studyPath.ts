@@ -54,6 +54,7 @@ const LIGHTS = 'Workbook s4.5';
 const ANCHORED_VESSELS = 'COLREGS rule 30';
 const FISHING_LIGHTS = 'COLREGS rule 26';
 const LIGHT_ARCS = 'COLREGS rule 21';
+const OVERTAKING = 'COLREGS rule 13';
 const SOUND_SIGNALS = 'Workbook s4.4';
 const CODE_FLAGS = 'Workbook s4.1';
 const MANOEUVRING = 'Workbook s3.1';
@@ -417,6 +418,10 @@ export const STUDY_PATH: readonly Lesson[] = [
       {
         text: 'Overtaking: pass on either side, keep well clear and never cut in front. Any overtaking boat gives way, sail included.',
         source: RULES_OF_THE_ROAD,
+      },
+      {
+        text: 'You are overtaking when you come up from more than 22.5 degrees abaft the other boat\'s beam, seeing only its stern light at night. If in doubt, assume you are overtaking.',
+        source: OVERTAKING,
       },
       {
         text: 'Never assume the other skipper knows the rules: do whatever it takes to avoid a collision.',
