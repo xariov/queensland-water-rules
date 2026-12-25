@@ -301,6 +301,11 @@ describe('lessons teach what their questions test', () => {
     expect(teaches('give-way-sail', /\bwindward\b/, /\b(?:unsure|not sure|cannot tell)\b/i)?.source).toBe('Workbook s4.3');
   });
 
+  it('teaches the trawling and fishing vessel lights in the sailing give way lesson, taking it to 8 points', () => {
+    expect(teaches('give-way-sail', /\bgreen over white\b/, /\bred over white\b/)?.source).toBe('COLREGS rule 26');
+    expect(pointsOf('give-way-sail')).toHaveLength(8);
+  });
+
   it('teaches a ship reaching you 15 minutes after the horizon and holding course when already well clear in the channels lesson', () => {
     expect(teaches('channels-traffic', /\b15 minutes\b/)?.source).toBe('Workbook s4.9');
     expect(teaches('channels-traffic', /\bport to port\b/, /\bhold your course\b/i)).toBeDefined();
