@@ -384,6 +384,21 @@ export const localWatersQuestions: Question[] = [
     scene: cardScene('local-brisbane-river-creeks-speed', 'Turning into a Brisbane River creek', 'chart', 'A creek off the Brisbane River'),
   },
   {
+    id: 'local-brisbane-river-kookaburra-park-speed',
+    topicId: 'local-moreton-bay-brisbane',
+    question: 'You take your 5 metre runabout up the Brisbane River past the public boat ramp at Kookaburra Park, toward Mount Crosby Weir, well clear of people in the water, moored boats and jetties. What speed limit applies to you there?',
+    options: [
+      '6 knots, the limit for every vessel on the river from the Kookaburra Park boat ramp up to Mount Crosby Weir.',
+      'Up to 40 knots, the smooth waters limit.',
+      'Up to 40 knots, because the 6 knot limit there binds only vessels 8 metres and over, as on the Pine and Caboolture rivers.',
+      '8 knots, the river\'s limit upstream of Luggage Point.',
+    ],
+    correctIndex: 0,
+    explanation: 'The MSQ schedule of speed limits makes the Brisbane River 6 knots for every vessel, whatever its length, from the public boat ramp at Kookaburra Park up to Mount Crosby Weir. The 8 knot limit upstream of Luggage Point binds only ships drawing 3.0 metres or more, and the 15 knot limit between the Story Bridge and the William Jolly Bridge binds only vessels 8 metres and over. The 40 knot smooth waters limit applies only where an area sets no limit of its own.',
+    citations: [msqSpeedLimitSchedule],
+    scene: cardScene('local-brisbane-river-kookaburra-park-speed', 'A runabout above Kookaburra Park', 'chart', 'Brisbane River, above Kookaburra Park'),
+  },
+  {
     id: 'local-logan-river-speed',
     topicId: 'local-moreton-bay-brisbane',
     question: 'You take your 5 metre runabout up the Logan River, past the overhead road bridge at Waterford. What speed limit applies to you there?',

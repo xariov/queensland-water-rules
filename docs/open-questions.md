@@ -73,7 +73,7 @@ The domain language agreed in that session lives in /CONTEXT.md.
    generated/ops.json and the Broadwater buoyage question in
    generated/marks.json stay in their statewide topics, because they
    come from the statewide workbook and may be on the CAT. Today the
-   bank holds 25 Moreton Bay and Brisbane questions, 27 Gold Coast
+   bank holds 26 Moreton Bay and Brisbane questions, 27 Gold Coast
    questions and 22 Sunshine Coast questions.
 
 4. **Question depth vs the 100 percent bar.** Resolved (planning
@@ -401,9 +401,16 @@ The domain language agreed in that session lives in /CONTEXT.md.
    slow circles off the plane in the Hays Inlet go slow area is a
    banned motorised water sport, against go slow areas banning only
    planing, go slow rules binding only in the areas for turtles and
-   dugongs and only a PWC having to keep to the most direct route. The
-   Moreton Bay and Brisbane lesson now has eight key points, led by
-   three on water limit boundaries and coastal bars: one joins the
+   dugongs and only a PWC having to keep to the most direct route. A
+   twenty-sixth, added later in December 2026, brings the region to 26:
+   it tests the Brisbane River's 6 knot limit for every vessel from the
+   public boat ramp at Kookaburra Park up to Mount Crosby Weir, against
+   the 40 knot smooth waters limit, a limit binding only vessels 8 m and
+   over as on the Pine and Caboolture rivers and the river's 8 knot
+   limit upstream of Luggage Point, which binds only ships drawing 3.0 m
+   or more. The Moreton Bay and Brisbane lesson now has eight key
+   points, led by three on water limit boundaries and coastal bars:
+   one joins the
    Cleveland Point to Amity Point line, Pumicestone Passage and the
    0.5 nm smooth strip, one joins the northern entrance EPIRB line and
    South Passage's level 100 lifejackets, and one names the South
@@ -422,9 +429,7 @@ The domain language agreed in that session lives in /CONTEXT.md.
    the 10 knot cap for vessels over 8 m in the four southern areas such
    as Krummel Passage, and the two Lake Wivenhoe points stay merged
    into one. The
-   Brisbane River rowing light stays in its statewide topic. Not yet tested by a question of its own: the
-   other speed limit entry (the Brisbane River's 6 knot reach from
-   Kookaburra Park up to Mount Crosby Weir).
+   Brisbane River rowing light stays in its statewide topic.
    The Gold Coast water limits and designated coastal bars were
    sourced in December 2026 into knowledge-base.md section 19, from
    TOMSR Schedules 1, 7 and 8 and MSQ's Brisbane south water limits
