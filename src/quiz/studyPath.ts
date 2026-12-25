@@ -53,6 +53,7 @@ const BUOYAGE_FACT_SHEET = 'MSQ buoys, marks and beacons fact sheet';
 const LIGHTS = 'Workbook s4.5';
 const ANCHORED_VESSELS = 'COLREGS rule 30';
 const FISHING_LIGHTS = 'COLREGS rule 26';
+const LIGHT_ARCS = 'COLREGS rule 21';
 const SOUND_SIGNALS = 'Workbook s4.4';
 const CODE_FLAGS = 'Workbook s4.1';
 const MANOEUVRING = 'Workbook s3.1';
@@ -542,13 +543,16 @@ export const STUDY_PATH: readonly Lesson[] = [
     topicId: 'nav-lights',
     points: [
       {
-        text: 'Show navigation lights from sunset to sunrise, underway or at anchor, and in poor visibility by day.',
+        text: 'Show navigation lights from sunset to sunrise, underway or at anchor, and by day in poor visibility. A drifting boat is still underway.',
         source: LIGHTS,
       },
-      { text: 'A drifting boat is still underway and shows its underway lights.', source: LIGHTS },
       {
-        text: 'A power boat under 12 m shows sidelights with a masthead light and a stern light, or sidelights with an all-round white light.',
+        text: 'A power boat under 12 m shows sidelights with a masthead and stern light, or with an all-round white light. Under 7 m with a top speed of 7 knots or less, an all-round white light will do.',
         source: LIGHTS,
+      },
+      {
+        text: 'Sidelights: red to port, green to starboard. Red under a masthead light is a power boat crossing from your starboard: give way. Green: you stand on. Both: head on, red on your right.',
+        source: LIGHT_ARCS,
       },
       {
         text: 'Under sail, a boat 7 m to 20 m shows sidelights and a stern light, separately or in one lantern at or near the masthead. With separate lights it may add all-round red over green.',

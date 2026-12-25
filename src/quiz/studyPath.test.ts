@@ -319,6 +319,13 @@ describe('lessons teach what their questions test', () => {
     expect(teaches('nav-lights', /\bunder sail\b/i, /\b7 m\b/, /\b20 m\b/, /\bred over green\b/)?.source).toBe('Workbook s4.5');
   });
 
+  it('teaches reading sidelights and the slow power boat under 7 m in the navigation lights lesson, keeping the points they merged with at 8', () => {
+    expect(teaches('nav-lights', /\bred\b/, /\bgreen\b/, /\bgive way\b/, /\bstand on\b/)?.source).toBe('COLREGS rule 21');
+    expect(teaches('nav-lights', /\b7 m\b/, /\b7 knots\b/)).toBeDefined();
+    expect(teaches('nav-lights', /\bdrifting\b/i, /\bsunset\b/)).toBeDefined();
+    expect(pointsOf('nav-lights')).toHaveLength(8);
+  });
+
   it('teaches virtual licences in the licences lesson', () => {
     expect(teaches('licences', /\bvirtual\b/)?.source).toBe('Workbook Introduction');
   });

@@ -383,6 +383,16 @@ The IALA Buoyage System A is the water traffic sign system used in Queensland (a
 - 12 m to under 20 m: a masthead light, sidelights (separate or combined) and a stern light.
 - Larger ships may carry two masthead lights, the higher one aft (over 50 m must).
 
+### Reading a vessel's lights
+
+- The light arcs: a vessel's red sidelight is on its port side and its green sidelight on its starboard side. Each shows from right ahead to 22.5 degrees abaft the beam on its own side. The white masthead light shows over the same forward arc as the two sidelights together, and the white stern light shows over the arc astern that they leave, 67.5 degrees either side of right aft. **[likely tested]**
+- What each view means: **[likely tested]**
+  - Head on, you see both sidelights, green on your left and red on your right, because you face the vessel (the mirror rule, decision D7).
+  - A power vessel showing you only its red sidelight, under its masthead light, is crossing from your starboard side, so you are the give-way vessel (the crossing rule in section 6).
+  - Only green under its masthead light means it is crossing from your port side, and you are the stand-on vessel.
+  - A lone low white light that you are gaining on is a stern light, so you are overtaking and must keep clear.
+(COLREGS rule 21, https://treaties.un.org/doc/Publication/UNTS/Volume%201050/volume-1050-I-15824-English.pdf, verified December 2026)
+
 ### Sailing boats under way
 
 - A sailing boat using its motor, even with sails up, is a power boat and shows power boat lights. **[likely tested]**
