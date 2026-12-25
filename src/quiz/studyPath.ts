@@ -837,7 +837,7 @@ export const STUDY_PATH: readonly Lesson[] = [
     topicId: 'distress',
     points: [
       {
-        text: 'Mayday is for grave and imminent danger, such as sinking or fire, and has absolute priority.',
+        text: 'Mayday is for grave and imminent danger, such as sinking or fire, and has absolute priority. Send it on VHF channel 16, 27.88 MHz, or HF 4125, 6215 or 8291 kHz.',
         source: RADIO,
       },
       {
@@ -865,7 +865,7 @@ export const STUDY_PATH: readonly Lesson[] = [
         source: RADIO,
       },
       {
-        text: 'Distress signals: a mayday call, red flares, orange smoke, an EPIRB, a V sheet, a dye marker by day, SOS, and slowly raising and lowering outstretched arms. Using one when not in distress is illegal.',
+        text: 'Distress signals: mayday, red flares, orange smoke, EPIRB, V sheet, dye marker by day, SOS, code flags NC, continuous fog signal, and slowly raising and lowering outstretched arms. Misuse is illegal.',
         source: DISTRESS_SIGNALS,
       },
     ],
