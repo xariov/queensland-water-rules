@@ -51,6 +51,7 @@ const SHIPPING_CHANNELS = 'Workbook s4.9';
 const BUOYAGE = 'Workbook s4.2';
 const BUOYAGE_FACT_SHEET = 'MSQ buoys, marks and beacons fact sheet';
 const LIGHTS = 'Workbook s4.5';
+const ANCHORED_VESSELS = 'COLREGS rule 30';
 const SOUND_SIGNALS = 'Workbook s4.4';
 const CODE_FLAGS = 'Workbook s4.1';
 const MANOEUVRING = 'Workbook s3.1';
@@ -591,6 +592,7 @@ export const STUDY_PATH: readonly Lesson[] = [
         text: 'A tow over 200 m long shows a diamond shape. Never pass between a tug and its tow.',
         source: LIGHTS,
       },
+      { text: 'By day, a boat at anchor shows one black ball forward, where it is best seen.', source: ANCHORED_VESSELS },
     ],
   },
   {

@@ -292,6 +292,11 @@ describe('lessons teach what their questions test', () => {
     expect(teaches('shapes-sounds', /\bwhite hand flare\b/, /\blight beam\b/)?.source).toBe('Workbook s4.4');
   });
 
+  it('teaches the anchored vessel ball day shape in the shapes and sounds lesson, taking it to 8 points', () => {
+    expect(teaches('shapes-sounds', /\banchor\b/, /\bball\b/)?.source).toBe('COLREGS rule 30');
+    expect(pointsOf('shapes-sounds')).toHaveLength(8);
+  });
+
   it('teaches keeping clear of a boat to windward on an unknown tack in the sailing give way lesson', () => {
     expect(teaches('give-way-sail', /\bwindward\b/, /\b(?:unsure|not sure|cannot tell)\b/i)?.source).toBe('Workbook s4.3');
   });
