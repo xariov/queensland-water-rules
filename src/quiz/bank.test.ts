@@ -264,6 +264,24 @@ describe('question bank', () => {
     expect(brisbaneRiverCreeks.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests the Brisbane River 6 knot reach from Kookaburra Park up to Mount Crosby Weir with a Local waters question', () => {
+    // Knowledge base section 21 "Gazetted speed limits in Brisbane and Moreton
+    // Bay waters": the Brisbane River is 6 knots from the public boat ramp at
+    // Kookaburra Park up to Mount Crosby Weir, and a limit binds all vessels
+    // unless it says otherwise, so this one binds every vessel.
+    const kookaburraPark = allQuestions.filter(
+      (question) =>
+        isLocalWatersQuestion(question) &&
+        question.topicId === 'local-moreton-bay-brisbane' &&
+        /\bKookaburra Park\b/.test(question.question) &&
+        /\bMount Crosby Weir\b/.test(question.question) &&
+        /\b6 knots\b/.test(question.options[question.correctIndex]) &&
+        /\bevery vessel\b/.test(question.options[question.correctIndex]) &&
+        question.citations.some((citation) => /\bschedule of speed limits\b/.test(citation.reference)),
+    );
+    expect(kookaburraPark.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('tests the Bald Hills Creek 6 knot limit for vessels 8 m and over with a Local waters question', () => {
     // Knowledge base section 21 "Gazetted speed limits in Brisbane and Moreton
     // Bay waters": Bald Hills Creek, like the Caboolture River and the North
