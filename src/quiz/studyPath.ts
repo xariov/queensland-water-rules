@@ -52,6 +52,7 @@ const BUOYAGE = 'Workbook s4.2';
 const BUOYAGE_FACT_SHEET = 'MSQ buoys, marks and beacons fact sheet';
 const LIGHTS = 'Workbook s4.5';
 const ANCHORED_VESSELS = 'COLREGS rule 30';
+const FISHING_LIGHTS = 'COLREGS rule 26';
 const SOUND_SIGNALS = 'Workbook s4.4';
 const CODE_FLAGS = 'Workbook s4.1';
 const MANOEUVRING = 'Workbook s3.1';
@@ -436,6 +437,10 @@ export const STUDY_PATH: readonly Lesson[] = [
       {
         text: 'The simple rule for a small power boat: keep clear of any vessel showing extra lights.',
         source: RULES_OF_THE_ROAD,
+      },
+      {
+        text: 'At night a vessel trawling shows green over white all-round lights, and one fishing any other way red over white, with sidelights when making way. Keep clear of both.',
+        source: FISHING_LIGHTS,
       },
       {
         text: 'Two sailing boats with the wind on different sides: the one with the wind on its port side gives way.',
