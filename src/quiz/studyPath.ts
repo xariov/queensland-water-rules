@@ -49,6 +49,7 @@ const ALCOHOL = 'Workbook s4.11';
 const RULES_OF_THE_ROAD = 'Workbook s4.3';
 const SHIPPING_CHANNELS = 'Workbook s4.9';
 const BUOYAGE = 'Workbook s4.2';
+const BUOYAGE_FACT_SHEET = 'MSQ buoys, marks and beacons fact sheet';
 const LIGHTS = 'Workbook s4.5';
 const SOUND_SIGNALS = 'Workbook s4.4';
 const CODE_FLAGS = 'Workbook s4.1';
@@ -478,6 +479,10 @@ export const STUDY_PATH: readonly Lesson[] = [
         source: BUOYAGE,
       },
       { text: 'Lateral marks show the sides of a channel: red port marks and green starboard marks.', source: BUOYAGE },
+      {
+        text: 'Port marks are red and can shaped, starboard marks green and cone shaped, so the shape still tells you the side when you cannot see the colour.',
+        source: BUOYAGE_FACT_SHEET,
+      },
       {
         text: 'Heading upstream, away from the sea, keep red marks on your left and green on your right. Heading out to sea, swap them.',
         source: BUOYAGE,
