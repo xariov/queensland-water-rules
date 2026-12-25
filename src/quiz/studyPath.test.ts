@@ -102,6 +102,14 @@ describe('lessons teach what their questions test', () => {
     expect(teaches('distress', /\bCairns\b/, /\bGladstone\b/, /\b200 nm\b/)).toBeDefined();
   });
 
+  it('teaches the mayday frequencies, code flags NC and a continuous fog signal in the distress lesson, keeping it at 8 points', () => {
+    expect(teaches('distress', /\bmayday\b/i, /\b27\.88 MHz\b/, /\b4125\b/, /\b6215\b/, /\b8291 kHz\b/)?.source)
+      .toBe('Workbook s6.2 and s6.3');
+    expect(teaches('distress', /\bDistress signals\b/, /\bNC\b/, /\b(?:continuous(?:ly)?|nonstop)\b/i)?.source)
+      .toBe('Workbook s6.1');
+    expect(pointsOf('distress')).toHaveLength(8);
+  });
+
   it('teaches the extinguisher band colours in the fire safety lesson', () => {
     expect(teaches('fire-safety', /\bwhite\b/, /\bblue\b/, /\bblack\b/, /\byellow\b/)?.source).toBe('QFES Fire Sheet');
   });
