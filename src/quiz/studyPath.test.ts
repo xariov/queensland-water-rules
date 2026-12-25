@@ -306,6 +306,11 @@ describe('lessons teach what their questions test', () => {
     expect(pointsOf('give-way-sail')).toHaveLength(8);
   });
 
+  it('teaches when a boat counts as overtaking in the power give way lesson, taking it to 7 points', () => {
+    expect(teaches('give-way-power', /\b22\.5 degrees\b/, /\bstern light\b/)?.source).toBe('COLREGS rule 13');
+    expect(pointsOf('give-way-power')).toHaveLength(7);
+  });
+
   it('teaches a ship reaching you 15 minutes after the horizon and holding course when already well clear in the channels lesson', () => {
     expect(teaches('channels-traffic', /\b15 minutes\b/)?.source).toBe('Workbook s4.9');
     expect(teaches('channels-traffic', /\bport to port\b/, /\bhold your course\b/i)).toBeDefined();
