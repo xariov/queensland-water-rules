@@ -781,7 +781,7 @@ export const STUDY_PATH: readonly Lesson[] = [
         source: BAR_CROSSINGS,
       },
       {
-        text: 'Coming in, a planing boat rides the back of a wave at its speed. Never surf down the face.',
+        text: 'Coming in, a planing boat rides the back of a wave at its speed, never down the face. A displacement boat comes in very slowly to avoid broaching, or stands off in deep water.',
         source: BAR_CROSSINGS,
       },
     ],

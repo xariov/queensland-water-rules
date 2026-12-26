@@ -106,6 +106,12 @@ describe('lessons teach what their questions test', () => {
     expect(teaches('tides-bars', /\bhighest astronomical tide\b|\bHAT\b/)).toBeDefined();
   });
 
+  it('teaches that a displacement boat comes in over a bar very slowly in the tides and bars lesson, keeping the planing point it merged with at 8', () => {
+    expect(teaches('tides-bars', /\bdisplacement\b/, /\bslowly\b/, /\bbroach/)?.source).toBe('Workbook s4.8');
+    expect(teaches('tides-bars', /\bplaning\b/, /\bback of a wave\b/)).toBeDefined();
+    expect(pointsOf('tides-bars')).toHaveLength(8);
+  });
+
   it('teaches securite, the radio weather broadcasts and the HF coast stations in the distress lesson', () => {
     expect(teaches('distress', /\bsecurit/i, /\bworking\b/)?.source).toBe('Workbook s6.2 and s6.3');
     expect(teaches('distress', /\b67\b/, /\bweather\b/i)).toBeDefined();
