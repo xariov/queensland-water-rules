@@ -527,12 +527,12 @@ export const STUDY_PATH: readonly Lesson[] = [
         source: BUOYAGE,
       },
       {
-        text: 'Isolated danger mark: two black spheres on top and a white light flashing in twos. There is water all around, but do not pass close.',
+        text: 'Isolated danger mark: water all around, but do not pass close; white light flashing in twos. Safe water mark: navigable water all around; one long white flash every 10 seconds.',
         source: BUOYAGE,
       },
       {
-        text: 'Safe water mark: navigable water all around, with a white light giving one long flash every 10 seconds.',
-        source: BUOYAGE,
+        text: 'Isolated danger marks are black with one or more red bands and two spheres on top. Safe water marks have red and white vertical stripes and one red sphere on top.',
+        source: BUOYAGE_FACT_SHEET,
       },
       { text: 'Special marks are yellow with a yellow light. Check the chart for which side to pass.', source: BUOYAGE },
       {

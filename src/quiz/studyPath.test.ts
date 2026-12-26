@@ -320,6 +320,15 @@ describe('lessons teach what their questions test', () => {
     expect(teaches('cardinal-marks', /\bleads\b/, /\bstarboard\b/, /\bsector lights?\b/i)?.source).toBe('Workbook s4.2');
   });
 
+  it('teaches the safe water and isolated danger colours in the cardinal marks lesson, keeping their lights in the point they merged into at 8', () => {
+    expect(teaches('cardinal-marks', /\bsafe water\b/i, /\bred and white\b/, /\bstripe/)?.source)
+      .toBe('MSQ buoys, marks and beacons fact sheet');
+    expect(teaches('cardinal-marks', /\bisolated danger\b/i, /\bblack\b/, /\bred\b/, /\bband/)?.source)
+      .toBe('MSQ buoys, marks and beacons fact sheet');
+    expect(teaches('cardinal-marks', /\btwos\b/, /\b10 seconds\b/)).toBeDefined();
+    expect(pointsOf('cardinal-marks')).toHaveLength(8);
+  });
+
   it('teaches sailing boat lights in the navigation lights lesson', () => {
     expect(teaches('nav-lights', /\bunder sail\b/i, /\b7 m\b/, /\b20 m\b/, /\bred over green\b/)?.source).toBe('Workbook s4.5');
   });
