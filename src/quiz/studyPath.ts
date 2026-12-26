@@ -740,11 +740,11 @@ export const STUDY_PATH: readonly Lesson[] = [
         source: WEATHER,
       },
       {
-        text: 'Beaufort force 6, a strong breeze, is 22 to 27 knots with rough seas of 3 to 4 m. Force 8, a gale, is 34 to 40 knots.',
+        text: 'Beaufort force 4, a moderate breeze, is 10 to 16 knots with waves of 1 to 1.5 m. Force 6, a strong breeze, is 22 to 27 knots with rough seas of 3 to 4 m. Force 8, a gale, is 34 to 40 knots.',
         source: WEATHER,
       },
       {
-        text: 'Swell comes from distant weather: long and smooth, with a period over 8 seconds, and it breaks heavily in shallowing water. Heavy swell is over 4 m.',
+        text: 'Swell is from distant weather, period over 8 seconds, and breaks hard in shallows. Low 0 to 2 m, moderate 2 to 4 m, heavy over 4 m; short under 100 m, long over 200 m. Growing swell warns of a storm.',
         source: WEATHER,
       },
     ],
