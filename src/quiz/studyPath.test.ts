@@ -83,10 +83,15 @@ describe('lessons teach what their questions test', () => {
     expect(teaches('lateral-marks', /\bany flash rhythm\b/i)).toBeDefined();
   });
 
-  it('teaches the red can port and green cone starboard shapes in the lateral marks lesson, taking it to 7 points', () => {
+  it('teaches the red can port and green cone starboard shapes in the lateral marks lesson', () => {
     expect(teaches('lateral-marks', /\bcan\b/, /\b(?:cone|conical)\b/, /\bred\b/, /\bgreen\b/)?.source)
       .toBe('MSQ buoys, marks and beacons fact sheet');
-    expect(pointsOf('lateral-marks')).toHaveLength(7);
+  });
+
+  it('teaches that a pile beacon means the same as the buoy it stands for in the lateral marks lesson, taking it to 8 points', () => {
+    expect(teaches('lateral-marks', /\bpiles?\b/, /\bbeacons?\b/, /\bbuoy/)?.source)
+      .toBe('MSQ buoys, marks and beacons fact sheet');
+    expect(pointsOf('lateral-marks')).toHaveLength(8);
   });
 
   it('teaches warning renewal, the Beaufort scale and swell in the weather lesson', () => {
