@@ -497,6 +497,10 @@ export const STUDY_PATH: readonly Lesson[] = [
         source: BUOYAGE_FACT_SHEET,
       },
       {
+        text: 'Many lateral marks are fixed beacons on piles, not buoys. A pile beacon has the same colour and topmark shape as the buoy it stands for and is passed the same way.',
+        source: BUOYAGE_FACT_SHEET,
+      },
+      {
         text: 'Heading upstream, away from the sea, keep red marks on your left and green on your right. Heading out to sea, swap them.',
         source: BUOYAGE,
       },
