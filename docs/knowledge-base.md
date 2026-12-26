@@ -303,6 +303,7 @@ Practical reading of the maps: enclosed bays such as Moreton Bay, Hervey Bay, Cl
 - Wind on different sides: the boat with the wind on its port side gives way.
 - Wind on the same side: the windward boat keeps clear of the leeward boat. The windward side is the side opposite the mainsail.
 - If a port tack boat cannot tell which tack a windward boat is on, it keeps clear. **[likely tested]**
+- Sail does not outrank everything: a sailing boat under way keeps out of the way of a vessel not under command, a vessel restricted in its ability to manoeuvre and a vessel engaged in fishing, trawling included. Every vessel except one not under command or restricted in its ability to manoeuvre, sailing boats included, avoids impeding a vessel constrained by its draught where circumstances allow. The narrow channel, traffic separation and overtaking rules take precedence over these duties. **[likely tested]** (COLREGS rule 18, https://treaties.un.org/doc/Publication/UNTS/Volume%201050/volume-1050-I-15824-English.pdf, verified December 2026)
 
 ### Power gives way to
 

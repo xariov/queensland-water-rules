@@ -53,6 +53,7 @@ const BUOYAGE_FACT_SHEET = 'MSQ buoys, marks and beacons fact sheet';
 const LIGHTS = 'Workbook s4.5';
 const ANCHORED_VESSELS = 'COLREGS rule 30';
 const FISHING_LIGHTS = 'COLREGS rule 26';
+const VESSEL_RESPONSIBILITIES = 'COLREGS rule 18';
 const LIGHT_ARCS = 'COLREGS rule 21';
 const OVERTAKING = 'COLREGS rule 13';
 const TOWING_LIGHTS = 'COLREGS rule 24';
@@ -438,12 +439,12 @@ export const STUDY_PATH: readonly Lesson[] = [
         source: RULES_OF_THE_ROAD,
       },
       {
-        text: 'Power also gives way to boats fishing commercially, ships constrained by their draught, vessels restricted by their work, and vessels not under command.',
+        text: 'Power also gives way to boats fishing, ships constrained by draught, vessels restricted by their work and vessels not under command: keep clear of any vessel showing extra lights.',
         source: RULES_OF_THE_ROAD,
       },
       {
-        text: 'The simple rule for a small power boat: keep clear of any vessel showing extra lights.',
-        source: RULES_OF_THE_ROAD,
+        text: 'Sail does not outrank everything: a sailing boat keeps clear of vessels fishing, restricted in their ability to manoeuvre or not under command.',
+        source: VESSEL_RESPONSIBILITIES,
       },
       {
         text: 'At night a vessel trawling shows green over white all-round lights, and one fishing any other way red over white, with sidelights when making way. Keep clear of both.',
