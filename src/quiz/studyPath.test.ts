@@ -311,6 +311,14 @@ describe('lessons teach what their questions test', () => {
     expect(pointsOf('give-way-sail')).toHaveLength(8);
   });
 
+  it('teaches that a sailing boat keeps clear of vessels fishing, restricted or not under command in the sailing give way lesson, keeping the power point it merged with at 8', () => {
+    expect(
+      teaches('give-way-sail', /\bsailing boat\b/, /\bfishing\b/, /\brestricted\b/, /\bnot under command\b/)?.source,
+    ).toBe('COLREGS rule 18');
+    expect(teaches('give-way-sail', /\bPower\b/, /\bextra lights\b/, /\bnot under command\b/)?.source).toBe('Workbook s4.3');
+    expect(pointsOf('give-way-sail')).toHaveLength(8);
+  });
+
   it('teaches when a boat counts as overtaking in the power give way lesson, taking it to 7 points', () => {
     expect(teaches('give-way-power', /\b22\.5 degrees\b/, /\bstern light\b/)?.source).toBe('COLREGS rule 13');
     expect(pointsOf('give-way-power')).toHaveLength(7);
