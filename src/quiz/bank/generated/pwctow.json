@@ -784,27 +784,26 @@
  {
   "id": "pwctow-tow-skier-capacity",
   "topicId": "towing",
-  "question": "Your boat is rated to carry four people. With a driver and an observer aboard, you tow two people on tubes. Are you within capacity?",
+  "question": "You are loading your boat for an afternoon of towing tubes: a driver, an observer, two riders who will take turns, an esky and extra fuel. What must you weigh up against the boat's capacity?",
   "options": [
-   "Yes, exactly at capacity: people being towed count toward the four person limit.",
-   "Yes, with room for two more, because towed people do not count.",
-   "No, a boat may never tow more than one person at a time.",
-   "No, towed people count double because of the loads on the transom."
+   "The whole load on board, people and objects, including the extra fuel and water.",
+   "Only the people on board; fuel, water and gear are not part of capacity.",
+   "Only the gear, as the builders plate already allows for the people.",
+   "Only the outboard, as the builders plate rates its power and weight."
   ],
-  "explanation": "People being towed count toward the boat's person capacity, since they may need to be recovered on board. A driver, an observer and two tubers make four people, right at the limit of a four person boat.",
+  "explanation": "The operator must assess the whole load on board, both people and objects, against the builders plate's maximum number of persons and maximum load. Count the weight of extra fuel and water too, stow heavy items low and central, and spread the weight evenly. Overloading lowers freeboard and is one of the easiest ways to swamp or capsize a boat.",
   "citations": [
    {
-    "reference": "Maritime Safety Queensland: waterskiing and towed water sports",
-    "url": "https://www.msq.qld.gov.au/safety"
+    "reference": "BoatSafe Workbook sections 1.8 to 1.10 (the Australian Builders Plate and capacity specification)",
+    "url": "https://www.tmr.qld.gov.au/-/media/busind/accreditations/BoatSafe/BoatSafe_Wkbk_6thEd.pdf"
    }
   ],
   "scene": {
-   "title": "Boat capacity while towing",
+   "title": "Loading the boat for an afternoon of towing",
    "layout": {
     "kind": "card",
     "icon": "skiFlag",
-    "label": "Boat capacity while towing",
-    "badge": "4"
+    "label": "Loading the boat for towing"
    },
    "vessels": [],
    "id": "pwctow-tow-skier-capacity"
@@ -992,7 +991,7 @@
    "Yes, and no observer is needed because a PWC is so manoeuvrable.",
    "Yes, but only with a tube, never with skis."
   ],
-  "explanation": "PWC towing is allowed, and every normal waterskiing rule still applies: an observer aged 13 or over must ride on the PWC watching the skier, and the skier wears a lifejacket. In practice that means a cruising style PWC with enough seating for the driver, the observer, and the recovered skier; a solo sports PWC cannot legally tow.",
+  "explanation": "PWC towing is allowed, and every normal waterskiing rule still applies: an observer aged 13 or over must ride on the PWC watching the skier, and the skier wears a lifejacket. So the PWC must seat two or more, for the driver and the observer; a single seat sports PWC cannot legally tow.",
   "citations": [
    {
     "reference": "Transport Operations (Marine Safety) Regulation 2016, section 199 (waterskiing)",
