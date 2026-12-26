@@ -144,6 +144,12 @@ describe('lessons teach what their questions test', () => {
     expect(teaches('anchoring', /\bbitter end\b/)?.source).toBe('Workbook s3.5');
   });
 
+  it('teaches the 200 m anchoring ban near submarine cables and streaming a drogue from the bow in the anchoring lesson, keeping it at 8 points', () => {
+    expect(teaches('anchoring', /\b200 m\b/, /\bcable\b/)?.source).toBe('Workbook s4.2');
+    expect(teaches('anchoring', /\b(?:drogue|sea anchor)\b/, /\bbow\b/)?.source).toBe('Workbook s3.5');
+    expect(pointsOf('anchoring')).toHaveLength(8);
+  });
+
   it('teaches never fitting a car battery and the forgotten bung in the planning lesson', () => {
     expect(teaches('planning', /\bcar batter/i)).toBeDefined();
     expect(teaches('planning', /\bbung\b/)).toBeDefined();

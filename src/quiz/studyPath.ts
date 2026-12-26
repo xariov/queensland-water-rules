@@ -656,10 +656,9 @@ export const STUDY_PATH: readonly Lesson[] = [
     topicId: 'anchoring',
     points: [
       {
-        text: 'A Danforth suits most small boats in sand and mud. A reef anchor, whose prongs straighten to pull free, suits coral and rock.',
+        text: 'A Danforth suits most small boats in sand and mud. A reef anchor, whose prongs straighten to pull free, suits coral and rock. In coral areas, anchor on sand, and on coral only in an emergency.',
         source: ANCHORING,
       },
-      { text: 'In coral areas, anchor on sand, and on coral only in an emergency.', source: ANCHORING },
       {
         text: 'Put 2 to 3 m of chain between anchor and rope, and use nylon rope, never floating polypropylene. Mark the rode at intervals so you know how much is out, and secure its bitter end to the boat.',
         source: ANCHORING,
@@ -673,15 +672,19 @@ export const STUDY_PATH: readonly Lesson[] = [
         source: ANCHORING,
       },
       {
-        text: 'Anchor from the bow, never the stern: a stern anchor pulls the low stern down and waves can flood the boat.',
-        source: ANCHORING,
-      },
-      {
-        text: 'Fouled anchor: never drive over it to wrench it free, as the boat can overturn. Cut it away instead.',
+        text: 'Anchor from the bow, never the stern: a stern anchor pulls the low stern down and waves can flood it. Never drive over a fouled anchor to wrench it free, as the boat can overturn: cut it away.',
         source: ANCHORING,
       },
       {
         text: 'Do not anchor in channels, near beacons, near cable crossing signs or on historic wrecks.',
+        source: ANCHORING,
+      },
+      {
+        text: 'Never anchor within 200 m of a submarine cable crossing. If your anchor snags near a cable sign, cut the line rather than haul it up.',
+        source: BUOYAGE,
+      },
+      {
+        text: 'In heavy weather, a sea anchor or drogue streamed from the bow holds a disabled boat bow into the waves. Without power it drifts beam on and can capsize.',
         source: ANCHORING,
       },
     ],
