@@ -250,6 +250,15 @@ describe('lessons teach what their questions test', () => {
     expect(teaches('pwc', /\blifejacket straps\b/, /\brear handle\b/)).toBeDefined();
   });
 
+  it('teaches the exceptions to the PWC 60 m shore rule and the learner PWC passenger and lanyard rule in the PWC lesson, keeping the points they merged with at 8', () => {
+    expect(teaches('pwc', /\b120 m\b/, /\b(?:centre|channel)\b/, /\btow/)?.source).toBe('Workbook s7.0');
+    expect(teaches('pwc', /\blearner\b/i, /\bpassenger\b/, /\blanyard\b/)?.source).toBe('Workbook Introduction and s7.1');
+    expect(teaches('pwc', /\b10 knots\b/, /\b30 m\b/, /\bmoving vessels\b/, /\b600 mm\b/, /\bimpeller\b/)).toBeDefined();
+    expect(teaches('pwc', /\bSteering needs power\b/, /\bno neutral\b/i, /\bno brake\b/i, /\bas soon as it starts\b/,
+      /\b80 m\b/)).toBeDefined();
+    expect(pointsOf('pwc')).toHaveLength(8);
+  });
+
   it('teaches CPR compression depth, gentle rewarming for hypothermia, and watching for reflash, approaching from windward and never abandoning to leeward in the emergencies lesson', () => {
     expect(pointsOf('emergencies')).toHaveLength(8);
     expect(teaches('emergencies', /\bone third\b/, /\b30 compressions\b/)).toBeDefined();
