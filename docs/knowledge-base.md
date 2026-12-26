@@ -397,6 +397,7 @@ The IALA Buoyage System A is the water traffic sign system used in Queensland (a
 ### Sailing boats under way
 
 - A sailing boat using its motor, even with sails up, is a power boat and shows power boat lights. **[likely tested]**
+- By day, a vessel under sail that is also driven by its engine shows a cone, point down, forward where it can best be seen. (COLREGS rule 25, https://treaties.un.org/doc/Publication/UNTS/Volume%201050/volume-1050-I-15824-English.pdf, verified December 2026)
 - Under 7 m: the same lights as larger sailing boats if practicable; otherwise a torch or lantern showing a white light kept ready to prevent collision.
 - 7 m to 20 m: either a combined lantern at or near the masthead (sidelights and stern light in one), or separate sidelights and stern light.
 - Over 20 m: separate sidelights and stern light (a combined lantern is not allowed), optionally with all-round red over green lights at the masthead. Any sailing boat with separate sidelights and stern light may add the red over green pair.
@@ -412,6 +413,8 @@ The IALA Buoyage System A is the water traffic sign system used in Queensland (a
 - Extra lights above the basic set mean a vessel with special status: fishing or trawling, constrained by draught, restricted in ability to manoeuvre, not under command, or towing. A small boat's rule of thumb is to keep clear of anything showing additional lights. **[likely tested]**
 - Fishing vessels: a vessel trawling shows two all-round lights in a vertical line, green over white. A vessel fishing any other way shows two all-round lights in a vertical line, red over white. Either one adds sidelights and a stern light when making way through the water. By day both show two cones with their points together, one above the other. **[likely tested]** (COLREGS rule 26, https://treaties.un.org/doc/Publication/UNTS/Volume%201050/volume-1050-I-15824-English.pdf, verified December 2026)
 - Towing: a tow over 200 m long changes the light and day shape configuration (diamond shape displayed); give towing operations a wide berth and never pass between tug and tow. **[likely tested]**
+- Towing lights: a power-driven vessel towing shows two masthead lights forward in a vertical line in place of its single masthead light, or three in a vertical line when the tow, measured from its stern to the after end of the tow, is longer than 200 m. It also shows sidelights, a stern light and a towing light in a vertical line above the stern light. **[likely tested]** (COLREGS rule 24, https://treaties.un.org/doc/Publication/UNTS/Volume%201050/volume-1050-I-15824-English.pdf, verified December 2026)
+- Not under command: a vessel not under command shows two all-round red lights in a vertical line where they can best be seen, and by day two balls in a vertical line. When making way through the water it adds sidelights and a stern light. (COLREGS rule 27, https://treaties.un.org/doc/Publication/UNTS/Volume%201050/volume-1050-I-15824-English.pdf, verified December 2026)
 - Night diving: red, white, red all-round lights in a vertical line (restricted in ability to manoeuvre).
 
 ### Sound signals
