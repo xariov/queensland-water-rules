@@ -331,6 +331,14 @@ describe('lessons teach what their questions test', () => {
     expect(pointsOf('nav-lights')).toHaveLength(8);
   });
 
+  it('teaches the towing vessel masthead lights in the navigation lights lesson, keeping the special status point it merged with at 8', () => {
+    expect(
+      teaches('nav-lights', /\btow/i, /\btwo\b/, /\bmasthead lights\b/, /\bvertical\b/, /\b200 m\b/)?.source,
+    ).toBe('COLREGS rule 24');
+    expect(teaches('nav-lights', /\bspecial status\b/, /\bred, white, red\b/i)).toBeDefined();
+    expect(pointsOf('nav-lights')).toHaveLength(8);
+  });
+
   it('teaches virtual licences in the licences lesson', () => {
     expect(teaches('licences', /\bvirtual\b/)?.source).toBe('Workbook Introduction');
   });

@@ -55,6 +55,7 @@ const ANCHORED_VESSELS = 'COLREGS rule 30';
 const FISHING_LIGHTS = 'COLREGS rule 26';
 const LIGHT_ARCS = 'COLREGS rule 21';
 const OVERTAKING = 'COLREGS rule 13';
+const TOWING_LIGHTS = 'COLREGS rule 24';
 const SOUND_SIGNALS = 'Workbook s4.4';
 const CODE_FLAGS = 'Workbook s4.1';
 const MANOEUVRING = 'Workbook s3.1';
@@ -568,12 +569,12 @@ export const STUDY_PATH: readonly Lesson[] = [
         source: LIGHTS,
       },
       {
-        text: 'Extra lights above the basic set mean a vessel with special status, such as fishing, towing or not under command: keep clear.',
+        text: 'Extra lights mean special status, such as fishing, towing or not under command: keep clear. Red, white, red all-round lights in a line: restricted in its ability to manoeuvre, such as a dive boat.',
         source: LIGHTS,
       },
       {
-        text: 'Red, white, red all-round lights in a vertical line mean a vessel restricted in its ability to manoeuvre, such as a boat diving at night: keep well clear.',
-        source: LIGHTS,
+        text: 'A vessel towing shows two white masthead lights in a vertical line, or three if its tow is over 200 m. Never pass between a tug and its tow.',
+        source: TOWING_LIGHTS,
       },
       {
         text: 'A rowing boat keeps a white torch or lantern ready. Rowing crews training or racing on the Brisbane River at night carry an all-round white flashing light.',
