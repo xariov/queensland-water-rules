@@ -346,11 +346,13 @@ The IALA Buoyage System A is the water traffic sign system used in Queensland (a
 ### Isolated danger marks
 
 - Placed on or above an isolated danger (rock, reef, shoal, wreck) that has navigable water all around it. Do not pass close; check the chart for the extent of the danger.
+- The mark is black with one or more horizontal red bands, and its topmark is two spheres. **[likely tested]** (MSQ buoys, marks and beacons fact sheet, https://www.msq.qld.gov.au/-/media/MSQInternet/MSQFiles/Home/Publications/Fact-sheets-and-brochures/factsheet_buoys_marks_beacons.pdf, verified December 2026)
 - Topmark: two black spheres. Light: white, group of two flashes. Memory aid: two flashes, two spheres. **[likely tested]**
 
 ### Safe water marks
 
 - Indicate navigable water all around, for example mid-channel of a large shipping fairway or a landfall buoy. In Queensland they mark the seaward start of fairways into major ports. **[likely tested]**
+- The mark is striped vertically in red and white, and its topmark is a single red sphere. **[likely tested]** (MSQ buoys, marks and beacons fact sheet, https://www.msq.qld.gov.au/-/media/MSQInternet/MSQFiles/Home/Publications/Fact-sheets-and-brochures/factsheet_buoys_marks_beacons.pdf, verified December 2026)
 - Light: white, one long flash every 10 seconds. **[likely tested]**
 
 ### Special marks
