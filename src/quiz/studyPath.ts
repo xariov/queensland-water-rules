@@ -975,13 +975,16 @@ export const STUDY_PATH: readonly Lesson[] = [
         text: 'A PWC keeps to 6 knots within 60 m of people in the water, anchored or moored boats, ramps, jetties, pontoons, the shore and bathing reserves: double the 30 m for boats.',
         source: PWC_WORKBOOK,
       },
-      { text: 'Above 10 knots, a PWC stays at least 30 m from other moving vessels.', source: PWC_WORKBOOK },
       {
-        text: 'Steering needs power: off the throttle a PWC carries straight on. To avoid something, keep the power on and turn.',
+        text: 'The 60 m shore rule does not apply to a PWC engaged in waterskiing or towing, or to one passing through a waterway under 120 m wide close to a straight line near the centre or marked channel.',
         source: PWC_WORKBOOK,
       },
       {
-        text: 'There is no neutral and no brake: a PWC moves off as soon as it starts, and from full speed runs up to 80 m after you let go.',
+        text: 'Above 10 knots, a PWC stays at least 30 m from other moving vessels. Keep at least about 600 mm of water under it, or it sucks up sand and damages the impeller.',
+        source: PWC_WORKBOOK,
+      },
+      {
+        text: 'Steering needs power: off the throttle a PWC carries straight on, so keep the power on to turn. No neutral, no brake: it moves off as soon as it starts and runs up to 80 m from full speed.',
         source: PWC_WORKBOOK,
       },
       {
@@ -993,8 +996,8 @@ export const STUDY_PATH: readonly Lesson[] = [
         source: PWC_WORKBOOK,
       },
       {
-        text: 'A PWC needs at least about 600 mm of water under it, or it sucks up sand and damages the impeller.',
-        source: PWC_WORKBOOK,
+        text: 'A learner PWC driver may carry no passenger but the supervising licence holder, who wears the kill switch lanyard while the learner drives.',
+        source: PWC_LICENSING,
       },
       {
         text: 'Before launching, check the hull for leaks, secure the bungs, test steering and throttle, check battery, fuel, oil and electrics, clear the intake grate, and lock down seats and compartments.',
