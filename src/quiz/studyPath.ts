@@ -744,7 +744,7 @@ export const STUDY_PATH: readonly Lesson[] = [
         source: WEATHER,
       },
       {
-        text: 'Swell height is low under 2 m, moderate 2 to 4 m, heavy over 4 m; length short under 100 m, long over 200 m. Its period is over 8 seconds, and a growing swell can warn of a storm.',
+        text: 'Swell is from distant weather, period over 8 seconds, and breaks hard in shallows. Low 0 to 2 m, moderate 2 to 4 m, heavy over 4 m; short under 100 m, long over 200 m. Growing swell warns of a storm.',
         source: WEATHER,
       },
     ],

@@ -100,10 +100,11 @@ describe('lessons teach what their questions test', () => {
     expect(teaches('weather', /\bswell\b/i, /\b8 seconds\b/, /\b4 m\b/)).toBeDefined();
   });
 
-  it('teaches Beaufort force 4 and the swell height and length scales in the weather lesson, keeping it at 8 points', () => {
+  it('teaches Beaufort force 4, the swell height and length scales and where swell comes from in the weather lesson, keeping it at 8 points', () => {
     expect(teaches('weather', /\bforce 4\b/i, /\b10 to 16 knots\b/)?.source).toBe('Workbook s2.9');
     expect(teaches('weather', /\bswell\b/i, /\bmoderate\b/, /\b2 to 4 m\b/, /\b200 m\b/)).toBeDefined();
     expect(teaches('weather', /\bgrowing swell\b/i, /\bstorm\b/)).toBeDefined();
+    expect(teaches('weather', /\bswell\b/i, /\bdistant weather\b/, /\bbreaks\b/, /\bshallow/)).toBeDefined();
     expect(pointsOf('weather')).toHaveLength(8);
   });
 
