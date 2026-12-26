@@ -2077,6 +2077,34 @@ describe('question bank', () => {
     expect(correctOption(shipCrossing!)).toMatch(/\bright angles\b/i);
   });
 
+  it('teaches that a PWC seating two or more may tow, with no seat for the towed skier and no towed people in the capacity count', () => {
+    // Knowledge base section 15 and the towing lesson: a cruising PWC that
+    // seats two or more may tow, so the observer can ride along (Workbook
+    // s7.5). TOMSR s199 requires only the observer on board. No source
+    // gives the recovered skier a seat or counts people being towed toward
+    // a boat's capacity, so no towing question may claim either.
+    const byId = new Map(allQuestions.map((question) => [question.id, question]));
+    const pwcTowing = byId.get('pwctow-tow-with-pwc');
+    expect(pwcTowing?.topicId).toBe('towing');
+    expect(pwcTowing!.explanation).toMatch(/\bseats? two or more\b/i);
+    expect(pwcTowing!.explanation).not.toMatch(/\brecovered skier\b/i);
+    expect(pwcTowing!.explanation).not.toMatch(/\bthree\b/i);
+
+    const capacity = byId.get('pwctow-tow-skier-capacity');
+    expect(capacity?.topicId).toBe('towing');
+    const towedCount = /\btowed\b[^.]*\b(?:counts? (?:toward|towards|against)|capacity)\b/i;
+    const seatForSkier = /\bseat(?:s|ing)?\b[^.;]*\b(?:recovered|towed) (?:skier|person)\b/i;
+    const unsourced = allQuestions
+      .filter((question) => question.topicId === 'towing')
+      .filter((question) =>
+        [question.question, ...question.options, question.explanation].some(
+          (text) => towedCount.test(text) || seatForSkier.test(text),
+        ),
+      )
+      .map((question) => question.id);
+    expect(unsourced).toEqual([]);
+  });
+
   it('tests servicing an EPIRB by its expiry date, an accidental EPIRB activation and disposing of an old EPIRB', () => {
     // Knowledge base section 4 "EPIRBs": an EPIRB must show a printed expiry
     // date and be serviced or replaced by the manufacturer or agent by that
