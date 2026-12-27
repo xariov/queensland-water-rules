@@ -1,0 +1,122 @@
+[
+ {
+  "id": "worsen-bar-fuel-lifejackets-on-as-weather-worsens",
+  "topicId": "weather",
+  "question": "You are out in your open runabout in daylight with two adult friends, so no lifejacket wear law applies. The wind rises and the sea starts to build. What should you do about lifejackets?",
+  "options": [
+   "Have everyone put their lifejacket on now.",
+   "Leave them stowed, as they only need to go on to cross a bar.",
+   "Leave them stowed, as they only need to go on after dark.",
+   "Leave them stowed, as only children need to wear one."
+  ],
+  "explanation": "The wear laws set the minimum, and when conditions deteriorate everyone should put a lifejacket on before anything goes wrong, then head for shelter early. More than 80 percent of people who drown in boating deaths were not wearing a lifejacket.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 2.9: weather",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "The weather turns while you are out",
+   "layout": {
+    "kind": "card",
+    "icon": "weather",
+    "label": "Wind rising in an open runabout"
+   },
+   "vessels": [],
+   "id": "worsen-bar-fuel-lifejackets-on-as-weather-worsens"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "worsen-bar-fuel-bar-going-out-saddles",
+  "topicId": "tides-bars",
+  "question": "You have watched the sets and committed to heading out over the bar in your runabout. How should you take the waves as you go?",
+  "options": [
+   "Close to head on, aiming for the saddles between peaks and accelerating without getting airborne.",
+   "Flat out, so the boat jumps clear over the top of each wave.",
+   "Side on, so each wave rolls under the whole length of the boat.",
+   "Stop in front of each wave and let it pass before going on."
+  ],
+  "explanation": "Take waves close to head on and not at speed, and aim for the saddles, the lower points between the peaks, accelerating only as much as you can without getting airborne. Once committed keep going, as stopping or turning around in front of a breaking wave can be disastrous.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 4.8: bar crossings",
+    "url": "https://www.msq.qld.gov.au/safety"
+   },
+   {
+    "reference": "Maritime Safety Queensland: crossing coastal bars",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Meeting the waves on the way out",
+   "layout": {
+    "kind": "card",
+    "icon": "bar",
+    "label": "Committed to crossing the bar"
+   },
+   "vessels": [],
+   "id": "worsen-bar-fuel-bar-going-out-saddles"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "worsen-bar-fuel-nozzle-touching-filler",
+  "topicId": "fire-safety",
+  "question": "You are filling your boat's fixed fuel tank at the fuel dock. How should you handle the fuel nozzle while the tank fills?",
+  "options": [
+   "Keep the nozzle touching the filler, to prevent static sparks.",
+   "Keep the nozzle clear of the metal filler, so the two cannot strike a spark.",
+   "Hold the nozzle a little above the filler, so you can watch the fuel level.",
+   "Hold it however is comfortable, as long as the engine is switched off."
+  ],
+  "explanation": "Static sparks while refuelling are a common cause of boat fires, and keeping the nozzle in contact with the filler stops a spark jumping between them into the petrol vapour. Avoid spills and leave radios and phones alone until the tank is full.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 2.1 to 2.5: fuel planning",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Refuelling at the fuel dock",
+   "layout": {
+    "kind": "card",
+    "icon": "fuel",
+    "label": "Filling a fixed fuel tank"
+   },
+   "vessels": [],
+   "id": "worsen-bar-fuel-nozzle-touching-filler"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "worsen-bar-fuel-hypothermia-warm-drink-if-conscious",
+  "topicId": "emergencies",
+  "question": "A crew member with hypothermia is out of the wind, out of their wet clothes and wrapped in dry layers. Which of these also helps rewarm them?",
+  "options": [
+   "A warm sweet drink, but only if they are conscious.",
+   "A nip of rum or brandy to warm them from the inside.",
+   "Rubbing their arms and legs hard to get the blood moving.",
+   "A warm sweet drink, whether or not they are conscious."
+  ],
+  "explanation": "Rewarm hypothermia gradually, and give warm sweet drinks only if the person is conscious, as someone who is not conscious cannot swallow safely. Never give alcohol and never rub or massage the limbs.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook sections 5.3 to 5.8: hypothermia",
+    "url": "https://www.msq.qld.gov.au/safety"
+   }
+  ],
+  "scene": {
+   "title": "Caring for a cold crew member",
+   "layout": {
+    "kind": "card",
+    "icon": "firstAid",
+    "label": "Rewarming a cold crew member"
+   },
+   "vessels": [],
+   "id": "worsen-bar-fuel-hypothermia-warm-drink-if-conscious"
+  },
+  "correctIndex": 0
+ }
+]
