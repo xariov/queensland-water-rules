@@ -1,0 +1,118 @@
+[
+ {
+  "id": "pwc-gaps-hired-pwc-no-licence",
+  "topicId": "licences",
+  "question": "You hold no marine licence and want to try a jet ski on holiday. May you ride a PWC hired from a licensed hire business?",
+  "options": [
+   "Yes, without a PWCL, under the restrictions the licensed hirer sets.",
+   "No, a hired PWC must still be driven by a PWCL holder.",
+   "Only if you already hold an RMDL, which covers a hired PWC.",
+   "Yes, and the hirer cannot limit where or how you ride."
+  ],
+  "explanation": "In limited cases a person without a PWCL may ride a PWC hired from a licensed hirer, under the restrictions the hirer states. Otherwise an unlicensed rider needs a licensed operator aboard who can take immediate control, and an RMDL on its own does not let you drive a PWC.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook introduction and section 7.1: licensing",
+    "url": "https://www.msq.qld.gov.au/safety/personal-watercraft"
+   }
+  ],
+  "scene": {
+   "title": "Hiring a jet ski with no licence",
+   "layout": {
+    "kind": "card",
+    "icon": "licence",
+    "label": "Hiring a jet ski on holiday"
+   },
+   "vessels": [],
+   "id": "pwc-gaps-hired-pwc-no-licence"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "pwc-gaps-freestyle-where",
+  "topicId": "pwc",
+  "question": "PWC freestyling and wave jumping must be done more than 200 m from shore in some places. Where does that rule apply?",
+  "options": [
+   "In coastal waters, where houses within 100 m of the shoreline are visible and nearby.",
+   "On every waterway, dams and non-tidal inland waters included, where houses within 100 m of the shoreline are visible.",
+   "In coastal waters off any shore, whether or not there are houses nearby.",
+   "Only on dams and non-tidal inland lakes, where houses sit close to the water."
+  ],
+  "explanation": "The 200 m rule covers coastal waters where dwellings within 100 m of the shoreline are visible and nearby, and coastal waters here exclude dams and non-tidal inland waters. The PWC distance rules, such as 6 knots within 60 m of people in the water, still apply on dams and inland waters.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 7.0: personal watercraft",
+    "url": "https://www.msq.qld.gov.au/safety/personal-watercraft"
+   }
+  ],
+  "scene": {
+   "title": "Where the freestyling distance rule applies",
+   "layout": {
+    "kind": "card",
+    "icon": "pwc",
+    "label": "Freestyling and wave jumping"
+   },
+   "vessels": [],
+   "id": "pwc-gaps-freestyle-where"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "pwc-gaps-lanyard-every-trip",
+  "topicId": "pwc",
+  "question": "Your PWC has a kill switch lanyard rather than a self-circling feature. How often should you test it?",
+  "options": [
+   "Before every trip, so you know the lanyard will stop the engine if you fall off.",
+   "Once a season, when the PWC goes in for its service.",
+   "Only after the lanyard has been replaced or got tangled.",
+   "Never, as the switch is sealed and tested at the factory."
+  ],
+  "explanation": "The lanyard clips you, by the wrist or lifejacket, to the ignition safety switch, so falling off pulls it free and stops the engine. A switch that fails leaves a riderless PWC running on, so test it before every trip rather than trusting a seasonal service.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 7.0: personal watercraft",
+    "url": "https://www.msq.qld.gov.au/safety/personal-watercraft"
+   }
+  ],
+  "scene": {
+   "title": "Checking the kill switch lanyard",
+   "layout": {
+    "kind": "card",
+    "icon": "killSwitch",
+    "label": "Kill switch lanyard"
+   },
+   "vessels": [],
+   "id": "pwc-gaps-lanyard-every-trip"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "pwc-gaps-ride-in-pairs",
+  "topicId": "pwc",
+  "question": "You plan to take your PWC offshore to jump waves off a headland. What is the recommended way to ride?",
+  "options": [
+   "In pairs with another PWC, so help is close if one of you comes off or breaks down.",
+   "Alone is fine, as long as you carry an EPIRB.",
+   "Alone, so there is no risk of colliding with another PWC.",
+   "Alone, staying close to the break so people on shore can watch you."
+  ],
+  "explanation": "Ride PWC in pairs where possible, especially offshore or when wave jumping, so another rider is on hand if you come off, capsize or break down. Most PWC cannot mount a full marine radio, so also carry a hand-held VHF or a phone.",
+  "citations": [
+   {
+    "reference": "BoatSafe workbook section 7.0: personal watercraft",
+    "url": "https://www.msq.qld.gov.au/safety/personal-watercraft"
+   }
+  ],
+  "scene": {
+   "title": "Wave jumping offshore",
+   "layout": {
+    "kind": "card",
+    "icon": "pwc",
+    "label": "Wave jumping off a headland"
+   },
+   "vessels": [],
+   "id": "pwc-gaps-ride-in-pairs"
+  },
+  "correctIndex": 0
+ }
+]
