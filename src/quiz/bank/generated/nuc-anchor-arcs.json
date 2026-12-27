@@ -1,0 +1,99 @@
+[
+ {
+  "id": "nuc-anchor-arcs-two-black-balls",
+  "topicId": "shapes-sounds",
+  "question": "By day you see a vessel ahead showing two black balls in a vertical line where they can best be seen. What does this tell you?",
+  "options": [
+   "It is not under command.",
+   "It is at anchor.",
+   "It is restricted in its ability to manoeuvre.",
+   "It is fishing or trawling."
+  ],
+  "explanation": "By day a vessel not under command shows two balls in a vertical line, the day signal for the two all-round red lights it shows at night. It cannot get out of your way, so power boats and sailing boats alike must keep clear of it. One ball means a vessel at anchor, and two cones with their points together a vessel fishing or trawling.",
+  "citations": [
+   {
+    "reference": "COLREGS, rule 27 (vessels not under command or restricted in their ability to manoeuvre)",
+    "url": "https://www.amsa.gov.au/safety-navigation/navigating-coastal-waters/international-regulations-preventing-collisions-sea"
+   },
+   {
+    "reference": "COLREGS, rule 18 (responsibilities between vessels)",
+    "url": "https://www.amsa.gov.au/safety-navigation/navigating-coastal-waters/international-regulations-preventing-collisions-sea"
+   }
+  ],
+  "scene": {
+   "title": "A day shape on a vessel ahead",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Shapes seen by day"
+   },
+   "vessels": [],
+   "id": "nuc-anchor-arcs-two-black-balls"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "nuc-anchor-arcs-small-boat-anchored",
+  "topicId": "nav-lights",
+  "question": "Your 5 m runabout is at anchor in a quiet bay, well away from any narrow channel, fairway or anchorage and from where other vessels normally navigate. Which anchor signals must it show?",
+  "options": [
+   "Neither, as a boat under 7 m at anchor there need not show the ball or anchor light.",
+   "An all-round white anchor light from sunset to sunrise, as every anchored boat must show one.",
+   "The anchor ball by day, as a small boat is excused only from the anchor light.",
+   "Both, as only a boat under 7 m with no engine is excused from them."
+  ],
+  "explanation": "A boat under 7 m at anchor need not show the ball or anchor light unless it is in or near a narrow channel, fairway or anchorage, or where other vessels normally navigate. Anchor in one of those places and the usual rule applies: one all-round white light from sunset to sunrise, and one black ball in the fore part by day. The exemption turns on the boat's length and where it lies, not on whether it has an engine.",
+  "citations": [
+   {
+    "reference": "COLREGS, rule 30 (anchored vessels and vessels aground)",
+    "url": "https://www.amsa.gov.au/safety-navigation/navigating-coastal-waters/international-regulations-preventing-collisions-sea"
+   }
+  ],
+  "scene": {
+   "title": "A small boat anchored in a quiet bay",
+   "layout": {
+    "kind": "card",
+    "icon": "anchor",
+    "label": "5 m runabout anchored in a quiet bay"
+   },
+   "vessels": [],
+   "id": "nuc-anchor-arcs-small-boat-anchored"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "nuc-anchor-arcs-stern-light-arc",
+  "topicId": "nav-lights",
+  "question": "At night the only light you can see on a boat ahead is a low white light, and you are slowly gaining on it. It is the boat's stern light. Over what arc does a stern light show?",
+  "options": [
+   "67.5 degrees either side of right aft.",
+   "22.5 degrees either side of right aft.",
+   "From right ahead to 22.5 degrees abaft the beam on each side.",
+   "All round the horizon, through 360 degrees."
+  ],
+  "explanation": "The stern light shows over the arc astern that the sidelights leave, 67.5 degrees either side of right aft, while each sidelight shows from right ahead to 22.5 degrees abaft the beam on its own side and the masthead light covers the same forward arc as the two together. Seeing only a stern light means you are coming up from more than 22.5 degrees abaft the other boat's beam, so you are overtaking and must keep clear.",
+  "citations": [
+   {
+    "reference": "COLREGS, rule 21 (definitions of lights)",
+    "url": "https://www.amsa.gov.au/safety-navigation/navigating-coastal-waters/international-regulations-preventing-collisions-sea"
+   }
+  ],
+  "scene": {
+   "title": "A lone low white light ahead",
+   "layout": {
+    "kind": "lightsView",
+    "silhouette": "none",
+    "lights": [
+     {
+      "color": "white",
+      "x": 50,
+      "y": 32
+     }
+    ]
+   },
+   "vessels": [],
+   "id": "nuc-anchor-arcs-stern-light-arc"
+  },
+  "correctIndex": 0
+ }
+]

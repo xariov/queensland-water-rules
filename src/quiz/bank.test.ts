@@ -3566,6 +3566,46 @@ describe('question bank', () => {
     expect(sailKeepsClear.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests the not under command day shape, the anchored boat under 7 m exemption and the light arcs', () => {
+    // Knowledge base section 8 "Lights and shapes that mean keep clear": by
+    // day a vessel not under command shows two balls in a vertical line
+    // (COLREGS rule 27). "Non-powered and anchored boats": a boat under 7 m
+    // at anchor need not show the ball or anchor lights unless it is in or
+    // near a narrow channel, fairway or anchorage, or where other vessels
+    // normally navigate (rule 30). "Reading a vessel's lights": each
+    // sidelight shows from right ahead to 22.5 degrees abaft the beam, and
+    // the stern light 67.5 degrees either side of right aft (rule 21). The
+    // bank named two balls only in wrong options and explanations, and
+    // tested neither the exemption nor the arcs. Statewide content the CAT
+    // may test, so only questions outside Local waters count.
+    const statewide = allQuestions.filter((question) => !isLocalWatersQuestion(question));
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const notUnderCommandShape = statewide.filter(
+      (question) =>
+        question.topicId === 'shapes-sounds' &&
+        /\btwo black balls\b/i.test(question.question) &&
+        /\bnot under command\b/i.test(correctOption(question)),
+    );
+    expect(notUnderCommandShape.length).toBeGreaterThanOrEqual(1);
+    const smallBoatAnchored = statewide.filter((question) => {
+      const answer = correctOption(question);
+      const stemAndAnswer = `${question.question} ${answer}`;
+      return (
+        question.topicId === 'nav-lights' &&
+        /\b(under 7 (m|metres)|5 (m|metre))\b/i.test(stemAndAnswer) &&
+        /\banchor/i.test(stemAndAnswer) &&
+        /\bneed not show\b/i.test(answer) &&
+        /\bball\b/i.test(answer) &&
+        /\banchor light\b/i.test(answer)
+      );
+    });
+    expect(smallBoatAnchored.length).toBeGreaterThanOrEqual(1);
+    const lightArcs = statewide.filter(
+      (question) => question.topicId === 'nav-lights' && /\b(67\.5|22\.5) degrees\b/.test(correctOption(question)),
+    );
+    expect(lightArcs.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);
