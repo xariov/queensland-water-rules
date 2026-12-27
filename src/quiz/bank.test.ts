@@ -3473,6 +3473,40 @@ describe('question bank', () => {
     expect(satellitePhones.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests the fishing cones, the not under command lights, the motor-sailing cone and the lights of a tow over 200 m', () => {
+    // Knowledge base section 8 "Lights and shapes that mean keep clear": by
+    // day a vessel fishing or trawling shows two cones with their points
+    // together, one above the other (COLREGS rule 26); a vessel not under
+    // command shows two all-round red lights in a vertical line, and two
+    // balls by day (rule 27); a power-driven vessel towing shows three
+    // masthead lights in a vertical line when the tow is longer than 200 m,
+    // and a towing light above its stern light (rule 24). Section 8
+    // "Sailing boats under way": by day a vessel under sail that is also
+    // driven by its engine shows a cone, point down (rule 25). Statewide
+    // content the CAT may test, so only questions outside Local waters
+    // count, matched on the correct option, as the bank otherwise names
+    // these signals only in wrong options or explanations.
+    const statewide = allQuestions.filter((question) => !isLocalWatersQuestion(question));
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const citesColregs = (question: Question): boolean =>
+      question.citations.some((citation) => /COLREGS/.test(citation.reference));
+    const answers = (topicId: string, pattern: RegExp): Question[] =>
+      statewide.filter(
+        (question) => question.topicId === topicId && pattern.test(correctOption(question)) && citesColregs(question),
+      );
+    const fishingCones = answers('shapes-sounds', /points together/i);
+    expect(fishingCones.length).toBeGreaterThanOrEqual(1);
+    const notUnderCommand = [
+      ...answers('nav-lights', /two (all-round )?red lights/i),
+      ...answers('shapes-sounds', /two (black )?balls/i),
+    ];
+    expect(notUnderCommand.length).toBeGreaterThanOrEqual(1);
+    const motorSailingCone = answers('shapes-sounds', /point down/i);
+    expect(motorSailingCone.length).toBeGreaterThanOrEqual(1);
+    const longTow = answers('nav-lights', /towing light|three masthead/i);
+    expect(longTow.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);
