@@ -3640,6 +3640,37 @@ describe('question bank', () => {
     expect(warmDrinkIfConscious.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests the 2 m of chain a boat over 5 m needs and the 27 m of cable for a 5 to 8 m boat in smooth waters', () => {
+    // Knowledge base section 4 "Anchors, bailing, oars, water, navigation
+    // gear": boats over 5 m need at least 2 m of chain between anchor and
+    // rope, and in smooth waters a boat from 5 m to under 8 m needs one
+    // anchor with at least 27 m of cable. The chain fact is tested by a
+    // stem naming chain and a boat over 5 m with 2 m as the correct option;
+    // the cable row had been stated only in explanations and wrong options.
+    // Statewide content the CAT may test, so only questions outside Local
+    // waters count.
+    const scaleQuestions = allQuestions.filter(
+      (question) => !isLocalWatersQuestion(question) && question.topicId === 'equipment-scales',
+    );
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const chainOver5m = scaleQuestions.filter(
+      (question) =>
+        /\bchain\b/i.test(`${question.question} ${correctOption(question)}`) &&
+        /\bover 5 (m|metres)\b/i.test(`${question.question} ${correctOption(question)}`) &&
+        /\b2 (m|metres)\b/i.test(correctOption(question)),
+    );
+    expect(chainOver5m.length).toBeGreaterThanOrEqual(1);
+    const boatLengths = (text: string): number[] =>
+      [...text.matchAll(/\b(\d+(?:\.\d+)?) ?(?:m|metres?)\b/g)].map((match) => Number(match[1]));
+    const cable5To8mSmooth = scaleQuestions.filter(
+      (question) =>
+        /(?<!partially )\bsmooth waters\b|\brivers?\b/i.test(question.question) &&
+        boatLengths(question.question).some((length) => length >= 5 && length < 8) &&
+        /\b27 (m|metres)\b/i.test(correctOption(question)),
+    );
+    expect(cable5To8mSmooth.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);

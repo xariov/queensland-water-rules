@@ -1,0 +1,32 @@
+[
+ {
+  "id": "anchor-cable-6m-river",
+  "topicId": "equipment-scales",
+  "question": "You use your 6 metre runabout only for fishing a river, in smooth waters. What anchoring gear does the recommended equipment scale suggest?",
+  "options": [
+   "One anchor with at least 27 metres of cable.",
+   "One anchor with at least 18 metres of cable.",
+   "Two anchors, each with at least 37 metres of cable.",
+   "No anchor, as none is recommended in smooth waters."
+  ],
+  "explanation": "In smooth waters the recommended scale steps up with boat size: at least 18 metres of cable under 5 metres, 27 metres from 5 to under 8 metres, and two anchors with 37 metres each from 8 metres. A boat from 5 to under 8 metres needs the same 27 metres beyond smooth waters, so only boats under 5 metres get the smaller 18 metre figure. Cable means chain, rope or both, and more of it paid out gives a flatter pull that holds the anchor better.",
+  "citations": [
+   {
+    "reference": "Maritime Safety Queensland: safety equipment for recreational ships",
+    "url": "https://www.msq.qld.gov.au/safety/safety-equipment-recreational-ships"
+   }
+  ],
+  "scene": {
+   "title": "Anchor cable for a 6 m boat in smooth waters",
+   "layout": {
+    "kind": "card",
+    "icon": "anchor",
+    "label": "6 m runabout fishing a river",
+    "badge": "6 m"
+   },
+   "vessels": [],
+   "id": "anchor-cable-6m-river"
+  },
+  "correctIndex": 0
+ }
+]
