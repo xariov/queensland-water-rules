@@ -82,6 +82,7 @@ import tripChecks from './trip-checks.json' with { type: 'json' };
 import weatherShifts from './weather-shifts.json' with { type: 'json' };
 import weatherTides from './weather-tides.json' with { type: 'json' };
 import windSwell from './wind-swell.json' with { type: 'json' };
+import worsenBarFuel from './worsen-bar-fuel.json' with { type: 'json' };
 
 export const generatedQuestions: Question[] = [
   ...(anchorLights as Question[]),
@@ -162,4 +163,5 @@ export const generatedQuestions: Question[] = [
   ...(weatherShifts as Question[]),
   ...(weatherTides as Question[]),
   ...(windSwell as Question[]),
+  ...(worsenBarFuel as Question[]),
 ];

@@ -3606,6 +3606,40 @@ describe('question bank', () => {
     expect(lightArcs.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests lifejackets on as conditions worsen, heading out over a bar, the fuel nozzle and warm drinks for hypothermia', () => {
+    // Knowledge base section 10 "Wind and waves": put lifejackets on if
+    // conditions deteriorate, and section 13 "General emergency response":
+    // get lifejackets on in an emergency. Section 10 "Coastal bars": going
+    // out, take waves close to head on, aim for the saddles between peaks
+    // and accelerate without getting airborne. Section 11 "Fuel planning":
+    // keep nozzle contact against static sparks. Section 13 "Cold water,
+    // survival and first aid": give warm sweet drinks only if conscious.
+    // The bank stated these only in explanations or wrong options. Statewide
+    // content the CAT may test, so only questions outside Local waters count.
+    const statewide = allQuestions.filter((question) => !isLocalWatersQuestion(question));
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const lifejacketsOn = statewide.filter(
+      (question) =>
+        (question.topicId === 'weather' || question.topicId === 'emergencies') &&
+        /\blifejackets? on\b/i.test(correctOption(question)),
+    );
+    expect(lifejacketsOn.length).toBeGreaterThanOrEqual(1);
+    const barGoingOut = statewide.filter(
+      (question) =>
+        question.topicId === 'tides-bars' &&
+        (/\bsaddles?\b/i.test(correctOption(question)) || /\bairborne\b/i.test(correctOption(question))),
+    );
+    expect(barGoingOut.length).toBeGreaterThanOrEqual(1);
+    const fuelNozzle = statewide.filter(
+      (question) => question.topicId === 'fire-safety' && /\bnozzle\b/i.test(correctOption(question)),
+    );
+    expect(fuelNozzle.length).toBeGreaterThanOrEqual(1);
+    const warmDrinkIfConscious = statewide.filter(
+      (question) => question.topicId === 'emergencies' && /\bconscious\b/i.test(correctOption(question)),
+    );
+    expect(warmDrinkIfConscious.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);
