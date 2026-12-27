@@ -155,7 +155,12 @@ Maintenance scripts in `scripts/`, run with Node from the repository root:
   comment) to the question files in `src/quiz/bank/generated/`. It edits
   those slice files directly with no validation, so run `npm test` after
   it. Ids it cannot find there, such as hand-authored questions, are
-  listed for fixing by hand.
+  listed for fixing by hand, and so are ids whose patch changed nothing
+  because none of its fields fits the question's scene layout (or no
+  distance ring matched).
+- `scripts/scenePatches.ts`: the library `apply-scene-patches.ts` uses
+  (applying one patch to a question's scene layout, and the patch
+  types); not run directly, and tested by `scripts/scenePatches.test.ts`.
 - `node scripts/render-static.ts [--sample N]`: validates every demo
   gallery scene and every bank scene and renders each to its own page at
   `screenshots/<scene id>.html` (gitignored), without a browser;
