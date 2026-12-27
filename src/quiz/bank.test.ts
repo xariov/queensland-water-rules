@@ -2233,6 +2233,24 @@ describe('question bank', () => {
     expect(towedPartiallySmooth.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('says a level 50S counts for a towed person only in smooth waters wherever an explanation or correct option names it', () => {
+    // Rule corrections "Lifejacket standards (from 1 September 2025)": a
+    // level 50S counts only in smooth waters, and partially smooth waters
+    // need a level 50 or 100. Knowledge base sections 4 "Lifejackets" and 15
+    // "Waterskiing and towing rules" give a towed person the same levels. So
+    // an explanation or correct option about a person being towed that names
+    // a level 50S must also say it counts in smooth waters, never present it
+    // as acceptable everywhere. Wrong options may keep the slip as a trap.
+    const towed = allQuestions.filter((question) => /\btow(?:ed|ing)\b/i.test(question.question));
+    expect(towed.length).toBeGreaterThanOrEqual(1);
+    const problems = towed.flatMap((question) =>
+      [question.explanation, question.options[question.correctIndex]]
+        .filter((text) => /\b50S\b/.test(text) && !/\bsmooth waters\b/i.test(text))
+        .map((text) => `${question.id}: '${text}'`),
+    );
+    expect(problems).toEqual([]);
+  });
+
   it('tests what makes a boat an open boat, carrying an EPIRB on a boat that needs no registration, and refilling portable fuel tanks ashore', () => {
     // Rule corrections "Lifejacket wear rules", Definitions: an open boat
     // has no permanent rigid deckhouse, cabin or enclosed occupiable space.

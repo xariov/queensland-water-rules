@@ -4,12 +4,12 @@
   "topicId": "towing",
   "question": "You are about to tow a friend on a tube along a river in smooth waters. Which lifejacket must they wear while being towed?",
   "options": [
-   "A level 50, level 50S or level 100 lifejacket.",
+   "A level 50, level 50S or level 100 lifejacket, as all three count in smooth waters.",
    "A level 150 or level 275 lifejacket only, since nothing lighter is accepted for towing.",
    "None, provided they are a strong swimmer.",
    "None, as long as a lifejacket for them is carried in the boat."
   ],
-  "explanation": "Anyone being towed, on skis, a tube or anything else, must wear a level 50, 50S or 100 lifejacket, and the driver must not tow them until they do. Being a strong swimmer is no exemption, and a jacket carried in the boat does not count.",
+  "explanation": "Anyone being towed, on skis, a tube or anything else, must wear a lifejacket, and the driver must not tow them until they do. Here a level 50, 50S or 100 will do, but level 50S counts only in smooth waters, so in partially smooth waters they would need a level 50 or 100. Being a strong swimmer is no exemption, and a jacket carried in the boat does not count.",
   "citations": [
    {
     "reference": "Transport Operations (Marine Safety) Regulation 2016, section 199 (waterskiing)",
