@@ -3539,6 +3539,33 @@ describe('question bank', () => {
     expect(ridingInPairs.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests assuming you are overtaking when in doubt, and a sailing boat keeping clear of a vessel not under command or restricted in its ability to manoeuvre', () => {
+    // Knowledge base section 6 "Power boat encounters": if in doubt, assume
+    // you are overtaking, and a later change of bearing never turns an
+    // overtaking boat into a crossing one (COLREGS rule 13). Section 6
+    // "Sailing boat rules": a sailing boat under way keeps out of the way of
+    // a vessel not under command or restricted in its ability to manoeuvre
+    // (COLREGS rule 18). These back the give-way-power and give-way-sail
+    // lesson key points, so a question must recall each one. Statewide
+    // content the CAT may test, so only questions outside Local waters count.
+    const statewide = allQuestions.filter((question) => !isLocalWatersQuestion(question));
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const assumeOvertaking = statewide.filter(
+      (question) =>
+        question.topicId === 'give-way-power' &&
+        /\bin doubt\b/i.test(`${question.question} ${correctOption(question)}`) &&
+        /\bovertaking\b/i.test(correctOption(question)),
+    );
+    expect(assumeOvertaking.length).toBeGreaterThanOrEqual(1);
+    const sailKeepsClear = statewide.filter(
+      (question) =>
+        question.topicId === 'give-way-sail' &&
+        /\b(not under command|restricted in (its|their) ability to manoeuvre)\b/i.test(question.question) &&
+        /\bkeep(s)? clear\b/i.test(correctOption(question)),
+    );
+    expect(sailKeepsClear.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);

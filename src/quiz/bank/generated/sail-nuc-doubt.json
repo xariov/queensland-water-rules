@@ -1,0 +1,89 @@
+[
+ {
+  "id": "sail-nuc-doubt-assume-overtaking",
+  "topicId": "give-way-power",
+  "question": "At night you are closing on another powerboat from a little abaft its beam, and you are in doubt whether you are overtaking it or crossing. What should you do?",
+  "options": [
+   "Assume you are overtaking and keep clear until you are finally past and clear.",
+   "Treat it as a crossing, so you stand on if the other boat is on your port side.",
+   "Hold your course and speed as the stand-on vessel until the other boat acts.",
+   "Whichever boat is smaller gives way."
+  ],
+  "explanation": "You are overtaking when you come up from more than 22.5 degrees abaft the other boat's beam, where at night you would see only its stern light and neither sidelight. If in doubt, assume you are overtaking, so you keep clear until you are finally past and clear.",
+  "citations": [
+   {
+    "reference": "COLREGS, rule 13 (overtaking)",
+    "url": "https://www.amsa.gov.au/safety-navigation/navigating-coastal-waters/international-regulations-preventing-collisions-sea"
+   }
+  ],
+  "scene": {
+   "title": "Closing on another powerboat at night",
+   "layout": {
+    "kind": "card",
+    "icon": "torch",
+    "label": "Closing on another powerboat at night"
+   },
+   "vessels": [],
+   "id": "sail-nuc-doubt-assume-overtaking"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "sail-nuc-doubt-bearing-change",
+  "topicId": "give-way-power",
+  "question": "You are overtaking a slower powerboat. As you draw level, the bearing between you changes until it looks like a crossing, with the other boat on your port side. Who must keep clear?",
+  "options": [
+   "You must, until you are finally past and clear, as you are still overtaking.",
+   "The other boat must, as it now has you on its starboard side in a crossing.",
+   "Neither boat, as the overtaking ended when the bearing changed.",
+   "Whichever boat is smaller must keep clear."
+  ],
+  "explanation": "A later change in the bearing between the two boats never turns an overtaking boat into a crossing one. The overtaking boat keeps clear until it is finally past and clear, and must not cut in front after passing.",
+  "citations": [
+   {
+    "reference": "COLREGS, rule 13 (overtaking)",
+    "url": "https://www.amsa.gov.au/safety-navigation/navigating-coastal-waters/international-regulations-preventing-collisions-sea"
+   }
+  ],
+  "scene": {
+   "title": "Drawing level with a slower powerboat",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Overtaking a slower powerboat"
+   },
+   "vessels": [],
+   "id": "sail-nuc-doubt-bearing-change"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "sail-nuc-doubt-sail-keeps-clear",
+  "topicId": "give-way-sail",
+  "question": "You are under sail alone, converging with a motor cruiser whose engine has failed. It shows two balls in a vertical line, as it is not under command. Who must keep clear?",
+  "options": [
+   "You must keep clear, as a sailing boat keeps out of the way of a vessel not under command.",
+   "The motor cruiser must keep clear, as power always gives way to sail.",
+   "Whichever vessel has the other on its starboard side stands on.",
+   "Whichever vessel is to windward must keep clear."
+  ],
+  "explanation": "Sail does not outrank everything: a sailing boat under way keeps out of the way of a vessel not under command, a vessel restricted in its ability to manoeuvre and a vessel engaged in fishing. A vessel not under command cannot manoeuvre as the rules require, so the rule that power gives way to sail does not apply to it.",
+  "citations": [
+   {
+    "reference": "COLREGS, rule 18 (responsibilities between vessels)",
+    "url": "https://www.amsa.gov.au/safety-navigation/navigating-coastal-waters/international-regulations-preventing-collisions-sea"
+   }
+  ],
+  "scene": {
+   "title": "Sailing near a broken-down motor cruiser",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Sailing near a broken-down motor cruiser"
+   },
+   "vessels": [],
+   "id": "sail-nuc-doubt-sail-keeps-clear"
+  },
+  "correctIndex": 0
+ }
+]

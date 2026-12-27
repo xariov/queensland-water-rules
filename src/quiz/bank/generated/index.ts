@@ -64,6 +64,7 @@ import radioWeather from './radio-weather.json' with { type: 'json' };
 import safety from './safety.json' with { type: 'json' };
 import sailLights from './sail-lights.json' with { type: 'json' };
 import sailMeetsSail from './sail-meets-sail.json' with { type: 'json' };
+import sailNucDoubt from './sail-nuc-doubt.json' with { type: 'json' };
 import sea from './sea.json' with { type: 'json' };
 import seaState from './sea-state.json' with { type: 'json' };
 import sewageBucket from './sewage-bucket.json' with { type: 'json' };
@@ -142,6 +143,7 @@ export const generatedQuestions: Question[] = [
   ...(safety as Question[]),
   ...(sailLights as Question[]),
   ...(sailMeetsSail as Question[]),
+  ...(sailNucDoubt as Question[]),
   ...(sea as Question[]),
   ...(seaState as Question[]),
   ...(sewageBucket as Question[]),
