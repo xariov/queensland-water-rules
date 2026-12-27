@@ -1,0 +1,126 @@
+[
+ {
+  "id": "shapes-lights-fishing-cones",
+  "topicId": "shapes-sounds",
+  "question": "By day, which shape tells you that a vessel ahead is fishing or trawling?",
+  "options": [
+   "Two cones with their points together, one above the other.",
+   "Two black balls in a vertical line.",
+   "One black ball in the fore part of the vessel.",
+   "A cone with its point down."
+  ],
+  "explanation": "By day a vessel fishing or trawling shows two cones in a vertical line with their points together, the day signal for the same status its red over white or green over white lights show at night. Its nets or lines can reach a long way from the hull and it cannot easily get out of your way, so a power boat must keep clear and pass wide. Two balls mean a vessel not under command, one ball a vessel at anchor, and a cone point down a sailing vessel also using its engine.",
+  "citations": [
+   {
+    "reference": "COLREGS, rule 26 (fishing vessels)",
+    "url": "https://www.amsa.gov.au/safety-navigation/navigating-coastal-waters/international-regulations-preventing-collisions-sea"
+   },
+   {
+    "reference": "COLREGS, rule 18 (responsibilities between vessels)",
+    "url": "https://www.amsa.gov.au/safety-navigation/navigating-coastal-waters/international-regulations-preventing-collisions-sea"
+   }
+  ],
+  "scene": {
+   "title": "A day shape on a vessel ahead",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Shapes seen by day"
+   },
+   "vessels": [],
+   "id": "shapes-lights-fishing-cones"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "shapes-lights-not-under-command",
+  "topicId": "nav-lights",
+  "question": "A ship's steering has failed, so it cannot manoeuvre as the rules require and is not under command. Which lights does it show at night to warn other vessels?",
+  "options": [
+   "Two all-round red lights in a vertical line where they can best be seen.",
+   "A red all-round light over a white all-round light.",
+   "Red, white and red all-round lights in a vertical line.",
+   "An all-round red light over an all-round green light at the masthead."
+  ],
+  "explanation": "A vessel not under command shows two all-round red lights in a vertical line, adding sidelights and a stern light when making way, and by day it shows two black balls. It cannot get out of your way, so every power boat and sailing boat must keep clear of it. Red over white marks a vessel fishing, red, white, red a vessel restricted in its ability to manoeuvre, and red over green a sailing vessel.",
+  "citations": [
+   {
+    "reference": "COLREGS, rule 27 (vessels not under command or restricted in their ability to manoeuvre)",
+    "url": "https://www.amsa.gov.au/safety-navigation/navigating-coastal-waters/international-regulations-preventing-collisions-sea"
+   },
+   {
+    "reference": "COLREGS, rule 18 (responsibilities between vessels)",
+    "url": "https://www.amsa.gov.au/safety-navigation/navigating-coastal-waters/international-regulations-preventing-collisions-sea"
+   }
+  ],
+  "scene": {
+   "title": "Lights of a vessel not under command",
+   "layout": {
+    "kind": "card",
+    "icon": "torch",
+    "label": "A vessel not under command at night"
+   },
+   "vessels": [],
+   "id": "shapes-lights-not-under-command"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "shapes-lights-motor-sailing-cone",
+  "topicId": "shapes-sounds",
+  "question": "By day you motor your yacht with its sails still up. Which shape must it show?",
+  "options": [
+   "A cone, point down, forward where it can best be seen.",
+   "A cone, point up, at the top of the mast.",
+   "One black ball forward where it can best be seen.",
+   "No shape, because its raised sails already show what it is."
+  ],
+  "explanation": "Once its engine drives it, a yacht is a power-driven vessel even with its sails up, so by day it shows a cone, point down, forward where it can best be seen. Without the cone other skippers would take it for a sailing vessel and keep out of its way, when it must follow the power boat rules and keep clear of sailing vessels itself. A single black ball means a vessel at anchor, not one under way.",
+  "citations": [
+   {
+    "reference": "COLREGS, rule 25 (sailing vessels underway)",
+    "url": "https://www.amsa.gov.au/safety-navigation/navigating-coastal-waters/international-regulations-preventing-collisions-sea"
+   }
+  ],
+  "scene": {
+   "title": "Motoring a yacht with its sails up by day",
+   "layout": {
+    "kind": "card",
+    "icon": "checklist",
+    "label": "Shapes seen by day"
+   },
+   "vessels": [],
+   "id": "shapes-lights-motor-sailing-cone"
+  },
+  "correctIndex": 0
+ },
+ {
+  "id": "shapes-lights-long-tow",
+  "topicId": "nav-lights",
+  "question": "At night a power-driven vessel is towing a barge, and the tow, measured from its stern to the after end of the barge, is longer than 200 m. Which lights does the towing vessel show?",
+  "options": [
+   "Three masthead lights in a vertical line, sidelights, a stern light and a towing light above the stern light.",
+   "Two masthead lights in a vertical line, sidelights, a stern light and a towing light above the stern light.",
+   "Its usual masthead light, sidelights and stern light, with a black diamond hoisted where it can best be seen.",
+   "Red, white and red all-round lights in a vertical line, with sidelights and a stern light."
+  ],
+  "explanation": "A power-driven vessel towing shows two masthead lights in a vertical line in place of its one, or three when the tow is longer than 200 m, plus sidelights, a stern light and a towing light above the stern light. The tow can trail far astern on a line you will not see in the dark, so give the whole operation a wide berth and never pass between the vessel and its tow. A diamond is the day shape for a tow that long, not a night signal.",
+  "citations": [
+   {
+    "reference": "COLREGS, rule 24 (towing and pushing)",
+    "url": "https://www.amsa.gov.au/safety-navigation/navigating-coastal-waters/international-regulations-preventing-collisions-sea"
+   }
+  ],
+  "scene": {
+   "title": "A vessel towing a long tow at night",
+   "layout": {
+    "kind": "card",
+    "icon": "torch",
+    "label": "Towing at night, tow over 200 m"
+   },
+   "vessels": [],
+   "id": "shapes-lights-long-tow"
+  },
+  "correctIndex": 0
+ }
+]
