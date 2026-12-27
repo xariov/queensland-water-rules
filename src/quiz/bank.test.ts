@@ -3507,6 +3507,38 @@ describe('question bank', () => {
     expect(longTow.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('tests riding a hired PWC without a PWCL, where the 200 m freestyling rule applies, testing the kill switch lanyard and riding in pairs', () => {
+    // Knowledge base section 1 "PWCL": a person may operate a PWC without a
+    // licence in limited cases on a PWC hired from a licensed hirer, under
+    // the hirer's stated restrictions (Workbook Introduction and s7.1; PWCL
+    // Standard). Section 16 "Freestyling and surf": the 200 m freestyling and
+    // wave jumping rule applies in coastal waters where dwellings within
+    // 100 m of the shoreline are visible and nearby, and coastal waters
+    // exclude dams and non-tidal inland waters (Workbook s7.0; PWCL
+    // Standard). Section 16 "Safety systems": test the kill switch lanyard
+    // before every trip, and ride in pairs where possible, especially
+    // offshore or wave jumping. Statewide content the CAT may test, so only
+    // questions outside Local waters count, matched on the correct option,
+    // as the bank otherwise names these facts only in explanations.
+    const statewide = allQuestions.filter((question) => !isLocalWatersQuestion(question));
+    const correctOption = (question: Question): string => question.options[question.correctIndex];
+    const answers = (topicId: string, ...patterns: RegExp[]): Question[] =>
+      statewide.filter(
+        (question) =>
+          question.topicId === topicId && patterns.every((pattern) => pattern.test(correctOption(question))),
+      );
+    const hiredPwc = answers('licences', /\bwithout (?:a )?(?:PWCL|licence)\b/i).filter((question) =>
+      /\bhire/i.test(question.question),
+    );
+    expect(hiredPwc.length).toBeGreaterThanOrEqual(1);
+    const freestylingWaters = answers('pwc', /\b(dams?|inland|non-tidal|coastal)\b/i);
+    expect(freestylingWaters.length).toBeGreaterThanOrEqual(1);
+    const lanyardEveryTrip = answers('pwc', /\blanyard\b/i, /\bevery (trip|ride)\b/i);
+    expect(lanyardEveryTrip.length).toBeGreaterThanOrEqual(1);
+    const ridingInPairs = answers('pwc', /\bpairs?\b/i);
+    expect(ridingInPairs.length).toBeGreaterThanOrEqual(1);
+  });
+
   it('renders every scene, including all its vessels', () => {
     for (const question of allQuestions) {
       const svg = renderScene(question.scene);
